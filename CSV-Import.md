@@ -1,0 +1,25 @@
+# CSV Import
+
+OpenSlides supports CSV imports for motions and participants. The following example files should help to use the correct CSV format.
+
+Note: OpenSlides ignores the first line of CSV files. Required encoding is UTF-8.
+
+
+## Import motions
+
+* Required comma separated values (number, reason and is_group are optional - they must be present but may be empty):
+`number, title, text, reason, first_name, last_name, is_group`
+Note: _is_group_ will only work on OpenSlides v1.3.x and newer
+
+* Example CSV file (works with OpenSlides 1.3.x):
+ * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_en.csv) (English)
+ * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_de.csv) (German)
+
+## Import participants
+
+* Required comma separated values:
+`first_name, last_name, gender, group, type, committee, comment`
+
+* Example CSV file (works with OpenSlides 1.3.x):
+ * [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_en.csv) (English)
+ * [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_de.csv) (German)
