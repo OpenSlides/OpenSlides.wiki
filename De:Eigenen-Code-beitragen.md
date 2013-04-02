@@ -30,7 +30,9 @@ Wenn alles fertig ist, enthält Ihr Feature-Zweig nur einen zusätzliche Commit 
 
 Nun benötigen Sie einen Github-Account, der als Fork das OpenSlides Repository enthält. In diesem können Sie Ihren Feature-Zweig einstellen.
 
-``git remote add MyGitHub <>``
+`git remote add MyGitHub git@github.com:<username>/OpenSlides.git`
+`git push MyGitHub MyFeatureBranch`
 
+Schließlich können Sie bei GitHub einen Pull-Request zum OpenSlides Repository stellen.
 
- In diesem erstellen Sie einen Fork des OpenSlides Repositories.
+Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailinglister jederzeit gern weiter.
