@@ -35,4 +35,4 @@ Nun benötigen Sie einen Github-Account, der als Fork das OpenSlides Repository 
 
 Schließlich können Sie bei GitHub einen Pull-Request zum OpenSlides Repository stellen.
 
-Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailinglister jederzeit gern weiter.
+Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter.
