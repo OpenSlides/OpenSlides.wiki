@@ -8,3 +8,4 @@ Welcome to the OpenSlides wiki!
 * [[De:Plugins]]
 * [[Code Sprint Meetings]]
 * [[De:Eigenen Code beitragen]]
+* [[De:Code-Richtlinien für OpenSlides]]
