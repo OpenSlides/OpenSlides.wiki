@@ -1,6 +1,7 @@
 # Eigenen Code zu OpenSlides beitragen
 
 Zunächst sollten Sie auf Ihrer lokalen Maschine das OpenSlides Repository klonen.
+
 `git clone https://github.com/OpenSlides/OpenSlides.git`
 
 und den Master-Zweig auf den aktuellen Stand bringen.
@@ -35,4 +36,4 @@ Nun benötigen Sie einen Github-Account, der als Fork das OpenSlides Repository 
 
 Schließlich können Sie bei GitHub einen Pull-Request zum OpenSlides Repository stellen.
 
-Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter.
+Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter. Informationen zum Vorgehen bei Django, an das wir uns anlehnen wollen, finden Sie auch [hier](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/working-with-git/).
