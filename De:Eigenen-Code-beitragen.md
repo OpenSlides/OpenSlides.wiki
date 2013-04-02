@@ -4,13 +4,33 @@ Zunächst sollten Sie auf Ihrer lokalen Maschine das OpenSlides Repository klone
 `git clone https://github.com/OpenSlides/OpenSlides.git`
 
 und den Master-Zweig auf den aktuellen Stand bringen.
+
+
 `git fetch origin`
 `git checkout master`
 `git pull master`
 
-Danach erstellen Sie einen neuen Branch.
+Danach erstellen Sie einen neuen Zweig für Ihr Feature.
+
 `git checkout -b MyFeatureBranch`
 
+Jetzt können Sie Dateien im OpenSlides-Ordner verändern und Ihren Code einpflegen, dokumentieren und testen.
+
+Mehrere Commits sollten mit `git rebase -i HEAD~<Anzahl der Commits>` in einen einzigen Commit zusammengefasst werden.
+
+Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, müssen Sie zunächst den Master-Zweig aktualisieren und anschließend Ihre Arbeit an dessen Spitze setzen:
+
+`git checkout master`
+`git fetch origin`
+`git pull master`
+`git checkout MyFeatureBrnach`
+`git rebase master`
+
+Wenn alles fertig ist, enthält Ihr Feature-Zweig nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.
+
+Nun benötigen Sie einen Github-Account, der als Fork das OpenSlides Repository enthält. In diesem können Sie Ihren Feature-Zweig einstellen.
+
+``git remote add MyGitHub <>``
 
 
-Um eigenen Code zu OpenSlides beizutragen benötigen Sie zunächst einen Github-Account. In diesem erstellen Sie einen Fork des OpenSlides Repositories.
+ In diesem erstellen Sie einen Fork des OpenSlides Repositories.
