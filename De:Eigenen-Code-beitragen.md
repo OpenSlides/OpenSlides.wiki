@@ -1,39 +1,52 @@
 # Eigenen Code zu OpenSlides beitragen
 
-Zunächst sollten Sie auf Ihrer lokalen Maschine das OpenSlides Repository klonen.
+## Clone, fetch und pull ##
+ 
+Zunächst solltest Du auf Deinem lokalen Rechner das OpenSlides Repository klonen:
+```
+git clone https://github.com/OpenSlides/OpenSlides.git
+```
 
-`git clone https://github.com/OpenSlides/OpenSlides.git`
+Vor neuen Änderungen bringe den Master-Branch auf den aktuellen Stand:
+```
+git fetch origin
+git checkout master
+git pull master
+```
 
-und den Master-Zweig auf den aktuellen Stand bringen.
+## Eigener Branch ##
+Danach erstelle Dir einen neuen Branch für Dein geplantes Feature:
+```
+git checkout -b MyFeatureBranch
+```
 
+Jetzt kannst Du Dateien im OpenSlides-Verzeichnis verändern und Deinen einpflegen, dokumentieren und testen.
 
-`git fetch origin`
-`git checkout master`
-`git pull master`
-
-Danach erstellen Sie einen neuen Zweig für Ihr Feature.
-
-`git checkout -b MyFeatureBranch`
-
-Jetzt können Sie Dateien im OpenSlides-Ordner verändern und Ihren Code einpflegen, dokumentieren und testen.
-
+## Rebase ##
 Mehrere Commits sollten mit `git rebase -i HEAD~<Anzahl der Commits>` in einen einzigen Commit zusammengefasst werden.
 
-Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, müssen Sie zunächst den Master-Zweig aktualisieren und anschließend Ihre Arbeit an dessen Spitze setzen:
+Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, musst Du zunächst den Master-Branch aktualisieren und anschließend Deine Arbeit an dessen Spitze setzen:
 
-`git checkout master`
-`git fetch origin`
-`git pull master`
-`git checkout MyFeatureBrnach`
-`git rebase master`
+```
+git checkout master
+git fetch origin
+git pull master
+git checkout MyFeatureBrnach
+git rebase master
+```
 
-Wenn alles fertig ist, enthält Ihr Feature-Zweig nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.
+Wenn alles fertig ist, enthält Dein Feature-Branch nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.
 
-Nun benötigen Sie einen Github-Account, der als Fork das OpenSlides Repository enthält. In diesem können Sie Ihren Feature-Zweig einstellen.
+## Push zu GitHub ##
+Nun benötigst Du einen Github-Account, mit dem Du einen [Fork](https://help.github.com/articles/fork-a-repo) vom OpenSlides Repository erstellst. In diesem kannst Du nun Deinen Feature-Zweig einstellen.
 
-`git remote add MyGitHub git@github.com:<username>/OpenSlides.git`
-`git push MyGitHub MyFeatureBranch`
+```
+git remote add MyGitHub git@github.com:<username>/OpenSlides.git
+git push MyGitHub MyFeatureBranch
+```
 
-Schließlich können Sie bei GitHub einen Pull-Request zum OpenSlides Repository stellen.
+## Pull Request ##
+Schließlich kannst Du bei GitHub einen [Pull Request](https://help.github.com/articles/using-pull-requests) zum OpenSlides Master-Repository stellen.
 
-Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter. Informationen zum Vorgehen bei Django, an das wir uns anlehnen wollen, finden Sie auch [hier](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/working-with-git/).
+## Fragen? ##
+Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter. Informationen zum Vorgehen bei Django, an das wir uns anlehnen wollen, findest Du auch [hier](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/working-with-git/).
