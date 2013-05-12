@@ -33,6 +33,13 @@ INSTALLED_PLUGINS = (
 )
 ```
 
+Gegebenenfalls muss danach noch einmal die Datenbank synchronisiert werden.
+
+Beispiel
+```bash
+$ openslides --syncdb
+```
+
 ## URLs
 
 Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs des Plugins werden im Pluginverzeichnis unter `/PLUGIN_NAME/urls.py` definiert. Wenn beispielsweise durch das Plugin mit dem Namen _foo_ die URL `bar/` definiert wird, kann die URL unter `/foo/bar/` aufgerufen werden.
@@ -91,7 +98,7 @@ def setup_my_config_page(sender, **kwargs):
     return ConfigPage(title='My config',
                       url='my_config',
                       required_permission='config.can_manage',
-                      weight=100,
+                      weight=200,
                       variables=(my_config_variable,),
                       extra_context={'extra_stylefiles': [],
                                      'extra_javascript': []})
