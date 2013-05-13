@@ -1,0 +1,31 @@
+Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
+
+## Wahlen:
+  * Wahlen über einzelne Personen und auch Gruppen von Personen
+  * Wahlen über einzelne Anträge und auch Gruppen von Anträgen
+  * Wahlen über einzelne $Dinge und auch Gruppen von $Dingen
+  * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
+  * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
+  * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
+
+## Dashboard:
+ * ein/mehrere permanenter Ticker (Nur im Dashboard eingeblendet, nur am Projektor eingeblendet, sowohl Dashboard als auch Projektor eingeblendet, Farbe, und bei Projektor auch Position und Größe frei wählbar) für wichtige Sachen welche länger als die Einblendung dargestellt werden sollen
+ * Mehrere (verschieden farbige) Timer anzeigen:
+    * mehrere Redezeiten (z.B. Pro/Contra, Farbe/Beschriftung/Position anpassbar) 
+    * auch parallel anzeigbar (einzeln ein-/ausblendbar)
+    * Pro/Contrazähler (wie Anzahl/"Strichliste", + / - /Reset im Dashboard 
+    * einfacher Zähler
+    * universeller Timer (fortlaufende Zeit/Countdown, Farbe/Beschriftung/Position anpassbar)
+ * Dashboard auch 3-spaltig und fixierbare Widgetfenster beim scrollen
+ * Schnellumschaltknopf zwischen aktueller und vorheriger Folie (wie beim TV auf der Ferbedienung zw. den letzten beiden Programmen wechseln)
+ * Widget mit einstellbarer Anzahl der letzten Projektoranzeigen (z.B. man stellt Anzahl 10 ein und das Widget zeigt die Reihenfolge der letzten 10 Projektoranzeigen/Folien/TO/Anträge/Personen/Whatever)
+ * Überblendungsanzeige (navigierbar) beliebiger externer Medien (PDF, Texte, Bilder usw.) analog "Message" - Hintergrund: z.B. der nächste Redner steht plötzlich mit nem USB-Stick da und will was eben mal schnell angezeigt haben, also Stick rein, Option anklicken, Datei wählen und am Projektor im Design eingebunden zeigen
+
+## Allgmein:
+ * ALLE PDF-Fenster in neuem Tab/Fenster öffnen
+ * interner Chat für bestimmte Gruppen (z. B. Versammlungsleitung, Orga)
+ * einfachere Konfiguration von Farbe, Schriftart, Logo von Dashboard und Projektor
+ * Logo auf PDFs
+    * definierbare QR-Codes auf PDFs (z.B. erste Anmeldung der Teilnehmer zusätzlich)
+    * einblendbare QR-Codes beim Projektor
+ * Mehrfachauswahl um mehrere Datensätze zu löschen/bearbeiten/usw. oder ausgewählte Daten zu Drucken/PDF exportieren
