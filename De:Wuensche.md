@@ -20,6 +20,8 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
  * Schnellumschaltknopf zwischen aktueller und vorheriger Folie (wie beim TV auf der Ferbedienung zw. den letzten beiden Programmen wechseln)
  * Widget mit einstellbarer Anzahl der letzten Projektoranzeigen (z.B. man stellt Anzahl 10 ein und das Widget zeigt die Reihenfolge der letzten 10 Projektoranzeigen/Folien/TO/Anträge/Personen/Whatever)
  * Überblendungsanzeige (navigierbar) beliebiger externer Medien (PDF, Texte, Bilder usw.) analog "Message" - Hintergrund: z.B. der nächste Redner steht plötzlich mit nem USB-Stick da und will was eben mal schnell angezeigt haben, also Stick rein, Option anklicken, Datei wählen und am Projektor im Design eingebunden zeigen
+ * Steuerung von mehreren Projektoren auf welchen unterschiedliche Inhalte dargestellt werden kann (z.B. Tagesordnung, Anträge, Seiten aus dem Internet/Wiki, Sonstiges). (praktisch wäre zu definieren,
+welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B. Tagesordnung nur auf Projektor #1, Anträge auf #2, etc.)
 
 ## Allgmein:
  * ALLE PDF-Fenster in neuem Tab/Fenster öffnen
