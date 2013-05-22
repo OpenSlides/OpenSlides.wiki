@@ -20,9 +20,10 @@ Note: _is_group_ will only work on OpenSlides v1.3.x and newer
 ### OpenSlides 1.4.x
 
 * Required comma separated values: `identifier, title, text, reason, submitter (clean name), category`
-* Identifier, reason, submitter and category are optional and may be empty
+* Identifier, reason, submitter and category are optional and may be empty.
+* The first line (header) is ignored.
 * Required CSV file encoding is UTF-8.
-* Example CSV file
+* Example CSV file:
  * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/1.4b1/extras/csv-examples/motions-demo_en.csv) (English)
  * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/1.4b1/extras/csv-examples/motions-demo_de.csv) (German)
 
