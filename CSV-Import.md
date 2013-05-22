@@ -7,6 +7,8 @@ Note: OpenSlides ignores the first line of CSV files. Required encoding is UTF-8
 
 ## Import motions
 
+### OpenSlides 1.3.x
+
 * Required comma separated values (number, reason and is_group are optional - they must be present but may be empty):
 `number, title, text, reason, first_name, last_name, is_group`
 Note: _is_group_ will only work on OpenSlides v1.3.x and newer
@@ -14,6 +16,15 @@ Note: _is_group_ will only work on OpenSlides v1.3.x and newer
 * Example CSV file (works with OpenSlides 1.3.x):
  * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_en.csv) (English)
  * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_de.csv) (German)
+
+### OpenSlides 1.4.x
+
+* Required comma separated values: `identifier, title, text, reason, submitter (clean name), category`
+* Identifier, reason, submitter and category are optional and may be empty
+* Required CSV file encoding is UTF-8.
+* Example CSV file
+ * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/1.4b1/extras/csv-examples/motions-demo_en.csv) (English)
+ * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/1.4b1/extras/csv-examples/motions-demo_de.csv) (German)
 
 ## Import participants
 
