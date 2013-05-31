@@ -13,5 +13,6 @@ Stefan Frauenknecht:
 
 Norman Jäckel:
 > Ich denke, wir können das so, wie oben beschrieben machen, aber mit folgenden Zusätzen:
+> * Der erste „Fix me“ Schalter ist zwar im Backend eine Konfigurationsvariable, sollte aber bei der Tagesordnung erscheinen.
 > * Werden Punkte nach der Fixierung hinzugefügt, erhalten sie gar keine Nummer. Der Manager muss von Hand irgendeine Nummer oder einen Bezeichner eingeben. Das erspart uns den gesamten Algorithmus für die zusätzlichen Items und löst die Probleme mit dem Einfügen am oberen Ende einer Ebene. Zumeist werden die Punkte ohnehin erst unten eingefügt und dann nach oben oder in die Mitte verschoben.
 > * Eine Möglichkeit, die Fixierung wieder aufzuheben gibt es nicht, dafür aber einen Knopf „Neu Setzen“. Drückt man diesen, werden nach vorheriger Warnung alle Tagesordnungseinträge von oben nach unten komplett neu nummeriert. Die bisherigen Einträge in der Datenbank werden überschrieben. (Auch in diesem Fall braucht es keine besondere Beachtung von Vorgänger- oder Nachfolgereinträgen oder Zusatzeinträge.)
