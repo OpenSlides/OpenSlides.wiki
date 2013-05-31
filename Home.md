@@ -9,8 +9,8 @@ Welcome to the OpenSlides wiki!
 * [[Code Sprint Meetings]]
 * [[De:Eigenen Code beitragen]]
 * [[De:Code-Richtlinien für OpenSlides]]
-* [[De: Konzept für die automatische Nummerierung der Tagesordnung]]
 
 ### Concepts / Ideas
 * [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
 * [[De:Konzept-Antragsverwaltung]]
+* [[De: Konzept für die automatische Nummerierung der Tagesordnung]]
