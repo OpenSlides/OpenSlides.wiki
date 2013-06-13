@@ -9,6 +9,7 @@ Welcome to the OpenSlides wiki!
 * [[Code Sprint Meetings]]
 * [[De:Eigenen Code beitragen]]
 * [[De:Code-Richtlinien für OpenSlides]]
+* [[List of commit ids of old development versions]]
 
 ### Concepts / Ideas
 * [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
