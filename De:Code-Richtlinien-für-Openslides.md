@@ -4,50 +4,46 @@ Um die Entwicklung von OpenSlides unter einen Hut zu bekommen und neuen Entwickl
 
 ## Allgemeines
 
-1. Soweit noch keine Regeln definiert sind, entscheidet über die Aufnahme von Code sowie dessen Style der Maintainer. Er berät sich hierzu mit dem Coreteam.
-2. Wir halten uns an PEP 8[1] mit der Ausnahme, dass Zeilen eine Länge von 150 Zeichen haben dürfen. Es sollte versucht werden, mit 79 Zeichen auszukommen. Des weiteren halten wir uns an den Codingstyle von Django[2]. Für die urls.py gilt dies nicht.
-[1] http://www.python.org/dev/peps/pep-0008/
-[2] https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/
-3. Wir streben 100 % Unittests an. Wer eine neue Funktion, View, etc. einbringt, soll auch entsprechende Unittests schreiben.
+* Soweit noch keine Regeln definiert sind, entscheidet über die Aufnahme von Code sowie dessen Style der Maintainer. Er berät sich hierzu mit dem Coreteam.
+* Wir halten uns an [[PEP 8|http://www.python.org/dev/peps/pep-0008/]] mit der Ausnahme, dass Zeilen eine Länge von 150 Zeichen haben dürfen. Es sollte versucht werden, mit 79 Zeichen auszukommen. Des weiteren halten wir uns an den [[Codingstyle von Django|https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/]]. Für die urls.py gilt dies derzeit noch nicht.
+* Wir streben 100 % Unittests an. Wer eine neue Funktion, View, etc. einbringt, soll auch entsprechende Unittests schreiben.
 
 ## Repository-Struktur
 
-1. Die oberste Struktur unseres Repositories richtet sich nach http://kennethreitz.com/repository-structure-and-python.html.
-2. Die Funktionalität von OpenSlides ist in verschiedene Apps aufgeteilt. Für diese existiert jeweils ein Unterordner im openslides-Modul. 
-OpenSlides-Core:
-* projector: Funktionalität für Slides und das Ausliefern der Beameransicht
-* dashboard: Funktionalität für Widgets einschließlich custom slides, overlays, countdown
-* account: Authentifizierung und Benutzereinstellungsseite, Personal-Widget
-* person: Funktionalität für Personen
-* config: Funktionalität für Konfigurationseinträge aller Apps
-* general: Globale Informationen zur Instanz, z. B. Willkommenswidget, grundlegende Konfigurationseinträge (z. B. Name, Zeit und Ort der Veranstaltung), Versionsseite
-OpenSlides-Modules:
-* agenda
-* motion
-* assignment
-* participant
-* poll ?
-* file mediafile
-Neben App-Ordnern existieren folgende Unterordner:
-a) utils: Enthält Funktionalität welche potentiell von mehreren Apps benötigt wird.
-b) locale: Enthält die Übersetzungen für die OpenSlides Kern Apps. 
-c) statics: Enthält statische Dateien für die OpenSlides Kern und ? Apps, welche vom Webserver ausgeliefert werden müssen. Dateien die nur von einer App benötigt werden, gehören in die jeweilige App.
-d) templates: Enthält die Base-Templates für OpenSlides.
-3. Jede einzelne App setzt sich aus verschiedenen Dateien zusammen, welche teilweise nur optional sind.
-a) __init__.py: Muss vorhanden sein. Kann App spezifische Variablen setzten, welche von OpenSlides ausgelesen werden. Momentan ist dies nur 'NAME'. Wenn slides.py oder signales.py vorhanden ist, muss die jeweilige Datei importiert werden.
-b) modules.py: Muss vorhanden sein. Enthält nur die Django-Module. Darf beim Importieren keine Dateien der selben App importieren.
-(Norman: Warum nicht? Ist leider nicht immer durchzuhalten. Z. B. wollen exceptions und signale importiert werden.)
-Die Reihenfolge der Methoden von Modellen richtet sich nach https://docs.djangoproject.com/en/1.4/internals/contributing/writing-code/coding-style/#model-style
-c) forms.py: Enthält nur die Django-Formulare. Darf beim importieren nicht views.py importieren.
-d) slides.py: Enthält Funktionalität für die Anzeige auf den Projektor.
-e) signals.py: Enthält von der App definierte Signale, sowie Funktionen die auf vorhandenen Signale hören soll.
-f) urls.py: Enthält die urls für die App.
-g) views.py: Enhält die views für die App. Weiterhin folgende weitere Funktionen.
-aa) register_tab: Bekommt 'request' als einziges Argument und gibt ein Tab Objekt[1] zurück.
+* Die oberste Struktur unseres Repositories richtet sich nach http://kennethreitz.com/repository-structure-and-python.html.
+* Die Funktionalität von OpenSlides ist in verschiedene Apps aufgeteilt. Für diese existiert jeweils ein Unterordner im openslides-Modul.
+ * OpenSlides-Core:
+        * projector: Funktionalität für Slides und das Ausliefern der Beameransicht
+        * dashboard: Funktionalität für Widgets einschließlich custom slides, overlays, countdown
+        * account: Authentifizierung und Benutzereinstellungsseite, Personal-Widget
+        * person: Funktionalität für Personen
+        * config: Funktionalität für Konfigurationseinträge aller Apps
+        * general: Globale Informationen zur Instanz, z. B. Willkommenswidget, grundlegende Konfigurationseinträge (z. B. Name, Zeit und Ort der Veranstaltung), Versionsseite
+ * OpenSlides-Modules:
+        * agenda
+        * motion
+        * assignment
+        * participant
+        * poll ?
+        * file mediafile
+ * Neben App-Ordnern existieren folgende Unterordner:
+        * utils: Enthält Funktionalität welche potentiell von mehreren Apps benötigt wird.
+        * locale: Enthält die Übersetzungen für die OpenSlides Kern Apps.  
+        * statics: Enthält statische Dateien für die OpenSlides Kern und ? Apps, welche vom Webserver ausgeliefert werden müssen. Dateien die nur von einer App benötigt werden, gehören in die jeweilige App.
+        * templates: Enthält die Base-Templates für OpenSlides.
+* Jede einzelne App setzt sich aus verschiedenen Dateien zusammen, welche teilweise nur optional sind.
+       * __init__.py: Muss vorhanden sein. Kann App spezifische Variablen setzten, welche von OpenSlides ausgelesen werden. Momentan ist dies nur 'NAME'. Wenn slides.py oder signales.py vorhanden ist, muss die jeweilige Datei importiert werden.
+       * modules.py: Muss vorhanden sein. Enthält nur die Django-Module. Darf beim Importieren keine Dateien der selben App importieren. (Norman: Warum nicht? Ist leider nicht immer durchzuhalten. Z. B. wollen exceptions und signale importiert werden.) Die Reihenfolge der Methoden von Modellen richtet sich nach https://docs.djangoproject.com/en/1.4/internals/contributing/writing-code/coding-style/#model-style
+       * forms.py: Enthält nur die Django-Formulare. Darf beim importieren nicht views.py importieren.
+       * slides.py: Enthält Funktionalität für die Anzeige auf den Projektor.
+       * signals.py: Enthält von der App definierte Signale, sowie Funktionen die auf vorhandenen Signale hören soll.
+       * urls.py: Enthält die urls für die App.
+       * views.py: Enhält die views für die App. Weiterhin folgende weitere Funktionen.
+            * register_tab: Bekommt 'request' als einziges Argument und gibt ein Tab Objekt[1] zurück.
 [1] Siehe openslides.utils.template.Tab
-bb) get_widgets: Bekommt 'request' als einziges Argument und gibt eine Liste mit Widget Objekten[1] zurück.
+            * get_widgets: Bekommt 'request' als einziges Argument und gibt eine Liste mit Widget Objekten[1] zurück.
 [1] Siehe openslides.projector.projector.Widget (Soll nach openslides.dashboard verschoben werden)
-h) exceptions.py: Enthält von OpenSlidesError abgeleitete eigene Ausnahmen der App.
+       * exceptions.py: Enthält von OpenSlidesError abgeleitete eigene Ausnahmen der App.
 
 ## Views
 
