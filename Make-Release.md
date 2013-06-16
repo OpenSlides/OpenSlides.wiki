@@ -1,15 +1,33 @@
 Steps to make an OpenSlides release:
 
-1. Release commit and edit following files:
- * `openslides/__init__.py`: Set version number, set `RELEASE=True`
- * `README.txt`: Update version number and release date (stable release only)
-  * `CHANGELOG`: Add Changelog entries, update version number and release date (stable release only)
-  * `requirements.txt`: check
+1. Check metadata files
+  * Check `CHANGELOG` entries
+  * Check `README.txt`
+  * Check `INSTALL.txt`
+  * Check `THANKS`
+  * Check `requirements.txt` and `requirements_production.txt`
+  * Check `setup.py`
 
-2. Tag HEAD
+2. Create release commit:
+  * `openslides/__init__.py`: Check version number, set `RELEASE=True`
+  * `README.txt`: Check version number, set release date
+  * `CHANGELOG`: Check version number, set release date (stable release only)
+
+2a. Create next commit:
+  * `openslides/__init__.py`:  Update version number, set `RELEASE=False`
+  * `README.txt`: Update version number, remove release date (`unreleased`)
+  * `CHANGELOG`: Update version number, remove release date (`unreleased`) (stable release only)
+
+2b. Pull request:
+  * Send pull request to OpenSlides/OpenSlides master
+  * Check pull request
+  * Merge pull request
+
+2c. Tag release commit
 ```
-$ git tag x.y HEAD
-$ git push --tags git@github.com:OpenSlides/OpenSlides.git #needs write access to upstream!
+$ git checkout <commit_id>
+$ git tag x.y
+$ git push --tags git@github.com:OpenSlides/OpenSlides.git #Needs write access to upstream!
 ```
 
 3. Build tar.gz:
@@ -20,18 +38,20 @@ $ python setup.py sdist
 ```
 => release package: `dist/openslides-x.y.tar.gz`
 
-4. Test tar.gz:
+4. Test tar.gz
 ```
-$ virtualenv --no-site-packages .venv
-$ . .venv/bin/activate
-$ pip install openslides-x.y.tar.gz
+$ virtualenv .venv
+$ source .venv/bin/activate
+$ pip install path/to/openslides-x.y.tar.gz
+$ rm -r .config/openslides/ && rm -r .local/share/openslides/
 $ openslides
 ```
 
 5. Build portable (on Windows only):
- * First, check if all required packages are installed (`easy_install -Z ..`); see also `extras/win32-portable/create_portable.txt`
+  * First, check if all required packages are installed (`easy_install -Z ..`); see also `extras/win32-portable/create_portable.txt`
 ```
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
+$ cd release-x.y
 $ python extras\win32-portable\prepare_portable.py
 ```
 => release package: `dist/openslides-x.y-portable.zip`
