@@ -1,83 +1,94 @@
 Steps to make an OpenSlides release:
 
-1. Check metadata files
-  * Check `CHANGELOG` entries
-  * Check `README.txt`
-  * Check `INSTALL.txt`
-  * Check `THANKS`
-  * Check `requirements.txt` and `requirements_production.txt`
-  * Check `setup.py`
+1. Check metadata files:
+  * Check `CHANGELOG` entries.
+  * Check `README.txt`.
+  * Check `INSTALL.txt`.
+  * Check `THANKS`.
+  * Check `requirements.txt` and `requirements_production.txt`.
+  * Check `setup.py`.
 
 2. Create release commit:
-  * `openslides/__init__.py`: Check version number, set `RELEASE=True`
-  * `README.txt`: Check version number, set release date
-  * `CHANGELOG`: Check version number, set release date (stable release only)
+  * Clear working directory, create a new branch.
+  * `openslides/__init__.py`: Check version number, set `RELEASE=True`.
+  * `README.txt`: Check version number, set release date.
+  * `CHANGELOG`: Check version number, set release date (stable release only).
+  * Create commit: `$ git commit --all --message="Release x.y"`.
 
 3. Create next commit:
-  * `openslides/__init__.py`:  Update version number, set `RELEASE=False`
-  * `README.txt`: Update version number, remove release date (`unreleased`)
-  * `CHANGELOG`: Update version number, remove release date (`unreleased`) (stable release only)
+  * `openslides/__init__.py`:  Update version number, set `RELEASE=False`.
+  * `README.txt`: Update version number, remove release date `(unreleased)`.
+  * `CHANGELOG`: Update version number, remove release date `(unreleased)` (stable release only).
+  * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
 4. Pull request:
-  * Send pull request to OpenSlides/OpenSlides master
-  * Check pull request
-  * Merge pull request
+  * Push commits to own github repository: `$ git push <repository> <branch>`.
+  * Send pull request to OpenSlides/OpenSlides master.
+  * Check pull request.
+  * Merge pull request.
 
-5. Tag release commit
-```
-$ git checkout <commit_id>
+5. Tag release commit and push it to github:
+```bash
+$ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it too
 $ git tag x.y
-$ git push --tags git@github.com:OpenSlides/OpenSlides.git #Needs write access to upstream!
+$ git push --tags git@github.com:OpenSlides/OpenSlides.git # Needs write access to upstream!
 ```
 
 6. Build tar.gz:
-```
+  * Change to somewhere in your home directory.
+  * Build tar.gz:
+```bash
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
 $ git checkout x.y
 $ python setup.py sdist
 ```
-=> release package: `dist/openslides-x.y.tar.gz`
+  * The release package is created in `dist/openslides-x.y.tar.gz`.
 
 7. Test tar.gz
-```
+  * Change to some empty directory.
+```bash
 $ virtualenv .venv
 $ source .venv/bin/activate
 $ pip install path/to/openslides-x.y.tar.gz
-$ rm -r .config/openslides/ && rm -r .local/share/openslides/
+$ rm -r ~/.config/openslides/ && rm -r ~/.local/share/openslides/ # Deletes existing settings and database directory, check path before
 $ openslides
 ```
+  * Now the server should start successfully.
+  * Check version view: `http://<ip-address>:<port>/version/`.
 
 8. Build portable (on Windows only):
-  * First, check if all required packages are installed (`easy_install -Z ..`); see also `extras/win32-portable/create_portable.txt`
-```
+  * First, check if all required packages are installed (`easy_install -Z ..`); see also `extras/win32-portable/create_portable.txt`.
+  * Change to somewhere in your home directory.
+  * Build portable:
+```bash
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
 $ python extras\win32-portable\prepare_portable.py
 ```
-=> release package: `dist/openslides-x.y-portable.zip`
+  * The release package is created in `dist/openslides-x.y-portable.zip`.
 
-9. Test portable
- * Unzip `openslides-x.y-portable.zip`
- * Run `openslides.exe`
- * Check if `openslides/`diretory with settings and database is created.
+9. Test portable:
+ * Unzip `openslides-x.y-portable.zip`.
+ * Run `openslides.exe`.
+ * Check whether `openslides/`diretory with settings and database is created.
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
-```
+```text
 openslides-x.y.tar.gz
 openslides-x.y-portable.zip
 INSTALL-x.y.txt
 ```
 
 11. Create checksums (sha1sum):
-```
+```bash
 $ sha1sum *x.y* >> sha1sums.txt
 $ rm sha1sums.txt.sig
 $ gpg --detach-sign sha1sums.txt
 ```
 
 12. Upload following files to http://files.openslides.org/ :
-```
+```text
 openslides-x.y.tar.gz
 openslides-x.y-portable.zip
 INSTALL-x.y.txt
