@@ -3,36 +3,36 @@
 ## Clone, fetch und pull ##
  
 Zunächst solltest Du auf Deinem lokalen Rechner das OpenSlides Repository klonen:
-```
-git clone https://github.com/OpenSlides/OpenSlides.git
+```bash
+$ git clone https://github.com/OpenSlides/OpenSlides.git
 ```
 
 Vor neuen Änderungen bringe den Master-Branch auf den aktuellen Stand:
-```
-git fetch origin
-git checkout master
-git pull master
+```bash
+$ git fetch origin
+$ git checkout master
+$ git pull master
 ```
 
 ## Eigener Branch ##
 Danach erstelle Dir einen neuen Branch für Dein geplantes Feature:
-```
-git checkout -b MyFeatureBranch
+```bash
+$ git checkout -b MyFeatureBranch
 ```
 
-Jetzt kannst Du Dateien im OpenSlides-Verzeichnis verändern und Deinen einpflegen, dokumentieren und testen.
+Jetzt kannst Du Dateien im OpenSlides-Verzeichnis verändern und Dein Feature einpflegen, dokumentieren und testen.
 
 ## Rebase ##
 Mehrere Commits sollten mit `git rebase -i HEAD~<Anzahl der Commits>` in einen einzigen Commit zusammengefasst werden.
 
 Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, musst Du zunächst den Master-Branch aktualisieren und anschließend Deine Arbeit an dessen Spitze setzen:
 
-```
-git checkout master
-git fetch origin
-git pull master
-git checkout MyFeatureBrnach
-git rebase master
+```bash
+$ git checkout master
+$ git fetch origin
+$ git pull master
+$ git checkout MyFeatureBrnach
+$ git rebase master
 ```
 
 Wenn alles fertig ist, enthält Dein Feature-Branch nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.
@@ -40,9 +40,9 @@ Wenn alles fertig ist, enthält Dein Feature-Branch nur einen zusätzliche Commi
 ## Push zu GitHub ##
 Nun benötigst Du einen Github-Account, mit dem Du einen [Fork](https://help.github.com/articles/fork-a-repo) vom OpenSlides Repository erstellst. In diesem kannst Du nun Deinen Feature-Zweig einstellen.
 
-```
-git remote add MyGitHub git@github.com:<username>/OpenSlides.git
-git push MyGitHub MyFeatureBranch
+```bash
+$ git remote add MyGitHub git@github.com:<username>/OpenSlides.git
+$ git push MyGitHub MyFeatureBranch
 ```
 
 ## Pull Request ##
