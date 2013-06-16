@@ -6,9 +6,10 @@ Welcome to the OpenSlides wiki!
 
 ## For OpenSlides Developers
 * [[De:Plugins]]
-* [[Code Sprint Meetings]]
+* [[De:Wuensche]]
 * [[De:Eigenen Code beitragen]]
 * [[De:Code-Richtlinien für OpenSlides]]
+* [[Code Sprint Meetings]]
 * [[List of commit ids of old development versions]]
 
 ### Concepts / Ideas
