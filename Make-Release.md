@@ -104,4 +104,4 @@ sha1sums.txt.sig
  * Update link to the uploaded packages in the download section
 
 14. Announce Release:
- * Send email to announcement@openslides.org, users-de@openslides.org and users-en@openslides.org
+ * Send email to announcement@openslides.org with cc to users-de@openslides.org and users-en@openslides.org
