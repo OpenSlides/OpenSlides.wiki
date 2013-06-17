@@ -59,7 +59,7 @@ $ virtualenv .venv
   * Check version view: `http://<ip-address>:<port>/version/`.
 
 8. Build portable (on Windows only):
-  * First, check if all required packages are installed (`easy_install -Z ..`); see also `extras/win32-portable/create_portable.txt`.
+  * First, check if all required packages are installed and up to date (`easy_install -Z -U ...`); see also `extras/win32-portable/create_portable.txt`.
   * Change to somewhere in your home directory.
   * Build portable:
 ```bash
