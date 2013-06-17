@@ -99,3 +99,9 @@ INSTALL-x.y.txt
 sha1sums.txt
 sha1sums.txt.sig
 ```
+
+13. Update website:
+ * Update link to the uploaded packages in the download section
+
+14. Announce Release:
+ * Send email to announcement@openslides.org, users-de@openslides.org and users-en@openslides.org
