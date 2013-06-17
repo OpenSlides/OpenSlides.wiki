@@ -31,7 +31,7 @@ Steps to make an OpenSlides release:
 ```bash
 $ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it too
 $ git tag x.y
-$ git push --tags git@github.com:OpenSlides/OpenSlides.git # Needs write access to upstream!
+$ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream!
 ```
 
 6. Build tar.gz:
