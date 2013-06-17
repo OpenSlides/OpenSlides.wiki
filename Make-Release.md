@@ -73,6 +73,8 @@ $ python extras\win32-portable\prepare_portable.py
 9. Test portable:
  * Unzip `openslides-x.y-portable.zip`.
  * Run `openslides.exe`.
+ * Now the server should start successfully.
+ * Check version view: http://<ip-address>:<port>/version/.
  * Check whether `openslides/`diretory with settings and database is created.
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
