@@ -65,6 +65,7 @@ $ virtualenv .venv
 ```bash
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
+$ git checkout x.y
 $ python extras\win32-portable\prepare_portable.py
 ```
   * The release package is created in `dist/openslides-x.y-portable.zip`.
