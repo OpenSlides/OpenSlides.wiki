@@ -42,7 +42,7 @@ $ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to 
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
 $ git checkout x.y
-$ python setup.py sdist
+$ python setup.py sdist  # Ensure using Python 2.7
 ```
   * The release package is created in `dist/openslides-x.y.tar.gz`.
 
