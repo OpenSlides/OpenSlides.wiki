@@ -50,10 +50,10 @@ $ python setup.py sdist  # Ensure using Python 2.7
   * Change to some empty directory.
 ```bash
 $ virtualenv .venv
-$ source .venv/bin/activate
-$ pip install path/to/openslides-x.y.tar.gz
-$ rm -r ~/.config/openslides/ && rm -r ~/.local/share/openslides/ # Deletes existing settings and database directory, check path before
-$ openslides
+(.venv)$ source .venv/bin/activate
+(.venv)$ pip install path/to/openslides-x.y.tar.gz
+(.venv)$ rm -r ~/.config/openslides/ && rm -r ~/.local/share/openslides/ # Deletes existing settings and database directory, check path before
+(.venv)$ openslides
 ```
   * Now the server should start successfully.
   * Check version view: `http://<ip-address>:<port>/version/`.
