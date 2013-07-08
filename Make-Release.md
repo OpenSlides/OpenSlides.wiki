@@ -100,11 +100,11 @@ sha1sums.txt
 sha1sums.txt.sig
 ```
 
-12a. Update PyPI and upload package to PyPI.
+13. Update PyPI and upload package to PyPI.
 
-13. Update website:
+14. Update website:
  * Update link to the uploaded packages in the download section
 
-14. Announce release:
+15. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides)
