@@ -101,9 +101,14 @@ sha1sums.txt.sig
 ```
 
 13. Update PyPI and upload package to PyPI.
-```bash
-$ python setup.py register sdist upload
-```
+ * Open https://pypi.python.org/pypi/openslides and login
+ * Click [edit] in navigation
+ * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6)
+ * Click [Add Package info]
+ * Click [files] in navigation
+ * Select openslides-x.y.tar.gz and File Type 'Source'
+ * Click [Upload new File]
+ * Check [releases] and hide older releases
 
 14. Update website:
  * Update link to the uploaded packages in the download section
