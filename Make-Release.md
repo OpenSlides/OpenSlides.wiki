@@ -101,6 +101,9 @@ sha1sums.txt.sig
 ```
 
 13. Update PyPI and upload package to PyPI.
+```bash
+$ python setup.py register sdist upload
+```
 
 14. Update website:
  * Update link to the uploaded packages in the download section
