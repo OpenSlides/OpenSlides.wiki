@@ -100,6 +100,8 @@ sha1sums.txt
 sha1sums.txt.sig
 ```
 
+12a. Update PyPI and upload package to PyPI.
+
 13. Update website:
  * Update link to the uploaded packages in the download section
 
