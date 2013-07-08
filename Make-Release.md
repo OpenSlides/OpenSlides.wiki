@@ -30,11 +30,11 @@ Steps to make an OpenSlides release:
 
 5. Tag release commit and push it to github. Use an annotated tag and care of the tagger's email address:
 ```bash
-$ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it too
-$ git tag --annotate x.y --message='OpenSlides x.y'
-$ git show x.y
-$ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream!
-$ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream!
+$ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it
+$ git tag --annotate x.y --message="OpenSlides x.y"
+$ git show x.y  # Check tagger and his email address
+$ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
+$ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
 ```
 
 6. Build tar.gz:
@@ -44,7 +44,7 @@ $ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to 
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
 $ git checkout x.y
-$ python setup.py sdist  # Ensure using Python 2.7
+$ python setup.py sdist  # Ensure using newest version of Python 2.7
 ```
   * The release package is created in `dist/openslides-x.y.tar.gz`.
 
@@ -58,7 +58,7 @@ $ virtualenv .venv
 (.venv)$ openslides
 ```
   * Now the server should start successfully.
-  * Check version view: `http://<ip-address>:<port>/version/`.
+  * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
 
 8. Build portable (on Windows only):
   * First, check if all required packages are installed and up to date (`easy_install -Z ...`); use explicit install, see `requirements_production.txt`; see also `extras/win32-portable/create_portable.txt`.
@@ -68,7 +68,7 @@ $ virtualenv .venv
 $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
 $ cd release-x.y
 $ git checkout x.y
-$ python extras\win32-portable\prepare_portable.py
+$ python extras\win32-portable\prepare_portable.py  # Ensure using newest version of Python 2.7
 ```
   * The release package is created in `dist/openslides-x.y-portable.zip`.
 
@@ -76,7 +76,7 @@ $ python extras\win32-portable\prepare_portable.py
  * Unzip `openslides-x.y-portable.zip`.
  * Run `openslides.exe`.
  * Now the server should start successfully.
- * Check version view: `http://<ip-address>:<port>/version/`.
+ * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
  * Check whether `openslides/`diretory with settings and database is created.
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
@@ -103,18 +103,18 @@ sha1sums.txt.sig
 ```
 
 13. Update PyPI and upload package to PyPI.
- * Open https://pypi.python.org/pypi/openslides and login
- * Click [edit] in navigation
- * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6)
- * Click [Add Package info]
- * Click [files] in navigation
- * Select openslides-x.y.tar.gz and File Type 'Source'
- * Click [Upload new File]
- * Check [releases] and hide older releases
+ * Open https://pypi.python.org/pypi/openslides and login.
+ * Click [edit] in navigation.
+ * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
+ * Click [Add Package info].
+ * Click [files] in navigation.
+ * Select `openslides-x.y.tar.gz` and File Type `Source`.
+ * Click [Upload new File].
+ * Check [releases] and hide older releases.
 
 14. Update website:
- * Update link to the uploaded packages in the download section
+ * Update link to the uploaded packages in the download section.
 
 15. Announce release:
- * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org
- * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides)
+ * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
+ * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
