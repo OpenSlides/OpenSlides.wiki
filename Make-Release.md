@@ -7,7 +7,7 @@ Steps to make an OpenSlides release:
   * Check `THANKS`.
   * Check `requirements.txt` and `requirements_production.txt`.
   * Check `setup.py`.
-  * Check `MANIFEST.in`
+  * Check `MANIFEST.in`.
 
 2. Create release commit:
   * Clear working directory, create a new branch.
