@@ -27,10 +27,11 @@ Steps to make an OpenSlides release:
   * Check pull request.
   * Merge pull request.
 
-5. Tag release commit and push it to github:
+5. Tag release commit and push it to github. Use an annotated tag and care of the tagger's email address:
 ```bash
 $ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it too
-$ git tag x.y
+$ git tag -a x.y -m 'OpenSlides x.y'
+$ git show x.y
 $ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream!
 $ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream!
 ```
