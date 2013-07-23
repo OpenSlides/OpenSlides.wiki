@@ -24,7 +24,6 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
 welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B. Tagesordnung nur auf Projektor #1, Anträge auf #2, etc.)
 
 ## Allgmein:
- * ALLE PDF-Fenster in neuem Tab/Fenster öffnen
  * interner Chat für bestimmte Gruppen (z. B. Versammlungsleitung, Orga)
  * einfachere Konfiguration von Farbe, Schriftart, Logo von Dashboard und Projektor
  * Logo auf PDFs
