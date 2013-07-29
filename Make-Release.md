@@ -2,6 +2,7 @@ Steps to make an OpenSlides release:
 
 1. Check metadata files:
   * Check `CHANGELOG` entries.
+  * Check `AUTHORS`.
   * Check `README.txt`.
   * Check `INSTALL.txt`.
   * Check `THANKS`.
@@ -19,7 +20,7 @@ Steps to make an OpenSlides release:
 3. Create next commit:
   * `openslides/__init__.py`:  Update version number, set `RELEASE=False`.
   * `README.txt`: Update version number, remove release date `(unreleased)`.
-  * `CHANGELOG`: Update version number, remove release date `(unreleased)` (stable release only).
+  * `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
   * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
 4. Pull request:
