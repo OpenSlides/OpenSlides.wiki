@@ -1,12 +1,13 @@
 Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
 
-## Wahlen:
-  * Wahlen über einzelne Personen und auch Gruppen von Personen
-  * Wahlen über einzelne Anträge und auch Gruppen von Anträgen
-  * Wahlen über einzelne $Dinge und auch Gruppen von $Dingen
-  * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
-  * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
-  * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
+## Allgmein:
+ * interner Chat für bestimmte Gruppen (z. B. Versammlungsleitung, Orga)
+ * einfachere Konfiguration von Farbe, Schriftart, Logo von Dashboard und Projektor
+ * Logo auf PDFs
+    * definierbare QR-Codes auf PDFs (z.B. erste Anmeldung der Teilnehmer zusätzlich)
+    * einblendbare QR-Codes beim Projektor
+ * Mehrfachauswahl um mehrere Datensätze zu löschen/bearbeiten/usw. oder ausgewählte Daten zu Drucken/PDF exportieren
+
 
 ## Dashboard:
  * ein/mehrere permanenter Ticker (Nur im Dashboard eingeblendet, nur am Projektor eingeblendet, sowohl Dashboard als auch Projektor eingeblendet, Farbe, und bei Projektor auch Position und Größe frei wählbar) für wichtige Sachen welche länger als die Einblendung dargestellt werden sollen
@@ -22,11 +23,18 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
  * Überblendungsanzeige (navigierbar) beliebiger externer Medien (PDF, Texte, Bilder usw.) analog "Message" - Hintergrund: z.B. der nächste Redner steht plötzlich mit nem USB-Stick da und will was eben mal schnell angezeigt haben, also Stick rein, Option anklicken, Datei wählen und am Projektor im Design eingebunden zeigen
  * Steuerung von mehreren Projektoren auf welchen unterschiedliche Inhalte dargestellt werden kann (z.B. Tagesordnung, Anträge, Seiten aus dem Internet/Wiki, Sonstiges). (praktisch wäre zu definieren,
 welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B. Tagesordnung nur auf Projektor #1, Anträge auf #2, etc.)
+ * festlegbare Zoomstufe pro Anzeige (Antrag, Tagesordnung usw.) bzw. Memoryfunktion, dass die zuletzt verwendete Zoomstufe wieder verwendet wird
+ * One-Klick-Übersichtsanzeige - mit einem Klick den gesamten Text auf eine Projektorseite automatisch verkleinert/vergrößert anzeigen und mit einem Klick wieder zur vorherigen Zoomstufe zurück wechseln
+ * Widget zur Anzeige, welche Teilnehmer gerade angemeldetet sind.
 
-## Allgmein:
- * interner Chat für bestimmte Gruppen (z. B. Versammlungsleitung, Orga)
- * einfachere Konfiguration von Farbe, Schriftart, Logo von Dashboard und Projektor
- * Logo auf PDFs
-    * definierbare QR-Codes auf PDFs (z.B. erste Anmeldung der Teilnehmer zusätzlich)
-    * einblendbare QR-Codes beim Projektor
- * Mehrfachauswahl um mehrere Datensätze zu löschen/bearbeiten/usw. oder ausgewählte Daten zu Drucken/PDF exportieren
+## Anträge:
+ * Zeilennummerierung, ein/auschaltbar (analog Etherpad oder pastebin.com)
+
+## Wahlen:
+  * Wahlen über einzelne Personen und auch Gruppen von Personen
+  * Wahlen über einzelne Anträge und auch Gruppen von Anträgen
+  * Wahlen über einzelne $Dinge und auch Gruppen von $Dingen
+  * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
+  * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
+  * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
+
