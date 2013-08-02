@@ -116,6 +116,9 @@ sha1sums.txt.sig
 14. Update website:
  * Update link to the uploaded packages in the download section.
 
-15. Announce release:
+15. Update demo.openslides.org
+
+16. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
+
