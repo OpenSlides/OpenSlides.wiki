@@ -16,6 +16,22 @@
 1. Kai (nur Samstag, ab ca. 18h)
 
 ## Themen
-- Code Sprint für 1.5
+- Projektor (Schwerkpunktthema in OpenSlides 1.5):
+  * Push-Funktionalität (Server Side Events) #430
+  * neues Projektor-Template (leicht anpassbar) #575, #135
+  * Steuerung von mehreren Projektoren, auf denen unterschiedliche Inhalte dargestellt werden können
+  * Diagramme für Abstimmungs-/Wahlergebnisse #231
+  * externe PDF-Dokumente präsentieren (mit pdf.js) #128 -> JS-Experten gesucht!
+  * Video Slide (e.g. with YouTube) #221
+- Usabilityverbesserungen:
+  * Mehrfachauswahl #234
+  * Import/Export #434
+  * Rechtematrix #435
+  * Volltextsuche #433
+- Weitere Features für 1.5:
+  * PDF-Template leicht anpassbar
+  * Änderungsanträge (zunächst genaue Konzeption)
+  * mehrere Instanzen (Konzept? Use Cases?)
+  * ... (siehe [1.5-Issues](https://github.com/OpenSlides/OpenSlides/issues?milestone=10))
+- Testkonzept vorstellen (Rene, Oskar)
 - ...
-
