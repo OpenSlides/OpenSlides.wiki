@@ -1,6 +1,6 @@
 Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
 
-## Allgmein:
+## Allgemein:
  * interner Chat für bestimmte Gruppen (z. B. Versammlungsleitung, Orga)
  * einfachere Konfiguration von Farbe, Schriftart, Logo von Dashboard und Projektor
  * Logo auf PDFs
