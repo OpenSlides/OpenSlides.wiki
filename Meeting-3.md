@@ -11,9 +11,9 @@
 1. Oskar (benötigt keine Unterkunft)
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
-1. Rene
-1. Max (benötigt keine Unterkunft)
+1. Max (Sa/So; benötigt keine Unterkunft)
 1. Kai (nur Samstag, ab ca. 18h)
+1. Armin (Sa/So; benötigt keine Unterkunft))
 
 ## Themen
 - Projektor (Schwerkpunktthema in OpenSlides 1.5):
