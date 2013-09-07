@@ -1,9 +1,11 @@
 Problem:
+
 * es gibt oftmals mehrere Beamer, die mit verschiedenen Informationen bespielt werden sollen (z.B. Hauptbeamer mit Tagesordnung, Anträge, Wahlen etc. und Nebenbeamer mit Orga-Dinge)
 Bsp2: verschiedene gleichzeitig laufende Vorträge in mehreren Räumen
 * 1 Projektor kann mehrere Ansichten haben
 
 Unsere momentanen Prioritäten:
+
 1. (hoch) mehrere Projektoren unabhängig voneinander steuern (Fullscreen); 
 2. (niedrig) zusätzlich mehrere Medien/Apps/Plugins gleichzeitig auf einem Projektor anzeigen.
 Dafür werden vorgegebene Layouts benutzt. (Splittscreen)
