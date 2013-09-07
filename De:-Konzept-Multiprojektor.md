@@ -13,11 +13,9 @@ Dafür werden vorgegebene Layouts benutzt. (Splittscreen)
 4. virtuelle Screens
 
 zu 1.)
-Slides und Einblendungen können pro Projektor angezeigt werden können. 
-Auswahlfeld: ein/mehrere/alle Projektor projizieren
-Projektoren lassen sich synchronisieren/klonen/spiegeln. (Auswahl: 'Projektor n' auf allen Projektoren anzeigen); dann ist "Broadcast-Master-Flag" gesetzt, Ausschalten der Synchronisation führt wieder zur Eigenständigkeit jedes einzelnen Projektors.
-Config "Broadcastfähig-Flag" pro Projektor.
-1 Projektor-Live-View-Widget mit Auswahl welchen Projektor angezeigt werden soll (ein bestimmter oder alle).
+* Slides und Einblendungen können pro Projektor angezeigt werden können. Auswahlfeld: ein/mehrere/alle Projektor projizieren
+* Projektoren lassen sich synchronisieren/klonen/spiegeln. (Auswahl: 'Projektor n' auf allen Projektoren anzeigen); dann ist "Broadcast-Master-Flag" gesetzt, Ausschalten der Synchronisation führt wieder zur Eigenständigkeit jedes einzelnen Projektors. Config "Broadcastfähig-Flag" pro Projektor.
+* 1 Projektor-Live-View-Widget mit Auswahl welchen Projektor angezeigt werden soll (ein bestimmter oder alle).
 
 Projektorkonfiguration: 
  * Projektor hinzufügen, umbenennen, entfernen (1 Projektor bereits vorhanden; mindestens einer muss übrig bleiben)
@@ -25,11 +23,10 @@ Projektorkonfiguration:
 
 
 zu 2.)
-mehrere Instanzen eines Projektor-Live-View-Widgets
+* mehrere Instanzen eines Projektor-Live-View-Widgets
+* bevorzugte App pro Projektor definieren
 
-
- * bevorzugte App pro Projektor definieren
- * Modulbaukasten: App anordnen auf 
-
-- Konferenz: Screen mit Raumübersicht im Foyer
+zu 3.)
+* Modulbaukasten: App anordnen auf 
+* Screens mit Raumübersicht im Foyer
 
