@@ -16,4 +16,5 @@ Welcome to the OpenSlides wiki!
 ### Concepts / Ideas
 * [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
 * [[De:Konzept-Antragsverwaltung]]
-* [[De: Konzept für die automatische Nummerierung der Tagesordnung]]
+* [[De:Konzept für die automatische Nummerierung der Tagesordnung]]
+* [[De:Konzept Multiprojektor]]
