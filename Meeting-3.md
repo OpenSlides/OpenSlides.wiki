@@ -33,7 +33,6 @@
   * Änderungsanträge (zunächst genaue Konzeption)
   * mehrere Instanzen (Konzept? Use Cases?)
   * ... (siehe [1.5-Issues](https://github.com/OpenSlides/OpenSlides/issues?milestone=10))
-- Testkonzept vorstellen (Rene, Oskar)
 - ...
 
 ## PiratePad
