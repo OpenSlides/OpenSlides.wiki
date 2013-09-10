@@ -35,3 +35,6 @@
   * ... (siehe [1.5-Issues](https://github.com/OpenSlides/OpenSlides/issues?milestone=10))
 - Testkonzept vorstellen (Rene, Oskar)
 - ...
+
+## PiratePad
+http://piratepad.net/h9m8ZsiVLV
