@@ -3,9 +3,7 @@ Steps to make an OpenSlides release:
 1. Check metadata files:
   * Check `CHANGELOG` entries.
   * Check `AUTHORS`.
-  * Check `README.txt`.
-  * Check `INSTALL.txt`.
-  * Check `THANKS`.
+  * Check `README.rst`.
   * Check `requirements.txt` and `requirements_production.txt`.
   * Check `setup.py`.
   * Check `MANIFEST.in`.
@@ -13,13 +11,13 @@ Steps to make an OpenSlides release:
 2. Create release commit:
   * Clear working directory, create a new branch.
   * `openslides/__init__.py`: Check version number, set `RELEASE=True`.
-  * `README.txt`: Check version number, set release date.
+  * `README.rst`: Check version number, set release date.
   * `CHANGELOG`: Check version number, set release date (stable release only).
   * Create commit: `$ git commit --all --message="Release x.y"`.
 
 3. Create next commit:
   * `openslides/__init__.py`:  Update version number, set `RELEASE=False`.
-  * `README.txt`: Update version number, remove release date `(unreleased)`.
+  * `README.rst`: Update version number, remove release date `(unreleased)`.
   * `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
   * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
@@ -98,7 +96,7 @@ $ gpg --detach-sign sha1sums.txt
 ```text
 openslides-x.y.tar.gz
 openslides-x.y-portable.zip
-INSTALL-x.y.txt
+README.rst
 sha1sums.txt
 sha1sums.txt.sig
 ```
