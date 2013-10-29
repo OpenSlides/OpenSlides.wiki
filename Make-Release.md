@@ -77,12 +77,13 @@ $ python extras\win32-portable\prepare_portable.py  # Ensure using newest versio
  * Now the server should start successfully.
  * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
  * Check whether `openslides/`diretory with settings and database is created.
+ * Check version info of openslides.exe file
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
 ```text
 openslides-x.y.tar.gz
 openslides-x.y-portable.zip
-INSTALL-x.y.txt
+README-x.y.rst
 ```
 
 11. Create checksums (sha1sum):
