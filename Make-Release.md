@@ -11,13 +11,11 @@ Steps to make an OpenSlides release:
 2. Create release commit:
   * Clear working directory, create a new branch.
   * `openslides/__init__.py`: Check version number, set `RELEASE=True`.
-  * `README.rst`: Check version number, set release date.
   * `CHANGELOG`: Check version number, set release date (stable release only).
   * Create commit: `$ git commit --all --message="Release x.y"`.
 
 3. Create next commit:
   * `openslides/__init__.py`:  Update version number, set `RELEASE=False`.
-  * `README.rst`: Update version number, remove release date `(unreleased)`.
   * `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
   * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
@@ -83,26 +81,29 @@ $ python extras\win32-portable\prepare_portable.py  # Ensure using newest versio
 ```text
 openslides-x.y.tar.gz
 openslides-x.y-portable.zip
-README-x.y.rst
 ```
 
 11. Create checksums (sha1sum):
 ```bash
 $ sha1sum *x.y* >> sha1sums.txt
-$ rm sha1sums.txt.sig
-$ gpg --detach-sign sha1sums.txt
 ```
 
-12. Upload following files to http://files.openslides.org/ :
+12. Create OpenPGP signatures:
+```bash
+$ gpg --detach-sign openslides-x.y.tar.gz
+$ gpg --detach-sign openslides-x.y-portable.zip
+```
+
+13. Upload following files to http://files.openslides.org/ :
 ```text
 openslides-x.y.tar.gz
+openslides-x.y.tar.gz.sig
 openslides-x.y-portable.zip
-README.rst
+openslides-x.y-portable.zip.sig
 sha1sums.txt
-sha1sums.txt.sig
 ```
 
-13. Update PyPI and upload package to PyPI.
+14. Update PyPI and upload package to PyPI.
  * Open https://pypi.python.org/pypi/openslides and login.
  * Click [edit] in navigation.
  * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
@@ -112,12 +113,12 @@ sha1sums.txt.sig
  * Click [Upload new File].
  * Check [releases] and hide older releases.
 
-14. Update website:
+15. Update website:
  * Update link to the uploaded packages in the download section.
 
-15. Update demo.openslides.org
+16. Update demo.openslides.org
 
-16. Announce release:
+17. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
 
