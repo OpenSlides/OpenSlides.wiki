@@ -4,7 +4,7 @@ OpenSlides supports CSV imports for motions and participants. The following exam
 
 ## Import motions
 
-### OpenSlides 1.4.x
+### OpenSlides 1.5.x / 1.4.x
 * Required comma separated values: `identifier, title, text, reason, submitter (clean name), category`
 * Identifier, reason, submitter and category are optional and may be empty.
 * The first line (header) is ignored.
@@ -25,7 +25,7 @@ Note: _is_group_ will only work on OpenSlides v1.3.x and newer
 
 ## Import participants
 
-### OpenSlides 1.4.x
+### OpenSlides 1.5.x / 1.4.x
 * Required comma separated values: `title, first name, last name, gender, email, group id, structure level, committee, about me, comment, is active`
 * Default groups: Delegate (`3`), Staff (`4`)
 * At least first name or last name have to filled in. All other fields are optional and may be empty.
