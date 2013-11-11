@@ -7,6 +7,7 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
     * definierbare QR-Codes auf PDFs (z.B. erste Anmeldung der Teilnehmer zusätzlich)
     * einblendbare QR-Codes beim Projektor
  * Mehrfachauswahl um mehrere Datensätze zu löschen/bearbeiten/usw. oder ausgewählte Daten zu Drucken/PDF exportieren
+ * Export der Tagesordnung/Versammlung als Protokoll -> extra Feld für Protokoll in Einstellung für Punkt auf Tagesordnung
 
 
 ## Dashboard:
