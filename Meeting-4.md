@@ -1,0 +1,17 @@
+**4. OpenSlides-Entwicklertreffen | Osnabrück, 10.-12.1.2014**
+
+## Organisatorisches
+* **Termin:** 10.-12. Januar 2014 (Beginn: Fr, 18h; Ende: Sonntag Nachmittag)
+* **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
+* **Übernachtung:** [Penthouse Backpackers Osnabrück](http://www.penthousebp.com/index_deu.php), Möserstrasse 19, 49074 Osnabrück (Check-In: 16-21h) -> Emanuel reserviert
+* Anmeldung bitte an Emanuel
+
+## Teilnehmer
+1. Emanuel (benötige keine Unterkunft)
+1. Oskar
+1. Norman
+1. ...
+
+## Themen
+- Code Sprint für 1.6
+- ...
