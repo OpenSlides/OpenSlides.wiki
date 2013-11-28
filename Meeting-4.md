@@ -15,7 +15,7 @@
 1. Christian (?)
 1. ...
 
-* benötigt keine Unterkunft
+(*) benötigt keine Unterkunft
 
 ## Themen
 - Code Sprint für 1.6
