@@ -7,10 +7,15 @@
 * Anmeldung bitte an Emanuel
 
 ## Teilnehmer
-1. Emanuel (benötige keine Unterkunft)
+1. Emanuel*
 1. Oskar
 1. Norman
+1. Harry* (nur Samstag)
+1. Roland* (wahrscheinlich nur Samstag)
+1. Christian (?)
 1. ...
+
+* benötigt keine Unterkunft
 
 ## Themen
 - Code Sprint für 1.6
