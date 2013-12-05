@@ -1,6 +1,6 @@
 # Plugins
 
-OpenSlides 1.4 besitzt eine Schnittstelle für externe Plugins. Plugins für OpenSlides sind in Python geschriebene Django-Applikationen. Sie können durch spezielle Funktionen in OpenSlides integriert werden. 
+OpenSlides 1.5 besitzt eine Schnittstelle für externe Plugins. Plugins für OpenSlides sind in Python geschriebene Django-Applikationen. Sie können durch spezielle Funktionen in OpenSlides integriert werden. 
 
 
 ## Plugin aktivieren
@@ -16,7 +16,7 @@ $ source .venv/bin/activate
 $ pip install openslides openslides-csv-export
 ```
 
-Anschließend muss in der `settings.py` unter `INSTALLED_PLUGINS` der Pluginname in der richtigen Schreibweise eingetragen werden. Hierdurch wird es von OpenSlides als Plugin erkannt. Weitere Anpassungen an OpenSlides sind nicht nötig. Da die settings.py nach einer Installtion noch nicht vorliegt, muss OpenSlides mindestens einmal gestartet werden.
+Anschließend muss in der `settings.py` unter `INSTALLED_PLUGINS` der Pluginname in der richtigen Schreibweise eingetragen werden. Hierdurch wird es von OpenSlides als Plugin erkannt. Weitere Anpassungen sind nicht nötig. Da die settings.py nach einer Installtion noch nicht vorliegt, muss OpenSlides mindestens einmal gestartet werden.
 
 Beispiel:
 ```bash
@@ -37,12 +37,12 @@ Gegebenenfalls muss danach noch einmal die Datenbank synchronisiert werden.
 
 Beispiel
 ```bash
-$ openslides --syncdb
+$ openslides syncdb
 ```
 
 ## Namensschema
 
-Es wird empfohlen, sowohl im Namen des Python Packages als auch im Modulenamen des Plugins die Zeichenkette `openslides` zu verwenden um zu kennzeichnen, dass es sich um ein unselbstständiges OpenSlides Plugin handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python Packages und `openslides_csv_export` als Modulname.
+Es wird empfohlen, sowohl im Namen des Python Packages als auch im Modulenamen des Plugins die Zeichenkette `openslides` zu verwenden um zu kennzeichnen, dass es sich um ein unselbstständiges OpenSlides-Plugin handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python Packages und `openslides_csv_export` als Modulname.
 
 ## URLs
 
