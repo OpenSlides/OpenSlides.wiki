@@ -40,6 +40,10 @@ Beispiel
 $ openslides --syncdb
 ```
 
+## Namensschema
+
+Es wird empfohlen, sowohl im Namen des Python Packages als auch im Modulenamen des Plugins die Zeichenkette `openslides` zu verwenden um zu kennzeichnen, dass es sich um ein unselbstständiges OpenSlides Plugin handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python Packages und `openslides_csv_export` als Modulname.
+
 ## URLs
 
 Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs des Plugins werden im Pluginverzeichnis unter `/PLUGIN_NAME/urls.py` definiert. Wenn beispielsweise durch das Plugin mit dem Namen _foo_ die URL `bar/` definiert wird, kann die URL unter `/foo/bar/` aufgerufen werden.
