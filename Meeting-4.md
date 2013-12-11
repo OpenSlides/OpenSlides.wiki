@@ -13,7 +13,7 @@
 1. Harry* (nur Samstag)
 1. Roland* (wahrscheinlich nur Samstag)
 1. Christian (?)
-1. ...
+1. Max (nur IRC)
 
 (*) benötigt keine Unterkunft
 
