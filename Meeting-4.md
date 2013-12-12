@@ -13,10 +13,19 @@
 1. Harry* (nur Samstag)
 1. Roland* (wahrscheinlich nur Samstag)
 1. Christian (?)
-1. Max (nur IRC)
+1. ..
+
+Teilnahme nur im IRC:
+
+1. Max
+1. Andy (nur Sonntag)
+1. ..
 
 (*) benötigt keine Unterkunft
 
 ## Themen
 - Code Sprint für 1.6
+- Änderungsanträge
+- Multi-Projektor-Unterstützung
+- mehrere OpenSlides-Instanzen
 - ...
