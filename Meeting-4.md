@@ -5,6 +5,7 @@
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
 * **Übernachtung:** [Penthouse Backpackers Osnabrück](http://www.penthousebp.com/index_deu.php), Möserstrasse 19, 49074 Osnabrück (Check-In: 16-21h) -> Emanuel hat 3 Zimmer reserviert (2x 4er, 1x 2er); verbindliche Buchung bis 23.12. erforderlich
 * Anmeldung bitte an Emanuel
+* Samstag, ca. 19h: gemeinsames Abendessen (Restaurant noch unklar)
 
 ## Teilnehmer
 1. Emanuel*
