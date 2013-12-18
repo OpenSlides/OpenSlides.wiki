@@ -11,9 +11,12 @@
 1. Oskar
 1. Norman
 1. Harry* (nur Samstag)
-1. Roland* (wahrscheinlich nur Samstag)
-1. Christian (?)
+1. Christian* (nur Samstag)
+1. Roland* (nur Samstag)
 1. ..
+
+(*) benötigt keine Unterkunft
+
 
 Teilnahme nur im IRC:
 
@@ -21,7 +24,6 @@ Teilnahme nur im IRC:
 1. Andy (nur Sonntag)
 1. ..
 
-(*) benötigt keine Unterkunft
 
 ## Themen
 - Code Sprint für 1.6
