@@ -14,7 +14,7 @@
 1. Harry* (nur Samstag)
 1. Christian* (nur Samstag)
 1. Roland* (nur Samstag)
-1. ..
+1. Stefan*
 
 (*) benötigt keine Unterkunft
 
