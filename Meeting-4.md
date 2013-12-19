@@ -11,10 +11,13 @@
 1. Emanuel*
 1. Oskar
 1. Norman
+1. Andi
+1. Kay
 1. Harry* (nur Samstag)
 1. Christian* (nur Samstag)
 1. Roland* (nur Samstag)
 1. Stefan*
+
 
 (*) benötigt keine Unterkunft
 
