@@ -32,7 +32,7 @@ Teilnahme nur im IRC:
 ## Themen
 - Planung: Issues für OpenSlides 1.6
 - Änderungsanträge
-- [Mulit-Projektor-Unterstützung](De:Konzept Multiprojektor)
+- Mulit-Projektor-Unterstützung (Konzept siehe [[De:Konzept-Multiprojektor]])
 - mehrere OpenSlides-Instanzen
 - Code Sprint für 1.6
 - ...
