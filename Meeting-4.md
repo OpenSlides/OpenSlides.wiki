@@ -30,8 +30,9 @@ Teilnahme nur im IRC:
 
 
 ## Themen
-- Code Sprint für 1.6
+- Planung: Issues für OpenSlides 1.6
 - Änderungsanträge
-- Multi-Projektor-Unterstützung
+- [Mulit-Projektor-Unterstützung](De:Konzept Multiprojektor)
 - mehrere OpenSlides-Instanzen
+- Code Sprint für 1.6
 - ...
