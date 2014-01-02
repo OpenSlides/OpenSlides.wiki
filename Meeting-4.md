@@ -26,6 +26,7 @@ Teilnahme nur im IRC:
 
 1. Max
 1. Andy (nur Sonntag)
+1. evtl. Joshwa
 1. ..
 
 
