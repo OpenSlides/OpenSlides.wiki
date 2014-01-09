@@ -3,7 +3,7 @@
 ## Organisatorisches
 * **Termin:** 10.-12. Januar 2014 (Beginn: Fr, 18h; Ende: Sonntag Nachmittag)
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
-* **Übernachtung:** [Penthouse Backpackers Osnabrück](http://www.penthousebp.com/zimmer/), Möserstrasse 19, 49074 Osnabrück (Check-In: 16-21h) -> Emanuel hat 3 Zimmer reserviert (2x 4er, 1x 2er); verbindliche Buchung bis 23.12. erforderlich
+* **Übernachtung:** [Penthouse Backpackers Osnabrück](http://www.penthousebp.com/zimmer/), Möserstrasse 19, 49074 Osnabrück (Check-In: 16-21h) -> Emanuel hat 1 4er-Zimmer gebucht
 * Anmeldung bitte an Emanuel
 * Samstag, ca. 19h: gemeinsames Abendessen (Restaurant noch unklar)
 
@@ -35,5 +35,9 @@ Teilnahme nur im IRC:
 - Änderungsanträge
 - Mulit-Projektor-Unterstützung (Konzept siehe [[De:Konzept-Multiprojektor]])
 - mehrere OpenSlides-Instanzen
+- Packetierung (Debian, Ubuntu, ...)
+- DB-Migration mit south
+- Im- und Export
+- Multiselektion
 - Code Sprint für 1.6
 - ...
