@@ -8,6 +8,12 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
     * einblendbare QR-Codes beim Projektor
  * Mehrfachauswahl um mehrere Datensätze zu löschen/bearbeiten/usw. oder ausgewählte Daten zu Drucken/PDF exportieren
  * Export der Tagesordnung/Versammlung als Protokoll -> extra Feld für Protokoll in Einstellung für Punkt auf Tagesordnung
+ * Bessere DAU-sichere Installation (oder Step-by-Step Anleitung)
+ * Möglichkeit bei Installation zwischen SQLite und MySQL zu wählen und bei letzterem die Datenbankdaten abfragen
+ * integrierter Updatemodus (z.B. in Konfiguration als Admin einen Button auf Update prüfen und bei Bedarf automatisch aktualisieren incl. vorhandener Datenbank) - Das mit dem Update ist echt ein dickes Thema, ich habe mir nach der Anleitung von der Homepage sowohl meine Mac-Openslides-Konfiguration als auch die auf meinem Linuxrechner vollkommen zerschossen. Sowohl mit virtualenv als auch ohne. Das ist echt entmutigend und kann Nutzer kosten. Ich weiß aktuell auch nicht, wo sich überall was reininstalliert hat, um alles wieder vollkommen sauber vom Rechner zu bekommen, dazu steht nirgends was. Hier wäre ein Reinigungsscript (mit Sicherheitsabfragen und -tests) hilfreich.
+ * Export-/Importfunktion für alles (sprich Backup/Restore)
+ * Export-/Import für eine fertig eingestellte Konfiguration (incl. austauschbarer Logos für Projektor, Dashboardeinstellungen usw.)
+
 
 
 ## Dashboard:
@@ -30,6 +36,7 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
 
 ## Anträge:
  * Zeilennummerierung, ein/auschaltbar (analog Etherpad oder pastebin.com)
+ * Export Antragsbuch auch als navigierbares ePub und als CSV sowie als fertiges Importfile für http://pirat.ly/spicker#/info
 
 ## Wahlen:
   * Wahlen über einzelne Personen und auch Gruppen von Personen
@@ -38,4 +45,3 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
   * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
   * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
   * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
-
