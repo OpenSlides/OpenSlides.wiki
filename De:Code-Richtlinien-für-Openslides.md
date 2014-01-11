@@ -1,5 +1,3 @@
-# Code-Richtlinien für OpenSlides
-
 Um die Entwicklung von OpenSlides unter einen Hut zu bekommen und neuen Entwicklern einen möglichst einfachen Einstieg in die Codebasis zu ermöglichen, sollen folgende Regeln eingehalten werden.
 
 ## Allgemeines
@@ -60,9 +58,14 @@ Um die Entwicklung von OpenSlides unter einen Hut zu bekommen und neuen Entwickl
 
 ## Templates
 
-1. Ein Template für eine View befindet sich in einem Ordner "temapltes/APPNAME". Der Dateiname ist in Kleinbuchstaben, Worte sind mit Unterstrichen getrennt und enden auf ".html".
-2. Die Templatenamen für Slides sollten "MODULNAME_slide.html" sein.
-3. Die Namen der Templates sollte dem automatisch generierten Namen von Django/OpenSlides entsprechen.
+1. Ein Template für eine View befindet sich in einem Ordner "templates/APPNAME". Der Dateiname ist in Kleinbuchstaben, Worte sind mit Unterstrichen getrennt und enden auf ".html".
+2. Die Templatenamen sollte dem automatisch generierten Namen der [Django-Richtlinien](https://docs.djangoproject.com/en/1.6/ref/class-based-views/mixins-single-object/#singleobjecttemplateresponsemixin) entsprechen, also:
+`APP/MODEL_WO_WAS.html` (WO: z.B. `slide`; WAS: z.B. `detail`, `list`, `form`, `csv_import`...). Beispiele: 
+```
+motion/motion_slide.html
+motion/motion_list.html
+motion/motionpoll_form.html
+```
 
 ## Importe
 
