@@ -56,3 +56,17 @@ Sollen weitere Bezüge hergestellt werden (z. B. Zuordnung der Meinung bestimmte
 Die App für Ämter und Wahlen bietet die Möglichkeit bestimmte Personen für ein Wahlamt kandidieren und wählen zu lassen.
 
 Sollen weitere Bezüge hergestellt werden (z. B. Zuordnung der Meinung bestimmter Personen zu einem Antrag, etwa bei namentlicher Wahl oder Aufnahme von Vorschlagenden oder Unterstützern)?
+
+
+
+# Gespräch am 11.01.2014
+
+Das person Objekt soll mindestens folgende Attribute haben. Weitere Attribute sind erlaubt:
+
+* ID (Eindeutig über alle Persons)
+* full_name
+* short_name
+* sort_criterion
+* data (Dictonary mit weiteren Informationen zu dem Benutzer)
+* has_permission(PERMISSON_STRING)
+
