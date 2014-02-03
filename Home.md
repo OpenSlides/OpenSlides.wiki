@@ -3,7 +3,7 @@ Welcome to the OpenSlides wiki!
 
 ## For OpenSlides Users
 * [[CSV Import]]
-* [Edit database with sqlite](./wiki/Sqlite)
+* [Edit database with sqlite](Sqlite)
 
 ## For OpenSlides Developers
 * [[De:Plugins]]
