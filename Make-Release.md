@@ -75,24 +75,19 @@ Steps to make an OpenSlides release:
         openslides-x.y.tar.gz
         openslides-x.y-portable.zip
 
-11. Create checksums (sha1sum):
-
-        $ sha1sum *x.y* >> sha1sums.txt
-
-12. Create OpenPGP signatures:
+11. Create OpenPGP signatures:
 
         $ gpg --detach-sign openslides-x.y.tar.gz
         $ gpg --detach-sign openslides-x.y-portable.zip
 
-13. Upload following files to http://files.openslides.org/:
+12. Upload following files to http://files.openslides.org/:
 
         releases/x.y/openslides-x.y.tar.gz
         releases/x.y/openslides-x.y.tar.gz.sig
         releases/x.y/openslides-x.y-portable.zip
         releases/x.y/openslides-x.y-portable.zip.sig
-        releases/x.y/sha1sums.txt
 
-14. Update PyPI and upload package to PyPI:
+13. Update PyPI and upload package to PyPI:
  * Open https://pypi.python.org/pypi/openslides and login.
  * Click [edit] in navigation.
  * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
@@ -102,11 +97,11 @@ Steps to make an OpenSlides release:
  * Click [Upload new File].
  * Check [releases] and hide older releases.
 
-15. Update website:
+14. Update website:
  * Update link to the uploaded packages in the download section.
 
-16. Update demo.openslides.org.
+15. Update demo.openslides.org.
 
-17. Announce release:
+16. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
