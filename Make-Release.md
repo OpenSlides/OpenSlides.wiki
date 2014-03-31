@@ -9,14 +9,14 @@ Steps to make an OpenSlides release:
   * Check `MANIFEST.in`.
 
 2. Create release commit:
-  * Clear working directory, create a new branch.
-  * `openslides/__init__.py`: Check version number, set `RELEASE=True`.
-  * `CHANGELOG`: Check version number, set release date (stable release only).
+  * Clear working directory and create a new branch.
+  * Edit `openslides/__init__.py`: Check version number and set `RELEASE=True`.
+  * Edit `CHANGELOG`: Check version number and set release date (stable release only).
   * Create commit: `$ git commit --all --message="Release x.y"`.
 
 3. Create next commit:
-  * `openslides/__init__.py`:  Update version number, set `RELEASE=False`.
-  * `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
+  * Edit `openslides/__init__.py`:  Update version number and set `RELEASE=False`.
+  * Edit `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
   * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
 4. Pull request:
@@ -26,48 +26,41 @@ Steps to make an OpenSlides release:
   * Merge pull request.
 
 5. Tag release commit and push it to github. Use an annotated tag and care of the tagger's email address:
-```bash
-$ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it
-$ git tag --annotate x.y --message="OpenSlides x.y"  # Beware of the tagger's email address
-$ git show x.y  # Check tagger and his email address
-$ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
-$ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
-```
 
-6. Build tar.gz:
+        $ git checkout <release_commit_id>  # Normally git checkout HEAD~1 should do it
+        $ git tag --annotate x.y --message="OpenSlides x.y"  # Beware of the tagger's email address
+        $ git show x.y  # Check tagger and his email address
+        $ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
+        $ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
+
+6. Build tar.gz archive:
   * Change to somewhere in your home directory.
-  * Build tar.gz:
-```bash
-$ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
-$ cd release-x.y
-$ git checkout x.y
-$ python setup.py sdist  # Ensure using newest version of Python 2.7
-```
-  * The release package is created in `dist/openslides-x.y.tar.gz`.
+  * Build tar.gz. The release package will be created in `dist/openslides-x.y.tar.gz`:
 
-7. Test tar.gz
+          $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
+          $ cd release-x.y
+          $ git checkout x.y
+          $ python setup.py sdist  # Ensure using newest version of Python 2.7
+
+7. Test tar.gz archive:
   * Change to some empty directory.
-```bash
-$ virtualenv .venv
-(.venv)$ source .venv/bin/activate
-(.venv)$ pip install path/to/openslides-x.y.tar.gz
-(.venv)$ rm -r ~/.config/openslides/ && rm -r ~/.local/share/openslides/ # Deletes existing settings and database directory, check path before
-(.venv)$ openslides
-```
-  * Now the server should start successfully.
-  * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
+  * Run the following commands, the server should start successfully. Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear:
+
+          $ virtualenv .virtualenv
+          $ source .virtualenv/bin/activate
+          (.virtualenv)$ pip install path/to/openslides-x.y.tar.gz
+          (.virtualenv)$ openslides create-dev-settings
+          (.virtualenv)$ openslides start -s settings.py
 
 8. Build portable (on Windows only):
   * First, check if all required packages are installed and up to date (`easy_install -Z ...`); use explicit install, see `requirements_production.txt`; see also `extras/win32-portable/create_portable.txt`.
   * Change to somewhere in your home directory.
-  * Build portable:
-```bash
-$ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
-$ cd release-x.y
-$ git checkout x.y
-$ python extras\win32-portable\prepare_portable.py  # Ensure using newest version of Python 2.7
-```
-  * The release package is created in `dist/openslides-x.y-portable.zip`.
+  * Build portable. The release package is created in `dist/openslides-x.y-portable.zip`:
+
+          $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
+          $ cd release-x.y
+          $ git checkout x.y
+          $ python extras\win32-portable\prepare_portable.py  # Ensure using newest version of Python 2.7
 
 9. Test portable:
  * Unzip `openslides-x.y-portable.zip`.
@@ -75,35 +68,31 @@ $ python extras\win32-portable\prepare_portable.py  # Ensure using newest versio
  * Now the server should start successfully.
  * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
  * Check whether `openslides/`diretory with settings and database is created.
- * Check version info of openslides.exe file
+ * Check version info of openslides.exe file.
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
-```text
-openslides-x.y.tar.gz
-openslides-x.y-portable.zip
-```
+
+        openslides-x.y.tar.gz
+        openslides-x.y-portable.zip
 
 11. Create checksums (sha1sum):
-```bash
-$ sha1sum *x.y* >> sha1sums.txt
-```
+
+        $ sha1sum *x.y* >> sha1sums.txt
 
 12. Create OpenPGP signatures:
-```bash
-$ gpg --detach-sign openslides-x.y.tar.gz
-$ gpg --detach-sign openslides-x.y-portable.zip
-```
 
-13. Upload following files to http://files.openslides.org/ :
-```text
-openslides-x.y.tar.gz
-openslides-x.y.tar.gz.sig
-openslides-x.y-portable.zip
-openslides-x.y-portable.zip.sig
-sha1sums.txt
-```
+        $ gpg --detach-sign openslides-x.y.tar.gz
+        $ gpg --detach-sign openslides-x.y-portable.zip
 
-14. Update PyPI and upload package to PyPI.
+13. Upload following files to http://files.openslides.org/:
+
+        openslides-x.y.tar.gz
+        openslides-x.y.tar.gz.sig
+        openslides-x.y-portable.zip
+        openslides-x.y-portable.zip.sig
+        sha1sums.txt
+
+14. Update PyPI and upload package to PyPI:
  * Open https://pypi.python.org/pypi/openslides and login.
  * Click [edit] in navigation.
  * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
@@ -116,9 +105,8 @@ sha1sums.txt
 15. Update website:
  * Update link to the uploaded packages in the download section.
 
-16. Update demo.openslides.org
+16. Update demo.openslides.org.
 
 17. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
-
