@@ -86,11 +86,11 @@ Steps to make an OpenSlides release:
 
 13. Upload following files to http://files.openslides.org/:
 
-        openslides-x.y.tar.gz
-        openslides-x.y.tar.gz.sig
-        openslides-x.y-portable.zip
-        openslides-x.y-portable.zip.sig
-        sha1sums.txt
+        releases/x.y/openslides-x.y.tar.gz
+        releases/x.y/openslides-x.y.tar.gz.sig
+        releases/x.y/openslides-x.y-portable.zip
+        releases/x.y/openslides-x.y-portable.zip.sig
+        releases/x.y/sha1sums.txt
 
 14. Update PyPI and upload package to PyPI:
  * Open https://pypi.python.org/pypi/openslides and login.
