@@ -53,8 +53,8 @@ Um die Entwicklung von OpenSlides unter einen Hut zu bekommen und neuen Entwickl
 
 1. Jede URL hat einen Namen und wird im Code nur durch den Namen referenziert.
 2. Der Name der URL besteht nur aus Kleinbuchstaben und dem Unterstrich und setzt sich zusammen aus dem App, dem Model und der View, z. B. agenda_item_list.
-3. Ist der Name der App und der Name des Models identisch, setzt sich der Name aus der App und der View zusammen, z.B motion_list
-4. Die URL richtet sich nach der englischen Bezeichnung des Buttons im Template, die ihn auslöst. Der Name der Url richtet sich nach dem Namen der zugehörigen View.
+3. Ist der Name der App und der Name des Models identisch, setzt sich der Name aus der App und der View zusammen, z.B motion_list oder motionpoll_update.
+4. Die URL richtet sich nach der englischen Bezeichnung des Buttons im Template, die ihn auslöst. Der Name der Url richtet sich nach dem Namen der zugehörigen View und dem Namen des Templates.
 
 ## Templates
 
