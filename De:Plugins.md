@@ -1,11 +1,17 @@
+*Achtung: Diese Anleitung gilt für das noch nicht veröffentlichte OpenSlides 1.6.*
+
 # Plugins
 
-OpenSlides 1.5 besitzt eine Schnittstelle für externe Plugins. Plugins für OpenSlides sind in Python geschriebene Django-Applikationen. Sie können durch spezielle Funktionen in OpenSlides integriert werden. 
+OpenSlides 1.6 besitzt eine Schnittstelle für externe Plugins. Plugins für
+OpenSlides sind in Python geschriebene Django-Applikationen. Sie können
+durch spezielle Funktionen in OpenSlides integriert werden.
 
 
 ## Plugin aktivieren
 
-Um ein OpenSlides-Plugin zu aktivieren, muss es zunächst im Pythonpath installiert sein. Wird eine virtuelle Arbeitsumgebung verwendet, können OpenSlides und das Plugin mit pip installiert werden.
+Um ein OpenSlides-Plugin zu aktivieren, muss es zunächst im Pythonpath
+installiert sein. Wird eine virtuelle Arbeitsumgebung verwendet, können
+OpenSlides und das Plugin mit pip installiert werden.
 
 Beispiel Installation von OpenSlides und dem CSV Export Plugin:
 ```bash
@@ -16,7 +22,13 @@ $ source .venv/bin/activate
 $ pip install openslides openslides-csv-export
 ```
 
-Anschließend muss in der `settings.py` unter `INSTALLED_PLUGINS` der Pluginname in der richtigen Schreibweise eingetragen werden. Hierdurch wird es von OpenSlides als Plugin erkannt. Weitere Anpassungen sind nicht nötig. Da die settings.py nach einer Installtion noch nicht vorliegt, muss OpenSlides mindestens einmal gestartet werden.
+Wenn das Plugin per `pip` installiert wurde, braucht man nichts weiter tun.
+Es wird automatisch erkannt und initialisiert.
+
+In anderen Fällen muss in der `settings.py` unter `INSTALLED_PLUGINS` der
+Pluginname in der richtigen Schreibweise eingetragen werden. Da die
+settings.py nach einer Installtion noch nicht vorliegt, muss OpenSlides
+mindestens einmal gestartet werden.
 
 Beispiel:
 ```bash
@@ -27,7 +39,7 @@ $ vim ~/.config/openslides/settings.py
 
 ```python
 # Add OpenSlides plugins to this list (see example entry in comment)
-INSTALLED_PLUGINS = (
+INSTALLED_PLUGINS += (
     # 'pluginname',
     'openslides_csv_export',
 )
@@ -40,39 +52,60 @@ Beispiel
 $ openslides syncdb
 ```
 
-## Namensschema
+## Plugin entwickeln
 
-Es wird empfohlen, sowohl im Namen des Python Packages als auch im Modulenamen des Plugins die Zeichenkette `openslides` zu verwenden um zu kennzeichnen, dass es sich um ein unselbstständiges OpenSlides-Plugin handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python Packages und `openslides_csv_export` als Modulname.
+Wer ein Plugin entwickeln möchte, orientiert sich am besten an
+[openslides-csv-export](https://github.com/OpenSlides/openslides-csv-export).
 
-## URLs
+### Namensschema
 
-Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs des Plugins werden im Pluginverzeichnis unter `/PLUGIN_NAME/urls.py` definiert. Wenn beispielsweise durch das Plugin mit dem Namen _foo_ die URL `bar/` definiert wird, kann die URL unter `/foo/bar/` aufgerufen werden.
+Es wird empfohlen, sowohl im Namen des Python Packages als auch im
+Modulenamen des Plugins die Zeichenkette `openslides` zu verwenden um zu
+kennzeichnen, dass es sich um ein unselbstständiges OpenSlides-Plugin
+handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python
+Packages und `openslides_csv_export` als Modulname.
 
+Es empfiehlt sich, in der `__init__.py` folgende Objekte zu definieren:
+`__verbose_name__`. `__description__`, `__version__`.
 
-## Menüeintrag
+Vgl.
+[openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/m
+aster/openslides/utils/plugins.py).
 
-Damit das Plugin einen eigenen Menüeintrag in OpenSlides bekommt, kann es in der Datei `views.py` die Function `register_tab(request)` definieren. Die Funktion muss ein Tab-Objekt zurückgeben.
+### URLs
+
+Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs
+des Plugins können im Pluginverzeichnis unter `/PLUGIN_NAME/urls.py`
+definiert werden. Wichtig ist die Einbindung in die `__init__.py` des
+Moduls. Dort muss das Objekt `urlpatterns`  verfügbar sein, beispielsweise
+durch einen Import.
+
+Mit Plugins kann man auch vorhandene URLs von OpenSlides überschreiben.
+
+### Menüeintrag
+
+Damit das Plugin einen eigenen Menüeintrag in OpenSlides bekommt, muss eine
+entsprechende Klasse definiert und beim Import des Plugins geladen werden:
 
 Beispiel:
 ```python
-from django.core.urlresolvers import reverse 
-from openslides.utils.template import Tab
+from openslides.utils.main_menu import MainMenuEntry
 
-def register_tab(request):
-    return Tab(
-        title='CSV Export',  # Titel des Tabs
-        app='openslides_csv_export',
-        stylefile='styles/openslides_csv_export.css',  # Extra CSS Styles
-        url=reverse('openslides_csv_export_overview'),  # URL Name des Tabs
-        permission=request.user.has_perm('agenda.can_manage_agenda'),  # Bedingung, ob der Benutzer das Recht hat den Tab zu sehen
-        selected=request.path.startswith('/openslides_csv_export/'),  # Bedingung, ob der Tab ausgewählt ist
-    )
+class MyPluginMainMenuEntry(MainMenuEntry):
+    verbose_name = 'CSV Export'
+    default_weight = 130
+    pattern_name = 'url_pattern_name'
+    icon_css_class = 'icon-plus'
 ```
 
+Wenn der Code in einer eigenen Datei `main_menu.py` ausgelagert wird, muss
+dieses Modul in der `__init__.py` importiert werden.
 
-## Konfiguration
+### Konfiguration
 
-OpenSlides bietet ein Konfigurationsobjekt an, welches automatisch in die Datenbank gespeichert wird. Werte können mit `config['foo'] = 'bar'` gesetzt, und mit `config['foo']` ausgelesen werden.
+OpenSlides bietet ein Konfigurationsobjekt an, welches automatisch in die
+Datenbank gespeichert wird. Werte können mit `config['foo'] = 'bar'`
+gesetzt, und mit `config['foo']` ausgelesen werden.
 
 Beispiel:
 ```python
@@ -83,12 +116,14 @@ from openslides.config.api import config
 print config['foo']  # Returns bar
 ```
 
-Default-Werte können über eine Funktion definiert werden, die das [[Signal]] `config_signal` abfängt. Damit wird gleichzeitig eine Seite im Konfigurationsmenü erzeugt
+Default-Werte können über eine Funktion definiert werden, die das
+Signal `config_signal` abfängt. Damit wird gleichzeitig eine Seite im
+Konfigurationsmenü erzeugt
 
 ```python
 from django import forms
 from django.dispatch import receiver
-from openslides.config.api import ConfigVariable, ConfigPage
+from openslides.config.api import ConfigCollection, ConfigVariable
 from openslides.config.signals import config_signal
 
 @receiver(config_signal, dispatch_uid='setup_my_config_page')
@@ -99,13 +134,21 @@ def setup_my_config_page(sender, **kwargs):
         form_field=forms.BooleanField(
             label='Some label here',
             required=False))
-    return ConfigPage(title='My config',
-                      url='my_config',
-                      required_permission='config.can_manage',
-                      weight=200,
-                      variables=(my_config_variable,),
-                      extra_context={'extra_stylefiles': [],
-                                     'extra_javascript': []})
+    return ConfigCollection(title='My config',
+                            url='my_config',
+                            required_permission='config.can_manage',
+                            weight=200,
+                            variables=(my_config_variable,),
+                            extra_context={'extra_stylefiles': [],
+                                           'extra_javascript': []})
 ```
 
-Möglich sind auch gruppierte Seiten im Konfigurationsmenü. Dazu können die Klassen `ConfigGroupedPage` und `ConfigGroup` genutzt werden. Sollen einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist `form_field=None` zu setzen.
+Möglich sind auch gruppierte Seiten im Konfigurationsmenü. Dazu können die
+Klassen `ConfigGroupedCollection` und `ConfigGroup` genutzt werden. Sollen
+einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
+`form_field=None` zu setzen.
+
+
+### Widgets
+
+Coming soon.
