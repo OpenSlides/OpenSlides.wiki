@@ -149,4 +149,20 @@ einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
 
 ### Widgets
 
-Coming soon.
+Damit das Plugin ein eigenes Widget auf dem Dashboard von OpenSlides bekommt, muss eine
+entsprechende Klasse definiert und beim Import des Plugins geladen werden:
+
+
+Beispiel:
+```python
+from openslides.utils.widgets import Widget
+
+class MyWidget(Widget):
+    name = 'mywidget'
+    default_column = 1
+    default_weight = 35
+    template_name = 'myplugin/widget.html'
+```
+
+Wenn der Code in einer eigenen Datei `widgets.py` ausgelagert wird, muss
+dieses Modul in der `__init__.py` importiert werden.
