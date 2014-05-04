@@ -68,9 +68,7 @@ Packages und `openslides_csv_export` als Modulname.
 Es empfiehlt sich, in der `__init__.py` folgende Objekte zu definieren:
 `__verbose_name__`. `__description__`, `__version__`.
 
-Vgl.
-[openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/m
-aster/openslides/utils/plugins.py).
+Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/plugins.py).
 
 ### URLs
 
