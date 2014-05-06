@@ -60,7 +60,7 @@ kennzeichnen, dass es sich um ein unselbstständiges OpenSlides-Plugin
 handelt. Beispiel: `openslides-csv-export-x.x.tar.gz` als Name des Python
 Packages und `openslides_csv_export` als Modulname.
 
-Es empfiehlt sich, in der `__init__.py` folgende Objekte zu definieren:
+Es empfiehlt sich, in der `__init__.py` noch folgende Objekte zu definieren:
 `__verbose_name__`. `__description__`, `__version__`.
 
 Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/plugins.py).
@@ -121,7 +121,7 @@ Möglich sind auch gruppierte Seiten im Konfigurationsmenü. Dazu können die
 Klassen `ConfigGroupedCollection` und `ConfigGroup` genutzt werden. Sollen
 einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
 `form_field=None` zu setzen. Näheres siehe
-[openslides/config/api.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/config/api.py).
+[openslides/config/api.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/config/api.py#L93).
 
 ### Menüeintrag
 
@@ -133,7 +133,7 @@ Beispiel:
 from openslides.utils.main_menu import MainMenuEntry
 
 class MyPluginMainMenuEntry(MainMenuEntry):
-    verbose_name = 'CSV Export'
+    verbose_name = 'My App'
     permission_required = 'myapp.my_special_permission'  # Oder permission_required = None
     default_weight = 130  # Oder eine andere Sortierungszahl
     pattern_name = 'url_pattern_name'
@@ -144,14 +144,13 @@ class MyPluginMainMenuEntry(MainMenuEntry):
 Wenn der Code in einer eigenen Datei `main_menu.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
 
-
-
+Näheres siehe
+[openslides/utils/main_menu.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/main_menu.py).
 
 ### Widgets
 
 Damit das Plugin ein eigenes Widget auf dem Dashboard von OpenSlides bekommt, muss eine
 entsprechende Klasse definiert und beim Import des Plugins geladen werden:
-
 
 Beispiel:
 ```python
@@ -159,6 +158,8 @@ from openslides.utils.widgets import Widget
 
 class MyWidget(Widget):
     name = 'mywidget'
+    verbose_name = 'My App'
+    permission_required = 'myapp.my_special_permission'  # Oder permission_required = None
     default_column = 1
     default_weight = 35
     template_name = 'myplugin/widget.html'
@@ -166,3 +167,18 @@ class MyWidget(Widget):
 
 Wenn der Code in einer eigenen Datei `widgets.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
+
+Näheres siehe
+[openslides/utils/widgets.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/widgets.py).
+
+### Personal Info
+
+Damit das Plugin eigene Angaben in das Personal Info Widget einbringen kann, muss eine
+entsprechende Klasse definiert und beim Import des Plugins geladen werden.
+
+Näheres siehe
+[openslides/utils/personal_info.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/personal_info.py).
+
+### Zugriff auf die Berechtigungen der Standardgruppen
+
+Todo
