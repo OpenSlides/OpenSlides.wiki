@@ -181,4 +181,32 @@ Näheres siehe
 
 ### Zugriff auf die Berechtigungen der Standardgruppen
 
-Todo
+Über das Signal `post_database_setup` können Plugins zusätzliche Berechtigungen zu den Standardgruppen (zum Beispiel Mitarbeiter/in oder Registrierte/r hinzufügen.
+
+```python
+from django.contrib.auth.models import Permission
+from django.contrib.contenttypes.models import ContentType
+from django.dispatch import receiver
+
+from openslides.core.signals import post_database_setup
+from openslides.participant.api import get_registered_group
+from openslides.participant.models import Group
+
+@receiver(post_database_setup, dispatch_uid='myplugin_add_permissions_to_builtin_groups')
+def add_permissions_to_builtin_groups(sender, **kwargs):
+    try:
+        registered = get_registered_group()
+    except Group.DoesNotExist:
+        pass
+    else:
+        content_type = 
+        perm = Permission.objects.get(
+            content_type=ContentType.objects.get(app_label='myplugin', model='mymodel'),
+            codename='my_permission')
+        registered.permissions.add(perm)
+```
+
+
+
+
+
