@@ -12,7 +12,7 @@ Um ein OpenSlides-Plugin zu aktivieren, muss es zunächst im Pythonpath
 installiert sein. Wird eine virtuelle Arbeitsumgebung verwendet, können
 OpenSlides und das Plugin mit pip installiert werden.
 
-Beispiel Installation von OpenSlides und dem CSV Export Plugin:
+Beispiel: Installation von OpenSlides und dem CSV Export Plugin
 ```bash
 $ mkdir MyOpenSlides
 $ cd MyOpenSlides
@@ -32,7 +32,6 @@ Pluginname in der richtigen Schreibweise eingetragen werden. Da die
 settings.py nach einer Installtion noch nicht vorliegt, muss OpenSlides
 mindestens einmal gestartet werden.
 
-Beispiel:
 ```bash
 $ openslides
 CTRL+C
@@ -81,7 +80,6 @@ OpenSlides bietet ein Konfigurationsobjekt an, welches automatisch in die
 Datenbank gespeichert wird. Werte können mit `config['foo'] = 'bar'`
 gesetzt, und mit `config['foo']` ausgelesen werden.
 
-Beispiel:
 ```python
 from openslides.config.api import config
 config['foo'] = 'bar'
@@ -92,7 +90,7 @@ print config['foo']  # Gibt 'bar' zurück
 
 Default-Werte können über eine Funktion definiert werden, die das
 Signal `config_signal` abfängt. Damit wird gleichzeitig eine Seite im
-Konfigurationsmenü erzeugt
+Konfigurationsmenü erzeugt. Der Code muss beim Import geladen werden.
 
 ```python
 from django import forms
@@ -123,12 +121,14 @@ einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
 `form_field=None` zu setzen. Näheres siehe
 [openslides/config/api.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/config/api.py#L93).
 
+Wenn der Code in eine eigene Datei `config.py` oder `signals.py`
+ausgelagert wird, muss dieses Modul in der `__init__.py` importiert werden.
+
 ### Menüeintrag
 
 Damit das Plugin einen eigenen Menüeintrag in OpenSlides bekommt, muss eine
-entsprechende Klasse definiert und beim Import des Plugins geladen werden:
+entsprechende Klasse definiert und beim Import des Plugins geladen werden.
 
-Beispiel:
 ```python
 from openslides.utils.main_menu import MainMenuEntry
 
@@ -141,7 +141,7 @@ class MyPluginMainMenuEntry(MainMenuEntry):
     stylesheets = 'myapp/my_stylesheet.css'
 ```
 
-Wenn der Code in einer eigenen Datei `main_menu.py` ausgelagert wird, muss
+Wenn der Code in eine eigene Datei `main_menu.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
 
 Näheres siehe
@@ -150,9 +150,8 @@ Näheres siehe
 ### Widgets
 
 Damit das Plugin ein eigenes Widget auf dem Dashboard von OpenSlides bekommt, muss eine
-entsprechende Klasse definiert und beim Import des Plugins geladen werden:
+entsprechende Klasse definiert und beim Import des Plugins geladen werden.
 
-Beispiel:
 ```python
 from openslides.utils.widgets import Widget
 
@@ -165,7 +164,7 @@ class MyWidget(Widget):
     template_name = 'myplugin/widget.html'
 ```
 
-Wenn der Code in einer eigenen Datei `widgets.py` ausgelagert wird, muss
+Wenn der Code in eine eigene Datei `widgets.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
 
 Näheres siehe
@@ -181,7 +180,10 @@ Näheres siehe
 
 ### Zugriff auf die Berechtigungen der Standardgruppen
 
-Über das Signal `post_database_setup` können Plugins zusätzliche Berechtigungen zu den Standardgruppen (zum Beispiel Mitarbeiter/in oder Registrierte/r hinzufügen.
+Über das Signal `post_database_setup` können Plugins zusätzliche
+Berechtigungen zu den Standardgruppen (zum Beispiel Mitarbeiter/in oder
+Registrierte/r hinzufügen. Der Code muss beim Import des Plugins geladen
+werden.
 
 ```python
 from django.contrib.auth.models import Permission
@@ -201,12 +203,12 @@ def add_permissions_to_builtin_groups(sender, **kwargs):
     else:
         content_type = 
         perm = Permission.objects.get(
-            content_type=ContentType.objects.get(app_label='myplugin', model='mymodel'),
+            content_type=ContentType.objects.get(
+                app_label='myplugin',
+                model='mymodel'),
             codename='my_permission')
         registered.permissions.add(perm)
 ```
 
-
-
-
-
+Wenn der Code in eine eigene Datei `signals.py` ausgelagert wird, muss
+dieses Modul in der `__init__.py` importiert werden.
