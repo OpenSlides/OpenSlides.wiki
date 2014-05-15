@@ -67,10 +67,14 @@ Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob
 ### URLs
 
 Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs
-des Plugins können im Pluginverzeichnis unter `/PLUGIN_NAME/urls.py`
+des Plugins können im Pluginverzeichnis unter `urls.py`
 definiert werden. Wichtig ist die Einbindung in die `__init__.py` des
 Moduls. Dort muss das Objekt `urlpatterns`  verfügbar sein, beispielsweise
 durch einen Import.
+
+```python
+from .urls import urlpatterns
+```
 
 Mit Plugins kann man auch vorhandene URLs von OpenSlides überschreiben.
 
