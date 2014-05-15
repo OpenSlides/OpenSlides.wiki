@@ -164,7 +164,7 @@ class MyWidget(Widget):
     verbose_name = 'My App'
     required_permission = 'myapp.my_special_permission'  # Oder required_permission = None
     default_column = 1
-    default_weight = 35
+    default_weight = 35  # Oder eine andere Sortierungszahl
     template_name = 'myplugin/widget.html'
 ```
 
