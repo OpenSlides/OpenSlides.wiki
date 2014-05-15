@@ -138,7 +138,7 @@ from openslides.utils.main_menu import MainMenuEntry
 
 class MyPluginMainMenuEntry(MainMenuEntry):
     verbose_name = 'My App'
-    permission_required = 'myapp.my_special_permission'  # Oder permission_required = None
+    required_permission = 'myapp.my_special_permission'  # Oder required_permission = None
     default_weight = 130  # Oder eine andere Sortierungszahl
     pattern_name = 'url_pattern_name'
     icon_css_class = 'icon-plus'
@@ -162,7 +162,7 @@ from openslides.utils.widgets import Widget
 class MyWidget(Widget):
     name = 'mywidget'
     verbose_name = 'My App'
-    permission_required = 'myapp.my_special_permission'  # Oder permission_required = None
+    required_permission = 'myapp.my_special_permission'  # Oder required_permission = None
     default_column = 1
     default_weight = 35
     template_name = 'myplugin/widget.html'
