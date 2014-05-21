@@ -112,7 +112,6 @@ def setup_my_config_page(sender, **kwargs):
             required=False))
     return ConfigCollection(title='My config',
                             url='my_config',
-                            required_permission='config.can_manage',
                             weight=200,
                             variables=(my_config_variable,),
                             extra_context={'extra_stylefiles': [],
