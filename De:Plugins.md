@@ -1,5 +1,3 @@
-*Achtung: Diese Anleitung gilt für das noch nicht veröffentlichte OpenSlides 1.6.*
-
 # Plugins
 
 OpenSlides 1.6 besitzt eine Schnittstelle für externe Plugins. Plugins für
@@ -12,7 +10,7 @@ Um ein OpenSlides-Plugin zu aktivieren, muss es zunächst im Pythonpath
 installiert sein. Wird eine virtuelle Arbeitsumgebung verwendet, können
 OpenSlides und das Plugin mit pip installiert werden.
 
-Beispiel: Installation von OpenSlides und dem CSV Export Plugin
+### Beispiel: Installation von OpenSlides und dem CSV Export Plugin
 ```bash
 $ mkdir MyOpenSlides
 $ cd MyOpenSlides
@@ -25,7 +23,7 @@ Wenn das Plugin per `pip` installiert wurde, braucht man nichts weiter tun.
 Es wird automatisch erkannt und initialisiert.
 
 Verwendet man die Windows Portable Version, genügt es, das Plugin in den
-Ordner `plugins` zu kopieren.
+Ordner `openslides\plugins` zu kopieren.
 
 In anderen Fällen muss in der `settings.py` unter `INSTALLED_PLUGINS` der
 Pluginname in der richtigen Schreibweise eingetragen werden. Da die
@@ -64,7 +62,7 @@ Es empfiehlt sich, in der `__init__.py` noch folgende Objekte zu definieren:
 
 Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/plugins.py).
 
-### URLs
+### URLs (urls.py)
 
 Die globale `urls.py` von OpenSlides muss nicht angepasst werden. Die URLs
 des Plugins können im Pluginverzeichnis unter `urls.py`
@@ -78,7 +76,7 @@ from .urls import urlpatterns
 
 Mit Plugins kann man auch vorhandene URLs von OpenSlides überschreiben.
 
-### Konfiguration
+### Konfiguration (signals.py)
 
 OpenSlides bietet ein Konfigurationsobjekt an, welches automatisch in die
 Datenbank gespeichert wird. Werte können mit `config['foo'] = 'bar'`
@@ -127,7 +125,7 @@ einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
 Wenn der Code in eine eigene Datei `config.py` oder `signals.py`
 ausgelagert wird, muss dieses Modul in der `__init__.py` importiert werden.
 
-### Menüeintrag
+### Menüeintrag (main_menu.py)
 
 Damit das Plugin einen eigenen Menüeintrag in OpenSlides bekommt, muss eine
 entsprechende Klasse definiert und beim Import des Plugins geladen werden.
@@ -150,7 +148,7 @@ dieses Modul in der `__init__.py` importiert werden.
 Näheres siehe
 [openslides/utils/main_menu.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/main_menu.py).
 
-### Widgets
+### Widgets (widgets.py)
 
 Damit das Plugin ein eigenes Widget auf dem Dashboard von OpenSlides bekommt, muss eine
 entsprechende Klasse definiert und beim Import des Plugins geladen werden.
@@ -173,7 +171,7 @@ dieses Modul in der `__init__.py` importiert werden.
 Näheres siehe
 [openslides/utils/widgets.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/widgets.py).
 
-### Personal Info
+### Personal Info (personal_info.py)
 
 Damit das Plugin eigene Angaben in das Personal Info Widget einbringen kann, muss eine
 entsprechende Klasse definiert und beim Import des Plugins geladen werden.
@@ -181,7 +179,7 @@ entsprechende Klasse definiert und beim Import des Plugins geladen werden.
 Näheres siehe
 [openslides/utils/personal_info.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/personal_info.py).
 
-### Zugriff auf die Berechtigungen der Standardgruppen
+### Zugriff auf die Berechtigungen der Standardgruppen (signals.py)
 
 Über das Signal `post_database_setup` können Plugins zusätzliche
 Berechtigungen zu den Standardgruppen (zum Beispiel Mitarbeiter/in oder
