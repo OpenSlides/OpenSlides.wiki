@@ -1,45 +1,48 @@
 # CSV Import
 
-OpenSlides supports CSV imports for motions and participants. The following example files should help to use the correct CSV format.
+OpenSlides supports CSV imports for agenda, motions and participants. The following **example files** should help to use the correct CSV format. Read the hints of the corresponding csv import page in OpenSlides.
 
-## Import motions
+## Agenda
+_supported since OpenSlides 1.6_
 
-### OpenSlides 1.5.x / 1.4.x
-* Required comma separated values: `identifier, title, text, reason, submitter (clean name), category`
-* Identifier, reason, submitter and category are optional and may be empty.
-* The first line (header) is ignored.
-* Required CSV file encoding is UTF-8.
-* Example CSV file:
- * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/motions-demo_en.csv) (English)
- * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/motions-demo_de.csv) (German)
+Required values: `title, [text], [duration]`
 
-### OpenSlides 1.3.x
-* Required comma separated values (number, reason and is_group are optional – they must be present but may be empty):
-`number, title, text, reason, first_name, last_name, is_group`
-Note: _is_group_ will only work on OpenSlides v1.3.x and newer
-* The first line (header) is ignored.
-* Required CSV file encoding is UTF-8.
-* Example CSV file (works with OpenSlides 1.3.x):
- * [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_en.csv) (English)
- * [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_de.csv) (German)
+* English: [agenda-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/agenda-demo_en.csv)
+* German: [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/agenda-demo_de.csv)
 
-## Import participants
 
-### OpenSlides 1.5.x / 1.4.x
-* Required comma separated values: `title, first name, last name, gender, email, group id, structure level, committee, about me, comment, is active`
-* Default groups: Delegate (`3`), Staff (`4`)
-* At least first name or last name have to filled in. All other fields are optional and may be empty.
-* The first line (header) is ignored.
-* Required CSV file encoding is UTF-8.
-* Example CSV file:
- * [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_en.csv) (English)
- * [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_de.csv) (German)
+## Motions
+_supported since OpenSlides 1.4_
 
-### OpenSlides 1.3.x
-* Required comma separated values:
-`first_name, last_name, gender, group, type, committee, comment`
-* The first line (header) is ignored.
-* Required CSV file encoding is UTF-8.
-* Example CSV file (works with OpenSlides 1.3.x):
- * [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_en.csv) (English)
- * [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_de.csv) (German)
+Required values: `[identifier], title, text, [reason], [submitter], [category]`
+
+* English: [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/motions-demo_en.csv)
+* German: [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/motions-demo_de.csv)
+
+## Participants
+_supported since OpenSlides 1.4_
+
+Required values: `[title], first name, last name, [gender], [email], [group id], [structure level], [committee], [about me], [comment], [is active]`; Default groups: Delegate (`3`), Staff (`4`)
+
+* English: [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_en.csv)
+* German: [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_de.csv)
+
+
+***
+
+## Archive (for old OpenSlides versions)
+### Motions
+_OpenSlides 1.3 only_
+
+Required values: `[number], title, text, [reason], first_name, last_name, [is_group]`
+
+* English: [motions-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_en.csv)
+* German: [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/motions-demo_de.csv)
+
+### Participants
+_OpenSlides 1.3 only_
+
+Required values: `first_name, last_name, gender, group, type, committee, comment`
+
+* English: [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_en.csv)
+* German: [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/stable/1.3.x/extras/csv-examples/participants-demo_de.csv)
