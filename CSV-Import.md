@@ -22,7 +22,9 @@ Required values: `[identifier], title, text, [reason], [submitter], [category]`
 ## Participants
 _supported since OpenSlides 1.4_
 
-Required values: `[title], first name, last name, [gender], [email], [group id], [structure level], [committee], [about me], [comment], [is active]`; Default groups: Delegate (`3`), Staff (`4`)
+Required values: `[title], first name, last name, [gender], [email], [group id], [structure level], [committee], [about me], [comment], [is active]`
+
+Default groups: Delegate (`3`), Staff (`4`)
 
 * English: [participants-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_en.csv)
 * German: [participants-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/participants-demo_de.csv)
