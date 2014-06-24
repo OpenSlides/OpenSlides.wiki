@@ -8,7 +8,7 @@ _supported since OpenSlides 1.6_
 Required values: `title, [text], [duration]`
 
 * English: [agenda-demo_en.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/agenda-demo_en.csv)
-* German: [motions-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/agenda-demo_de.csv)
+* German: [agenda-demo_de.csv](https://raw.github.com/OpenSlides/OpenSlides/master/extras/csv-examples/agenda-demo_de.csv)
 
 
 ## Motions
