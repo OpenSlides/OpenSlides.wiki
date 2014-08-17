@@ -14,4 +14,4 @@ Das Handbuch wird in ein ein Repo `OpenSlides-Docs` oder so ähnlich ausgelagert
 
 Die Dateien zur Erzeugung der Windows-Distribution (extras/win32-portable und extras/openslides_gui) werden in ein gesondertes Repo ausgelagert.
 
-Die csv_examples und die logo-Dateien kommen mit ins Handbuch. Das benchmark-Skript und die weiteren Skripte werden, soweit sie überhaupt noch benötigt werden, in im Wiki verlinkten GitHub Gist's abgelegt.
+Die csv_examples und die logo-Dateien kommen mit ins Handbuch. Das benchmark-Skript und die weiteren Skripte werden, soweit sie überhaupt noch benötigt werden, in im Wiki verlinkten GitHub Gists abgelegt.
