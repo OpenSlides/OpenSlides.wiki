@@ -10,6 +10,7 @@ Welcome to the OpenSlides wiki!
 * [[De:Wuensche]]
 * [[De:Eigenen Code beitragen]]
 * [[De:Code-Richtlinien für OpenSlides]]
+* [[De:Repository Struktur]]
 * [[Make Release]]
 * [[Code Sprint Meetings]]
 * [[List of commit ids of old development versions]]
