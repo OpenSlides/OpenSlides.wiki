@@ -11,6 +11,7 @@
 1. Oskar (benötigt keine Unterkunft)
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
+1. Max (evtl. nur Sa)
 1. ...
 
 ## Themen
