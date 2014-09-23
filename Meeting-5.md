@@ -13,6 +13,7 @@
 1. Emanuel
 1. Max (benötigt keine Unterkunft, evtl. nur Sa)
 1. Kai (evtl. nur Sa Nachmittag/Abend)
+1. Stefan (benötigt keine Unterkunft)
 1. ...
 
 ## Themen
