@@ -1,6 +1,6 @@
 **5. OpenSlides-Entwicklertreffen | Leipzig, 10.-12.10.2014**
 
-[Etherpad](https://github.com/OpenSlides/OpenSlides/wiki/Meeting-5)
+[Etherpad](https://etherpad.mozilla.org/04nGOiSDhk)
 
 ## Organisatorisches
 * **Termin (geplant):** 10.-12. Oktober 2014 (Beginn: Freitag, 18h; Ende: Sonntag Nachmittag)
