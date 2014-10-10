@@ -1,5 +1,7 @@
 **5. OpenSlides-Entwicklertreffen | Leipzig, 10.-12.10.2014**
 
+[Etherpad](https://github.com/OpenSlides/OpenSlides/wiki/Meeting-5)
+
 ## Organisatorisches
 * **Termin (geplant):** 10.-12. Oktober 2014 (Beginn: Freitag, 18h; Ende: Sonntag Nachmittag)
 * **Ort:** ESG Leipzig, Alfred-Kästner-Straße 11, 04275 Leipzig ([Anreise](http://esg-leipzig.de/treffpunkt))
