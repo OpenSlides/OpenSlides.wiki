@@ -15,7 +15,7 @@ Wünsche für Verbesserungen von OpenSlides (berichtet von Anwendern):
  * Export-/Importfunktion für alles (sprich Backup/Restore)
  * Export-/Import für eine fertig eingestellte Konfiguration (incl. austauschbarer Logos für Projektor, Dashboardeinstellungen usw.)
  * Dokumentation um Anleitung für rückstandsfreies entfernen von OpenSlides ergänzen bzw. Installer/Deinstall-Script dafür anbieten
-
+ * Markdown-Unterstützung in den Editoren
 
 ## Dashboard:
  * ein/mehrere permanenter Ticker (Nur im Dashboard eingeblendet, nur am Projektor eingeblendet, sowohl Dashboard als auch Projektor eingeblendet, Farbe, und bei Projektor auch Position und Größe frei wählbar) für wichtige Sachen welche länger als die Einblendung dargestellt werden sollen
@@ -51,14 +51,14 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
  * Diff-Anzeige von zwei Anträgen/Antragmodulen
  * Splitanzeige (vertikal/horizontal) auf Projektor um zwei Anträge/Module gegenüberzustellen (separat und/oder synchron scrollbar)
  * Button für Antrag zurückziehen/Anzeige "Antrag zurückgezogen" und Button für Antrag übernehmen/Anzeige "Antrag übernommen"
-
+ * selbst definierbare Antragsvorlagen
 
 ## Protokollfunktion:
  * Protokollfunktion a la Etherpad integrieren (Multiuserfähig)
  * je nach Benutzer/Gruppe lese/schreibberechtigt oder read-only
  * Einblendung des Protokolls am Projektor
  * PDF-Export modulweise definierbar (anhaken, was in eine PDF-Datei integriert werden soll, z.B. definierbares Deckblatt, Teilnehmerliste mit/ohne Zusatzinfo wie VCF als QR-Code, Anträge, Wahlen, Protokolle, Projektor-Folien, hochgeladene PDF-Dateien etc. pp.) mit erzeugen eines Hashcodes zum verifzieren auf nachträgliche Manipulation, damit man z.B. nach einem Parteitag eine vollständige PDF-Gesamtdatei hat
-
+ * selbst definierbare Protokollvorlagen
 
 ## Projektor:
  * mehrere Projektoren, auf welchen unterschiedliche Inhalte dargestellt werden können (Tagesordnung, Anträge, Seiten aus dem Internet/Wiki/Tweetwall usw., sonstiges)
@@ -88,3 +88,18 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
   * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
   * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
   * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
+
+
+## Plug-Ins:
+### Brainstorming:
+ * pro Gruppe/Benutzer aktivierbares Modul Brainstorming, wo man auf digitale Moderationskarten seine Gedanken sammeln kann
+ * Moderator kann diese Karten sortieren
+ * Darstellung auf Projektor möglich
+ * Moderation kann übergeben werden an anderen User
+ * sortieren offen/verdeckt
+ * Endergebnis auf Projektor darstellbar und exportierbar (PDF, SVG, CSV, MindMap/Freemind-Format)
+
+### Veranstaltungsvor-/nachbereitung:
+ * Kalkulationsmodule
+ * Abrechnungsmodule
+ * Erfassen/Verwaltung von Quittungen etc.pp.
