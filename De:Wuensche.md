@@ -40,6 +40,18 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
 ## Anträge:
  * Zeilennummerierung, ein/auschaltbar (analog Etherpad oder pastebin.com)
  * Export Antragsbuch auch als navigierbares ePub und als CSV sowie als fertiges Importfile für http://pirat.ly/spicker#/info
+ * Modulanträge
+   * ein Gesamtantrag besteht aus 1..n einzelnen Modulen, welche einzeln abgestimmt werden
+   * Module können zu einander konkurrieren oder sich ergänzen
+   * die abgestimmten und angenommenen Module werden am Ende als "der Antrag" gesamt abgestimmt
+ * Diff-Anzeige von zwei Anträgen/Antragmodulen
+ * Splitanzeige (vertikal/horizontal) auf Projektor um zwei Anträge/Module gegenüberzustellen (separat und/oder synchron scrollbar)
+ * Button für Antrag zurückziehen/Anzeige "Antrag zurückgezogen" und Button für Antrag übernehmen/Anzeige "Antrag übernommen"
+
+## Tagesordnung:
+ * PDF-Ausgabe für Tagesordnung selbst konfigurierbar, welche Informationen ausgegeben werden (je nach Gruppenzugehörigkeit, z.B. Teilnehmer bekommen allgemeinere Informationen, Orgamitglieder alle Details, Versammlungseitung nur die für VL nötigen Infos usw.)
+ * Möglichkeit von mehrtägigen Veranstaltungen (Definition Tagesstart, Tagesende und Berücksichtigung bei Zeitkalkulation in der TO)
+ * Zeitangabe bei übergeordneten TOP sollte bei Zeitangaben bei untergeordnet TOP nicht mit einkalkuliert werden, wenn die Summe der untergeordneten TOP größer ist als die angegebene Zeit des übergeordneten TOPs
 
 ## Wahlen:
   * Wahlen über einzelne Personen und auch Gruppen von Personen
