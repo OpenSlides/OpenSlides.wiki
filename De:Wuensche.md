@@ -36,6 +36,10 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
  * One-Klick-Übersichtsanzeige - mit einem Klick den gesamten Text auf eine Projektorseite automatisch verkleinert/vergrößert anzeigen und mit einem Klick wieder zur vorherigen Zoomstufe zurück wechseln
  * Widget zur Anzeige, welche Teilnehmer gerade angemeldet sind.
  * responsive Seite mit "Remote"-Seite für Smartphone/Tablets, womit man Projektor fernsteuern kann (z.B. Redner kann selbst seine PDF-Präsentation bzw. seinen Antrag scrollen/blättern, Benutzer/Gruppe muss explizit das Recht erhalten diese Steuerung nutzen zu dürfen)
+ * Dashboardeinstellungen (wo welches Widget liegt, ob erweiter oder nicht usw.) nicht als Cookie sondern direkt pro Benutzer in Datenbank speicher, damit Erscheinungsbild bei anmelden an anderen System wieder passt (wenn z.B. Bedienrechner gewechselt werden muss)
+ * unnötige Sicherheitsnachfragen/Informationseinblendungen (grüner Balken ganz oben) auf Wunsch deaktiviern (vollständig systemweit oder pro Benutzer/Gruppe)
+ * Sicherheitsnachfragefenster an aktueller Position anzeigen und nicht immer am oberen Teil der Anzeige
+
 
 ## Anträge:
  * Zeilennummerierung, ein/auschaltbar (analog Etherpad oder pastebin.com)
@@ -48,10 +52,34 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
  * Splitanzeige (vertikal/horizontal) auf Projektor um zwei Anträge/Module gegenüberzustellen (separat und/oder synchron scrollbar)
  * Button für Antrag zurückziehen/Anzeige "Antrag zurückgezogen" und Button für Antrag übernehmen/Anzeige "Antrag übernommen"
 
+
+## Protokollfunktion:
+ * Protokollfunktion a la Etherpad integrieren (Multiuserfähig)
+ * je nach Benutzer/Gruppe lese/schreibberechtigt oder read-only
+ * Einblendung des Protokolls am Projektor
+ * PDF-Export modulweise definierbar (anhaken, was in eine PDF-Datei integriert werden soll, z.B. definierbares Deckblatt, Teilnehmerliste mit/ohne Zusatzinfo wie VCF als QR-Code, Anträge, Wahlen, Protokolle, Projektor-Folien, hochgeladene PDF-Dateien etc. pp.) mit erzeugen eines Hashcodes zum verifzieren auf nachträgliche Manipulation, damit man z.B. nach einem Parteitag eine vollständige PDF-Gesamtdatei hat
+
+
+## Projektor:
+ * mehrere Projektoren, auf welchen unterschiedliche Inhalte dargestellt werden können (Tagesordnung, Anträge, Seiten aus dem Internet/Wiki/Tweetwall usw., sonstiges)
+ * aus dem Dashboard mehrere Projektoren steuern (ev. Benutzerbezogen bzw. Gruppenbezogen => Gruppe 1 darf Projektor 1 und 2 steuern, Gruppe 2 darf nur Projektor 2 steuern usw.)
+ * Standardinhalt pro Projektor festlegbar bzw. in Antrag/Wahl/etc. definierbar, auf welchem Projektor per default angezeigt werden kann
+ * festlegbare Zoomstufe für Projektor pro Anzeige (Antrag, Tagesordnung usw.) incl. Memoryfunktion, dass zuletzt verwendete Zoomstufe am Projektor wieder verwendet wird
+ * One-Klick-Übersichtsanzeige - mit einem Klick den gesamten Inhalt auf eine Projektorseite automatisch verkleinert/vergrößert und mit einem Klick wieder zur letzten Zoomstufe zurück wechseln
+
+
 ## Tagesordnung:
  * PDF-Ausgabe für Tagesordnung selbst konfigurierbar, welche Informationen ausgegeben werden (je nach Gruppenzugehörigkeit, z.B. Teilnehmer bekommen allgemeinere Informationen, Orgamitglieder alle Details, Versammlungseitung nur die für VL nötigen Infos usw.)
  * Möglichkeit von mehrtägigen Veranstaltungen (Definition Tagesstart, Tagesende und Berücksichtigung bei Zeitkalkulation in der TO)
  * Zeitangabe bei übergeordneten TOP sollte bei Zeitangaben bei untergeordnet TOP nicht mit einkalkuliert werden, wenn die Summe der untergeordneten TOP größer ist als die angegebene Zeit des übergeordneten TOPs
+
+
+## Teilnehmer:
+ * fehlende Teilnehmer direkt beim Antragserfassen eingeben können
+ * ev. Zugriff auf LDAP-Verzeichnis für Teilnehmer
+ * Teilnehmer/Gruppen exportieren/importieren zur Vorbereitung neuer OpenSlides-Veranstaltungen
+ * Avatar/Bild pro Teilnehmer/Gruppe, welches auf Redeliste, Projektor usw. auf Wunsch angezeigt werden kann
+ * VCF-Dateien pro Teilnehmer importieren/exportieren können und Anzeige von VCF als scannbarer QR-Code auf Projektor (auf Wunsch auch auf Teilnehmerliste usw.)
 
 ## Wahlen:
   * Wahlen über einzelne Personen und auch Gruppen von Personen
@@ -60,10 +88,3 @@ welche Inhalte per Standard auf welchem Projektor dargestellt werden sollen, z.B
   * Approval-Voting (Zustimmungswahl im Block, 2 oder mehrere Optionen [Personen, Anträge, sonstiges], Ankreuzen = Ja, Nicht Ankreuzen = Nein, leerer Stimmzettel = komplette Enthaltung, es wird pro Option [nicht] angekreuzt)
   * Meinungsbilder einreichen und Abstimmung dokumentieren (stark positiv, leicht positiv, gemischt, leicht negativ, stark negativ, ev. Anzahl/Bezeichnung frei definierbar)
   * Meinungsbilder durch (berechtigte/akkreditierte) Teilnehmer auch durch Ja/Nein/Enthaltung-Button im Dashboard möglich (de/aktivierbar)
-
-## Projektor:
- * mehrere Projektoren, auf welchen unterschiedliche Inhalte dargestellt werden können (Tagesordnung, Anträge, Seiten aus dem Internet/Wiki/Tweetwall usw., sonstiges)
- * aus dem Dashboard mehrere Projektoren steuern (ev. Benutzerbezogen bzw. Gruppenbezogen => Gruppe 1 darf Projektor 1 und 2 steuern, Gruppe 2 darf nur Projektor 2 steuern usw.)
- * Standardinhalt pro Projektor festlegbar bzw. in Antrag/Wahl/etc. definierbar, auf welchem Projektor per default angezeigt werden kann
- * festlegbare Zoomstufe für Projektor pro Anzeige (Antrag, Tagesordnung usw.) incl. Memoryfunktion, dass zuletzt verwendete Zoomstufe am Projektor wieder verwendet wird
- * One-Klick-Übersichtsanzeige - mit einem Klick den gesamten Inhalt auf eine Projektorseite automatisch verkleinert/vergrößert und mit einem Klick wieder zur letzten Zoomstufe zurück wechseln
