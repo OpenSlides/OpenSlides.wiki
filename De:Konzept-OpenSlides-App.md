@@ -1,6 +1,6 @@
 * Voraussetzung: REST-API
 * unterstützte Plattformen: iOS und Android
-* plattformunabhängiges Framework (z.B. cordova.apache.org), d.h. templates mit jquery-mobile
+* plattformunabhängiges Framework (z.B. cordova.apache.org, kivy.org), d.h. templates mit jquery-mobile
 
 Inhaltlich:
 * hauptsächlich nur view-templates (KEIN: Verwaltungsfunktionen, Config, Projektorsteuerbuttons, Chat, Dashboad/Widgets!)
