@@ -10,3 +10,7 @@ Am nächsten Tag am Veranstaltungsort wird der Beamer nur noch aufgestellt und a
 
 ### Umsetzungsvorschlag
 Das ganze könnte auf Raspberry Pis aufbauen. Der Vorteil wäre, dass die Hardware vergleichsweise günstig wäre, gleichzeitig aber garantiert nicht für andere Zwecke mitbenutzt wird, da für den normalen Nutzer zu "obskur". Da ein einzelner Raspberry Pi momentan noch zu schwachbrüstig wäre um mehr als einen Teilnehmer zu bedienen, ist zu überlegen, wo man an OpenSlides optimieren könnte um hier mehr Leistung heraus zu holen und desweiteren, ob und wieviel Performance gewonnen werden könnte durch die Aufteilung des Servers und der Datenbank auf 2 Geräte. Auch das Zuspielgerät für den Beamer könnte man durch einen RasPi realisieren.
+
+Realisierbarer Ansatz:
+
+http://programm.openrheinruhr.de/2014/events/346.de.html
