@@ -11,6 +11,7 @@
 1. Emanuel*
 1. Oskar
 1. Norman
+1. Martin
 
 
 (*) benötigt keine Unterkunft
@@ -18,6 +19,7 @@
 
 Teilnahme nur im IRC:
 
+1. Max
 1. ..
 
 
