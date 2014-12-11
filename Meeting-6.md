@@ -11,7 +11,7 @@
 1. Emanuel*
 1. Oskar
 1. Norman
-1. Martin
+1. Martin*
 
 
 (*) benötigt keine Unterkunft
