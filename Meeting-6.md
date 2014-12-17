@@ -12,7 +12,7 @@
 1. Oskar
 1. Norman
 1. Martin*
-
+1. Stefan* (evtl. nur Sa.)
 
 (*) benötigt keine Unterkunft
 
