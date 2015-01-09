@@ -11,8 +11,10 @@
 1. Emanuel*
 1. Oskar
 1. Norman
-1. Martin*
+1. Martin* (Sa-So)
 1. Stefan* (evtl. nur Sa.)
+1. Kay (Fr-Sa)
+1. Roland (nur Sa)
 1. evtl. Harry
 
 (*) benötigt keine Unterkunft
