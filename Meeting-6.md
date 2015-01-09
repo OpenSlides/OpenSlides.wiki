@@ -15,7 +15,6 @@
 1. Stefan* (evtl. nur Sa.)
 1. Kay (Fr-Sa)
 1. Roland* (nur Sa)
-1. evtl. Harry
 
 (*) benötigt keine Unterkunft
 
@@ -23,6 +22,7 @@
 Teilnahme nur im IRC:
 
 1. Max
+1. Harry
 1. ..
 
 
