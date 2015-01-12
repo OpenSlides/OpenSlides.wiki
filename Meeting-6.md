@@ -15,6 +15,7 @@
 1. Stefan* (evtl. nur Sa.)
 1. Kay (Fr-Sa)
 1. Roland* (nur Sa)
+1. André (nur Sa Nachmittag/Abend)
 
 (*) benötigt keine Unterkunft
 
