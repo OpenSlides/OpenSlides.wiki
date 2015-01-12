@@ -29,4 +29,5 @@ Teilnahme nur im IRC:
 
 ## Themen
 - Code Sprint für OpenSlides 2.0
+- OpenSlides App (für Android und iOS)
 - ...
