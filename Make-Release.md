@@ -53,9 +53,9 @@ Steps to make an OpenSlides release:
           (.virtualenv)$ openslides start -s settings.py
 
 8. Build portable (on Windows only):
-  * First, check if all required packages are installed and up to date (`easy_install -Z ...`); use explicit install, see `requirements_production.txt`; see also `extras/win32-portable/create_portable.txt`.
+  * Install/Update all required packages from requirements_production.txt with `python install-requirements.py`.
   * Change to somewhere in your home directory.
-  * Build portable. The release package is created in `dist/openslides-x.y-portable.zip`:
+  * Build portable: `python extras\win32-portable\prepare_portable.py`. The release package is created in `dist/openslides-x.y-portable.zip`:
 
           $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
           $ cd release-x.y
