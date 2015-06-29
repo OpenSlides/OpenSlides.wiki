@@ -40,32 +40,31 @@ Steps to make an OpenSlides release:
           $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
           $ cd release-x.y
           $ git checkout x.y
-          $ python setup.py sdist  # Ensure using newest version of Python 2.7
+          $ npm install
+          $ node_modules/.bin/bower install
+          $ node_modules/.bin/gulp
+          $ python setup.py sdist
 
 7. Test tar.gz archive:
   * Change to some empty directory.
   * Run the following commands, the server should start successfully. Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear:
 
-          $ virtualenv .virtualenv
-          $ source .virtualenv/bin/activate
-          (.virtualenv)$ pip install path/to/openslides-x.y.tar.gz
-          (.virtualenv)$ openslides create-dev-settings
-          (.virtualenv)$ openslides start -s settings.py
+          $ pyvenv-3.4 .venv
+          $ source .venv/bin/activate
+          (.venv)$ pip install path/to/openslides-x.y.tar.gz
+          (.venv)$ openslides start  # remove old .config/openslies and .locale/share/openslides
 
 8. Build portable (on Windows only):
-  * Install/Update all required packages from requirements_production.txt with `python install-requirements.py`.
-  * Change to somewhere in your home directory.
-  * Build portable: `python extras\win32-portable\prepare_portable.py`. The release package is created in `dist/openslides-x.y-portable.zip`:
+  * see README from https://github.com/OpenSlides/openslides-portable/
 
-          $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
-          $ cd release-x.y
-          $ git checkout x.y
-          $ python extras\win32-portable\prepare_portable.py  # Ensure using newest version of Python 2.7
+          $ pip install openslides-2.x.tar.gz
+          $ pip install openslides-gui-1.x.tar.gz
+          Install pywin32
+          $ python make_portable.py  # Ensure using newest version of Python 3.4
 
 9. Test portable:
  * Unzip `openslides-x.y-portable.zip`.
- * Run `openslides.exe`.
- * Now the server should start successfully.
+ * Run `openslides.exe` and start server.
  * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
  * Check whether `openslides/`diretory with settings and database is created.
  * Check version info of openslides.exe file.
