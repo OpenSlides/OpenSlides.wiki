@@ -73,11 +73,13 @@ Steps to make an OpenSlides release:
 
         openslides-x.y.tar.gz
         openslides-x.y-portable.zip
+        openslides-gui-x.y.tar.gz
 
 11. Create OpenPGP signatures:
 
         $ gpg --detach-sign openslides-x.y.tar.gz
         $ gpg --detach-sign openslides-x.y-portable.zip
+        $ gpg --detach-sign openslides-gui-x.y.tar.gz
 
 12. Upload following files to http://files.openslides.org/:
 
@@ -85,6 +87,8 @@ Steps to make an OpenSlides release:
         releases/x.y/openslides-x.y.tar.gz.sig
         releases/x.y/openslides-x.y-portable.zip
         releases/x.y/openslides-x.y-portable.zip.sig
+        releases/x.y/openslides-gui-x.y.tar.gz
+        releases/x.y/openslides-gui-x.y.tar.gz.sig
 
 13. Update PyPI and upload package to PyPI:
  * Open https://pypi.python.org/pypi/openslides and login.
