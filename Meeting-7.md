@@ -13,7 +13,6 @@
 1. Emanuel
 1. André
 1. Stefan (benötigt keine Unterkunft)
-1. Max (benötigt keine Unterkunft, evtl. nur Sa)
 
 ## Themen
 - Code Sprint OpenSlides 2.0
