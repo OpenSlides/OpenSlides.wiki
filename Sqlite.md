@@ -11,7 +11,7 @@ OpenSlides uses a SQLite database by default. The following examples should help
 - select table auth_user and click [Empty table]
 - close SQLite Manager
 - run (from OpenSlides root dir): ``python manage.py createsuperuser``
-- run: ``pyhton manage.py start``
+- run: ``python manage.py start``
 
 ## Export participants 
 
