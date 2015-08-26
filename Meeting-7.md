@@ -17,3 +17,4 @@
 
 ## Themen
 - Code Sprint OpenSlides 2.0
+- Automatische Test-Instanzerstellung (z.B. mit docker)
