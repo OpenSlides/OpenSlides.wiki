@@ -59,8 +59,8 @@ Steps to make an OpenSlides release:
 8. Build portable (on Windows only):
   * see README from https://github.com/OpenSlides/openslides-portable/
 
-          $ pip install openslides-2.x.tar.gz
-          $ pip install openslides-gui-1.x.tar.gz
+          $ pip install openslides-x.y.tar.gz
+          $ pip install openslides-gui
           Install pywin32
           $ python make_portable.py  # Ensure using newest version of Python 3.4
 
