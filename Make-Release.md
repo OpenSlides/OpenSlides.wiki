@@ -75,7 +75,8 @@ Steps to make an OpenSlides release:
 
         openslides-x.y.tar.gz
         openslides-x.y-portable.zip
-        openslides-gui-x.y.tar.gz
+
+    Upload openslides-gui and openslides-portable releases to http://files.openslides.org/plugins/.
 
 11. Create OpenPGP signatures:
 
