@@ -43,7 +43,8 @@ Steps to make an OpenSlides release:
           $ git checkout x.y
           $ npm install
           $ node_modules/.bin/bower install
-          $ node_modules/.bin/gulp
+          $ node_modules/.bin/gulp --production
+          $ node_modules/.bin/gulp translations
           $ python setup.py sdist
 
 7. Test tar.gz archive:
