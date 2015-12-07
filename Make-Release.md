@@ -3,7 +3,7 @@ Steps to make an OpenSlides release:
 1. Check metadata files:
   * Check `CHANGELOG` entries.
   * Check `AUTHORS`.
-  * Check `README.rst`.
+  * Check `README.rst`. Check use software (names, urls, licenses).
   * Check `requirements.txt` and `requirements_production.txt`.
   * Check `package.json` and `bower.json`
   * Check `setup.py`.
