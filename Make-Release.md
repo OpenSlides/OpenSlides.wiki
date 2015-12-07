@@ -108,3 +108,10 @@ Steps to make an OpenSlides release:
 16. Announce release:
  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
+
+---
+For openslides-portable release x.y use::
+
+        $ git archive --format=tar.gz --prefix=openslides-portable-script/ x.y >openslides-portable-script-x.y.tar.gz
+
+and publish under http://files.openslides.org/plugins/
