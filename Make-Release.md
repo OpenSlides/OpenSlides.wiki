@@ -11,12 +11,12 @@ Steps to make an OpenSlides release:
 
 2. Create release commit:
   * Clear working directory and create a new branch.
-  * Edit `openslides/__init__.py`: Check version number and set `RELEASE=True`.
+  * Edit `openslides/__init__.py`: Check and update version number. Remove `-dev`.
   * Edit `CHANGELOG`: Check version number and set release date (stable release only).
   * Create commit: `$ git commit --all --message="Release x.y"`.
 
 3. Create next commit:
-  * Edit `openslides/__init__.py`:  Update version number and set `RELEASE=False`.
+  * Edit `openslides/__init__.py`:  Update version number. Add `-dev`.
   * Edit `CHANGELOG`: Write new headline with new version number and release date `(unreleased)` (stable release only).
   * Create commit: `$ git commit --all --message="Update version to x.y-dev"`.
 
