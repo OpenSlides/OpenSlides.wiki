@@ -12,7 +12,7 @@
 1. Oskar
 1. Norman
 1. evtl. André* 
-1. evtl. Stefan
+1. Stefan (nur Sa.)
 1. evtl. Jörn
 
 (*) benötigt keine Unterkunft
