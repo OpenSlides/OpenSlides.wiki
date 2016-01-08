@@ -11,9 +11,7 @@
 1. Emanuel*
 1. Oskar
 1. Norman
-1. evtl. André* 
-1. Stefan* (nur Sa.)
-1. evtl. Jörn
+1. André* 
 
 (*) benötigt keine Unterkunft
 
