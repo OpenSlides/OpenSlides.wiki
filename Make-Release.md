@@ -46,7 +46,7 @@ Steps to make an OpenSlides release:
 
 7. Test tar.gz archive:
   * Change to some empty directory.
-  * Run the following commands, the server should start successfully. Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear:
+  * Run the following commands, the server should start successfully. Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear:
 
           $ python -m venv .venv
           $ source .venv/bin/activate
