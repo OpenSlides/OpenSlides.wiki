@@ -42,18 +42,16 @@ Steps to make an OpenSlides release:
           $ cd release-x.y
           $ git checkout x.y
           $ npm install
-          $ node_modules/.bin/bower install
-          $ node_modules/.bin/gulp --production
           $ python setup.py sdist
 
 7. Test tar.gz archive:
   * Change to some empty directory.
   * Run the following commands, the server should start successfully. Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear:
 
-          $ pyvenv-3.4 .venv
+          $ python -m venv .venv
           $ source .venv/bin/activate
           (.venv)$ pip install path/to/openslides-x.y.tar.gz
-          (.venv)$ openslides start  # remove old .config/openslies and .locale/share/openslides
+          (.venv)$ openslides start  # Note: remove old .config/openslides and .locale/share/openslides!
 
 8. Build portable (on Windows only):
   * see README from https://github.com/OpenSlides/openslides-portable/
