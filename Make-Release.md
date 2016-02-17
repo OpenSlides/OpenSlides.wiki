@@ -64,7 +64,7 @@ Steps to make an OpenSlides release:
 9. Test portable:
  * Unzip `openslides-x.y-portable.zip`.
  * Run `openslides.exe` and start server.
- * Check version view: `http://<ip-address>:<port>/version/`. The correct version number should appear.
+ * Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear.
  * Check whether `openslides/`diretory with settings and database is created.
  * Check version info of openslides.exe file.
 
