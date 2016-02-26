@@ -30,7 +30,7 @@ See [#930](https://github.com/OpenSlides/OpenSlides/issues/930)
 see [#1640](https://github.com/OpenSlides/OpenSlides/issues/1640)
 
 ### Electronic voting with OpenSlides
-Implement electronic voting feature for motions and elections in OpenSlides. It should be allows delegates to vote directly in OpenSlides "Yes/No/Abstain" for a motion or a candidate in election. (Should be implemented as plugin to deactivate it easyly.)
+Implement electronic voting feature for motions and elections in OpenSlides. It should be allows delegates to vote directly in OpenSlides "Yes/No/Abstain" for a motion or a candidate in an election. (Should be implemented as plugin to deactivate it easyly.)
 
 The current OpenSlides plugin ["VoteCollector"](https://github.com/OpenSlides/openslides-votecollector) requires extra voting keypad hardware. So it's not suitable for a virtual assembly.
 
