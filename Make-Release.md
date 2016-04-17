@@ -43,7 +43,7 @@ Steps to make an OpenSlides release:
           $ git checkout x.y
           $ npm install
           $ node_modules/.bin/gulp --production  # This is important because the files are not minified by default.
-          $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~"  # Checks that there are no tmp files.
+          $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~"  | grep -v "./node_modules"  # Checks that there are no tmp files.
           $ python setup.py sdist
 
 7. Test tar.gz archive:
