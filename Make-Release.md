@@ -56,6 +56,10 @@ Steps to make an OpenSlides release:
           $ python3 -m venv .venv
           $ source .venv/bin/activate
           (.venv)$ pip install path/to/openslides-x.y.tar.gz
+          (.venv)$ openslides start --local-installation
+
+  * Check also the global installation:
+
           (.venv)$ openslides start  # Note: remove old .config/openslides and .locale/share/openslides!
 
 8. Build portable (on Windows only):
