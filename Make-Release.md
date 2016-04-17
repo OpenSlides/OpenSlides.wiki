@@ -44,13 +44,13 @@ Steps to make an OpenSlides release:
           $ npm install
           $ node_modules/.bin/gulp --production  # This is important because the files are not minified by default.
           $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~"  | grep -v "./node_modules"  # Checks that there are no tmp files.
-          $ python setup.py sdist
+          $ python3 setup.py sdist
 
 7. Test tar.gz archive:
   * Change to some empty directory.
   * Run the following commands, the server should start successfully. Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear:
 
-          $ python -m venv .venv
+          $ python3 -m venv .venv
           $ source .venv/bin/activate
           (.venv)$ pip install path/to/openslides-x.y.tar.gz
           (.venv)$ openslides start  # Note: remove old .config/openslides and .locale/share/openslides!
