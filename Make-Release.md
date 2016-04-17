@@ -1,11 +1,12 @@
 Steps to make an OpenSlides release:
 
 1. Check metadata files:
-  * Check `CHANGELOG` entries.
   * Check `AUTHORS`.
+  * Check `CHANGELOG` entries.
+  * Check `LICENSE`.
   * Check `README.rst`. Check use software (names, urls, licenses).
-  * Check `requirements.txt` and `requirements_production.txt`.
-  * Check `package.json` and `bower.json`
+  * Check `requirements_production.txt`.
+  * Check `bower.json`.
   * Check `setup.py`.
   * Check `MANIFEST.in`.
 
@@ -43,11 +44,11 @@ Steps to make an OpenSlides release:
           $ git checkout x.y
           $ npm install
           $ node_modules/.bin/gulp --production  # This is important because the files are not minified by default.
-          $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~"  | grep -v "./node_modules"  # Checks that there are no tmp files.
-          $ python3 --version  # Should return Python >= 3.4
+          $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~" | grep -v "./node_modules"  # Checks that there are no temporary files.
+          $ python3 --version  # This should return Python >= 3.4
           $ python3 setup.py sdist
 
-  * Check that the tar.gz does not contain tmp files, see above.
+  * Check that the tar.gz does not contain temporary files, see above.
 
 7. Test tar.gz archive:
   * Change to some empty directory.
@@ -60,22 +61,22 @@ Steps to make an OpenSlides release:
 
   * Check also the global installation:
 
-          (.venv)$ openslides start  # Note: remove old .config/openslides and .locale/share/openslides!
+          (.venv)$ openslides start  # Note: Remove old .config/openslides and .locale/share/openslides!
 
 8. Build portable (on Windows only):
-  * see README from https://github.com/OpenSlides/openslides-portable/
+  * See README from https://github.com/OpenSlides/openslides-portable/
 
           $ pip install openslides-x.y.tar.gz
           $ pip install openslides-gui
           Install pywin32
-          $ python make_portable.py  # Ensure using newest version of Python 3.4
+          $ python3 make_portable.py  # Ensure using newest version of Python 3.4
 
 9. Test portable:
- * Unzip `openslides-x.y-portable.zip`.
- * Run `openslides.exe` and start server.
- * Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear.
- * Check whether `openslides/`diretory with settings and database is created.
- * Check version info of openslides.exe file.
+  * Unzip `openslides-x.y-portable.zip`.
+  * Run `openslides.exe` and start server.
+  * Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear.
+  * Check whether `openslides/`diretory with settings and database is created.
+  * Check version info of openslides.exe file.
 
 10. Copy files in local download directory of http://files.openslides.org/ for upload later:
 
@@ -97,27 +98,27 @@ Steps to make an OpenSlides release:
         releases/x.y/openslides-x.y-portable.zip.sig
 
 13. Update PyPI and upload package to PyPI:
- * Open https://pypi.python.org/pypi/openslides and login.
- * Click [edit] in navigation.
- * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
- * Click [Add Package info].
- * Click [files] in navigation.
- * Select `openslides-x.y.tar.gz` and File Type `Source`.
- * Click [Upload new File].
- * Check [releases] and hide older releases.
+  * Open https://pypi.python.org/pypi/openslides and login.
+  * Click [edit] in navigation.
+  * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
+  * Click [Add Package info].
+  * Click [files] in navigation.
+  * Select `openslides-x.y.tar.gz` and File Type `Source`.
+  * Click [Upload new File].
+  * Check [releases] and hide older releases.
 
 14. Update website:
- * Update link to the uploaded packages in the download section.
+  * Update link to the uploaded packages in the download section.
 
 15. Update demo.openslides.org.
 
 16. Announce release:
- * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
- * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
+  * Send announcement email to announcement@openslides.org with CC to users-de@openslides.org and users-en@openslides.org.
+  * Send tweet via OpenSlides' [twitter account](https://twitter.com/openslides).
 
 ---
-For openslides-portable release x.y use::
+For openslides-portable release x.y use:
 
-        $ git archive --format=tar.gz --prefix=openslides-portable-script/ x.y >openslides-portable-script-x.y.tar.gz
+        $ git archive --format=tar.gz --prefix=openslides-portable-script/ x.y > openslides-portable-script-x.y.tar.gz
 
 and publish under http://files.openslides.org/plugins/
