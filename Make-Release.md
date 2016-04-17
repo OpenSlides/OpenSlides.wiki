@@ -47,6 +47,8 @@ Steps to make an OpenSlides release:
           $ python3 --version  # Should return Python >= 3.4
           $ python3 setup.py sdist
 
+  * Check that the tar.gz does not contain tmp files, see above.
+
 7. Test tar.gz archive:
   * Change to some empty directory.
   * Run the following commands, the server should start successfully. Check version view: `http://localhost:8000/legalnotice`. The correct version number should appear:
