@@ -40,16 +40,16 @@ An OS instance consists of the following systemd unit:
 The component provides an HTTP-Restful-Interface
 GET/PUT /state - return system data
 
-```json
+```javascript
 {
     "max_active_instances": 20,
     "disk": {
-        "available": 10000, (readonly)
-        "used": 5000 (readonly)
+        "available": 10000, // (readonly)
+        "used": 5000 // (readonly)
     },
     memory: {
-	"available": 10000, (readonly)
-	"used": 5000 (readonly)
+	"available": 10000, // (readonly)
+	"used": 5000 // (readonly)
     }
 }
 ```
@@ -74,7 +74,7 @@ GET /instance/<ID> - returns instance data like
         "host": "<Veranstalter>" // (readonly after creation)
     }
     "active": true,
-    "state": "running", (also possible: "sleeping", "error", "inactive") // (readonly)
+    "state": "running", // (also possible: "sleeping", "error", "inactive") (readonly)
 }
 ```
 POST /instance - create new instance
