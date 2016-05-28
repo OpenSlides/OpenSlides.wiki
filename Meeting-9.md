@@ -1,4 +1,4 @@
-**7. OpenSlides-Entwicklertreffen | Leipzig, 30.9.-2.10.2016**
+**9. OpenSlides-Entwicklertreffen | Leipzig, 30.9.-2.10.2016**
 
 ## Organisatorisches
 * **Termin (geplant):** 30.9. - 2.10.2016 (Beginn: Freitag, ca. 18h; Ende: Sonntag Nachmittag)
