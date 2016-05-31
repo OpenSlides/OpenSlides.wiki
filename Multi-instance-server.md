@@ -48,8 +48,8 @@ GET/PUT /state - return system data
         "used": 5000 // (readonly)
     },
     memory: {
-	"available": 10000, // (readonly)
-	"used": 5000 // (readonly)
+        "available": 10000, // (readonly)
+        "used": 5000 // (readonly)
     }
 }
 ```
