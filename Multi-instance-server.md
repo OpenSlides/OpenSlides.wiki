@@ -78,9 +78,13 @@ GET /instance/<ID> - returns instance data like
 }
 ```
 POST /instance - create new instance
+
 GET /instance - returns array of all instances
+
 PUT/POST /instance/<ID> - update/create instance configuration
+
 DELETE /instance/<ID> - backup and then remove instance
+
 POST /instance/<ID>/setactive - set active state: ``{"value": true/false }``
 
 ## Component 4: Management UI
