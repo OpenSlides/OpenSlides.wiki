@@ -32,17 +32,18 @@ The [labels currently in use](https://github.com/OpenSlides/OpenSlides/labels) a
 ## OpenSlides module
 color of all issues: grey
 
-* ~agenda
-* ~motions
-* ~elections
-* ~users
-* ~mediafiles
-* ~config
-* ~projector
-* ~core
-* ~tests
-* ~pdf
-* ~portable
+* agenda
+* motions
+* assignments
+* users
+* mediafiles
+* config
+* projector
+* core
+* tests
+* pdf
+* portable
+* autoupdate
 * ~rest api
 
 ## Programming language
