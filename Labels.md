@@ -43,8 +43,8 @@ color of all issues: grey
 * tests
 * pdf
 * portable
+* rest api
 * autoupdate
-* ~rest api
 
 ## Programming language
 * js
