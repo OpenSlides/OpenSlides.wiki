@@ -1,7 +1,5 @@
 # How we organize GitHub issues with labels
 
-Status: draft (in discussion)
-
 The [labels currently in use](https://github.com/OpenSlides/OpenSlides/labels) are the following:
 
 ## Type
