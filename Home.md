@@ -6,6 +6,7 @@ Welcome to the OpenSlides wiki!
 * [Edit database with sqlite](Sqlite)
 
 ## For OpenSlides Developers
+* [[Labels]]
 * [[De:Plugins]]
 * [[De:Wuensche]]
 * [[De:Eigenen Code beitragen]]
