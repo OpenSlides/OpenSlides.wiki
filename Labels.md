@@ -5,10 +5,10 @@ Status: draft (in discussion)
 The [labels currently in use](https://github.com/OpenSlides/OpenSlides/labels) are the following:
 
 ## Type
-* bug (red)
-* feature (green)
-* duplicate (grey)
-* wontfix (grey)
+* bug
+* feature
+* duplicate 
+* wontfix
 * question 
 * documentation 
 * translation 
@@ -30,8 +30,6 @@ The [labels currently in use](https://github.com/OpenSlides/OpenSlides/labels) a
 * heavy
 
 ## OpenSlides module
-color of all issues: grey
-
 * agenda
 * motions
 * assignments
