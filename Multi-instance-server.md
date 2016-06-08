@@ -8,11 +8,11 @@ The system consists of the following parts:
 1. Process management: Based on systemd, the component provides an
 REST-style interface to: Create, activate/deactive, remove und list OS
 instances.
-2. A docker image registry containing OS images.
-3. A docker deamon,
-4. Process management UI: Simple UI for component 1 which also uses data
+2. Process management UI: Simple UI for component 1 which also uses data
 from components 2./3. to help with correct instance parameters. Also,
 this component will create docker volumes and containers.
+3. A docker image registry containing OS images.
+4. A docker deamon
 
 An OS instance consists of the following parts:
 - Docker volumes for persistent data:
@@ -87,7 +87,7 @@ DELETE /instance/<ID> - backup and then remove instance
 
 POST /instance/<ID>/setactive - set active state: ``{"value": true/false }``
 
-## Component 4: Management UI
+## Component 2: Management UI
 The management UI provides a simple UI for administrators to manage OS
 instances on a single host. The following use cases are required:
 - List instances and show their details and state
