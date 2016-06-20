@@ -11,6 +11,7 @@
 1. Oskar (benötigt keine Unterkunft)
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
+1. Joel (benögtigt keine Unterkunft)
 1. ...
 
 ## Themen
