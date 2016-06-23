@@ -12,6 +12,7 @@
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
 1. Joel (benögtigt keine Unterkunft)
+1. evtl. Stefan
 1. ...
 
 ## Themen
