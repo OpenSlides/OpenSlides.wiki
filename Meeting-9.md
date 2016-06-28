@@ -13,6 +13,8 @@
 1. Emanuel
 1. Joel (benögtigt keine Unterkunft)
 1. evtl. Stefan
+1. evtl. Jörn
+1. evtl. Maximilian
 1. ...
 
 ## Themen
