@@ -44,8 +44,15 @@ Es soll die Wahl nicht gespeichert werden: Ist Projektor A für diese Standardpr
 1. In der Vorschau wird immer nur ein Projektor angezeigt (Platz- und Estetikgründe).
 2. Es gibt ein Dropdownmenü zum wählen des gezeigten Projektors.
 3. Mit einem Klick auf "Projector" wird der aktuell angezeigte Projektor geöffnet.
-4. Für 3., 4., 8., 9. und 10. sind Schaltflächen vorgesehen (Hinzufügen, Löschen, Verteilen, Ausblenden, Identifizieren).
+4. Für das Verteilen und Ausblenden sind Schaltflächen vorgesehen.
 5. Es gibt ein Dropdownmenü für die Standardprojektionen.
+6. Es gibt eine Schaltfläche, um auf die Projektorverwaltungsansicht zu gelangen.
+
+###Projektorverwaltungsansicht:
+
+1. Es gibt eine neue Ansicht mit allen Vorschauansichten.
+2. Hier werden die Schaltflächen "Identifizieren", "Hinzufügen" und "Löschen" implementiert (Löschen jeweils pro Vorschau).
+3. Für jede Ansicht wird der Titel und die ID angezeigt. Es gibt eine Schaltfläche, um den Namen zu bearbeiten.
 
 ###Sonstiges:
 
