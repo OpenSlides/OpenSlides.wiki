@@ -4,6 +4,9 @@ Problem:
 Bsp2: verschiedene gleichzeitig laufende Vorträge in mehreren Räumen
 * 1 Projektor kann mehrere Ansichten haben
 
+Vorschläge:
+* [[De:Konzept Multiprojektor Vorschlag1]]
+
 Unsere momentanen Prioritäten:
 
 1. (hoch) mehrere Projektoren unabhängig voneinander steuern (Fullscreen); 
