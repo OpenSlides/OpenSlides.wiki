@@ -11,10 +11,8 @@
 1. Oskar (benötigt keine Unterkunft)
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
-1. Joel (benögtigt keine Unterkunft)
+1. Jörn
 1. evtl. Stefan
-1. evtl. Jörn
-1. evtl. Maximilian
 1. ...
 
 ## Themen
