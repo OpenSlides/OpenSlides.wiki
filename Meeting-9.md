@@ -8,11 +8,9 @@
 * Anmeldung bitte an Emanuel
 
 ## Teilnehmer
-1. Oskar (benötigt keine Unterkunft)
 1. Norman (benötigt keine Unterkunft)
 1. Emanuel
 1. Jörn
-1. evtl. Stefan
 1. ...
 
 ## Themen
