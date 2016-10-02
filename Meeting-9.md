@@ -1,17 +1,16 @@
-**9. OpenSlides-Entwicklertreffen | Leipzig, 30.9.-2.10.2016**
+**9. OpenSlides-Entwicklertreffen | Leipzig, 29.9.-1.10.2016**
 
 ## Organisatorisches
-* **Termin (geplant):** 30.9. - 2.10.2016 (Beginn: Freitag, ca. 18h; Ende: Sonntag Nachmittag)
-* **Ort:** ESG Leipzig, Alfred-Kästner-Straße 11, 04275 Leipzig ([Anreise](http://esg-leipzig.de/kontakt/))
-* **Übernachtung:** ESG Leipzig (Isomatte und Schlafsack mitbringen!). Küche und Bad (mit Duschmöglichkeit) sind vorhanden.
-* Internetanschluss vorhanden, bitte Netzwerkkabel mitbringen!
+* **Termin:** 29.9. - 1.10.2016 (Beginn: Do, ca. 14h; Ende: Sa Mittag)
+* **Ort:** bei Norman
 * Anmeldung bitte an Emanuel
 
 ## Teilnehmer
-1. Norman (benötigt keine Unterkunft)
+1. Norman
 1. Emanuel
-1. Jörn
-1. ...
+1. JW (nur Do)
+1. Jörn (nur Fr)
+1. Oskar (virtuell)
 
 ## Themen
 - Code Sprint für OpenSlides 2.1
