@@ -1,7 +1,14 @@
 _unreleased (This pages is a draft.)_
 
 ## What’s new in OpenSlides 2.1?
-All issues and pull requests: https://github.com/OpenSlides/OpenSlides/milestones/2.1
+
+### Online editing of motions
+It is now possible to 
+
+### Change recommendations
+It is now possible to add recommendations to a motion. This could be a recommendations of a committee but also a motion to change a certain paret of a motion:
+
+
 
 ### Agenda:
 - Added button to remove all speakers from a list of speakers.
@@ -44,3 +51,5 @@ All issues and pull requests: https://github.com/OpenSlides/OpenSlides/milestone
 - Added template hooks for plugins (in item detail view and motion poll form).
 - Used Django Channels instead of Tornado. Refactoring of the autoupdate process.
 - Added new caching system with support for Redis.
+
+All issues and pull requests: https://github.com/OpenSlides/OpenSlides/milestones/2.1
