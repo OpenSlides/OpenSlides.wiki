@@ -13,7 +13,7 @@ Motions can now be edited live. That means that a motion can be changed while it
 ### Change recommendations
 It is now possible to add recommendations to a motion:
 ![](http://ftp.lyx.de/OpenSlides/Recommendation3.png)
-![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation.png)
+![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
 
 ### Line numbering
 Motion texts can now numbered. One can choose between inside and outside numbering:
@@ -33,7 +33,7 @@ The new groups policy managing systems provides a better overview and better usa
 
 ### Agenda subitem
 One can now create and edit agenda items as subitem:
-![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem.png)
+![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem2.png)
 
 ### Miscellaneous
 OpenSlindes 2.1 offers also many other improvements that will improve its usability a lot:
