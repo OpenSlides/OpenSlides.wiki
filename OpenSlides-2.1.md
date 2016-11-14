@@ -2,14 +2,16 @@ _unreleased (This pages is a draft.)_
 
 ## What’s new in OpenSlides 2.1?
 
-### Online editing of motions
-Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called Inline editing. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:
+### Support for different projectors
+OpenSlides offers now the feature to display different things on different projectors. For example you can diplay the current topic on one projector and the list of speakers for this topic on a second projector.
+![](http://ftp.lyx.de/OpenSlides/Manage-projectors.png)
 
+### Inline editing of motions
+Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called _Inline editing_. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:
 ![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
 It is now possible to add recommendations to a motion:
-
 ![](http://ftp.lyx.de/OpenSlides/Recommendation.png)
 
 ### Line numbering
@@ -18,49 +20,58 @@ Motion texts can now numbered. One can choose between inside and outside numberi
 
 ### Motion text highlighting
 Lines of motion text can now be highlighted:
+![](http://ftp.lyx.de/OpenSlides/Line-highlighting.png)
 
+### Motion blocks
+With motion blocks it is possible to assign different motions into one block to follow the recommendations of each motion at once:
+![](http://ftp.lyx.de/OpenSlides/Motion-blocks.png)
 
+### New interface to manage group policy
+The new groups policy managing systems provides a better overview and better usability:
+![](http://ftp.lyx.de/OpenSlides/Group-managing.png)
 
-### Agenda:
+### Agenda subitem
+One can now create and edit agenda items as subitem:
+![](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem.png)
+
+### Miscellaneous
+OpenSlindes 2.1 offers also many other improvements that will improve its usability a lot:
+
+#### Agenda:
 - Added button to remove all speakers from a list of speakers.
-- Added option to create or edit agenda items as subitems of others.
+![](http://ftp.lyx.de/OpenSlides/remove-all-speakers.png)
 
-### Assignments:
+#### Assignments:
 - Remove unused assignment config to publish winner election results only.
 - Added options to calculate percentages on different bases.
 
-### Core:
+#### Core:
 - Added support for big assemblies with lots of users.
 - Added HTML support for messages on the projector.
 - Moved custom slides to own app "topics". Renamed it to "Topic".
-- Added support for multiple projectors.
 - Added an overlay for the current list of speakers.
 - Added button to clear the chatbox.
 
-### Motions:
+#### Motions:
 - Added origin field.
 - Added button to sort and number all motions in a category.
 - Introduced pdfMake for clientside generation of PDFs.
 - Added configurable fields for comments.
-- Added recommendations for motions.
 - Changed label of former state "commited a bill" to "refered to committee".
 - Added options to calculate percentages on different bases.
 - Added majority calculation.
-- Added blocks for motions which can set as agenda item.
-  Set states for multiple motions of a motion block by following
-  the recommendations of each motion.
 
-### Users:
+#### Users:
 - Added field is_committee and new default group Committees.
 - Added field number.
-- Added new matrix-interface for managing groups and their permissions.
 
-### Other:
-- Django 1.10 is now supported. Dropped support for Django 1.8 and 1.9.
+#### Other:
+- [Django](https://en.wikipedia.org/wiki/Django_(web_framework)) 1.10 is now supported. Dropped support for Django 1.8 and 1.9.
 - Removed config cache to support multiple threads or processes.
 - Fixed bug, that the last change of a config value was not send via autoupdate.
 - Added template hooks for plugins (in item detail view and motion poll form).
 - Used Django Channels instead of Tornado. Refactoring of the autoupdate process.
-- Added new caching system with support for Redis.
+- Added new caching system with support for [Redis](https://en.wikipedia.org/wiki/Redis).
 
-All issues and pull requests: https://github.com/OpenSlides/OpenSlides/milestones/2.1
+### Issues
+There are still some known issues. For all issues and pull requests see: https://github.com/OpenSlides/OpenSlides/milestones/2.1
