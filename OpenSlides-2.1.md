@@ -33,6 +33,7 @@ The new groups policy managing systems provides a better overview and better usa
 ### Agenda subitem
 One can now create and edit agenda items as subitem:
 ![](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem.png)
+![](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem.png)
 
 ### Miscellaneous
 OpenSlindes 2.1 offers also many other improvements that will improve its usability a lot:
