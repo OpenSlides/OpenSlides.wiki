@@ -3,10 +3,21 @@ _unreleased (This pages is a draft.)_
 ## What’s new in OpenSlides 2.1?
 
 ### Online editing of motions
-It is now possible to 
+Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called Inline editing. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:
+
+![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
-It is now possible to add recommendations to a motion. This could be a recommendations of a committee but also a motion to change a certain paret of a motion:
+It is now possible to add recommendations to a motion:
+
+![](http://ftp.lyx.de/OpenSlides/Recommendation.png)
+
+### Line numbering
+Motion texts can now numbered. One can choose between inside and outside numbering:
+![](http://ftp.lyx.de/OpenSlides/Inline-numbering.png)
+
+### Motion text highlighting
+Lines of motion text can now be highlighted:
 
 
 
