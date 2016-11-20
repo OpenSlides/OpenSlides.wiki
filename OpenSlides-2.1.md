@@ -7,39 +7,39 @@ OpenSlides offers now the feature to display different things on different proje
 ![](http://ftp.lyx.de/OpenSlides/Manage-projectors.png)
 
 ### Inline editing of motions
-Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called _Inline editing_. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:
+Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called _Inline editing_. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:  
 ![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
-It is now possible to add recommendations to a motion:
+It is now possible to add recommendations to a motion:  
 ![](http://ftp.lyx.de/OpenSlides/Recommendation3.png)
 ![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
 
 ### Line numbering
-Motion texts can now numbered. One can choose between inside and outside numbering:
+Motion texts can now numbered. One can choose between inside and outside numbering:  
 ![](http://ftp.lyx.de/OpenSlides/Inline-numbering.png)
 
 ### Motion text highlighting
-Lines of motion text can now be highlighted:
+Lines of motion text can now be highlighted:  
 ![](http://ftp.lyx.de/OpenSlides/Line-highlighting.png)
 
 ### Motion blocks
-With motion blocks it is possible to assign different motions into one block to follow the recommendations of each motion at once:
+With motion blocks it is possible to assign different motions into one block to follow the recommendations of each motion at once:  
 ![](http://ftp.lyx.de/OpenSlides/Motion-blocks.png)
 
 ### New interface to manage group policy
-The new groups policy managing systems provides a better overview and better usability:
+The new groups policy managing systems provides a better overview and better usability:  
 ![](http://ftp.lyx.de/OpenSlides/Group-managing.png)
 
 ### Agenda subitem
-One can now create and edit agenda items as subitem:
+One can now create and edit agenda items as subitem:  
 ![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem2.png)
 
 ### Miscellaneous
 OpenSlindes 2.1 offers also many other improvements that will improve its usability a lot:
 
 #### Agenda:
-- Added button to remove all speakers from a list of speakers.
+- Added button to remove all speakers from a list of speakers.  
 ![](http://ftp.lyx.de/OpenSlides/remove-all-speakers.png)
 
 #### Assignments:
