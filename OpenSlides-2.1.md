@@ -6,6 +6,12 @@ _unreleased (This pages is a draft.)_
 [Support for different projectors](#support-for-different-projectors)  
 [Inline editing of motions](#inline-editing-of-motions)  
 [Change recommendations](#change-recommendations)  
+[Line numbering](#line-numbering)  
+[Motion text highlighting](#motion-text-highlighting)  
+[Motion blocks](#motion-blocks)  
+[New interface to manage group policy](#new-interface-to-manage-group-policy)  
+[Agenda subitem](#agenda-subitem)  
+[Miscellaneous ](#miscellaneous )  
 
 ### Support for different projectors
 OpenSlides offers now the feature to display different things on different projectors. For example you can diplay the current topic on one projector and the list of speakers for this topic on a second projector.
