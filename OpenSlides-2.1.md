@@ -1,6 +1,6 @@
 _unreleased (This pages is a draft.)_
 
-## What’s new in OpenSlides 2.1?
+## What is new in OpenSlides 2.1?
 
 ### Support for different projectors
 OpenSlides offers now the feature to display different things on different projectors. For example you can diplay the current topic on one projector and the list of speakers for this topic on a second projector.
