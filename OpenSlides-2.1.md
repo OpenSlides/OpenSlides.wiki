@@ -10,7 +10,7 @@ _unreleased (This pages is a draft.)_
 [Motion text highlighting](#motion-text-highlighting)  
 [Motion blocks](#motion-blocks)  
 [New interface to manage group policy](#new-interface-to-manage-group-policy)  
-[Detailed German documentation](#detailed-German-documentation)  
+[Detailed German documentation](#detailed-german-documentation)  
 [Miscellaneous ](#miscellaneous )  
 
 ### Support for different projectors
