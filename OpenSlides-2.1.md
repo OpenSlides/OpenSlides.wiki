@@ -10,11 +10,11 @@ _unreleased (This pages is a draft.)_
 [Motion text highlighting](#motion-text-highlighting)  
 [Motion blocks](#motion-blocks)  
 [New interface to manage group policy](#new-interface-to-manage-group-policy)  
-[Agenda subitem](#agenda-subitem)  
+[Detailed German documentation](#detailed-German-documentation)  
 [Miscellaneous ](#miscellaneous )  
 
 ### Support for different projectors
-OpenSlides offers now the feature to display different things on different projectors. For example you can diplay the current topic on one projector and the list of speakers for this topic on a second projector.
+OpenSlides offers now the feature to display different things on different projectors. For example you can display the current topic on one projector and the list of speakers for this topic on a second projector.
 ![](http://ftp.lyx.de/OpenSlides/Manage-projectors.png)
 
 ### Inline editing of motions
@@ -42,19 +42,25 @@ With motion blocks it is possible to assign different motions into one block to 
 The new groups policy managing systems provides a better overview and better usability:  
 ![](http://ftp.lyx.de/OpenSlides/Group-managing.png)
 
-### Agenda subitem
-One can now create and edit agenda items as subitem:  
-![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem2.png)
+### Detailed German documentation
+OpenSlides has now a complete and detailed German documentation. It is available as
+* [Book containing the tutorial and the function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
+* [Tutorial for admins](http://ftp.lyx.de/OpenSlides/Abschnitt_Tutorium-Administration.pdf)
+* [Function description manual](http://ftp.lyx.de/OpenSlides/Abschnitt_Einzelne-Funktionen.pdf)
+
+A tutorial for users is in progress.
 
 ### Miscellaneous
-OpenSlindes 2.1 offers also many other improvements that will improve its usability a lot:
+OpenSlides 2.1 offers also many other improvements that will improve its usability a lot:
 
 #### Agenda:
 - Added button to remove all speakers from a list of speakers.  
 ![](http://ftp.lyx.de/OpenSlides/remove-all-speakers.png)
+- One can now create and edit agenda items as subitem:  
+![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem2.png)
 
 #### Assignments:
-- Remove unused assignment config to publish winner election results only.
+- Remove unused assignment configuration to publish winner election results only.
 - Added options to calculate percentages on different bases.
 
 #### Core:
@@ -69,7 +75,7 @@ OpenSlindes 2.1 offers also many other improvements that will improve its usabil
 - Added button to sort and number all motions in a category.
 - Introduced pdfMake for clientside generation of PDFs.
 - Added configurable fields for comments.
-- Changed label of former state "commited a bill" to "refered to committee".
+- Changed label of former state "committed a bill" to "referred to committee".
 - Added options to calculate percentages on different bases.
 - Added majority calculation.
 
@@ -79,8 +85,8 @@ OpenSlindes 2.1 offers also many other improvements that will improve its usabil
 
 #### Other:
 - [Django](https://en.wikipedia.org/wiki/Django_(web_framework)) 1.10 is now supported. Dropped support for Django 1.8 and 1.9.
-- Removed config cache to support multiple threads or processes.
-- Fixed bug, that the last change of a config value was not send via autoupdate.
+- Removed configuration cache to support multiple threads or processes.
+- Fixed bug, that the last change of a configuration value was not send via autoupdate.
 - Added template hooks for plugins (in item detail view and motion poll form).
 - Used Django Channels instead of Tornado. Refactoring of the autoupdate process.
 - Added new caching system with support for [Redis](https://en.wikipedia.org/wiki/Redis).
