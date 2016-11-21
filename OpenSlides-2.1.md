@@ -9,6 +9,7 @@ _unreleased (This pages is a draft.)_
 [Line numbering](#line-numbering)  
 [Motion text highlighting](#motion-text-highlighting)  
 [Motion blocks](#motion-blocks)  
+[Import of agenda items](#import-of-agenda-items)  
 [New interface to manage group policy](#new-interface-to-manage-group-policy)  
 [Detailed German documentation](#detailed-german-documentation)  
 [Miscellaneous ](#miscellaneous )  
@@ -37,6 +38,10 @@ Lines of motion text can now be highlighted:
 ### Motion blocks
 With motion blocks it is possible to assign different motions into one block to follow the recommendations of each motion at once:  
 ![](http://ftp.lyx.de/OpenSlides/Motion-blocks.png)
+
+### Import of agenda items
+It is now possible to import agenda items from a CSV file:
+![](http://ftp.lyx.de/OpenSlides/Agenda-import.png)
 
 ### New interface to manage group policy
 The new groups policy managing systems provides a better overview and better usability:  
