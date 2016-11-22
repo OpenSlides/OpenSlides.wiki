@@ -49,9 +49,8 @@ The new groups policy managing systems provides a better overview and better usa
 
 ### Detailed German documentation
 OpenSlides has now a complete and detailed German documentation. It is available as
-* [Book containing the tutorial and the function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
-* [Tutorial for admins](http://ftp.lyx.de/OpenSlides/Abschnitt_Tutorium-Administration.pdf)
-* [Function description manual](http://ftp.lyx.de/OpenSlides/Abschnitt_Einzelne-Funktionen.pdf)
+* [Book containing the tutorial for admins and the detailed function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
+* [Detailed function description manual](http://ftp.lyx.de/OpenSlides/Abschnitt_Einzelne-Funktionen.pdf)
 
 A tutorial for users is in progress.
 
