@@ -7,3 +7,4 @@
 * [[Meeting 7]] | Leipzig, 4.-6.9.2015
 * [[Meeting 8]] | Osnabrück, 8.-10.1.2016
 * [[Meeting 9]] | Leipzig, 30.9.-2.10.2016
+* [[Meeting 10]] | Osnabrück, 13.-15.1.2016
