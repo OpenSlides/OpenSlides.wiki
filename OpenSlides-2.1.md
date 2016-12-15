@@ -24,7 +24,6 @@ Motions can now be edited live. That means that a motion can be changed while it
 
 ### Change recommendations
 It is now possible to add recommendations to a motion:  
-![](http://ftp.lyx.de/OpenSlides/Recommendation3.png)
 ![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
 
 ### Line numbering
