@@ -2,6 +2,7 @@ Welcome to the OpenSlides wiki!
 
 
 ## For OpenSlides Users
+* [Release Notes](Releases)
 * [[CSV Import]]
 * [Edit database with sqlite](Sqlite)
 
