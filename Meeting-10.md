@@ -10,6 +10,10 @@
 ## Teilnehmer
 1. Emanuel*
 1. Norman
+1. Finn*
+1. Maximilian*
+1. Sean* (nur Sa)
+1. André (nur Sa)
 1. ...
 
 (*) benötigt keine Unterkunft
