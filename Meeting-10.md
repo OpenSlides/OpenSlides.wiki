@@ -14,6 +14,7 @@
 1. Maximilian (evtl. nicht Sa)*
 1. Sean* (nur Sa)
 1. André* (nur Sa)
+1. Meinert (Fr/Sa)
 1. ...
 
 (*) benötigt keine Unterkunft
@@ -21,9 +22,8 @@
 
 Teilnahme nur im IRC:
 
-1. ...
+1. Oskar
 
 
 ## Themen
 - Code Sprint für OpenSlides 2.1
-- ...
