@@ -94,5 +94,29 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Used Django Channels instead of Tornado. Refactoring of the autoupdate process.
 - Added new caching system with support for [Redis](https://en.wikipedia.org/wiki/Redis).
 
+#### TODO:
+
+These issues have to be sorted into the categories above:
+- Set the projector language in the settings.
+- Use a separate dialog with CKEditor for editing projector messages.
+- Use CKEditor in settings for text markup.
+- Cache the group with there permissions.
+- Removed our db-session backend and added possibility to use any django session backend.
+- New csv import layout.
+- Replaced angular-csv-import through Papa Parse for csv parsing.
+- Added smooth projector scroll.
+- Added watching permissions in client and change the view immediately on changes.
+- Added projection support for change recommendations.
+- Number of ballots printed can now be set in config.
+- Add new personal settings to remove all whitespaces from motion identifier.
+- Add new personal settings to allow amendments of amendments.
+- Added inline editing for comments.
+- Candidates are now sortable.
+- Added more multiselect actions for users.
+- Added QR code in users access pdf.
+- Accelerated startup process (send all data to the client after login).
+
+
+
 ### Issues
 There are still some known issues. For all issues and pull requests see: https://github.com/OpenSlides/OpenSlides/milestones/2.1
