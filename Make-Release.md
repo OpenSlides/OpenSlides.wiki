@@ -35,6 +35,11 @@ Steps to make an OpenSlides release:
         $ git push --dry-run git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
         $ git push git@github.com:OpenSlides/OpenSlides.git x.y # Needs write access to upstream
 
+5a. Mark release on GitHub.
+  * Open https://github.com/OpenSlides/OpenSlides/releases/new
+  * Choose tag x.y and wait on GitHub showing a green OK check.
+  * Click publish release.
+
 6. Build tar.gz archive:
   * Change to somewhere in your home directory.
   * Build tar.gz. The release package will be created in `dist/openslides-x.y.tar.gz`:
