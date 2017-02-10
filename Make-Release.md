@@ -38,6 +38,7 @@ Steps to make an OpenSlides release:
 6. Mark release on GitHub.
   * Open https://github.com/OpenSlides/OpenSlides/releases/new
   * Choose tag x.y and wait on GitHub showing a green OK check.
+  * For beta release: Activate option "This is a pre-release"
   * Click publish release.
 
 7. Build tar.gz archive:
