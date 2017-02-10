@@ -104,6 +104,11 @@ Steps to make an OpenSlides release:
         releases/x.y/openslides-x.y-portable.zip.sig
 
 14. Update PyPI and upload package to PyPI:
+
+        $ python3 setup.py sdist bdist_wheel upload -r pypitest  # for testing
+        $ python3 setup.py sdist bdist_wheel upload -r pypi  
+
+  Or manually:
   * Open https://pypi.python.org/pypi/openslides and login.
   * Click [edit] in navigation.
   * Select `PKG-INFO` from tar.gz build dir `./openslides.egg-info/PKG-INFO` for upload (step 6).
