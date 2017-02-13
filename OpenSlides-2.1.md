@@ -51,8 +51,6 @@ OpenSlides has now a complete and detailed German documentation. It is available
 * [Book containing the tutorial for admins and the detailed function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
 * [Detailed function description manual](http://ftp.lyx.de/OpenSlides/Abschnitt_Einzelne-Funktionen.pdf)
 
-A tutorial for users is in progress.
-
 ### Miscellaneous
 OpenSlides 2.1 offers also many other improvements that will improve its usability a lot:
 
