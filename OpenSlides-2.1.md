@@ -71,6 +71,10 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Added an overlay for the current list of speakers.
 - Added button to clear the chatbox.
 
+#### Messages:
+- It is now possible to display messages in formatted text:  
+![Messages](http://ftp.lyx.de/OpenSlides/Formatted-messaage.jpg)
+
 #### Motions:
 - Added origin field.
 - Added button to sort and number all motions in a category.
