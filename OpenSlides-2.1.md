@@ -73,7 +73,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 
 #### Messages:
 - It is now possible to display messages in formatted text:  
-![Messages](http://ftp.lyx.de/OpenSlides/Formatted-messaage.jpg)
+![Messages](http://ftp.lyx.de/OpenSlides/Formatted-message.jpg)
 
 #### Motions:
 - Added origin field.
