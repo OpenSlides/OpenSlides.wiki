@@ -11,6 +11,7 @@ _current release: 2.1-beta3 (2017-02-11)_
 [Motion blocks](#motion-blocks)  
 [Import of agenda items](#import-of-agenda-items)  
 [New interface to manage group policy](#new-interface-to-manage-group-policy)  
+[New CSV import layout](#new-CSV-import-layout)  
 [Detailed German documentation](#detailed-german-documentation)  
 [Miscellaneous ](#miscellaneous )  
 
@@ -49,9 +50,9 @@ The new groups policy managing systems provides a better overview and better usa
 ### New CSV import layout
 The CSV files to import agenda, motions or users have now localized header lines. For example a German CVS file for agenda items looks now like this one (German header line):
 
-`Titel,Text,Dauer,Kommentar,Interner Eintrag
-Begrüßung,Die Vereinsvorsitzende Frau Weise heißt sie herzlich willkommen.,0:15,Kommentar,
-Bericht des Vorstands,,0:20,,1`
+`Titel,Text,Dauer,Kommentar,Interner Eintrag`  
+`Begrüßung,Die Vereinsvorsitzende Frau Weise heißt sie herzlich willkommen.,0:15,Kommentar,`  
+`Bericht des Vorstands,,0:20,,1`
 
 ### Detailed German documentation
 OpenSlides has now a complete and detailed German documentation. It is available as
