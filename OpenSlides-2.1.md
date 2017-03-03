@@ -11,7 +11,7 @@ _current release: 2.1-beta3 (2017-02-11)_
 [Motion blocks](#motion-blocks)  
 [Import of agenda items](#import-of-agenda-items)  
 [New interface to manage group policy](#new-interface-to-manage-group-policy)  
-[New CSV import layout](#new-CSV-import-layout)  
+[New CSV import layout](#new-csv-import-layout)  
 [Detailed German documentation](#detailed-german-documentation)  
 [Miscellaneous ](#miscellaneous )  
 
