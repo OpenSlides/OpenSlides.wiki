@@ -57,7 +57,7 @@ The CSV files to import agenda, motions or users have now localized header lines
 ### Detailed German documentation
 OpenSlides has now a complete and detailed German documentation. It is available as
 * [Book containing the tutorial for admins and the detailed function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
-* [Detailed function description manual](http://ftp.lyx.de/OpenSlides/Abschnitt_Einzelne-Funktionen.pdf)
+* [Tutorial for users](http://ftp.lyx.de/OpenSlides/Tutorium-Teilnehmer.pdf)
 
 ### Miscellaneous
 OpenSlides 2.1 offers also many other improvements that will improve its usability a lot:
