@@ -17,8 +17,8 @@ _current release: 2.1-beta4 (2017-03-07)_
 [Detailed German documentation](#detailed-german-documentation)  
 [Miscellaneous ](#miscellaneous )  
 
-### Support for different projectors
-OpenSlides offers now the feature to display different things on different projectors. For example you can display the current topic on one projector and the list of speakers for this topic on a second projector.
+### Support for multiple projectors
+OpenSlides offers now the feature to display different slides on different projectors. For example you can project the current agenda item on one projector and the list of speakers on a second projector.
 ![](http://ftp.lyx.de/OpenSlides/Manage-projectors.png)
 
 ### Inline editing of motions
@@ -110,6 +110,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 #### Projector:
 - Set the projector language in the settings.
 - Added smooth projector scroll.
+- Added control for the resolution of the projectors.
 
 #### Elections:
 - Candidates are now sortable.
