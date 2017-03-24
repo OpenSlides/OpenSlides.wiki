@@ -3,7 +3,7 @@ _current release: 2.1-beta4 (2017-03-07)_
 ## What is new in OpenSlides 2.1?
 
 ### Table of Contents
-[Support for different projectors](#support-for-different-projectors)  
+[Support for multiple projectors](#support-for-different-projectors)  
 [Inline editing of motions](#inline-editing-of-motions)  
 [Change recommendations](#change-recommendations)  
 [Line numbering](#line-numbering)  
@@ -19,18 +19,25 @@ _current release: 2.1-beta4 (2017-03-07)_
 
 ### Support for multiple projectors
 OpenSlides offers now the feature to display different slides on different projectors. For example you can project the current agenda item on one projector and the list of speakers on a second projector.
+
 ![](http://ftp.lyx.de/OpenSlides/Manage-projectors.png)
 
 ### Inline editing of motions
-Motions can now be edited live. That means that a motion can be changed while it is displayed. This new feature is called _Inline editing_. This way it is for example possible to highlight proposed changes during the assembly. This is for example useful if there are contrary motions to change a motion text:  
+Motions can be edited inline (within the motion detail view) now. A separate motion edit dialog is optional and not required for text modifications.
+
+(TODO: update screenshot)
 ![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
-It is now possible to add recommendations to a motion and project them:  
+It is now possible to set a recommendation of a committee for a motion. Recommendations are defined in the motion workflow.
+
+(TODO: new screenshot with full drop down list)
 ![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
 
 ### Line numbering
-Motion texts can now numbered. One can choose between inside and outside numbering:  
+Motion texts can get a line numbering. Each user can choose between 3 modiinside and outside numbering.
+
+(TODO: update screenshot)
 ![](http://ftp.lyx.de/OpenSlides/Inline-numbering.png)
 
 ### Motion text highlighting
