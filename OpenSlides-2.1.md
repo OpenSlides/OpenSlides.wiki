@@ -40,8 +40,8 @@ Motion texts can get a line numbering. Each user can choose between 3 modes insi
 ### Motion text highlighting
 Lines of motion text can now be highlighted and scrolled to:
 
-**TODO:** Bug [#3153](https://github.com/OpenSlides/OpenSlides/issues/3153) must be fixed before the screenshot can be updated.
-![](http://ftp.lyx.de/OpenSlides/Line-highlighting.png)
+**TODO:** Bug [#3153](https://github.com/OpenSlides/OpenSlides/issues/3153) must be fixed before OS 2.1.
+![](http://ftp.lyx.de/OpenSlides/Line-highlighting.jpg)
 
 ### Motion blocks
 With motion blocks it is possible to assign different motions into one block to follow the recommendations of each motion at once:  
