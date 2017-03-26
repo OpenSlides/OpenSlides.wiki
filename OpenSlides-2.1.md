@@ -25,7 +25,8 @@ OpenSlides offers now the feature to display different slides on different proje
 ### Inline editing of motions
 Motions can be edited inline (within the motion detail view) now. A separate motion edit dialog is optional and not required for text modifications.
 
-![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
+
+![Inline editing](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
 It is now possible to set a recommendation of a committee for a motion. Recommendations are defined in the motion workflow.
