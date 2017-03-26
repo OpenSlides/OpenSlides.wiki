@@ -25,26 +25,22 @@ OpenSlides offers now the feature to display different slides on different proje
 ### Inline editing of motions
 Motions can be edited inline (within the motion detail view) now. A separate motion edit dialog is optional and not required for text modifications.
 
-(TODO: update screenshot)
 ![](http://ftp.lyx.de/OpenSlides/Inline%20editing.jpg)
 
 ### Change recommendations
 It is now possible to set a recommendation of a committee for a motion. Recommendations are defined in the motion workflow.
 
-(TODO: new screenshot with full drop down list)
 ![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
 
 ### Line numbering
-Motion texts can get a line numbering. Each user can choose between 3 modiinside and outside numbering.
+Motion texts can get a line numbering. Each user can choose between 3 modes inside and outside numbering.
 
-(TODO: update screenshot)
 ![](http://ftp.lyx.de/OpenSlides/Inline-numbering.png)
 
 ### Motion text highlighting
 Lines of motion text can now be highlighted and scrolled to:
 
 **TODO:** New Screenshot here, because the UI has changed.
-
 ![](http://ftp.lyx.de/OpenSlides/Line-highlighting.png)
 
 ### Motion blocks
