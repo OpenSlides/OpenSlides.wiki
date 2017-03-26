@@ -89,8 +89,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 ![](http://ftp.lyx.de/OpenSlides/remove-all-speakers.png)
 - One can now create and edit agenda items as subitem: 
 
-  **TODO:** New screenshot here, because the agenda style has completely changed. 
-![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem2.png)
+![Agenda Subitem](http://ftp.lyx.de/OpenSlides/Agenda%20Subitem.png)
 - Added inline editing for comments and duration of agenda items.
 - Added support for manage speakers on the current list of speakers view.
 - List of speakers for hidden items is always visible.
