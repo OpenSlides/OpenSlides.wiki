@@ -35,7 +35,7 @@ It is now possible to set a recommendation of a committee for a motion. Recommen
 ### Line numbering
 Motion texts can get a line numbering. Each user can choose between 3 modes inside and outside numbering.
 
-![](http://ftp.lyx.de/OpenSlides/Inline-numbering.png)
+![](http://ftp.lyx.de/OpenSlides/Inline-numbering2.png)
 
 ### Motion text highlighting
 Lines of motion text can now be highlighted and scrolled to:
