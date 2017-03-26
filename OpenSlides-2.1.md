@@ -30,7 +30,7 @@ Motions can be edited inline (within the motion detail view) now. A separate mot
 ### Change recommendations
 It is now possible to set a recommendation of a committee for a motion. Recommendations are defined in the motion workflow.
 
-![Recommendation2](http://ftp.lyx.de/OpenSlides/Recommendation2.png)
+![Recommendation](http://ftp.lyx.de/OpenSlides/Recommendation.png)
 
 ### Line numbering
 Motion texts can get a line numbering. Each user can choose between 3 modes inside and outside numbering.
