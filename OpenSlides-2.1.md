@@ -49,7 +49,7 @@ With motion blocks it is possible to assign different motions into one block to 
 
 ### Import of agenda items
 It is now possible to import agenda items from a CSV file:
-![](http://ftp.lyx.de/OpenSlides/Agenda-import.png)
+![](http://ftp.lyx.de/OpenSlides/Agenda-import.jpg)
 
 ### New interface to manage group policy
 The new groups policy managing systems provides a better overview and better usability:  
