@@ -69,8 +69,11 @@ In fact that we add new features the CSV layout has changed in many places. For 
 
 
 ### Project the current list of speakers as overlay or slide
-If you are using only one projector you can project the current list of speakers as an overlay to see the content and the current list of speakers at the same time. But you also can project the current list of speakers as a slide giving assemblies which are using the multiprojector feature the possibility to split the content and the list of speakers up.
-**TODO:** Screenshot of the overlay here.
+If you are using only one projector you can project the current list of speakers as an overlay to see the content and the current list of speakers at the same time:
+
+![](http://ftp.lyx.de/OpenSlides/Speakers-list-overlay.png)
+
+You also can project the current list of speakers as a slide giving assemblies which are using the multiprojector feature the possibility to split the content and the list of speakers up.
 
 ### Introduced new design for list views
 We have changed from the static table design to a more flexible list view layout. Also serveral new filters are added to customize your view for your needs.
