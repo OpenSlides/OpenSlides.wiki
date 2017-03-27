@@ -38,9 +38,8 @@ Motion texts can get a line numbering. Each user can choose between 3 modes insi
 ![](http://ftp.lyx.de/OpenSlides/Inline-numbering2.png)
 
 ### Motion text highlighting
-Lines of motion text can now be highlighted and scrolled to:
+One can now quickly jump to a motion text line. The line will be highlighted for some seconds to see the jumping:
 
-**TODO:** Bug [#3153](https://github.com/OpenSlides/OpenSlides/issues/3153) must be fixed before OS 2.1.
 ![](http://ftp.lyx.de/OpenSlides/Line-highlighting.jpg)
 
 ### Motion blocks
