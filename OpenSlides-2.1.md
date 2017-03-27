@@ -111,7 +111,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Removed all QuickEdit menus and use inline editing in the lists directly.
 - Added watching permissions in client and update the view immediately on changes.
 - Switched to Roboto font in all templates.
-- Better dialog handling. Show dialog just in forground without changing the state url.
+- Better dialog handling. Show dialog just in foreground without changing the state URL.
 - New CSV import form layout.
 
 #### Projector:
@@ -121,7 +121,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 
 #### Elections:
 - Candidates are now sortable.
-- Number of ballots printed can now be set in config.
+- Number of ballots printed can now be set in the settings.
 - Added inline edit field for a specific hint on ballot papers.
 
 #### Messages:
@@ -135,13 +135,13 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Changed label of former state "committed a bill" to "referred to committee".
 - Added options to calculate percentages on different bases.
 - Added majority calculation.
-- Used global config variable for preamble.
+- Used global configuration variable for preamble.
 - Added DOCX export for motions.
 
 #### Users:
 - Added the flag 'is committee' to users and new default group Committees.
 - Added field number.
-- Added QR code in users access pdf.
+- Added QR code in users access PDF.
 - Added more multiselect actions for users to manage flags.
 - Improved password reset view for administrators. Now the users password is set directly.
 - The initial password is now unchangeable.
@@ -161,7 +161,7 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Added new caching system with support for [Redis](https://en.wikipedia.org/wiki/Redis).
 - Use CKEditor in settings for text markup.
 - Accelerated startup process (send all data to the client after login).
-- Removed our db-session backend and added possibility to use any django session backend.
+- Removed our db-session backend and added possibility to use any Django session backend.
 - Added Russian translation (Thanks to Andreas Engler).
 
 
