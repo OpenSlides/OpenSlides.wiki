@@ -105,18 +105,15 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 
 #### Core:
 - Added support for big assemblies with lots of users.
-- Moved custom slides to own app "topics". Renamed it to "Topic".
 - Added button to clear the chatbox.
-- Used pdfMake for clientside threaded generation of PDFs.
+- Used pdfMake for a quicker clientside threaded generation of PDFs.
 - Removed all QuickEdit menus and use inline editing in the lists directly.
-- Added watching permissions in client and update the view immediately on changes.
 - Switched to Roboto font in all templates.
 - Better dialog handling. Show dialog just in foreground without changing the state URL.
 - New CSV import form layout.
 
 #### Projector:
 - Set the projector language in the settings.
-- Added smooth projector scroll.
 - Added control for the resolution of the projectors.
 
 #### Elections:
@@ -132,7 +129,6 @@ OpenSlides 2.1 offers also many other improvements that will improve its usabili
 - Added origin field.
 - Added button to sort and number all motions in a category.
 - Added configurable fields for comments.
-- Changed label of former state "committed a bill" to "referred to committee".
 - Added options to calculate percentages on different bases.
 - Added majority calculation.
 - Used global configuration variable for preamble.
