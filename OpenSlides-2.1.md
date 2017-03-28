@@ -1,5 +1,3 @@
-_current release: 2.1-beta4 (2017-03-07)_
-
 ## What is new in OpenSlides 2.1?
 
 ### Table of Contents
