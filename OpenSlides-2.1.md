@@ -82,7 +82,7 @@ In fact that we add new features the CSV layout has changed in many places. For 
 
 ### German manual
 OpenSlides has now a complete and detailed German documentation. It is available as
-* [OpenSlides manual](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf) (containing the tutorial for administrator and all described functions)
+* [OpenSlides manual](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf) (containing a tutorial for administrators and describes all features and settings)
 * [Tutorial for users](http://ftp.lyx.de/OpenSlides/Tutorium-Teilnehmer.pdf)
 
 ### Miscellaneous
