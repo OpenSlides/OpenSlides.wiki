@@ -8,11 +8,11 @@
 * [Motion text highlighting](#motion-text-highlighting)  
 * [Motion blocks](#motion-blocks)  
 * [New interface to manage group policy](#new-interface-to-manage-group-policy)  
+* [New design for list views](#new-design-for-list-views)
+* [Current list of speakers](#project-the-current-list-of-speakers-as-overlay-or-slide)  
 * [Import of agenda items](#import-of-agenda-items)  
 * [New CSV import layout](#new-csv-import-layout)  
-* [Current list of speakers](#project-the-current-list-of-speakers-as-overlay-or-slide)  
-* [New design for list views](#introduced-new-design-for-list-views)  
-* [Detailed German documentation](#detailed-german-documentation)  
+* [German manual](#detailed-german-documentation)  
 * [Miscellaneous ](#miscellaneous )  
 
 ### Support for multiple projectors
@@ -49,7 +49,7 @@ The new groups policy managing systems provides a better overview and better usa
 
 ![](http://ftp.lyx.de/OpenSlides/Group-managing.png)
 
-### Introduced new design for list views
+### New design for list views
 OpenSlides has changed from a static table list to a more flexible list view layout. New filters are available for the lists to customize the view for your needs:
 
 ![Filtered participant list](http://ftp.lyx.de/OpenSlides/Filtered-participant-list.png)
@@ -80,9 +80,9 @@ In fact that we add new features the CSV layout has changed in many places. For 
 ` Title,Given name,Surname,Structure level,Participant number,Groups,Comment,Is active,Is present,Is a committee,Initial password`
 `Dr.,Max,Mustermann,Berlin,1234567890,"Delegates, Staff",xyz,1,1,,`
 
-### Detailed German documentation
+### German manual
 OpenSlides has now a complete and detailed German documentation. It is available as
-* [Book containing the tutorial for admins and the detailed function description](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf)
+* [OpenSlides manual](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf) (containing the tutorial for administrator and all described functions)
 * [Tutorial for users](http://ftp.lyx.de/OpenSlides/Tutorium-Teilnehmer.pdf)
 
 ### Miscellaneous
