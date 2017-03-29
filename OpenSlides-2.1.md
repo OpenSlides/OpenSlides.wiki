@@ -1,5 +1,7 @@
 ## What is new in OpenSlides 2.1?
 
+[+++ Press release / Pressemitteilung (German, PDF) +++](https://files.openslides.org/press/2.1/PM-OpenSlides-2.1.pdf)
+
 ### Table of Contents
 * [Support for multiple projectors](#support-for-multiple-projectors)  
 * [Inline editing of motions](#inline-editing-of-motions)  
