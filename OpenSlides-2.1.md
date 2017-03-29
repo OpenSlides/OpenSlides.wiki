@@ -118,6 +118,10 @@ OpenSlides 2.1 offers also many other improvements:
 - Improved password reset view for administrators. Now the users password is set directly.
 - The initial password is now unchangeable. Allow to import initial password.
 
+#### Files:
+- Allowed to project uploaded images (png, jpg, gif) and video files
+- Allowed to hide uploaded files in overview list for non authorized users.
+
 #### Projector:
 - Added projector language settings.
 - Added control for resolution of projectors.
