@@ -12,8 +12,8 @@
 * [Current list of speakers](#project-the-current-list-of-speakers-as-overlay-or-slide)  
 * [Import of agenda items](#import-of-agenda-items)  
 * [New CSV import layout](#new-csv-import-layout)  
-* [German manual](#detailed-german-documentation)  
-* [Miscellaneous ](#miscellaneous )  
+* [German manuals](#german-manuals)  
+* [Miscellaneous ](#miscellaneous)  
 
 ### Support for multiple projectors
 OpenSlides offers now the feature to display different slides on different projectors. For example you can project the current agenda item on one projector and the list of speakers on a second projector.
@@ -80,10 +80,10 @@ In fact that we add new features the CSV layout has changed in many places. For 
 ` Title,Given name,Surname,Structure level,Participant number,Groups,Comment,Is active,Is present,Is a committee,Initial password`
 `Dr.,Max,Mustermann,Berlin,1234567890,"Delegates, Staff",xyz,1,1,,`
 
-### German manual
+### German manuals
 OpenSlides has now a complete and detailed German documentation. It is available as
-* [OpenSlides manual](http://ftp.lyx.de/OpenSlides/OpenSlides-Handbuch.pdf) (containing a tutorial for administrators and describes all features and settings)
-* [Tutorial for users](http://ftp.lyx.de/OpenSlides/Tutorium-Teilnehmer.pdf)
+* [OpenSlides-Handbuch](https://docs.openslides.org/OpenSlides-Handbuch-2.1.pdf) (containing a tutorial for administrators and describes all features and settings)
+* [Tutorium: Einführung in OpenSlides](https://docs.openslides.org/Tutorium_Einfuehrung-in-OpenSlides-2.1.pdf)
 
 ### Miscellaneous
 OpenSlides 2.1 offers also many other improvements:
