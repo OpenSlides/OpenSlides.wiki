@@ -23,3 +23,4 @@ Welcome to the OpenSlides wiki!
 * [[De:Konzept für die automatische Nummerierung der Tagesordnung]]
 * [[De:Konzept Multiprojektor]]
 * [[Multi instance server]]
+* [[De:Konzept Notify-System]]
