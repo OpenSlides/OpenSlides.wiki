@@ -27,6 +27,4 @@ Rahmenbedingungen:
  - Nachrichten können ausgewählten Benutzern/Gruppen/Projektoren zugestellt werden. Standardmäßig werden alle Clients erreicht.
 
 Fragen:
- - Kann der Client etwas auf die WebSocket-Verbindung schreiben? Falls ja, muss dies Serverseitig angenommen und verarbeitet werden.
  - Wie gestalten wir die Auswahl der Empfänger? Sollte ein Client die `[user_ids]`, `[group_ids]`, `[projector_ids]` (Möglichkeit mehrere ids anzugeben) senden? Wer regelt dies sonst?
- - 
