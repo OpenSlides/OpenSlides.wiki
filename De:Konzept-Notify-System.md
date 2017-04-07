@@ -11,7 +11,7 @@ Rahmenbedingungen:
     collection: 'notify', // zum Abfangen in onMessage in der core/base.js
     name: <name>,
     [user_ids: [<id1>, <id2>, <id3>, ...]],
-    [params: {<param1>, <param1>, ... }]
+    [params: {...}]
 
 }
 ```
