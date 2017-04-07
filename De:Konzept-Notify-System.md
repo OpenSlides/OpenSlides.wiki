@@ -11,6 +11,7 @@ Rahmenbedingungen:
     collection: 'notify', // zum Abfangen in onMessage in der core/base.js
     name: <name>,
     [param: <param>,]
+    [user_ids: [<1>, <2>, <3>],]
 }
 ```
  - Auch der Projektor kann Nachrichten erhalten und senden.
@@ -28,3 +29,5 @@ Rahmenbedingungen:
 
 Fragen:
  - Wie gestalten wir die Auswahl der Empfänger? Sollte ein Client die `[user_ids]`, `[group_ids]`, `[projector_ids]` (Möglichkeit mehrere ids anzugeben) senden? Wer regelt dies sonst?
+
+_Antwort Norman: Wir nehmen zunächst nur `[user_ids]`. Leeres Array sind alle User, ansonsten die users die enthalten sind._
