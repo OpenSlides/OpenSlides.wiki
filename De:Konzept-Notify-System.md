@@ -11,7 +11,7 @@ Rahmenbedingungen:
     collection: 'notify', // zum Abfangen in onMessage in der core/base.js
     name: <name>,
     [param: <param>,]
-    [user_ids: [<1>, <2>, <3>],]
+    [user_ids: [<id1>, <id2>, <id3>],]
 }
 ```
  - Auch der Projektor kann Nachrichten erhalten und senden.
