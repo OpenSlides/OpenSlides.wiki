@@ -1,0 +1,39 @@
+# Wahlen in OpenSlides
+
+## Arten von Wahlen
+
+1. **Anonyme Wahlen**: Es werden zur Anonymisierung pro Wahlgang Tokens an die Nutzer verteilt. Es sollte über anonyme Endgeräte (d.h. Geräte, auf denen kein Benutzer angemeldet **war**, da man sonst über die IP eine Verbindung zwischen abgegebener Stimme und Nutzer herstellen könnte.) abgestimmt werden. Es gibt eine URL (z.B. OS.domain.de/voting) über die eine minimale Seite (**Mockup kommt**) erreichbar ist; Details in separatem Abschnitt. Nach dem Wählen darf der Nutzer sein Token behalten, um einen möglichen Einzelstimmennachweis zu führen.
+
+   Da es mehrere Wahlen geben kann, werden mehrere Tokenpools erzeugt: Es ist frei konfigurierbar, wie viele Tokens per Pool generiert werden (Default: Anzahl der Teilnehmenden) sowie wie viele Pools es gibt (Default: Anzahl der Wahlen). Jeder Pool hat mehrere Tokens und jeder Token gehört zu genau einem Pool. Daraus ergeben sich zwei unterschiedliche Abläufe, wie gewählt werden kann:
+   1. Jeder Benutzer ist im Besitz eines anonymen Endgerätes. Es kann eine Tokenliste an jeden Nutzer ausgeteilt werden, die aus jeden Pool ein Token enthält. So hat jeder Nutzer pro Wahl (ein Pool wird für eine Wahl benötigt) ein Token zum Abstimmen.
+   2. Es gibt wenige Wahlrechner (z.b. in Wahlkabinen), sodass pro Wahlgang alle Tokens eines Pools ausgedruckt werden und an alle Stimmberechtigten verteilt werden können. Dies ist auch möglich, indem ein Berechtigter vor der Wahlkabine sitzt und die Tokens an den Stimmberechtigten beim Betreten der Wahlkabine aushändigt.
+   
+   Beide Arten unterscheiden sich nicht in der Implementierung, sondern nur, inwiefern die Tokens ausgedruckt werden. Also entweder pro Zettel ein Token pro Pool oder alle Tokens nach dem Tokenpool geordnet. Für den Einzelstimmennachweis wird in der Datenbank für jeden Token das dazugehörige Ergebnis gespeichert.
+
+2. **namentliche Wahl**: Nachdem eine Wahl gestartet wurde ist im Hinweis auf die Wahl und in der Wahl selber ein Link zur Stimmabgabeseite gegeben (nicht die /voting, sondern eine in dem Client integrierte View). Nach dem Abstimmen wird das Ergebnis zum Server gesendet, der zu dem Wahlgang und dem Nutzer die Stimme speichert, sodass ein Einzelstimmennachweis möglich ist (Model 'Vote' mit Referenz zum Poll und User). Diese Einzelstimmen kann man pseudoanonymisieren, indem alle Referenzen zu den Benutzern gelöscht werden.
+
+## Tokens
+Es mus darauf geachtet werden, dass die Tokens an möglichst wenige Nutzer (am besten keine Nutzer, das ist aber nicht möglich) ausgeliefert werden. Erhält ein Stimmberechtigter Tokens die ihm nicht gehören, kann er mehrfach für andere Personen über diese Tokens abstimmen. Nur wenn eine Wahl vorbei ist und ein Tokenpool benutzt wurde, sind die Tokens in diesem Pool nicht mehr kritisch, d.h. sie können z.b. für Einzelstimmennachweise veröffentlicht werden.
+
+Die Tokens sollten recht kurz sein und ein menschenfreundliches Format aufweisen (Vorschlag: xxx-xxx-xxx-xxx mit Zahlen von 0-9). Dabei muss geprüft werden, dass es viel mehr Tokens gibt, als dass man diese erraten könnte. Dies muss nochmal extra überdacht werden.
+
+Auf den ausgedruckten Zetteln sollte ein Token so aussehen:
+
+`` Pool: 3    Token: 293-591-391-309    <Barcode oder ähnliches>``
+
+
+## Starten und Beenden einer Wahl
+Der Dialog 'Stimmen eingeben' wird in seiner jetzigen Form ersetzt: Pro Wahl muss der Ersteller entscheiden, ob es eine Analoge Wahl (dann erscheint der 'Stimmen eingeben'-Button), anonyme Wahl oder persönliche Wahl ist. Falls eine elektronische Wahl gewählt wurde, wird es einen Button 'Abstimmung starten' geben:
+
+1. Anonyme Wahl: Ein Dialog öffnet sich, um einen noch vorhandenen Pool auszuwählen, dessen Tokens zur Wahl freigeschaltet werden. Daraufhin kann gewählt werden. Im Dialog wird angezeigt, wie viele Stimmen eingegangen sind.
+
+2. Namentliche Wahl: Ein Dialog öffnet sich, indem ausgewählt werden muss welche Gruppe stimmberechtigt ist. Im einfachsten Fall wählt man 'Delegierte'. Gibt es unterschiedliche Abstimmungsberechtigungen für verschiedene Wahlgänge muss im Vorhinein für diese Personengruppen äquivalente Gruppen in OpenSlides angelegt werden. Immer nur eine Gruppe ist pro Wahlgang stimmberechtigt. Dann kann die Wahl gestartet werden und es wird angezeigt, wie viele Personen von allen in der Gruppe abgestimmt haben.
+
+Mit einem Klick auf 'Wahlgang beenden' wird der Wahlgang beendet und das Ergebnis das erste Mal an die Clients übertragen. Der Ersteller des Wahlgangs prüft nun die Ergebnisse. Wenn diese OK sind, kann er sie Bestätigen. Damit werden sie veröffentlicht. Falls sie nicht OK sind, kann er die Wahl verwerfen, wobei der Wahlgang an sich nicht gelöscht wird sondern nur alle Stimmen, sodass die Möglichkeit besteht die Wahl zu wiederholen.
+
+Beim Starten einer Wahl wird auf dem Projektor sowie bei allen Clients eine Nachricht erscheinen (wie z.b. beim PDF generieren), dass der Wahlgang für die Wahl X gestartet hat. Die Nachrichten lassen sich für Projektor und Client in der Config abschalten. Ebenso wird eine kurze Nachricht erscheinen, wenn ein Wahlgang geschlossen wird.
+
+## Votingseite für anonymes Wahlen
+Diese Seite wird ein eigener Bereich (neben 'site' und 'projector') und nur minimal mit Autoupdates versorgt. Beim Aufrufen der Seite (Kein Singlepage Übergang --> Diese Seite muss einzel geladen werden!) wird nur die aktuelle Wahl übertragen, sodass alle Kandidaten und weitere Details der Wahl angezeigt werden können. Es werden keine Token übertragen. Der Server löscht alle Sessioncookies und meldet alle Nutzer ab. Falls ein Nutzer angemeldet war wird ein Hinweis angezeigt, dass möglicherweise die Anonymisierung aufgehoben ist (?).
+
+Zuerst wird der Nutzer nach seinem Token gefragt (Eingabe über Tastatur oder Barcodescanner) und dieser via POST an der Server zur Prüfung gesendet. Dieser gibt als Antwort entweder Ja oder Nein. Es gibt einen konfigurierbaren Hilfetext auf dieser Seite. Danach kann der Nutzer wählen. Wenn er auf OK klickt, wird das Ergebnis **und der Token** zum Server gesendet, da der Server den Token nochmals prüft (Hintergrund: Die Antwort der ersten Überprüfung kann gefälscht sein; Dann kann der Nutzer nur die Kandidaten sehen, dies ist aber unkritisch). Der Server darf das Ergebnis dieser Stimmabgabe nicht via Autoupdate verteilen, da man sonst bei wenigen Wahlkabinen direkt nachvollziehen kann, wer gerade wie abgestimmt hat! Nach einer Erfolgsnachricht lädt sich die Seite für einen neuen Nutzer neu.
