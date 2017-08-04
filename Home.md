@@ -18,6 +18,7 @@ Welcome to the OpenSlides wiki!
 * [[List of commit ids of old development versions]]
 
 ### Concepts / Ideas
+* [[De: Konzept Wahlen in OpenSlides]]
 * [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
 * [[De:Konzept-Antragsverwaltung]]
 * [[De:Konzept für die automatische Nummerierung der Tagesordnung]]
