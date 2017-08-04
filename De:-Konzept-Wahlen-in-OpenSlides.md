@@ -48,7 +48,7 @@ Diese Seite wird ein eigener Bereich (neben 'site' und 'projector') und nur mini
 Zuerst wird der Nutzer nach seinem Token gefragt (Eingabe über Tastatur oder Barcodescanner) und dieser via POST an der Server zur Prüfung gesendet. Dieser gibt als Antwort entweder Ja oder Nein. Es gibt einen konfigurierbaren Hilfetext auf dieser Seite. Danach kann der Nutzer wählen. Wenn er auf OK klickt, wird das Ergebnis **und der Token** zum Server gesendet, da der Server den Token nochmals prüft (Hintergrund: Die Antwort der ersten Überprüfung kann gefälscht sein; Dann kann der Nutzer nur die Kandidaten sehen, dies ist aber unkritisch). Der Server darf das Ergebnis dieser Stimmabgabe nicht via Autoupdate verteilen, da man sonst bei wenigen Wahlkabinen direkt nachvollziehen kann, wer gerade wie abgestimmt hat! Nach einer Erfolgsnachricht lädt sich die Seite für einen neuen Nutzer neu.
 
 ## Technische Details:
-* Neue App `token` mit den Models `Token` und `TokenPool`. Hier befindet sich auch Die List- und Detailviews für `Token` und `TokenPool`.
+* Neue App `voting` mit den Models `Token` und `TokenPool`. Hier befindet sich auch Die List- und Detailviews für `Token` und `TokenPool`. Auch die neue Seite unter `/voting` (ebenso der neue Bereich) wird von hieraus verwaltet.
 * Zum Erzeugen der Barcodes kann JsBarcode verwendet werden -> Canvas erzeugen und Base64 Bilddaten extrahieren.
 * AssignmentPoll wird um die Eigenschaften `type` (choice: `analog`, `anonym`, `namely`) und 'active' erweitert.
 * AssignmentPoll wird um die Eigenschaften `groups` (M2M zu Gruppen) und `token_pool` (ForeignKey zu `TokenPool`) erweitert. Je nach Typ wird hier die Stimmberechtigung festgelegt.
