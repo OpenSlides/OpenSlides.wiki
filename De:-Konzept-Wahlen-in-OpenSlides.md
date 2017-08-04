@@ -1,8 +1,11 @@
-# Wahlen in OpenSlides
+# Elektronische Antragsabstimmungen und Personenwahlen in OpenSlides
+
+OpenSlides soll so erweitert werden, dass Anträgeabstimmungen und Personenwahlen elektronisch in OpenSlides durchgeführt werden können - ohne externe Voting-Hardware (z.B. Keypads) oder Plugins. Elektronische Abstimmungen und Wahlen werden hier verkürzt mit dem allgemeinen Wort "Voting" beschrieben.
+Es wird unterschieden zwischen öffentlichen/namentlichen Voting und geheimen/anonymen Voting.
 
 ## Arten von Wahlen
 
-1. **Anonyme Wahlen**: Es werden zur Anonymisierung pro Wahlgang Tokens an die Nutzer verteilt. Es sollte über anonyme Endgeräte (d.h. Geräte, auf denen kein Benutzer angemeldet **war**, da man sonst über die IP eine Verbindung zwischen abgegebener Stimme und Nutzer herstellen könnte.) abgestimmt werden. Es gibt eine URL (z.B. OS.domain.de/voting) über die eine minimale Seite (**Mockup kommt**) erreichbar ist; Details in separatem Abschnitt. Nach dem Wählen darf der Nutzer sein Token behalten, um einen möglichen Einzelstimmennachweis zu führen.
+1. **Anonyme Wahlen**: Es werden zur Anonymisierung pro Wahlgang Tokens an die Nutzer verteilt. Es sollte über anonyme Endgeräte (d.h. Geräte, auf denen kein Benutzer angemeldet **war**, da man sonst über die IP eine Verbindung zwischen abgegebener Stimme und Nutzer herstellen könnte.) abgestimmt werden. Es gibt eine URL (z.B. domain.de/voting) über die eine minimale Seite (**Mockup folgt**) erreichbar ist; Details im separatem Abschnitt. Nach dem Wählen darf der Nutzer sein Token behalten, um eine Einzelstimmenüberprüfung durchzuführen.
 
    Da es mehrere Wahlen geben kann, werden mehrere Tokenpools erzeugt: Es ist frei konfigurierbar, wie viele Tokens per Pool generiert werden (Default: Anzahl der Teilnehmenden) sowie wie viele Pools es gibt (Default: Anzahl der Wahlen). Jeder Pool hat mehrere Tokens und jeder Token gehört zu genau einem Pool. Daraus ergeben sich zwei unterschiedliche Abläufe, wie gewählt werden kann:
    1. Jeder Benutzer ist im Besitz eines anonymen Endgerätes. Es kann eine Tokenliste an jeden Nutzer ausgeteilt werden, die aus jeden Pool ein Token enthält. So hat jeder Nutzer pro Wahl (ein Pool wird für eine Wahl benötigt) ein Token zum Abstimmen.
@@ -23,13 +26,20 @@ Auf den ausgedruckten Zetteln sollte ein Token so aussehen:
 
 
 ## Starten und Beenden einer Wahl
-Der Dialog 'Stimmen eingeben' wird in seiner jetzigen Form ersetzt: Pro Wahl muss der Ersteller entscheiden, ob es eine Analoge Wahl (dann erscheint der 'Stimmen eingeben'-Button), anonyme Wahl oder persönliche Wahl ist. Falls eine elektronische Wahl gewählt wurde, wird es einen Button 'Abstimmung starten' geben:
+Der Dialog _[Stimmen eingeben]_ wird in seiner jetzigen Form ersetzt: Pro Wahlgang muss der Nutzer beim Erstellen des Wahlgangs eine der folgenden Möglichkeiten auswählen:
+* **analoger Wahlgang**
+* **elektronischer Wahlgang (geheim)**
+* **elektronischer Wahlgang (namentlich)**
 
-1. Anonyme Wahl: Ein Dialog öffnet sich, um einen noch vorhandenen Pool auszuwählen, dessen Tokens zur Wahl freigeschaltet werden. Daraufhin kann gewählt werden. Im Dialog wird angezeigt, wie viele Stimmen eingegangen sind.
+Zu **analoger Wahlgang**: Es erscheint der herkömmliche _[Stimmen eingeben]_-Button. Die ausgezählten Stimmen werden manuell in des Formular eingetragen.
 
-2. Namentliche Wahl: Ein Dialog öffnet sich, indem ausgewählt werden muss welche Gruppe stimmberechtigt ist. Im einfachsten Fall wählt man 'Delegierte'. Gibt es unterschiedliche Abstimmungsberechtigungen für verschiedene Wahlgänge muss im Vorhinein für diese Personengruppen äquivalente Gruppen in OpenSlides angelegt werden. Immer nur eine Gruppe ist pro Wahlgang stimmberechtigt. Dann kann die Wahl gestartet werden und es wird angezeigt, wie viele Personen von allen in der Gruppe abgestimmt haben.
+Andernfalls (bei elektronischem Wahlgang), erscheint stattdessen ein Button 
 
-Mit einem Klick auf 'Wahlgang beenden' wird der Wahlgang beendet und das Ergebnis das erste Mal an die Clients übertragen. Der Ersteller des Wahlgangs prüft nun die Ergebnisse. Wenn diese OK sind, kann er sie Bestätigen. Damit werden sie veröffentlicht. Falls sie nicht OK sind, kann er die Wahl verwerfen, wobei der Wahlgang an sich nicht gelöscht wird sondern nur alle Stimmen, sodass die Möglichkeit besteht die Wahl zu wiederholen.
+Bei Auswahl von **elektronischer Wahlgang (geheim)** öffnet sich ein neuer Dialog, um einen noch vorhandenen Token-Pool auszuwählen, dessen Tokens für diesen Wahlgang freigeschaltet werden. Der elektronische Wahlgang wird mit dem Butten _[Elektronische Wahlgang starten]_ gestartet. Daraufhin geben die Stimmberechtigten elektronisch ihre Stimme ab. Im Dialog wird angezeigt, wie viele Stimmen bereits eingegangen sind.
+
+Bei Auswahl von **elektronischer Wahlgang (namentlich)** öffnet sich ein neuer Dialog, indem ausgewählt werden muss, welche Gruppe stimmberechtigt ist. Im einfachsten Fall wählt man 'Delegierte'. Gibt es unterschiedliche Gruppen an Stimmberechtigten muss im Vorhinein für diese Personengruppen äquivalente Gruppen in OpenSlides angelegt werden. Immer nur eine Gruppe ist pro Wahlgang stimmberechtigt ('TODO: Mehrfachauswahl wäre gut!'). Anschließend wird mit dem Butten _[Elektronische Wahlgang starten]_ die Wahl gestartet. Im Dialog wird angezeigt, wie viele Stimmen (von der ausgewählten Gruppe) bereits eingegangen sind.
+
+Mit einem Klick auf _[Elektronische Wahlgang beenden]_ wird der Wahlgang beendet und das Ergebnis das erste Mal an die Clients übertragen (TODO: an alle clients? Achtung, Wahlgang ist noch nicht veröffentlicht!). Der Ersteller des Wahlgangs prüft nun die Ergebnisse. Wenn diese OK sind, kann er sie bestätigen. Damit werden sie veröffentlicht. Falls sie nicht OK sind, kann er die Wahl verwerfen und den Wahlgang wiederholen. Dabei wird der eigentliche Wahlgang nicht gelöscht, sondern nur die darin enthaltenen Stimmabgaben.
 
 Beim Starten einer Wahl wird auf dem Projektor sowie bei allen Clients eine Nachricht erscheinen (wie z.b. beim PDF generieren), dass der Wahlgang für die Wahl X gestartet hat. Die Nachrichten lassen sich für Projektor und Client in der Config abschalten. Ebenso wird eine kurze Nachricht erscheinen, wenn ein Wahlgang geschlossen wird.
 
