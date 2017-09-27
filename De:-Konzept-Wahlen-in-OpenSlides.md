@@ -3,9 +3,12 @@
 OpenSlides soll so erweitert werden, dass Anträgeabstimmungen und Personenwahlen elektronisch in OpenSlides durchgeführt werden können - ohne externe Voting-Hardware (z.B. Keypads) oder Plugins. Elektronische Abstimmungen und Wahlen werden hier verkürzt mit dem allgemeinen Wort "Voting" beschrieben.
 Es wird unterschieden zwischen öffentlichen/namentlichen Voting und geheimen/anonymen Voting.
 
+## Sicherheit
+Es muss der Software sowie der Installation vertraut werden. OpenSlides kann nicht für Manipulationen an der Software oder der Infrastruktur belangt werden. Dies schließt auch allt Systemadministratoren und die Verwaltung mit ein.
+
 ## Arten von Wahlen
 
-1. **Anonyme Wahlen**: Es werden zur Anonymisierung pro Wahlgang Tokens an die Nutzer verteilt. Es sollte über anonyme Endgeräte (d.h. Geräte, auf denen kein Benutzer angemeldet **war**, da man sonst über die IP eine Verbindung zwischen abgegebener Stimme und Nutzer herstellen könnte.) abgestimmt werden. Es gibt eine URL (z.B. domain.de/voting) über die eine minimale Seite (**Mockup folgt**) erreichbar ist; Details im separatem Abschnitt. Nach dem Wählen darf der Nutzer sein Token behalten, um eine Einzelstimmenüberprüfung durchzuführen.
+1. **Anonyme Wahlen**: Es werden zur Anonymisierung pro Wahlgang Tokens an die Nutzer verteilt. Die Token können in OpenSlides eingegeben werden. Es wird nicht gespeichert, welcher Benutzer welchen Token verwendet hat. Der Account über dem Abgestimmt wird, muss über die Berechtigung 'Darf wählen' verfügen. Nach der Wahl wird dem Nutzer eine Ergebnistoken (einfache Nummer) gegeben, über die der Nutzer seine Wahl prüfen kann. (Es wird nur die Zuordnung Ergebnistoken <-> Ergebnis gespeichert).
 
    Da es mehrere Wahlen geben kann, werden mehrere Tokenpools erzeugt: Es ist frei konfigurierbar, wie viele Tokens per Pool generiert werden (Default: Anzahl der Teilnehmenden) sowie wie viele Pools es gibt (Default: Anzahl der Wahlen). Jeder Pool hat mehrere Tokens und jeder Token gehört zu genau einem Pool. Daraus ergeben sich zwei unterschiedliche Abläufe, wie gewählt werden kann:
    1. Jeder Benutzer ist im Besitz eines anonymen Endgerätes. Es kann eine Tokenliste an jeden Nutzer ausgeteilt werden, die aus jeden Pool ein Token enthält. So hat jeder Nutzer pro Wahl (ein Pool wird für eine Wahl benötigt) ein Token zum Abstimmen.
