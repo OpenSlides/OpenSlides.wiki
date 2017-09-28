@@ -18,7 +18,7 @@ In den Einstellungen lässt sich eine Gruppe auswählen, dessen Mitglieder stand
 
     b) **Voting mit Tokens**: Es können in OpenSlides eine konfigurierbare Zahl an Tokens generiert und als PDF exportiert werden. Diese Tokens enthalten einen Einmal-Link mit einer zufälligen Kennung. Mit dieser URL kann abgestimmt werden, sobald diese freigeschaltet ist. Ein Wahlleiter muss die Tokens für jede Person freischalten und hat die Möglichkeit in der Liste der stimmberechtigten Nutzer den Nutzer als 'hat gewählt' zu markieren. Dies ist nicht verpflichtend, da man durch das Abhaken Rückschlüsse zwischen Nutzer und Stimme schließen kann. 
 
-    Nach jeder Wahl (a sowie b) erhält der Nutzer ein Bestätigungstoken (einfache Nummer) über die der Nutzer seine Wahl prüfen kann. (Es wird nur die Zuordnung Bestätigungstoken<->Stimme gespeichert).
+    Nach jeder Wahl (a sowie b) erhält der Nutzer eine Bestätigungszahl über die der Nutzer seine Wahl prüfen kann. (Es wird nur die Zuordnung Bestätigungstoken<->Stimme gespeichert).
 
 
 2. **namentliche Wahl**: Nachdem eine Wahl gestartet wurde ist im Hinweis auf die Wahl und in der Wahl selber ein Link zur Stimmabgabeseite gegeben. Nach dem Abstimmen wird das Ergebnis zum Server gesendet, der zu dem Wahlgang und dem Nutzer die Stimme speichert, sodass ein Einzelstimmennachweis möglich ist (Model 'Vote' mit Referenz zum Poll und User). Diese Einzelstimmen kann man pseudoanonymisieren, indem alle Referenzen zu den Benutzern gelöscht werden.
