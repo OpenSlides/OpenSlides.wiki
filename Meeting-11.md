@@ -15,12 +15,3 @@
 1. ...
 
 (*) benötigt keine Unterkunft
-
-
-Teilnahme nur im IRC:
-
-1. Oskar
-
-
-## Themen
-- Code Sprint für OpenSlides 2.1
