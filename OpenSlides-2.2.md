@@ -9,6 +9,8 @@ OpenSlides 2.2 will bring some innovations, especially:
 - Show countdown in fullscreen.
 - Many performance improvements (e.g. new startup cache for each user)
 
-(details and screenshots coming soon)
+Download: https://openslides.org/
 
-see [Changelog](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG)
+More details: see [Changelog](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG)
+
+Screenshots and online demo: coming soon
