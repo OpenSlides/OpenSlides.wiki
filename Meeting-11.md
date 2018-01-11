@@ -8,10 +8,14 @@
 * Samstag, ca. 19h: gemeinsames Abendessen
 
 ## Teilnehmer
-1. Emanuel*
+1. Emanuel
 1. Norman
-1. Finn*
-1. evtl. Sean*
+1. Andre
+1. Tobias
+1. Christian (nur Sa)
+1. Finn
+1. evtl. Sean
+1. evtl. Jochen (nur Sa Abend)
 1. ...
 
-(*) benötigt keine Unterkunft
+(*) benötigt eine organisierte Unterkunft
