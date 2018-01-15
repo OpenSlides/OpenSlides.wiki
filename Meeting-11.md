@@ -10,7 +10,7 @@
 ## Teilnehmer
 1. Emanuel
 1. Norman
-1. Andre
+1. André (Fr. 20:15-So. 9:30)
 1. Tobias
 1. Christian (nur Sa)
 1. Finn
