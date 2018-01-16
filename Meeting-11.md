@@ -19,3 +19,10 @@
 1. ...
 
 (*) benötigt eine organisierte Unterkunft
+
+## Todos:
+- SAML
+- Konzept Änderungsanträge
+- Onlinevoting
+- Autoupdates separieren
+- CSS aufräumen
