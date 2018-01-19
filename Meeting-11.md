@@ -26,3 +26,4 @@
 - Onlinevoting
 - Autoupdates separieren
 - CSS aufräumen
+- CSV Export von Antragsgrün
