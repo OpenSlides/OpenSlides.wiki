@@ -14,9 +14,9 @@
 1. Tobias
 1. Christian (nur Sa)
 1. Finn
-1. evtl. Sean
-1. evtl. Jochen (nur Sa Abend)
-1. ...
+1. Sean
+1. Jochen (nur Sa Abend)
+1. Raimund (nur Fr)
 
 (*) benötigt eine organisierte Unterkunft
 
