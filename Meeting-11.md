@@ -17,6 +17,7 @@
 1. Sean
 1. Jochen (nur Sa Abend)
 1. Raimund (nur Fr)
+1. Max
 
 (*) benötigt eine organisierte Unterkunft
 
