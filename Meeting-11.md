@@ -9,15 +9,15 @@
 
 ## Teilnehmer
 1. Emanuel
-1. Norman
+1. Norman (Fr-So, 10:00)
 1. André (Sa. 10:15-So. 9:30)
-1. Tobias
+1. Tobias (Sa-So, 12:00)
 1. Christian (nur Sa)
-1. Finn
-1. Sean
+1. Finn (Fr-Sa)
+1. Sean (Fr-Sa)
 1. Jochen (nur Sa Abend)
-1. Raimund (nur Fr)
-1. Max
+1. Raimund (Fr-Sa)
+1. Max (Fr)
 
 (*) benötigt eine organisierte Unterkunft
 
