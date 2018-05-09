@@ -29,6 +29,7 @@ The new dialog to export motions allow you to choose between different file type
 
 ### Show countdown in fullscreen
 
-More details: see [Changelog](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG)
 
-Screenshots and online demo: coming soon
+All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
+
+For more details and technical information about this release please take a look at the [CHANGELOG](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG).
