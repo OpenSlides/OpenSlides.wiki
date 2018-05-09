@@ -4,6 +4,7 @@
 * [Support for custom projector and PDF logos](#support-for-custom-projector-and-PDF-logos) 
 * [New export dialog for motions](#new-export-dialog-for-motions)
 * [Live display of change recommendations](#live-display-of-change-recommendations)
+* [Selection how to display changed motions](#selection-how-to-display-changed-motions)
 * [Personal notes for motions](#personal-notes-for-motions)
 * [Better navigation between motions](#better-navigation-between-motions)
 * [Send emails with login data from OpenSlides](#personal notes for motions)
@@ -28,7 +29,17 @@ You can now display spontaneous change recommendations to the audience. This is 
 In this example there are two motions:
 ![](http://ftp.lyx.de/OpenSlides/2-2/Live-display-changes.png)
 
-One is to replace the word "is" by "should have been" one is to replace it by "was". To inform the audience the motion text can be modified and these modifications are now also displayed immediately
+One is to replace the word "is" by "should have been", one is to replace it by "was". To inform the audience the motion text can be modified via inline editing and these modifications are now also displayed immediately
+
+### Selection how to display changed motions
+
+You can now choose what version of a changed motion is displayed in the edit window:
+
+![](http://ftp.lyx.de/OpenSlides/2-2/How-Motion-edit-display.png)
+
+or the projector:
+
+![](http://ftp.lyx.de/OpenSlides/2-2/How-Motion-display.png)
 
 ### Personal notes for motions
 
