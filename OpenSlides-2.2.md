@@ -1,7 +1,7 @@
 ## What is new in OpenSlides 2.2?
 
 ### Table of Contents
-* [Support for custom projector and PDF logos]
+* [Support for custom projector and PDF logos](#support-for-custom-projector-and-PDF-logos) 
 * [New export dialog for motions]
 * [New personal notes for motions]
 * [Better navigation between motions]
