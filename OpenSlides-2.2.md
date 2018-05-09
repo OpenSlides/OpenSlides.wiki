@@ -3,10 +3,11 @@
 ### Table of Contents
 * [Support for custom projector and PDF logos](#support-for-custom-projector-and-PDF-logos) 
 * [New export dialog for motions](#new-export-dialog-for-motions)
-* [New personal notes for motions]
-* [Better navigation between motions]
-* [Send emails with login data from OpenSlides]
-* [Show countdown in fullscreen]
+* [Live display of change recommendations](#live-display-of-change-recommendations)
+* [Personal notes for motions](#personal-notes-for-motions)
+* [Better navigation between motions](#better-navigation-between-motions)
+* [Send emails with login data from OpenSlides](#personal notes for motions)
+* [Show countdown in fullscreen](#personal notes for motions)
 * Many performance improvements (e.g. new startup cache for each user)
 
 ### Support for custom projector and PDF logos
@@ -21,7 +22,17 @@ The new dialog to export motions allow you to choose between different file type
 
 ![](http://ftp.lyx.de/OpenSlides/2-2/Export-Motions-Dialog.png)
 
-### New personal notes for motions
+### Live display of change recommendations
+
+You can now display spontaneous change recommendations to the audience. This is very helpful if there are for example two or more different motions to change the same sentence of a motion.
+In this example there are two motions:
+![](http://ftp.lyx.de/OpenSlides/2-2/Live-display-changes.png)
+
+One is to replace the word "is" by "should have been" one is to replace it by "was". To inform the audience the motion text can be modified and these modifications are now also displayed immediately
+
+### Personal notes for motions
+
+
 
 ### Better navigation between motions
 
