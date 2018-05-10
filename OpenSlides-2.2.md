@@ -71,7 +71,12 @@ Countdowns can now also be shown fullscreen in a new browser tab.
 OpenSlides 2.2 offers also many other improvements:
 
 #### Agenda:
-- 
+- The agenda can now also be exported as DOCX.
+- New permission for managing lists of speakers.
+- Speakers can be marked with a black star:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Mark-Speaker.png)<br/>The star appears in the projector behind the name
+- Agenda items can be marked as _internal_ to hide them in the projected agenda list.
+- New setting to hide internal agenda items when projecting subitems.
+- New setting to enable numbering of agenda items.
 
 #### Motions:
 - 
