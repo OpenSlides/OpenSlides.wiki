@@ -79,10 +79,32 @@ OpenSlides 2.2 offers also many other improvements:
 - New setting to enable numbering of agenda items.
 
 #### Motions:
-- 
+- All filters are available in one menu bar and there is a new filter
+  for amendments:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Motion-List-Filters.png)
+- Change recommendations are now also possible for the motion title.
+- Inline editing is now also possible for motion reasons.
+- Support to export motions in a ZIP archive.
+- New change recommendation type _other_.
+- PDF export for personal note and comments.
+- Own motions can be deleted.
+- Warning message if an edit dialog was already opened by another
+  client.
+- New setting how categories are sorted in the PDF/DOCX export.
+- Added multiselect filter for motion comments [#3372].
+- Added support for pinning personal notes to the window [#3360].
+- Clear identifier on state reset [#3356].
+- New config options to hide reason, recommendation and meta
+  information box on projector [#3432, #3692].
+- Show motion identifier in (current) list of speakers.
+- Improved the multiselect state filter [#3459].
+- Reference to motions by id in state and recommendation special field.
+- Log which comment was updated  [#3569].
+- Split up 'can_see_and_manage_comments' permission in two seperate
+  ones [#3565].
+- Added (shortened) motion title to motion block slide [#3700].
 
 #### Elections:
-- 
+- If there are too many elections the ist of elections will be split to several pages.
 
 #### Users:
 - 
@@ -94,10 +116,11 @@ OpenSlides 2.2 offers also many other improvements:
 - 
 
 #### Settings:
-- 
+- New setting to specify the alignment of the page number PDFs.
 
 #### Core:
 - New startup cache for each user to improve performance
+- Performance improvement for ZIP file creation
 
 
 All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
