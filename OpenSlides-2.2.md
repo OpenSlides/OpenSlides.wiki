@@ -119,11 +119,11 @@ OpenSlides 2.2 offers also many other improvements:
 
 #### Core:
 - Added pagination on top of lists.
-- New startup cache for each user to improve performance
+- Significantly improved performance for PDF generation by upgrading to pdfmake 0.1.30.
+- New startup cache for each user to improve performance.
 - Performance improvement for ZIP file creation
 - No reload on logoff. OpenSlides is now a full single page application.
-- Enhanced performance for server restart and first connection of all clients by refactoring autoupdate, collection and access permission.
-- Highlight list entries in a light blue, if a related object is projected (e.g. a list of speakers of a motion).
+- Highlight list entries in light blue if a related object is projected (e.g. a list of speakers of a motion).
 - Updated CKEditor to 4.7.
 - Reduced CKEditor toolbar for inline editing.
 - Added dynamic webpage title.
