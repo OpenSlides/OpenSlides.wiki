@@ -101,7 +101,7 @@ OpenSlides 2.2 offers also many other improvements:
 - The default projector resolution is now to 1220 x 915 px.
 
 #### Users:
-- New feature to change the presence of users. It is available with this button in the participant list:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Presence-Button.png)
+- New feature to change the presence of users. It is available with this button in the participant list: ![](http://ftp.lyx.de/OpenSlides/2-2/Presence-Button.png)
 - There is a new admin user group.
 - User without permission to see users can now see agenda item speakers, motion submitters and supporters, assignment candidates, mediafile uploader and chat message users if they have the respective permissions.
 - Added support for password validation using Django or custom validators e.g. for minimum password length.
