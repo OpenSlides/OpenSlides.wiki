@@ -43,9 +43,17 @@ or the projector:
 
 ### Personal notes for motions
 
+Users can now enter a personal note at the bottom of the page of a motion via inline editing.
 
+![](http://ftp.lyx.de/OpenSlides/2-2/Personal-Note-Motion.png)
 
 ### Better navigation between motions
+
+There are now buttons on top of the motion page to jump between motions:
+
+![](http://ftp.lyx.de/OpenSlides/2-2/Motion-navigation.png)
+
+With them you don't have to jump back to the motion list to get to the next motion.
 
 ### Send emails with login data from OpenSlides
 
