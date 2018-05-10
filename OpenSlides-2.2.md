@@ -98,6 +98,7 @@ OpenSlides 2.2 offers also many other improvements:
 
 #### Projector:
 - The projector resolution can be changed with a slider and the aspect ratio can be specified:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Projector-settings.png)
+- The default projector resolution is now to 1220 x 915 px.
 
 #### Users:
 - New feature to change the presence of users. It is available with this button in the participant list:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Presence-Button.png)
@@ -127,7 +128,6 @@ OpenSlides 2.2 offers also many other improvements:
 - Reduced CKEditor toolbar for inline editing.
 - Added dynamic webpage title.
 - Added caching for the index views.
-- Set default of projector resolution to 1220x915.
 
 
 All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
