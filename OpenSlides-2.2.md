@@ -7,9 +7,9 @@
 * [Selection how to display changed motions](#selection-how-to-display-changed-motions)
 * [Personal notes for motions](#personal-notes-for-motions)
 * [Better navigation between motions](#better-navigation-between-motions)
-* [Send emails with login data from OpenSlides](#personal notes for motions)
-* [Show countdown in fullscreen](#personal notes for motions)
-* Many performance improvements (e.g. new startup cache for each user)
+* [Send emails with login data](#send-emails-with-login-data)
+* [Show countdown in fullscreen](#show-countdown-in-fullscreen)
+* [Miscellaneous ](#miscellaneous) 
 
 ### Support for custom projector and PDF logos
 
@@ -57,7 +57,42 @@ With them you don't have to jump back to the motion list to get to the next moti
 
 ### Send emails with login data from OpenSlides
 
+It is now possible to import users with their email. In the OpenSlides settings you can specify how the mail with the login data to the users should look like:
+
+![](http://ftp.lyx.de/OpenSlides/2-2/Email-Settings.png)
+
 ### Show countdown in fullscreen
+
+Countdowns can now also be shown fullscreen in a new browser tab.
+
+![](http://ftp.lyx.de/OpenSlides/2-2/Countdown-Fullscreen.png)
+
+### Miscellaneous
+OpenSlides 2.2 offers also many other improvements:
+
+#### Agenda:
+- 
+
+#### Motions:
+- 
+
+#### Elections:
+- 
+
+#### Users:
+- 
+
+#### Files:
+- 
+
+#### Projector:
+- 
+
+#### Settings:
+- 
+
+#### Core:
+- New startup cache for each user to improve performance
 
 
 All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
