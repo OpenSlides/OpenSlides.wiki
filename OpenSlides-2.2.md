@@ -96,13 +96,15 @@ OpenSlides 2.2 offers also many other improvements:
 #### Elections:
 - If there are too many elections the list of elections will be split to several pages.
 
+#### Projector:
+- The projector resolution can be changed with a slider and the aspect ratio can be specified:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Projector-settings.png)
+
 #### Users:
+- New feature to change the presence of users. It is available with this button in the participant list:<br/>![](http://ftp.lyx.de/OpenSlides/2-2/Presence-Button.png)
 - There is a new admin user group.
 - User without permission to see users can now see agenda item speakers, motion submitters and supporters, assignment candidates, mediafile uploader and chat message users if they have the respective permissions.
 - Added support for password validation using Django or custom validators e.g. for minimum password length.
-- Added option to enable updating the last_login field in the database. The default is now disabled [#3400].
-- Hide password in change password view [#3417].
-- Added a change presence view [#3496].
+- Hide password in change password view.
 
 #### Files:
 - Custom CKEditor plugin for browsing media files.
@@ -112,35 +114,20 @@ OpenSlides 2.2 offers also many other improvements:
 #### Settings:
 - New setting to specify the alignment of the page number PDFs.
 - New setting for standard font size in PDFs.
+- New setting to disable header and footer in the projector.
 
 #### Core:
+- Added pagination on top of lists.
 - New startup cache for each user to improve performance
 - Performance improvement for ZIP file creation
 - No reload on logoff. OpenSlides is now a full single page application.
-- Added notify system [#3212].
-- Enhanced performance esp. for server restart and first connection of all
-  clients by refactoring autoupdate, Collection and AccessPermission [#3223, #3539].
-- Improved reconnect handling if the server was flushed [#3297].
-- Highlight list entries in a light blue, if a related object is projected
-  (e. g. a list of speakers of a motion) [#3301].
-- Select the projector resolution with a slider and an aspect ratio [#3311].
-- Delay the 'could not load projector' error 3 seconds to not irritate users
-  with a slow internet connection [#3323].
-- Added config for disabling header and footer in the projector [#3357].
+- Enhanced performance for server restart and first connection of all clients by refactoring autoupdate, collection and access permission.
+- Highlight list entries in a light blue, if a related object is projected (e.g. a list of speakers of a motion).
 - Updated CKEditor to 4.7.
-- Reduced ckeditor toolbar for inline editing [#3368].
-- Added dynamic webpage title [#3404].
-- Added caching for the index views [#3419, #3424].
-- Added projector prioritization [#3425].
-- Use native twisted mode for daphne [#3487].
-- Saved language selection to session storage [#3543].
-- Set default of projector resolution to 1220x915 [#2549].
-- Removed unnecessary OPTIONS request in config [#3541].
-- Added possibility to upload custom fonts for projector and pdf [#3568].
-- Use custom format cleanup plugin for CKEditor.
-- Reset scroll level for each new projection.
-- Scroll to top on every state change.
-- Added pagination on top of lists.
+- Reduced CKEditor toolbar for inline editing.
+- Added dynamic webpage title.
+- Added caching for the index views.
+- Set default of projector resolution to 1220x915.
 
 
 All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
