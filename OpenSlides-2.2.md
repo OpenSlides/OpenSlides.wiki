@@ -1,5 +1,7 @@
 ## What is new in OpenSlides 2.2?
 
+[+++ Press release / Pressemitteilung (German, PDF) +++](https://files.openslides.org/press/2.2/PM-OpenSlides-2.2.pdf)
+
 ### Table of Contents
 * [Support for custom projector and PDF logos](#support-for-custom-projector-and-PDF-logos) 
 * [New export dialog for motions](#new-export-dialog-for-motions)
@@ -113,4 +115,4 @@ OpenSlides 2.2 offers also many other improvements:
 
 All issues and pull requests of OpenSlides 2.2: https://github.com/OpenSlides/OpenSlides/milestones/2.2
 
-For more details and technical information about this release please take a look at the [CHANGELOG](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG).
+For more details and technical information about this release please take a look at the [CHANGELOG](https://github.com/OpenSlides/OpenSlides/blob/2.2/CHANGELOG.rst).
