@@ -3,8 +3,6 @@
 ### Table of Contents
 * [Support for custom projector and PDF logos](#support-for-custom-projector-and-PDF-logos) 
 * [New export dialog for motions](#new-export-dialog-for-motions)
-* [Live display of change recommendations](#live-display-of-change-recommendations)
-* [Selection how to display changed motions](#selection-how-to-display-changed-motions)
 * [Personal notes for motions](#personal-notes-for-motions)
 * [Send emails with login data](#send-emails-with-login-data)
 * [Improved dialog to upload files](#improved-dialog-to-upload-files)
@@ -102,6 +100,7 @@ OpenSlides 2.2 offers also many other improvements:
 #### Core:
 - Added pagination on top of lists.
 - Significantly improved performance for PDF generation by upgrading to pdfmake 0.1.30.
+- New notification system.
 - New startup cache for each user to improve performance.
 - Performance improvement for ZIP file creation
 - No reload on logoff. OpenSlides is now a full single page application.
