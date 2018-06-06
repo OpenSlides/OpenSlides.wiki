@@ -23,24 +23,6 @@ The new dialog to export motions allow you to choose between different file type
 
 ![](http://ftp.lyx.de/OpenSlides/2-2/Export-Motions-Dialog.png)
 
-### Live display of change recommendations
-
-You can now display spontaneous change recommendations to the audience. This is very helpful if there are for example two or more different motions to change the same sentence of a motion.
-In this example there are two motions:
-![](http://ftp.lyx.de/OpenSlides/2-2/Live-display-changes.png)
-
-One is to replace the word "is" by "should have been", one is to replace it by "was". To inform the audience the motion text can be modified via inline editing and these modifications are now also displayed immediately
-
-### Selection how to display changed motions
-
-You can now choose what version of a changed motion is displayed in the edit window:
-
-![](http://ftp.lyx.de/OpenSlides/2-2/How-Motion-edit-display.png)
-
-or the projector:
-
-![](http://ftp.lyx.de/OpenSlides/2-2/How-Motion-display.png)
-
 ### Personal notes for motions
 
 Users can now enter a personal note at the bottom of the page of a motion via inline editing.
