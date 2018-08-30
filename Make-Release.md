@@ -105,8 +105,10 @@ Steps to make an OpenSlides release:
 
 14. Update PyPI and upload package to PyPI:
 
-        $ python3 setup.py sdist bdist_wheel upload -r pypitest  # for testing
-        $ python3 setup.py sdist bdist_wheel upload -r pypi  
+        $ python3 setup.py sdist bdist_wheel
+        $ pip install twine
+        $ twine upload --repository-url https://test.pypi.org/legacy/ dist/openslides-x.y*  # for testing
+        $ twine upload dist/openslides-x.y*  
 
   Or manually:
   * Open https://pypi.python.org/pypi/openslides and login.
