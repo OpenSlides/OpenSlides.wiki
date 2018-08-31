@@ -1,3 +1,4 @@
+_DRAFT_ (2.3 is not yes released)
 ## What is new in OpenSlides 2.3?
 
 ### Amendments with diff representation
