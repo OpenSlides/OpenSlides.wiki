@@ -1,7 +1,7 @@
 ## What is new in OpenSlides 2.3?
 
 ### Amendments with diff representation
-paragraph based creation, new diff and list views for amendments
+Create a new amendment by choosing a paragraph of principal motion. The changed text is displayed as diff view. A new list views shows all amendments.
 
 ### Sort submitters
 For motions with more than one submitters OpenSlides provides a new sort view to bring persons in the right order.
