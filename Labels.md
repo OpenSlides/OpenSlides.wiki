@@ -41,6 +41,8 @@ The [labels currently in use](https://github.com/OpenSlides/OpenSlides/labels) a
 * portable
 * rest api
 * autoupdate
+* client
+* server
 
 ## Programming language
 * js
