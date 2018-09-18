@@ -29,6 +29,7 @@ Change the predefined state names, recommendations and permissions and create yo
 ### Visibility of agenda items
 Each agenda item can get one of three types of visibility: 'public', 'internal' or 'hidden'. A new visibility filter helps to keep the overview in agenda. 
 
+![](http://ftp.lyx.de/OpenSlides/2-3/Agenda-item-visibility.png)
 
 ### Miscellaneous
 ####  Motions:
