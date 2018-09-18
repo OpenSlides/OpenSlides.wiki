@@ -33,7 +33,10 @@ Each agenda item can get one of three types of visibility: 'public', 'internal' 
 
 ### Miscellaneous
 ####  Motions:
-- New feature to scroll the projector to a specific line.
+- New feature to scroll the projector to a specific line. To do this, press the _Go_ button and also enable the projection option:
+
+![](http://ftp.lyx.de/OpenSlides/2-3/Jump-to-motion-line.png)
+
 - New table of contents with page numbers and categories in PDF.
 - New "modified final version" for creating a print template of the final version.
 - New config options to show logos also on the right side in PDF.
