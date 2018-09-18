@@ -14,6 +14,10 @@ Finally the normal dialog to create an amendment will be opened with the selecte
 
 ![](http://ftp.lyx.de/OpenSlides/2-3/Motion-amendment-paragraph-diff3.png)
 
+A new list views shows all amendments of a motion:
+
+![](http://ftp.lyx.de/OpenSlides/2-3/Motion-amendment-list2.png)
+
 ### Sort submitters
 For motions with more than one submitters OpenSlides provides a new sort view to bring persons in the right order.
 
