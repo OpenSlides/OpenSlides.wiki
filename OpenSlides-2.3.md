@@ -7,6 +7,8 @@ Create a new amendment by choosing a paragraph of principal motion. The changed 
 ### Sort submitters
 For motions with more than one submitters OpenSlides provides a new sort view to bring persons in the right order.
 
+![](http://ftp.lyx.de/OpenSlides/2-3/Submitter-sorting.png)
+
 ### Customize motion workflows and states
 Change the predefined state names, recommendations and permissions and create your own workflow.
 
