@@ -2,6 +2,9 @@
 
 [+++ Press release / Pressemitteilung (German, PDF) +++](https://files.openslides.org/press/2.3/PM-OpenSlides-2.3.pdf)
 
+### Integrated electronic voting
+The new [OpenSlides Voting Plugin](https://github.com/OpenSlides/openslides-voting) provides electronic voting for  motions and elections with OpenSlides. 4 voting modes are available. For details and install instruction see link above.
+
 ### Amendments with diff representation
 New amendments can be created by choosing a paragraph of principal motion. To do this, use this global setting in the motion amendments section:
 
@@ -34,9 +37,7 @@ Each agenda item can get one of three types of visibility: 'public', 'internal' 
 
 ### Miscellaneous
 ####  Motions:
-- New feature to scroll the projector to a specific line. To do this, press the _Go_ button and also enable the projection option:
-
-![](http://ftp.lyx.de/OpenSlides/2-3/Jump-to-motion-line.png)
+- New feature to scroll the projector to a specific line. To do this, press the _Go_ button and also enable the projection option: ![](http://ftp.lyx.de/OpenSlides/2-3/Jump-to-motion-line.png)
 
 - New table of contents with page numbers and categories in PDF.
 - New "modified final version" for creating a print template of the final version.
