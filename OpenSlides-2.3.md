@@ -1,4 +1,3 @@
-_DRAFT_ (2.3 is not yet released)
 ## What is new in OpenSlides 2.3?
 
 ### Amendments with diff representation
@@ -19,7 +18,7 @@ A new list views shows all amendments of a motion:
 ![](http://ftp.lyx.de/OpenSlides/2-3/Motion-amendment-list2.png)
 
 ### Sort submitters
-For motions with more than one submitters OpenSlides provides a new sort view to bring persons in the right order.
+For motions with more than one submitter OpenSlides provides a new sort view to bring persons in the right order.
 
 ![](http://ftp.lyx.de/OpenSlides/2-3/Submitter-sorting.png)
 
