@@ -3,7 +3,7 @@
 [+++ Press release / Pressemitteilung (German, PDF) +++](https://files.openslides.org/press/2.3/PM-OpenSlides-2.3.pdf)
 
 ### Integrated electronic voting
-The new [OpenSlides Voting Plugin](https://github.com/OpenSlides/openslides-voting) provides electronic voting for  motions and elections with OpenSlides. 4 voting modes are available. For details and install instruction see link above.
+The new [OpenSlides Voting Plugin](https://github.com/OpenSlides/openslides-voting) provides electronic voting of  motions and elections for OpenSlides. 4 voting modes are available. For details and install instruction see link above.
 
 ### Amendments with diff representation
 New amendments can be created by choosing a paragraph of principal motion. To do this, use this global setting in the motion amendments section:
