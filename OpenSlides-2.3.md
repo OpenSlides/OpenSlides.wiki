@@ -1,5 +1,7 @@
 ## What is new in OpenSlides 2.3?
 
+[+++ Press release / Pressemitteilung (German, PDF) +++](https://files.openslides.org/press/2.3/PM-OpenSlides-2.3.pdf)
+
 ### Amendments with diff representation
 New amendments can be created by choosing a paragraph of principal motion. To do this, use this global setting in the motion amendments section:
 
