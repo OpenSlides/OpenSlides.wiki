@@ -1,4 +1,4 @@
-**11. OpenSlides-Entwicklertreffen | Osnabrück, 19.-21.1.2018**
+**12. OpenSlides-Entwicklertreffen | Osnabrück, 19.-21.1.2018**
 
 ## Organisatorisches
 * **Termin:** 22.-24.8.2018 (Beginn: Mi, 12h; Ende: Fr, ca. 14h)
