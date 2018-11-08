@@ -12,6 +12,8 @@ The `ngOn*` functions should directly follow the `constructor`.
 
 Functions, that override from inherited classes or that implement something of a interface should be marked accordingly.
 
+Documentation for functions use alwas `/* someting */` as comment-style. Comments inside the code always use `//` as comment-style.
+
 ## Functional Guidelines
 
 Try to pull every bit of data you need from the according repository.
