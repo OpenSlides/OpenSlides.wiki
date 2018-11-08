@@ -16,6 +16,7 @@ Welcome to the OpenSlides wiki!
 * [[Make Release]]
 * [[Code Sprint Meetings]]
 * [[List of commit ids of old development versions]]
+* [[Typescript Coding Guidelines]]
 
 ### Concepts / Ideas
 * [[De: Konzept Wahlen in OpenSlides]]
