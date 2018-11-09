@@ -14,7 +14,7 @@ Functions, that override from inherited classes or that implement something of a
 
 Documentation for functions use always `/* someting */` as comment-style. Comments inside the code always use `//` as comment-style.
 
-Variable syntax is camelCase, classes and interfaces must be named with CamelCase. Use expressive names (as always) and cosistent names, this is the important part: If you have a view child `saveButton` do name related variables `saveButtonEnabled` and `saveButtonLabel` (not `label` or `buttonEnabled`).
+Variable syntax is camelCase, classes and interfaces must be named with CamelCase. Use expressive names (as always) and cosistent names, this is the important part: If you have a view child `saveButton` do name related variables `saveButtonEnabled` and `saveButtonLabel` (not `label` or `buttonEnabled`). If a private member has getter or setters, the member might be prefixed with an underscore to prevent name collissions and keep the real name for the getter and setter.
 
 ## Functional Guidelines
 
