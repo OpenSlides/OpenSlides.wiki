@@ -10,9 +10,11 @@ Constructors should follow directly after variable declarations.
 
 The `ngOn*` functions should directly follow the `constructor`.
 
-Functions, that override from inherited classes or that implement something of a interface should be marked accordingly.
+Functions, that override from inherited classes or that implement something of a interface should be marked accordingly with `@override`.
 
-Documentation for functions use alwas `/* someting */` as comment-style. Comments inside the code always use `//` as comment-style.
+Documentation for functions use always `/* someting */` as comment-style. Comments inside the code always use `//` as comment-style.
+
+Variable syntax is camelCase, classes and interfaces must be named with CamelCase. Use expressive names (as always) and cosistent names, this is the important part: If you have a view child `saveButton` do name related variables `saveButtonEnabled` and `saveButtonLabel` (not `label` or `buttonEnabled`).
 
 ## Functional Guidelines
 
@@ -21,3 +23,5 @@ Try to pull every bit of data you need from the according repository.
 Something is a `BaseModel` if there is an according class in the server-code. Everything else (like category numbering) are objects solely handled in the client and are not stored by the server, just processed there.
 
 You should avoid `any` in any case.
+
+Make usage of `.find`, `.filter`, `.map`, `.includes`, `.some` and `.every`. All these can be simulated with `.forEach` but this is not the clean way to go.
