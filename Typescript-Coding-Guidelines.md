@@ -6,6 +6,8 @@ Those are some general guidelines on how to structure the code. Some issues and 
 
 Variable declarations should be always the first in a class.
 
+The first imports should be the external ones, from `node_modules` after them the internal imports follow.
+
 Constructors should follow directly after variable declarations.
 
 The `ngOn*` functions should directly follow the `constructor`.
