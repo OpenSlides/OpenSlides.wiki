@@ -25,3 +25,5 @@ Something is a `BaseModel` if there is an according class in the server-code. Ev
 You should avoid `any` in any case.
 
 Make usage of `.find`, `.filter`, `.map`, `.includes`, `.some` and `.every`. All these can be simulated with `.forEach` but this is not the clean way to go.
+
+You shouldn't make any http-calls from components, only repository-services should do this. If something is not a `BaseModel` it should be handled in the functional nearest `Repository`. If some of those non-`BaseModel`-classes use the same logic in more then one point, a meta-class should be used with an according meta-`Repository`. 
