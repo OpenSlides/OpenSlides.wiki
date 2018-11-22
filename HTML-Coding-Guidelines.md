@@ -12,11 +12,6 @@ Write HTML block wise. A block meaning a sematic block like in a table, one cell
 ```
 If the blocks are short (e.g. 3-5 lines) empty lines are optional and may be leaved out. To clearly identify the section add short comments like `<!-- State selector -->`.
 
-Always use double-quotes for attribute values. If there are too much attributes, Format them like this:
-```
-<os-head-bar [mainButton]="opCanEdit()" mainButtonIcon="edit" [nav]="false" [editMode]="editMotion"
-    (mainEvent)="setEditMode(!editMotion)" (saveEvent)="saveMotion()"><os-head-bar>
-```
-As seen above, if a tag has no content, close it directly without using a new line.
+Always use double-quotes for attribute values. If a tag has no content, close it directly without using a new line.
 
 As for every file, leave one empty line at the bottom.
