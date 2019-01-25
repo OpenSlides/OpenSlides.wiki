@@ -1,12 +1,25 @@
 # Coding Guidelines
 
+If not stated otherwise (here), please follow the [angular style guide](https://angular.io/guide/styleguide).
+
 Those are some general guidelines on how to structure the code. Some issues and things will be done via `tslint`, but others need to be done manually. Those guidelines are written down here.
 
 ## Structural Guidelines
 
-Variable declarations should be always the first in a class. Do not prefix private members with an underscore, except a member has a getter and setter.
+Variable declarations should be always the first in a class. Avoid prefixing private members with an underscore, except a member has a getter and setter.
 
-The first imports should be the external ones, from `node_modules` after them the internal imports follow.
+Use [import line spacing](https://angular.io/guide/styleguide#import-line-spacing) to distinguish angular components (and other direct dependencies such as rxjs), from third party components from OpenSlides (our) own components.
+Take the following as an example:
+```ts
+import { ActivatedRoute, Router } from '@angular/router';
+import { BehaviorSubject, Subscription } from 'rxjs';
+import { Component, OnInit, ViewChild } from '@angular/core';
+
+import { TranslateService } from '@ngx-translate/core';
+
+import { AgendaRepositoryService } from 'app/site/agenda/services/agenda-repository.service';
+import { Item, itemVisibilityChoices } from 'app/shared/models/agenda/item';
+```
 
 Constructors should follow directly after variable declarations.
 
