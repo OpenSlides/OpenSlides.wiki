@@ -4,7 +4,7 @@ Those are some general guidelines on how to structure the code. Some issues and 
 
 ## Structural Guidelines
 
-Variable declarations should be always the first in a class.
+Variable declarations should be always the first in a class. Do not prefix private members with an underscore, except a member has a getter and setter.
 
 The first imports should be the external ones, from `node_modules` after them the internal imports follow.
 
