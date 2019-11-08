@@ -2,6 +2,110 @@
 
 ... skalierbar
 
+Daten von zwei großen Konferenzen im Bezug auf die History:
+
+V:
+- Instanz ca. 5 Monate genutzt, währenddessen 187000 History-Einträge, 415 MB
+- In aktiver Konferenzzeit (7 Tage): 32000 Einträge/80 MB
+- Gesamte Einträge > 1%: Anträge 75000 (40%), Item 45000 (24%), Redeliste 41000 (22%), Nutzer 9600 (5.1%), persönliche Notiz 9000 (4.8%), Projektor 2400 (1.3%)
+- Gesamte Bytes > 1%: Anträge 317 MB (74.4%), persönliche Notiz 53 MB (12.4%), Projektor 23.4 MB (5.5%), Item 14.7 MB (3.4%), Redeliste 10 MB (2.4%), Nutzer 4.7 MB (1.1%)
+
+I:
+- Instanz ca. 7.5 Monate genutzt, währenddessen 218000 History-Einträge, 496 MB
+- In aktiver Konferenzzeit (7 Tage): 30000 Einträge/76 MB
+- Gesamte Einträge > 1%: Anträge 133000 (61%), Item 43000 (19.8%), Redeliste 26000 (12%), Nutzer 7000 (3.2%), persönliche Notiz 4500 (2.1%)
+- Gesamte Bytes > 1%: Anträge 445 MB (87%), Projektor 20.5 MB (4%), persönliche Notiz 17 MB (3.5%), Item 14 MB (2.9%), Redeliste 6.3MB (1.3%)
+
+Anmerkung: Die Daten sind bereinigt (#5121): Persönliche Notizen mit >1MB wurden herausgenommen.
+
+## Aufbau des Dokumentes
+
+TODO
+
+Zunächst Architektonische Grundlagen und Ideen. Als zweites gibt es logische Betrachtungen v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...).
+
+# Architektur
+
+Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten gibt es, wie sind einige davon aufgebaut/strukturiert und wie kommunizieren diese Komponenten miteinander. Zudem wird die Datenbanktechnologie festgelegt und Richtlinien/Beschränkungen für die Representation von Modellen gegeben.
+
+## Motivation
+
+Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Server-Kommunikation verfolgt:
+1) Nachvollziehbarkeit: Chronik für das ganze System -> Event log
+2) Weniger Daten für Autoupdates und gezieltere Autoupdates, um weniger overhead bei personifizierten Daten zu haben:
+3) Persönliche Benachichtigungen, Labels, und Notizen (nicht nur für Anträge).
+4) Papierkorb für alle Elemente
+5) Klare Request-Routen
+6) Expliziter Offlinemodus
+7) Trennen von Verantwortungen in einzelne Services
+8) Mehrere Userbackends
+9) Vor-Ort Cache für große Konferenzen
+
+Die groben Lösungen sind hier angegeben:
+1) Event sourcing als Grundlegende DB-Architektur
+2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
+3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
+4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
+5) Actions
+6) Explizite Routen, um Daten abzufragen
+7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices)
+8) ? TODO
+9) ? TODO
+
+Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden generell wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
+
+Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
+
+## 1) Event sourcing
+
+https://www.youtube.com/watch?v=STKCRSUsyP0
+
+Viel TODO, aber zwei mögliche Vorschläge:
+
+a) Eventstore, welches für Eventsourcing ausgelegt ist -> Messaging System (Kafka/RabbitMQ)
+b) Events in Kafka injizieren -> Eigenimplementation eines Eventstores + Snapshots-system -> Views zum Abfragen von Daten (aktuell oder Zeitpunkt X)
+
+Für a) müssten DBs mit diesem Feature bewertet werden. V.a. https://eventstore.org/ scheint eine gute Möglichkeit zu geben.
+
+Zu b): Man könnte Kafka auch zum Speichern der Events nutzen (https://www.confluent.io/blog/publishing-apache-kafka-new-york-times/), aber man sollte die Nachteile im Auge behalten, für die man wiederum Eigenlösungen entwickeln müsste (https://medium.com/serialized-io/apache-kafka-is-not-for-event-sourcing-81735c3cf5c). Ansich ist Kafka für das reine (persistente) Speichern ausgelegt: https://www.confluent.io/blog/okay-store-data-apache-kafka/
+
+Generell sollten Datenevents von folgenden 3 Typen im System erzeugt werden:
+- Create: Daten sind das volle Modell
+- Update: key->value aus dem Modell (siehe Modellstruktur)
+- Delete: boolean (ob es gelöscht oder wiederhergestellt wurde). Siehe Punkt (4).
+
+E sollte damit gerechnet werden, dass mehrere hundert Datenevents pro Sekunde generiert werden. Für einen Tag (18 h) und 100 Datenevents pro sekunde entspricht dies 6.5 Millionen Events.
+
+## Autoupdates: Server-Client-Kommunikation
+
+### Modellstruktur:
+- Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modelles, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
+- Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohlmöglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur Serverintern viele Datenevents generiert.
+
+- Pub-Sub
+- Scope der Subscription
+- TODO: Liste an views erstellen
+- Caching über Logposition, liegt Position zu weit zurück, wird volles Modell gesendet.
+- Technisch: Pulling des Clients anstatt Pushing vom Server -> http://kafka.apache.org/documentation/#design_pull
+  * Autoupdates können gebündelt werden
+  * Clients geben Empfangsbereitschaft an -> kein traditionelles Polling notwendig
+
+
+## Schreibende Requests:
+- Atomare Actions
+- Eine Action besteht aus Validierungs- und Ausführungsteil
+- Ein Request kann mehrere Actions beinhalten. Modi:
+ * Sukzessive bearbeiten, nach dem Validieren sofort ausführen, beim ersten Fehler abbrechen
+ * Sukzessive bearbeiten, nach dem Validieren sofort ausführen, alle Fehler melden (aber nicht abbrechen)
+ * Erst alle Validieren, dann alle ausführen, alle Fehler melden (diese können nur duch Race-Conditions entstehen)
+- Optimistic Concurrency
+- Autoupdates in Response??
+- Liste von Actions: TODO
+
+# DB
+- Dokumentenbasiert
+- Relationen (ForeignKeys) in beiden Modellen speichern
+
 ## Features
 Ergebnisse aus einer Brainstorming-Sitzung zu Must-Have-Features und zu neuen Größenordnungen
 
