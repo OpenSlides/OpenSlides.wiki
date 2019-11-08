@@ -76,11 +76,30 @@ Generell sollten Datenevents von folgenden 3 Typen im System erzeugt werden:
 
 E sollte damit gerechnet werden, dass mehrere hundert Datenevents pro Sekunde generiert werden. Für einen Tag (18 h) und 100 Datenevents pro sekunde entspricht dies 6.5 Millionen Events.
 
-## Autoupdates: Server-Client-Kommunikation
+TODO: Eventposition erklären (Grob: ist das selbe wie change_id nur im event-sourcing-kontext)
 
-### Modellstruktur:
-- Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modelles, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
+## 2) Autoupdates: Server-Client-Kommunikation
+
+### 2a) Modellstruktur:
+- Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohlmöglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur Serverintern viele Datenevents generiert.
+
+### 2b) Autoupdates:
+Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich Listen- und Detailansichten, und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_.
+
+Analog zu SQL-Modellierungen werden Modelldarstellungen definiert: Detail, Liste, ... Eine Darstellung ist dabei eine Menge an Keys des Modells. Eine Detaildarstellung enthält in der Regel alle Keys, wobei die Keys in der Listendarstellung z.B: nur aus den Titel und selektierte Metainformationen bestehen. Dies ist in einer gewissen weise ein full-vs.-restricted data, nur nicht über Berechtigungen  definiert, sondern der Sichtweise eines Nutzers. Es können weitere Darstellungen für z.B. Exportformate geben.
+
+Wird nun eine Ansicht im Client geöffnet, abboniert der Client die Daten für das fokussierte Objekt in der passenden Darstellung und gibt deine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
+
+Zudem achtet der Server auf Abhängigkeiten erster Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, aber keine weiterführenden. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: TODO: weitermachen.
+
+TODO:
+- Detaildarstellung per default alles
+- Restriction wie immer, aber man braucht immer die Detaildarstellung als Referenz, um über sichtbarkeit entscheiden zu können
+- Notwendigkeit vom Caching: Nicht für Offline modus; Kein Initiales Laden; bei Pub-sub Fraglich da sehr speziell.
+- Denormalisierung. z.b. von Item und Redeliste -> doch in einem Item? Was waren Gründe für Trennung (Autoupdate oder Schema)?
+
+Zusätzlich gibt es weitere Modelle (z.B. Config), die man immer benötigt.
 
 - Pub-Sub
 - Scope der Subscription
