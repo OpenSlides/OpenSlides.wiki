@@ -1,16 +1,30 @@
 # OpenSlides 4
 
-... skalierbar
+... skalierbare Multi-Instanzen
 
-Daten von zwei großen Konferenzen im Bezug auf die History:
+## Aufbau des Dokumentes
 
-V:
+Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features.
+
+TODO: Kapitel zum Client (hauptsächlich UI, wie soll ein Nutzer die neuen Features bedienen?)? -> Orga-Dashboard
+
+Zu den TODOS: Diese lassen sich in drei Kategorien teilen (erschließbar aus Kontext):
+1) Noch gar nicht bearbeiteter Abschnitt oder nur sehr grob beschrieben (aber ohne wirklichen Inhalt)
+2) Es ist eine grobe Idee beschrieben. Dafür muss mehr recherchiert werden
+3) Bestimmte Aspekte eines Vorschlages sind fragwürdig und stehen zur Diskussion. An dieser Stelle sollte das Problem erst diskutiert werden.
+
+Generell ist das Dokument Diskussionsgrundlage! Es sind zwar schon Ideen, neue Konzepte vorgeschlagen, dies soll als Basis dienen.
+
+## Erfahrungen von Instanzgrößen aus OpenSlides 3
+Aus zwei großen Konferenzen kann man die Nutzung gut anhand der Chronik beurteilen. Diese umfasst mehr als 99% der Datenbank und spiegelt zeitaufgelöst die Nutzung von OpenSlides im Bezug auf verschiedene Teile der Anwendung wieder:
+
+(V):
 - Instanz ca. 5 Monate genutzt, währenddessen 187000 History-Einträge, 415 MB
 - In aktiver Konferenzzeit (7 Tage): 32000 Einträge/80 MB
 - Gesamte Einträge > 1%: Anträge 75000 (40%), Item 45000 (24%), Redeliste 41000 (22%), Nutzer 9600 (5.1%), persönliche Notiz 9000 (4.8%), Projektor 2400 (1.3%)
 - Gesamte Bytes > 1%: Anträge 317 MB (74.4%), persönliche Notiz 53 MB (12.4%), Projektor 23.4 MB (5.5%), Item 14.7 MB (3.4%), Redeliste 10 MB (2.4%), Nutzer 4.7 MB (1.1%)
 
-I:
+(I):
 - Instanz ca. 7.5 Monate genutzt, währenddessen 218000 History-Einträge, 496 MB
 - In aktiver Konferenzzeit (7 Tage): 30000 Einträge/76 MB
 - Gesamte Einträge > 1%: Anträge 133000 (61%), Item 43000 (19.8%), Redeliste 26000 (12%), Nutzer 7000 (3.2%), persönliche Notiz 4500 (2.1%)
@@ -18,28 +32,42 @@ I:
 
 Anmerkung: Die Daten sind bereinigt (#5121): Persönliche Notizen mit >1MB wurden herausgenommen.
 
-## Aufbau des Dokumentes
-
-TODO
-
-Als erstes neue Features und Größenordnungen. Dann Architektonische Grundlagen und Ideen. Als drittes gibt es logische Betrachtungen v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...).
-
-# Features
+# I) Features
 Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Featureverlust gibt. OpenSlides soll um eine "Metaebene" über den klassischen OS3-Instanzen erweitert werden:
 - _Organisationen_ können angelegt werden, die ein oder mehrere OS3-Instanzen enthalten. Diese Instanzen sind nun _Termine_, um regelmäßig wiederkehrende Sitzungen zu ermöglichen.
-- Zentrale Nutzerverwaltung. Die Nutzer lassen sich Organisationen und Terminen zuweisen.
+- Zentrale Nutzerverwaltung. Die Nutzer lassen sich Organisationen und Terminen zuweisen, sind aber nicht terminspezifisch.
+- Verbindende Elemente zwischen Terminen: Weiterleiten/Vertagen von Anträgen, geteilte Nutzergruppen für Organisationen und Temrine, ...
 - Die Chronik soll nicht nur für Anträge, sondern alle Anwendungsbereiche funktionieren.
 - Importer für OS3 Datenbanken (Möglicherweise über Import von Terminen (s.u.), sodass OS 3 eine "Export to OS4" Option bekommt?)
 - Intrinsische Skalierbarkeit, mehr Logging
+- persönliche Benachrichtigungen
+- größere Personifizierung: Persönliche Notizen und Favoriten für mehr Objekte, User-Label statt Tags:
+  * Farbe, Tagname
+  * Zuweisbar zu Anträgen, Topics, ...
+  * Es muss nach Labels sortierbar und filterbar sein
 
 ## Termine
-Termine lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein Termin kann als Vorlage dienen, die man in einen neuen Termin klonen kann. Ein Terminbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Terminen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Organisationen ist es, dass Anträge _weitergeleitet_ werden können. Dabei kann zu jeder Organisation die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter einer Organisation angezeigt, der diese dann dem passenden Termin zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
+Termine lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein Termin kann als Vorlage dienen, die man in einen neuen Termin klonen kann. Ein Terminbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Terminen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Organisationen ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jeder Organisation die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter einer Organisation angezeigt, der diese dann dem passenden Termin zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
 
 ## Nutzerverwaltung
-- Mehrere backends
-- Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundsetzliche Frage: Wer darf wen wann sehen?
+Neben einer Nutzerverwaltung in OpenSlides (_lokale_ Nutzer und Gruppen) können Nutzer aus externen Authentifizierungsservices in OpenSlides benutzt werden. Das impliziert das Login, aber auch die Verwendung der Nutzer, z.B: als Antragssteller oder auf der Redeliste. Dabei gibt es zwei Arten des Backends:
+1) (z.B. SAML) Erluabt ist nur eine reine Authentifizierung -> Beim Login *muss* ein lokaler Nutzer angelegt werden, da die Authentifizierungsservices teilweise nicht einmal eine ID pro Nutzer bieten (analog zum auth_type im OpenSlides 3) und keine Abfragemöglichkeiten für Nutzer existiert ("finde Name zu Nutzer x" nicht möglich).
+2) (z.B. ??) Systeme, die neben der reinen Authentifizierung ebend solche Abfragen zulassen: Referenzierung der Nutzer pro Id, Abfragen von ein order mehreren Nutzern pro Id, erhalten einer Nutzerliste (TODO: wird das benötigt? Wahrscheinlich ja: Ein Admin möchte gerne alle Nutzer sehen).
 
-# Architektur
+Zu 2): Der Server muss mit verschiedenen PKs (z.b. prefix des auth-backends: `local:3` `ldap:<uuid>`, ...) klarkommen. Es wird keine volle lokale Nutzerkopie angelegt, jedoch für OpenSlides spezifische Felder (z.B. ist Gremium, about_me, ...) ein Wrapper-Nutzer angelegt wird, der auf den externen Nutzer verlinkt, und diese Felder ergänzt. TODO: Vorschlag: Das Nutzermodell generell spalten in `base` und `advanced`: Für einen lokalen Nutzer müssen zwei Objekte angelegt werden, für externe nur das `advanced` und es wird vorausgesetzt, dass der externe Dienst alle Features des `base` Nutzers hat. (TODO: Verschiebe diese Argumente zu der logischen Modellierung!)
+
+TODO: Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundsetzliche Leitfrage: Wer darf wen wann sehen?
+- Globaler Admin: Alles, Darf Nutzer verwalten und Organisationen/Terminen zuweisen
+- Verwalter einer Organisation darf die *ihm zugewiesenen* Nutzer sehen (aber auch verwalten?)
+- ...
+
+# Persönlche Benachichtigungen
+TODO
+- Ähnlich zu GitHub: Nutzer abonnieren Objekte, wie z.B. einem Antrag. Bei jeder Änderung erhält er eine Notifikation: "Antrag X wurde geändert."
+- Automatisches Abonnement, falls Nutzer irgendeine (initiale) Interaktion getan hat: erstellt, ist submitter, ...
+- Client: Übersicht über Benachichtigungen und Abonnements.
+
+# II) Architektur
 
 Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten gibt es, wie sind einige davon aufgebaut/strukturiert und wie kommunizieren diese Komponenten miteinander. Zudem wird die Datenbanktechnologie festgelegt und Richtlinien/Beschränkungen für die Representation von Modellen gegeben.
 
@@ -155,56 +183,14 @@ Liste von Aktionen: TODO
 
 ## 6) Offlinemodus
 
+## 7) Docker
+
+# III) Modellierungen
+
+TODO
 
 # Alte Notizen
 
-## Features
-Ergebnisse aus einer Brainstorming-Sitzung zu Must-Have-Features und zu neuen Größenordnungen
-
-### wiederkehrende Sitzungen
-* OS - Manager wird durch eine _Meta-Instanz_ ersetzt.
-* Die Meta-Instanz hält alle Nutzer und verwaltet Organisationen (z.B. die Meta-Instanz einer Partei hält alle Untergruppen). Jede Organisation kann sich frei _Termine_ erstellen, die den aktullen OS3-Instanzen entsprechen.
-* Es sollen einfach Termine angelegt, gelöscht und kopiert werden können, sodass man sich eine Vorlage erstellt und diese wiederkehrend für alle weiteren Termine nutzt.
-* Dashboard zum Aussuchen einer Organisation; Organisations-Dashboard zum finden eines Termins.
-* Innerhalb eines Termins gibt es wieder Autoupdates und pro Termin eine History
-  * Taggen von Historypunkten ("Snapshot erstellen")
-
 [Schaubild zum Konzeptdiagram auf Draw.io](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=OS%204%20DB%20Konzeot.drawio#R7Vpdd5owGP41XG4HAli8rB%2Frdk677axdZ3uzk0GErJG4GCvs1y%2BYIB%2Bhas%2B0eGhvlPchCeR58n6YaNjDWXLB4Dy6ogEiBjCDxLBHBgB9zxKfGZBKwAWmBEKGAwlZBXCN%2FyIF5s2WOECLSkNOKeF4XgV9GsfI5xUMMkZX1WZTSqpPncMQacC1D4mO%2FsABjyQKTLPAPyIcRrx2YwbztgpYRDCgqxJkjw17yCjl8mqWDBHJqMtpkf0%2BPHF3814MxXyfDve3ZHq1Avf3o%2FHNp4fbgXf18PMdkKM8QrKsznfB05wBMYwgWxiDVYQ5up5DP7uzEnILLOIzIixLXMLFXCowxQkSTx2owRHjKHnyra0NF2IJITpDnKWiiergKPbSqrkqpMihqKRCjkElfrgZtyBIXCiOnsFXT2cnEMtFmZTxiIY0hmRcoANGl3GQ8TEyhVW0uaR0rpj7jThP1dqHS06rvKIE80nW%2FT1wlXlXujVK1NBrI82NWMx3Ujbu1kO4uVl0W1t5PznBbFbbFRMk0CXz0RaybOWukIWIb2nnNK8Ahgjk%2BLH6HgdX9OxN0cMr6rapqK3FtC8sFIDhDm4uP4uLieEK1Pz%2B7XKiiS8iFa9qteCMPqAhJZQJJKZxtgKmmJAaBAkOY2H6glUk8EEW97BIJOfqxgwHAXkqjFaX1AECp1cNnK4eOC27IXKCY0VOS08sB3Mjq%2BRDJZdqdqMDuoOzpzt4bbqDZW%2BNcGr1HkmL7VKcQETbV8J%2BqxI6LUp41hkNLbNNER0tLV3sCok76u0DZAmrV00TXsv1tauTBE6OJAu0zJKnsQS7W8jUfwL2dPLBSxYyfY38Xx0m362S32%2BZ%2FHxXqMS%2B32H2nd2B52Xp1%2BOzXpnEwXm275bRSOBigf2mgLw78euslGbtNsw6x%2FZO5%2BoJXykWD96QbpvNKTEfQZYjqlN5v602juNtH0eWK9o4a102k%2F4PqXoNUvVI5hhTun5PX619Af9ZZruQQhp7OjXNjIAC6oXZ903eWbyM7C%2Fx7jqfbdX1e%2B%2B27H1nrynv2%2B7J8a%2FXXR1O%2FfaZnRN%2BOgroxVeH07%2BjZaK2%2BQd6%2BdVQAJzQedHmOK6tn2r5DJ6Zhk3T95vS8Gjw%2BvJwzQv2PAI8ng%2B8nQEa%2B%2B%2FNgX2PjECrp4Dg7RjwKKK2ehAI9JPAW8RWkPBlHHY3YPZrKdDSA6b3ogFT3%2FmWB7LnRulQNtkcyq6Nujpt7%2Fk2pR2rqfY6XiWh771IGgdlGtMyjenp0dhwwHAoGoVZ%2FJtKbqMU%2F0izx%2F8A)
-
-### Voting (->Abstimmungen und Wahlen)
-Dieses wird höchstwahrscheinlich schon zu 3.1 umgesetzt und in den Master integriert. Dies erlaubt eine umstrukturierung des polls-Modules und eine weniger abstrakte Beschreibung der Daten. Unterstützung von:
-* namentliches Voting: Speichern von Nutzer zu Stimme, direkt sichtbar, im Nachhinein Pseudoanonymisierung durch Löschen von Nutzerreferenzen.
-* pseudoanonymes Voting: Nutzer werden zur laufenden Wahl in der DB gespeichert, sodass doppeltes Abstimmen verhindert wird und der Nutzer sieht, wie er selbst abgestimmt hat. Stimmen sind nur für die jeweiligen Nutzer sichtbar. Die Nach Beendigung werden alle Referenzen gelöscht.
-
-Für weitere Informationen siehe TODO [Altes Voting-Plugin Konzept]
-
-Weitere Features:
-  * Stimmen gewichten
-  * Weisung + Mandate / Verträter (später umzusetzen da sehr komplex)
-
-### User Komfort
-* persönliche Benachrichtigungen
-* persönliche Objekte, wie z.B.:
-* User-Label statt Tags
-  * Farbe, Tagname
-  * Zuweisbar zu Anträgen, Topics, ...
-  * Es muss nach Labels sortierbar und filterbar sein
-* Erweitertes "personal Note" für mehr Objekte.
-* User "Dashboard", alle Interaktionen mit OS in einer Seite darstellen
-
-### Protokoll (Im Core statt als Plugin)
-* mehrere Protokolle müssen angefertigt werden können
-* Wählen, Agenda, Anträge, Nutzer, auswählen; gutes Menü, um passende Objekte schnell zu finden
-* Freies Anordnen und ergänzen von Freitext
-* Exportierbar als
-  * PDF
-  * XLSX
-  * Vorschau in der UI anbieten
-
-### Externe Login-Dienste
-* SAML, ...
-
-## Backend
-Mit der monolithischen Struktur sind lediglich vertikal Skalierbar. Dies führt aktuell zu Performanceeinbußen ach schon für mittelgroße Instanzen. Mit den neuen Meta-Instanzen wird es eindeutig, dass die Struktur dynamischer hinsichtlich der Skalierung, Featureabspaltung und Development/Deployment werden muss
 
 ALT [Schaubild](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#R7Vxdd6M2EP01fnQOIMDwmO%2B0mz2bs2l3u33pkW3FpiEoATmx8%2BsrjMAgyUHGfNnpS4IEls3V1dzRzMAAnD8tr0P4PP%2BKp8gfGNp0OQAXA8PQ9ZFD%2F8U9q6THduykYxZ6U3bRpuPee0esU2O9C2%2BKosKFBGOfeM%2FFzgkOAjQhhT4YhviteNkD9ovf%2BgxnSOi4n0Bf7P3pTcmc9dqWuTlxg7zZnH21AQC7wSeYXs1uJZrDKX7LdYHLATgPMSbJ0dPyHPkxeikwyeeutpzNflmIAqLyAfhyrd3%2BdvPif7m6Hq5%2B2HB1Mxy6ySiv0F%2BwO2Y%2FlqxSCOgoFG3aOHubewTdP8NJfOaNTjjtm5Mnn7Z0esiGQiFBy62%2FUc%2FunHIG4SdEwhW9JP2AxsBidDFc1n7bgG%2BMWN88h7vD%2BiCb71k29AYResBAkQOEjHPwen8N%2F5xh7X35bfnPj79%2FH9pa7QgJcEhA24qQrVsFhIA7EhAyLUtEKL2udoQsp98I6ZZ5YkkwkrDI1RvCCJRDFOJFMEXxIForMI20IkymuNJcCURmUwvNECC6OR3ehXi5EqCid0iKeIQo8t7heH1BDN8z9gKy%2FoXW2cC6oD1wQXCUyEv8Aeh7s4Ae%2B%2BghHiqGzaNW%2F5R1ExwDHlH8vWD2R9y4GJo14c7R0xJxlxk4oynczXJqUuV6jg8ffLQ8jUWVIoGCKTu8mPgwirxJcUYoQOHqLzYd68avuEFXImteLPMnL1astRVhAsMZIuVrDE0Lii7OQw5omQ1I%2B0LkQ%2BK9Fv0AGfrsG%2B5iyuWskFlUMpubvwgvwgliH8qrNj%2BOWxwHWMVxEliEcdZUyG56D%2BMusOOSrgg0p9OPBobtx4tnHNKjWXz0Hb0sUEQX3lGtWMsuToEpqokjIRJozCXpn5jYJqe5jpqaAKchjEYCRj%2FROEIhvaXjIqdt8ci73eqJgjfYNjtdgZ2gW3aKu64jZafLs9M1umVnGlf4cLOycW0CHMSblimM5mu%2B6orc7IkTMnKK8BtaRS%2FE1UoGatgN0fWdpk3ukS49snZITwyLNX%2FlTm380biRuqMbN3bjuf4qOK47urEJ4uVubKm7a%2FeLaZyJdSu7u5zBGLVMNIWdujrR1Hm2N1%2F6wgOrHh44gBeOlnmgsC1W58HoGAyO0yuiWTanSJUtDhePESJcTTNN3GILTEsDMHO0hDMcxD4fCj36zdRfzHrv0i6jnfjhaMsE5OZfNyQEaCxUr4sb468oiuCMurVirOJ%2BFRH0JEB90O62w6VPgC6GKmTudmOhCl3ch7cipzkrCkYt2VFb0Y6mc9JTQ2ry9q%2BqIQVtS7ZKHko5al2T%2Bh4aG3i%2FK0vEHxwbVDLbzVoe22jJ8jiHybWjsTypl9OnmKdtFV0B0xDdM1nM02rKFTDEEM4VDPCCDH%2Fi8DEOfPIemoDhQftmwoQA0TfLyl9aiYWmLO0TbflQffe0FQNCn4q2woR0T9vd9hSHHsIf1SSSrl4yUMMiCRREskqhSd8n0OEWkMUvDOWQKD9Qy14OEAU8zlriySOKKz609wX9c%2B57KDi2AhB%2BDdqaKEq62aYNBKJ0ny7InN4ihYR4OKDn7lH46k0kVTqdizxwiq4QUMWTL6KqD88dgrBtVMHJd57ZZnO3FFLpvtCSh%2FZVcgdGl6aViliBR4ZtVzOtwCgSsu30NlAo6dqPfieaNuIo6DplJIxbd7lEw3ZmNpbcNBQpnFqGnoh%2BFlHPqjYrij7PTJMP1TfNTNHZ%2FoqmHnzwKC9zGtOxouicQksVRZaMak5RxGj0mY%2FHEcGhCFe6ticr36O4heWYjROAb8dZB5w8ztawf1sQOgqqD1yDf1IgTY7nwLUl2DaW6ANVY7sRXS2kUgJAb1Owy82iJOL70eNdPbGKnFG0KxeHcOO0vJNNv66O1MKQKrOuKytp3BAUubcVI6l4%2FE%2B%2FeBzKB7jKXcY2vB%2F83OL3pPq1YXMyYr3clkTpqdQPj%2FPJDsBXmSlGm5t7GEssO%2FtO3S0R9n57DLrGxaqyqpOuXAZT9GOpHY28iKDgfQCutgMMw2k7Liz%2F7DOQYCYr3kmzqPVjVrWgogU3a5uTpVt5ycxavGZW176USKXily7lvogfZ%2Boqqx%2Fgnilo2%2FuyxITczRmMDm1TpWtG6XPArVpIq84QqIIFYCtZ37aSP6qsMQs240QDlUJZ1Y2ApVpxY%2FWrOt%2FlHkrW%2BSfcVI0A1SrOc2o5YmrVGTHdSa%2F04ibrRCuN5X8URlXf%2BrXA1p5JlkAyoTS%2FMl2FN300TVeFmoW%2BGFee4G4lglena6p6h0ZX1ympQlRnK%2BerCdmD%2BtgqjRqKMYC7EP%2BLHgkOB7XG%2FPd6VxT%2FWoZWY%2F5S3Ko%2BO9jcfkm6QPYpVO%2BsigbUVAbVXuxYSpGqjxXuRBHukZdPQ5IRF0Ex%2BTjdgZBEYSe2P0m4pxOaS3CpEKvUKUgh6DkDDy%2FDJSWgwuZqXwLqg4KTqVwQlSdfRsXG6ZfWzpYmXD9zgqsu9ol7pY5yIHu5p5n4pGKkGZLXUDYV4pMC2%2BN4fuOq8hHTyhPZRpfLurZ13fXClr18SZJ66zqlvN8bjLnMZ1bAl3%2BDcUMpZTnoslcnJSXhFICgAL39sojfRn0Wz8CQYXhKr1jDmJ1N68hv8YxahmguVphf%2BhGMKOIRguFEcv6LN4YBlFWmJz30RpPfVl%2FB%2Bn62nNtYWJLXG9YVaqDNzTvBk5W3ebU6uPwP)
