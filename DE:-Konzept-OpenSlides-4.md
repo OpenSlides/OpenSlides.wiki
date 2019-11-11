@@ -95,7 +95,7 @@ Die groben Lösungen sind hier angegeben:
 8) ? TODO
 9) ? TODO
 
-Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden generell wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
+Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
 Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
 
@@ -106,7 +106,8 @@ https://www.youtube.com/watch?v=STKCRSUsyP0
 Viel TODO, aber zwei mögliche Vorschläge:
 
 a) Eventstore, welches für Eventsourcing ausgelegt ist -> Messaging System (Kafka/RabbitMQ)
-b) Events in Kafka injizieren -> Eigenimplementation eines Eventstores + Snapshots-system -> Views zum Abfragen von Daten (aktuell oder Zeitpunkt X)
+
+b) Events in Kafka injizieren -> Eigenimplementation eines Eventstores + Snapshot-system -> Views zum Abfragen von Daten (aktuell oder Zeitpunkt X)
 
 Für a) müssten DBs mit diesem Feature bewertet werden. V.a. https://eventstore.org/ scheint eine gute Möglichkeit zu geben.
 
