@@ -22,7 +22,22 @@ Anmerkung: Die Daten sind bereinigt (#5121): Persönliche Notizen mit >1MB wurde
 
 TODO
 
-Zunächst Architektonische Grundlagen und Ideen. Als zweites gibt es logische Betrachtungen v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...).
+Als erstes neue Features und Größenordnungen. Dann Architektonische Grundlagen und Ideen. Als drittes gibt es logische Betrachtungen v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...).
+
+# Features
+Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Featureverlust gibt. OpenSlides soll um eine "Metaebene" über den klassischen OS3-Instanzen erweitert werden:
+- _Organisationen_ können angelegt werden, die ein oder mehrere OS3-Instanzen enthalten. Diese Instanzen sind nun _Termine_, um regelmäßig wiederkehrende Sitzungen zu ermöglichen.
+- Zentrale Nutzerverwaltung. Die Nutzer lassen sich Organisationen und Terminen zuweisen.
+- Die Chronik soll nicht nur für Anträge, sondern alle Anwendungsbereiche funktionieren.
+- Importer für OS3 Datenbanken (Möglicherweise über Import von Terminen (s.u.), sodass OS 3 eine "Export to OS4" Option bekommt?)
+- Intrinsische Skalierbarkeit, mehr Logging
+
+## Termine
+Termine lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein Termin kann als Vorlage dienen, die man in einen neuen Termin klonen kann. Ein Terminbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Terminen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Organisationen ist es, dass Anträge _weitergeleitet_ werden können. Dabei kann zu jeder Organisation die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter einer Organisation angezeigt, der diese dann dem passenden Termin zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
+
+## Nutzerverwaltung
+- Mehrere backends
+- Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundsetzliche Frage: Wer darf wen wann sehen?
 
 # Architektur
 
@@ -46,7 +61,7 @@ Die groben Lösungen sind hier angegeben:
 2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
 3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
-5) Actions
+5) Aktionen
 6) Explizite Routen, um Daten abzufragen
 7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices)
 8) ? TODO
@@ -74,9 +89,14 @@ Generell sollten Datenevents von folgenden 3 Typen im System erzeugt werden:
 - Update: key->value aus dem Modell (siehe Modellstruktur)
 - Delete: boolean (ob es gelöscht oder wiederhergestellt wurde). Siehe Punkt (4).
 
-E sollte damit gerechnet werden, dass mehrere hundert Datenevents pro Sekunde generiert werden. Für einen Tag (18 h) und 100 Datenevents pro sekunde entspricht dies 6.5 Millionen Events.
+Es sollte damit gerechnet werden, dass mehrere hundert Datenevents pro Sekunde generiert werden, wenn sich Termine in "heißen Phasen" befinden. Für einen Tag (18 h) und 100 Datenevents pro Sekunde entspricht dies 6.5 Millionen Events. Auf langer Sicht kann mit weniger Events pro Tag gerechnet werden, sodass die Anzahl an Datenevents nach einer langen Betriebszeit nicht all zu stark anwächst.
 
 TODO: Eventposition erklären (Grob: ist das selbe wie change_id nur im event-sourcing-kontext)
+
+Die Gestalt der Datenbank ist aus den folgenden Anwendungen festgelegt:
+- Dokumentenbasiert
+- Muss Datenevents (pro Key) unterstützen.
+- Relationen (ForeignKeys) in beiden Modellen speichern
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
@@ -87,43 +107,56 @@ TODO: Eventposition erklären (Grob: ist das selbe wie change_id nur im event-so
 ### 2b) Autoupdates:
 Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich Listen- und Detailansichten, und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_.
 
-Analog zu SQL-Modellierungen werden Modelldarstellungen definiert: Detail, Liste, ... Eine Darstellung ist dabei eine Menge an Keys des Modells. Eine Detaildarstellung enthält in der Regel alle Keys, wobei die Keys in der Listendarstellung z.B: nur aus den Titel und selektierte Metainformationen bestehen. Dies ist in einer gewissen weise ein full-vs.-restricted data, nur nicht über Berechtigungen  definiert, sondern der Sichtweise eines Nutzers. Es können weitere Darstellungen für z.B. Exportformate geben.
+Analog zu SQL-Modellierungen werden Modelldarstellungen definiert: Detail, Liste, ... Eine Darstellung ist dabei eine Menge an Keys des Modells. Eine Detaildarstellung enthält immer alle Keys, wobei die Keys in der Listendarstellung z.B. nur aus den Titel und selektierte Metainformationen bestehen. Dies ist in einer gewissen Weise ein full-vs.-restricted data, die nur nicht über Berechtigungen definiert ist, sondern der Sichtweise eines Nutzers. Es können weitere Darstellungen für z.B. Exportformate geben.
 
-Wird nun eine Ansicht im Client geöffnet, abboniert der Client die Daten für das fokussierte Objekt in der passenden Darstellung und gibt deine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
+Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt in der passenden Darstellung und gibt seine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
 
-Zudem achtet der Server auf Abhängigkeiten erster Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, aber keine weiterführenden. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: TODO: weitermachen.
+Zudem achtet der Server auf Abhängigkeiten erster Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, aber keine weiterführenden. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: Falls die `groups_id` in der Darstellung eines Nutzers (möglicherweise in der Detail, aber nicht in der Liste) vorhanden ist, werden alle ebenfalls alle Gruppen dem Client gesendet, sowie alle Änderungen der Gruppen. Die Gruppen werden in der Listendarsellung gesendet (TODO: reicht das immer? Falls nicht, muss das in die Model description), da nur die Basisinformationen benötigt werden. Alle Relationen der Gruppen werden ignoriert. Dabei erweist es sich als Sinnvoll, die Schlüssel einer Relation in beiden Modellen zu speichern. Werden beispielsweise die Gruppen angefragt, könnte man so alle Nutzer bekommen. Diese redundante Datenhaltung erleichtert lesende Zugriffe und das Autoupdatesystem muss nicht mehr auf Relationen hören. Wird eine Nutzer-Gruppen-Relation geändert wird der Nutzer und die Gruppe geupdated, sodass kein Update verpasst wird.
 
-TODO:
-- Detaildarstellung per default alles
-- Restriction wie immer, aber man braucht immer die Detaildarstellung als Referenz, um über sichtbarkeit entscheiden zu können
-- Notwendigkeit vom Caching: Nicht für Offline modus; Kein Initiales Laden; bei Pub-sub Fraglich da sehr speziell.
-- Denormalisierung. z.b. von Item und Redeliste -> doch in einem Item? Was waren Gründe für Trennung (Autoupdate oder Schema)?
+Diese Denormalisierung ist hierbei Notwendig und auch ein Resltat des dokumentenbasierten Speicherns von Modellen. Eine weitere Denormalisierung wäre das (wieder-)vereinen von Redeliste und Item. Da (a) kein Schema vorgegeben ist, welches eine Trennung befürwortet und (b) Autoupdates nur per Schlüssel sind und daher kein Overhead besteht, könnnen bestimmte Modelle wieder vereint werden.
 
-Zusätzlich gibt es weitere Modelle (z.B. Config), die man immer benötigt.
+Die Restriktion der Daten wird wie auch in OS3 auf einer Per-Nutzer-Basis kurz vor dem Senden eines Autoupdates durchgeführt. Eine Feinheit ist, dass bei der Restriktion immer die Detaildarstellung als Referenz benötigt wird. Es kann sein, dass die Sichtbarkeit einiger Keys von durch die Darstellung entfernten Keys abhängt (z.B. Motions is_submitter, wird möglicherweise für die Listendarstellung entfernt). Generell ist die Datenverarbeitung pro Nutzer folgender Prozess: Detaildarstellung --view(view_name)--> gewünschte Darstellung --restrict(detailmodel)--> Restriktive Darstellung des Modells.
 
-- Pub-Sub
-- Scope der Subscription
-- TODO: Liste an views erstellen
-- Caching über Logposition, liegt Position zu weit zurück, wird volles Modell gesendet.
-- Technisch: Pulling des Clients anstatt Pushing vom Server -> http://kafka.apache.org/documentation/#design_pull
-  * Autoupdates können gebündelt werden
+Was zuletzt noch betrachtet werden muss ist die Notwendigkeit vom Caching. Caching in OS3 hat folgende Gründe:
+- Schnelles initiales Laden
+- Offline Modus
+Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem wird das Caching wesentlich komplizierter, da es pro Modell eine Position gibt, sowie durch den Pub-Sub Ansatz, man auch die Positionen aller in einer Relatioen stehenden Objekte senden müsste. Ein Vorschlag wäre im ersten Aufschwung ganz auf Caching dieser Art zu verzichten, da auch die übertragenden Datenmengen weitaus geringer seien werden, als ein massiven initiales Laden aller Daten.
+
+Zusätzlich gibt es weitere Modelle (z.B. Config), die man immer benötigt. Diese könnte der Client dauerhaft abonnieren; es ist in keiner Weise so, dass pro Client maximal ein Abonnement möglich ist.
+
+Technisch: Pulling des Clients anstatt Pushing vom Server -> http://kafka.apache.org/documentation/#design_pull
   * Clients geben Empfangsbereitschaft an -> kein traditionelles Polling notwendig
+  * Autoupdates können gebündelt werden, indem der Client möglciherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert.
 
+## 3) Persönliche Benachichtigungen
 
-## Schreibende Requests:
-- Atomare Actions
-- Eine Action besteht aus Validierungs- und Ausführungsteil
-- Ein Request kann mehrere Actions beinhalten. Modi:
+TODO
+
+## 4) Papierkorb
+
+TODO
+
+## 5) Aktionen
+Neben ein paar speziellen Routen (login, logout, whoami, ...) gibt es nur eine zentrale Route für _Aktionen_:
+
+Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezeiht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) in dem verteilten System sichergestellt werden.
+
+Eine Aktion ist wie folgt aufgebaut: Sie besitzt zwei Methoden `validate(data, user_id)` und `execute(data, user_id)` und ist dabei statefull. D.h. falls beim Validierungsschritt schon Daten aus der DB gelesen werden, müssen diese in der Ausführungsphase nicht noch ein eiteres Mal gelesen werden. `data` wird vom Client gesendet, die Nutzerid wird von dem Authentifizierungsdienst gestellt.
+
+Die Route nimmt nicht nur eine Aktion, sondern ein Array an Aktionen an (z.B. `{"actions": [{action: "agenda/delete", data: {id: 8}}, {action: "motion/set_category", data: {motion_id: 2, category_id: 3}}], "mode": 2}`). Falls mehrere Aktionen gegeben sind, gibt es verschiedene Möglichkeiten, mit Fehlern umzugehen:
  * Sukzessive bearbeiten, nach dem Validieren sofort ausführen, beim ersten Fehler abbrechen
  * Sukzessive bearbeiten, nach dem Validieren sofort ausführen, alle Fehler melden (aber nicht abbrechen)
- * Erst alle Validieren, dann alle ausführen, alle Fehler melden (diese können nur duch Race-Conditions entstehen)
-- Optimistic Concurrency
-- Autoupdates in Response??
-- Liste von Actions: TODO
+ * Erst alle Validieren, dann alle ausführen, alle Fehler melden (diese können nur durch Race-Conditions entstehen)
+Die Fehler können in einem Array zurückgegeben werden, sodass der Client jeden Fehler zu der gesendeten Action zuordnen kann (None im Array für Erfolgsfall). Das Array muss nicht gesendet werden, falls kein Fehler auftrat.
 
-# DB
-- Dokumentenbasiert
-- Relationen (ForeignKeys) in beiden Modellen speichern
+Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents, die in die Datenbank geschrieben werden. Diese Events sind ausschlaggebend für die Autoupdates die gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer durch den Darstellungs-Restriktions-Stack laufen, sodass der Nutzer direkt in der Antwort das Autoupdate erhält. Es bietet sich an, diesen Stack in einen Service oder eine geteilte Bibliothek auszulagern.
+
+Liste von Aktionen: TODO
+
+## 6) Offlinemodus
+
+
+# Alte Notizen
 
 ## Features
 Ergebnisse aus einer Brainstorming-Sitzung zu Must-Have-Features und zu neuen Größenordnungen
@@ -174,46 +207,4 @@ Weitere Features:
 ## Backend
 Mit der monolithischen Struktur sind lediglich vertikal Skalierbar. Dies führt aktuell zu Performanceeinbußen ach schon für mittelgroße Instanzen. Mit den neuen Meta-Instanzen wird es eindeutig, dass die Struktur dynamischer hinsichtlich der Skalierung, Featureabspaltung und Development/Deployment werden muss
 
-## Docker und Infrastruktur
-* Docker compose zum zusammenstellen des neuen Stacks
-* Docker Swarm/Kubernetes zum skalierenden Betrieb
-* Erweitertes Logging
-  * Wie viele Autoupdates pro Sekunde? Aufgeteilt auf welche Termine?
-  * Auslastung von CPU/RAM -> Dashboard
-  * Requests/sek; Round-trip-time
-  * Redis queries/sek aufgeteilt nach a) Terminen b) collections
-  * Aktive Nutzer, Anzahl WS-Verbindungen, In- und Outgoing-Traffic, durchschnittliche Kompression für WS
-* Development mit/in Dockerumgebung
-
-## Stack
-Woraus besteht aktuell das Backend?
-* Authentication
-* Views (Behandlung von Requests); da SQL verwendet wird zwangsweise auch Serializer.
-* Channels zum Verteilen von Nachichten zwischen Workern
-* Redis: Halten von Daten (temporär)
-* DB: Persistenter write-back Speicher
-* Nginx: Proxy und Load-Balancer
-* Consumers: WS-Verbindungen
-
-Scenario: Deutlich mehr lesende Operationen als schreibende -> Lawine an Autoupdates nach einer einzigen Schreiboperation. Beim Schreiben kann mehr Zeit benötigt werden, die Daten aufzubereiten, sodass das Fanout der Daten schneller erfolgen kann. Splitten von Services, um einzeilne Dienste besser Skalieren zu können.
-
-Stack nach Datenpfad:
-* [Schaubild](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#R7Vxdd6M2EP01fnQOIMDwmO%2B0mz2bs2l3u33pkW3FpiEoATmx8%2BsrjMAgyUHGfNnpS4IEls3V1dzRzMAAnD8tr0P4PP%2BKp8gfGNp0OQAXA8PQ9ZFD%2F8U9q6THduykYxZ6U3bRpuPee0esU2O9C2%2BKosKFBGOfeM%2FFzgkOAjQhhT4YhviteNkD9ovf%2BgxnSOi4n0Bf7P3pTcmc9dqWuTlxg7zZnH21AQC7wSeYXs1uJZrDKX7LdYHLATgPMSbJ0dPyHPkxeikwyeeutpzNflmIAqLyAfhyrd3%2BdvPif7m6Hq5%2B2HB1Mxy6ySiv0F%2BwO2Y%2FlqxSCOgoFG3aOHubewTdP8NJfOaNTjjtm5Mnn7Z0esiGQiFBy62%2FUc%2FunHIG4SdEwhW9JP2AxsBidDFc1n7bgG%2BMWN88h7vD%2BiCb71k29AYResBAkQOEjHPwen8N%2F5xh7X35bfnPj79%2FH9pa7QgJcEhA24qQrVsFhIA7EhAyLUtEKL2udoQsp98I6ZZ5YkkwkrDI1RvCCJRDFOJFMEXxIForMI20IkymuNJcCURmUwvNECC6OR3ehXi5EqCid0iKeIQo8t7heH1BDN8z9gKy%2FoXW2cC6oD1wQXCUyEv8Aeh7s4Ae%2B%2BghHiqGzaNW%2F5R1ExwDHlH8vWD2R9y4GJo14c7R0xJxlxk4oynczXJqUuV6jg8ffLQ8jUWVIoGCKTu8mPgwirxJcUYoQOHqLzYd68avuEFXImteLPMnL1astRVhAsMZIuVrDE0Lii7OQw5omQ1I%2B0LkQ%2BK9Fv0AGfrsG%2B5iyuWskFlUMpubvwgvwgliH8qrNj%2BOWxwHWMVxEliEcdZUyG56D%2BMusOOSrgg0p9OPBobtx4tnHNKjWXz0Hb0sUEQX3lGtWMsuToEpqokjIRJozCXpn5jYJqe5jpqaAKchjEYCRj%2FROEIhvaXjIqdt8ci73eqJgjfYNjtdgZ2gW3aKu64jZafLs9M1umVnGlf4cLOycW0CHMSblimM5mu%2B6orc7IkTMnKK8BtaRS%2FE1UoGatgN0fWdpk3ukS49snZITwyLNX%2FlTm380biRuqMbN3bjuf4qOK47urEJ4uVubKm7a%2FeLaZyJdSu7u5zBGLVMNIWdujrR1Hm2N1%2F6wgOrHh44gBeOlnmgsC1W58HoGAyO0yuiWTanSJUtDhePESJcTTNN3GILTEsDMHO0hDMcxD4fCj36zdRfzHrv0i6jnfjhaMsE5OZfNyQEaCxUr4sb468oiuCMurVirOJ%2BFRH0JEB90O62w6VPgC6GKmTudmOhCl3ch7cipzkrCkYt2VFb0Y6mc9JTQ2ry9q%2BqIQVtS7ZKHko5al2T%2Bh4aG3i%2FK0vEHxwbVDLbzVoe22jJ8jiHybWjsTypl9OnmKdtFV0B0xDdM1nM02rKFTDEEM4VDPCCDH%2Fi8DEOfPIemoDhQftmwoQA0TfLyl9aiYWmLO0TbflQffe0FQNCn4q2woR0T9vd9hSHHsIf1SSSrl4yUMMiCRREskqhSd8n0OEWkMUvDOWQKD9Qy14OEAU8zlriySOKKz609wX9c%2B57KDi2AhB%2BDdqaKEq62aYNBKJ0ny7InN4ihYR4OKDn7lH46k0kVTqdizxwiq4QUMWTL6KqD88dgrBtVMHJd57ZZnO3FFLpvtCSh%2FZVcgdGl6aViliBR4ZtVzOtwCgSsu30NlAo6dqPfieaNuIo6DplJIxbd7lEw3ZmNpbcNBQpnFqGnoh%2BFlHPqjYrij7PTJMP1TfNTNHZ%2FoqmHnzwKC9zGtOxouicQksVRZaMak5RxGj0mY%2FHEcGhCFe6ticr36O4heWYjROAb8dZB5w8ztawf1sQOgqqD1yDf1IgTY7nwLUl2DaW6ANVY7sRXS2kUgJAb1Owy82iJOL70eNdPbGKnFG0KxeHcOO0vJNNv66O1MKQKrOuKytp3BAUubcVI6l4%2FE%2B%2FeBzKB7jKXcY2vB%2F83OL3pPq1YXMyYr3clkTpqdQPj%2FPJDsBXmSlGm5t7GEssO%2FtO3S0R9n57DLrGxaqyqpOuXAZT9GOpHY28iKDgfQCutgMMw2k7Liz%2F7DOQYCYr3kmzqPVjVrWgogU3a5uTpVt5ycxavGZW176USKXily7lvogfZ%2Boqqx%2Fgnilo2%2FuyxITczRmMDm1TpWtG6XPArVpIq84QqIIFYCtZ37aSP6qsMQs240QDlUJZ1Y2ApVpxY%2FWrOt%2FlHkrW%2BSfcVI0A1SrOc2o5YmrVGTHdSa%2F04ibrRCuN5X8URlXf%2BrXA1p5JlkAyoTS%2FMl2FN300TVeFmoW%2BGFee4G4lglena6p6h0ZX1ympQlRnK%2BerCdmD%2BtgqjRqKMYC7EP%2BLHgkOB7XG%2FPd6VxT%2FWoZWY%2F5S3Ko%2BO9jcfkm6QPYpVO%2BsigbUVAbVXuxYSpGqjxXuRBHukZdPQ5IRF0Ex%2BTjdgZBEYSe2P0m4pxOaS3CpEKvUKUgh6DkDDy%2FDJSWgwuZqXwLqg4KTqVwQlSdfRsXG6ZfWzpYmXD9zgqsu9ol7pY5yIHu5p5n4pGKkGZLXUDYV4pMC2%2BN4fuOq8hHTyhPZRpfLurZ13fXClr18SZJ66zqlvN8bjLnMZ1bAl3%2BDcUMpZTnoslcnJSXhFICgAL39sojfRn0Wz8CQYXhKr1jDmJ1N68hv8YxahmguVphf%2BhGMKOIRguFEcv6LN4YBlFWmJz30RpPfVl%2FB%2Bn62nNtYWJLXG9YVaqDNzTvBk5W3ebU6uPwP)
-* Request wird duch ein Nginx/HA-Proxy an mehrere Webserver verteilt. Diese behandeln den Request und schreiben Daten zurück zu Redis.
-* Redis wird als DB verwendet, jedoch werden die Daten anders vorgehalten
-* Blobstore (oder ähnliches, noch nicht genau befasst) zum Halten der Mediafiles. EInen eigenen Service zum Ausliefern der Dateien.
-* Wide-Column-Store (z.B. HBase, Cassandra) für History und mögliche Analytics
-* Autoupdates werden durch ein Messagingsystem (RabbitMQ vs. Kafka; steht noch aus) an Fanout-Worker verteilt
-* Fanout-Worker nehmen nur die Rolle eines jetzigen Consumers ein: Diese halten Websocket Verbindungen, verteilen Autoupdates und stehen in direkter Kommunikation mit den Clients. Diese verteilen auch Projektordaten und Notify; Notify kann auch über das Messagesystem behandelt werden.
-* Authentication Service: Schmales Interface zum Abfragen von Sessiondaten und bereitstellen Session-Management (TODO: gute Integration in HA-Proxy möglich?). Halten von Nutzerdaten (globale Nutzer für Orbanisationen) Eigene DB zum Halten dieser Daten (z.B. Redis).
-
-## Technisch
-* Keine Pluginunterstützung mehr; Große Features (z.B: Voting; SAML) lassen sich über eine settings.py-ähnliche Datei an und abschalten.
-* Autoupdates pro KEY (datensparsamkeit)
-* neuste Autoupdates (inkl Daten!) in Redis vorbereiten nach einem Schreibzugriff. Mit TTL versehen. Autoupdates können von Fanout-Workern dann entweder direkt aus Redis gelesen werden (cache hit) order müssen auf den Daten aufbereitet werden, falls zu alt (cache miss, wie aktuelle Implementation)
-* Durch vorberechnung in Webservern und einer (erwartet) höheren Latenz des Systems müssen die Autoudpates als Request-antwort gesendet werden.
-* Messaging-System nicht nur für Autoupdates und Notify:
-  * Broadcasten von Events, z.B. Infos über geänderte Objekte -> Ein potentieller Nutzerservice kann diese Verarbeiten und nutzerdefinierte Benachichtigungen erstellen.
-  * Projektorservice: Aktualisieren von Projektordaten und verteilen an Fanout-Server
-* Umorganisierung im Redis: Kein JSON mehr speichern, sondern Keys eines Objektes direkt in Redis. Keine nested-Strukturen mehr, kein Reverse-Mapping gebraucht, da der Client das kann.
-* Im Server vorgesehen: Kopieren von Terminen -> Tools zum Im-/Export von Terminen (äquivalent zu Instanzen in OS3)
+ALT [Schaubild](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#R7Vxdd6M2EP01fnQOIMDwmO%2B0mz2bs2l3u33pkW3FpiEoATmx8%2BsrjMAgyUHGfNnpS4IEls3V1dzRzMAAnD8tr0P4PP%2BKp8gfGNp0OQAXA8PQ9ZFD%2F8U9q6THduykYxZ6U3bRpuPee0esU2O9C2%2BKosKFBGOfeM%2FFzgkOAjQhhT4YhviteNkD9ovf%2BgxnSOi4n0Bf7P3pTcmc9dqWuTlxg7zZnH21AQC7wSeYXs1uJZrDKX7LdYHLATgPMSbJ0dPyHPkxeikwyeeutpzNflmIAqLyAfhyrd3%2BdvPif7m6Hq5%2B2HB1Mxy6ySiv0F%2BwO2Y%2FlqxSCOgoFG3aOHubewTdP8NJfOaNTjjtm5Mnn7Z0esiGQiFBy62%2FUc%2FunHIG4SdEwhW9JP2AxsBidDFc1n7bgG%2BMWN88h7vD%2BiCb71k29AYResBAkQOEjHPwen8N%2F5xh7X35bfnPj79%2FH9pa7QgJcEhA24qQrVsFhIA7EhAyLUtEKL2udoQsp98I6ZZ5YkkwkrDI1RvCCJRDFOJFMEXxIForMI20IkymuNJcCURmUwvNECC6OR3ehXi5EqCid0iKeIQo8t7heH1BDN8z9gKy%2FoXW2cC6oD1wQXCUyEv8Aeh7s4Ae%2B%2BghHiqGzaNW%2F5R1ExwDHlH8vWD2R9y4GJo14c7R0xJxlxk4oynczXJqUuV6jg8ffLQ8jUWVIoGCKTu8mPgwirxJcUYoQOHqLzYd68avuEFXImteLPMnL1astRVhAsMZIuVrDE0Lii7OQw5omQ1I%2B0LkQ%2BK9Fv0AGfrsG%2B5iyuWskFlUMpubvwgvwgliH8qrNj%2BOWxwHWMVxEliEcdZUyG56D%2BMusOOSrgg0p9OPBobtx4tnHNKjWXz0Hb0sUEQX3lGtWMsuToEpqokjIRJozCXpn5jYJqe5jpqaAKchjEYCRj%2FROEIhvaXjIqdt8ci73eqJgjfYNjtdgZ2gW3aKu64jZafLs9M1umVnGlf4cLOycW0CHMSblimM5mu%2B6orc7IkTMnKK8BtaRS%2FE1UoGatgN0fWdpk3ukS49snZITwyLNX%2FlTm380biRuqMbN3bjuf4qOK47urEJ4uVubKm7a%2FeLaZyJdSu7u5zBGLVMNIWdujrR1Hm2N1%2F6wgOrHh44gBeOlnmgsC1W58HoGAyO0yuiWTanSJUtDhePESJcTTNN3GILTEsDMHO0hDMcxD4fCj36zdRfzHrv0i6jnfjhaMsE5OZfNyQEaCxUr4sb468oiuCMurVirOJ%2BFRH0JEB90O62w6VPgC6GKmTudmOhCl3ch7cipzkrCkYt2VFb0Y6mc9JTQ2ry9q%2BqIQVtS7ZKHko5al2T%2Bh4aG3i%2FK0vEHxwbVDLbzVoe22jJ8jiHybWjsTypl9OnmKdtFV0B0xDdM1nM02rKFTDEEM4VDPCCDH%2Fi8DEOfPIemoDhQftmwoQA0TfLyl9aiYWmLO0TbflQffe0FQNCn4q2woR0T9vd9hSHHsIf1SSSrl4yUMMiCRREskqhSd8n0OEWkMUvDOWQKD9Qy14OEAU8zlriySOKKz609wX9c%2B57KDi2AhB%2BDdqaKEq62aYNBKJ0ny7InN4ihYR4OKDn7lH46k0kVTqdizxwiq4QUMWTL6KqD88dgrBtVMHJd57ZZnO3FFLpvtCSh%2FZVcgdGl6aViliBR4ZtVzOtwCgSsu30NlAo6dqPfieaNuIo6DplJIxbd7lEw3ZmNpbcNBQpnFqGnoh%2BFlHPqjYrij7PTJMP1TfNTNHZ%2FoqmHnzwKC9zGtOxouicQksVRZaMak5RxGj0mY%2FHEcGhCFe6ticr36O4heWYjROAb8dZB5w8ztawf1sQOgqqD1yDf1IgTY7nwLUl2DaW6ANVY7sRXS2kUgJAb1Owy82iJOL70eNdPbGKnFG0KxeHcOO0vJNNv66O1MKQKrOuKytp3BAUubcVI6l4%2FE%2B%2FeBzKB7jKXcY2vB%2F83OL3pPq1YXMyYr3clkTpqdQPj%2FPJDsBXmSlGm5t7GEssO%2FtO3S0R9n57DLrGxaqyqpOuXAZT9GOpHY28iKDgfQCutgMMw2k7Liz%2F7DOQYCYr3kmzqPVjVrWgogU3a5uTpVt5ycxavGZW176USKXily7lvogfZ%2Boqqx%2Fgnilo2%2FuyxITczRmMDm1TpWtG6XPArVpIq84QqIIFYCtZ37aSP6qsMQs240QDlUJZ1Y2ApVpxY%2FWrOt%2FlHkrW%2BSfcVI0A1SrOc2o5YmrVGTHdSa%2F04ibrRCuN5X8URlXf%2BrXA1p5JlkAyoTS%2FMl2FN300TVeFmoW%2BGFee4G4lglena6p6h0ZX1ympQlRnK%2BerCdmD%2BtgqjRqKMYC7EP%2BLHgkOB7XG%2FPd6VxT%2FWoZWY%2F5S3Ko%2BO9jcfkm6QPYpVO%2BsigbUVAbVXuxYSpGqjxXuRBHukZdPQ5IRF0Ex%2BTjdgZBEYSe2P0m4pxOaS3CpEKvUKUgh6DkDDy%2FDJSWgwuZqXwLqg4KTqVwQlSdfRsXG6ZfWzpYmXD9zgqsu9ol7pY5yIHu5p5n4pGKkGZLXUDYV4pMC2%2BN4fuOq8hHTyhPZRpfLurZ13fXClr18SZJ66zqlvN8bjLnMZ1bAl3%2BDcUMpZTnoslcnJSXhFICgAL39sojfRn0Wz8CQYXhKr1jDmJ1N68hv8YxahmguVphf%2BhGMKOIRguFEcv6LN4YBlFWmJz30RpPfVl%2FB%2Bn62nNtYWJLXG9YVaqDNzTvBk5W3ebU6uPwP)
