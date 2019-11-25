@@ -4,7 +4,7 @@
 
 ## Aufbau des Dokumentes
 
-Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Organisationen, Terminen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features.
+Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features.
 
 TODO: Kapitel zum Client (hauptsächlich UI, wie soll ein Nutzer die neuen Features bedienen?)? -> Orga-Dashboard
 
@@ -34,11 +34,11 @@ Anmerkung: Die Daten sind bereinigt (#5121): Persönliche Notizen mit >1MB wurde
 
 # I) Features
 Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Featureverlust gibt. OpenSlides soll um eine "Metaebene" über den klassischen OS3-Instanzen erweitert werden:
-- _Organisationen_ können angelegt werden, die ein oder mehrere OS3-Instanzen enthalten. Diese Instanzen sind nun _Termine_, um regelmäßig wiederkehrende Sitzungen zu ermöglichen.
-- Zentrale Nutzerverwaltung. Die Nutzer lassen sich Organisationen und Terminen zuweisen, sind aber nicht terminspezifisch.
-- Verbindende Elemente zwischen Terminen: Weiterleiten/Vertagen von Anträgen, geteilte Nutzergruppen für Organisationen und Temrine, ...
+- _Gremien_ können angelegt werden, die ein oder mehrere OS3-Instanzen enthalten. Diese Instanzen sind nun _Veranstaltungen_, um regelmäßig wiederkehrende Sitzungen zu ermöglichen.
+- Zentrale Nutzerverwaltung. Die Nutzer lassen sich Gremien und Veranstaltungen zuweisen, sind aber nicht gremien- oder veranstaltungspezifisch.
+- Verbindende Elemente zwischen Veranstaltungen: Weiterleiten/Vertagen von Anträgen, geteilte Nutzergruppen für Gremien und Veranstaltungen, ...
 - Die Chronik soll nicht nur für Anträge, sondern alle Anwendungsbereiche funktionieren.
-- Importer für OS3 Datenbanken (Möglicherweise über Import von Terminen (s.u.), sodass OS 3 eine "Export to OS4" Option bekommt?)
+- Importer für OS3 Datenbanken (Möglicherweise über Import von Veranstaltungen (s.u.), sodass OS 3 eine "Export to OS4" Option bekommt?)
 - Intrinsische Skalierbarkeit, mehr Logging
 - persönliche Benachrichtigungen
 - größere Personifizierung: Persönliche Notizen und Favoriten für mehr Objekte, User-Label statt Tags:
@@ -46,8 +46,8 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
   * Zuweisbar zu Anträgen, Topics, ...
   * Es muss nach Labels sortierbar und filterbar sein
 
-## Termine
-Termine lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein Termin kann als Vorlage dienen, die man in einen neuen Termin klonen kann. Ein Terminbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Terminen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Organisationen ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jeder Organisation die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter einer Organisation angezeigt, der diese dann dem passenden Termin zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
+## Veranstaltungen
+Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Eine Veranstaltung kann als Vorlage dienen, die man in eine neue Veranstaltung klonen kann. Ein Veranstaltungsbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Veranstaltungen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Gremien ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jedem Gremium die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter eines Gremiums angezeigt, der diese dann die passenden Veranstaltung zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
 
 ## Nutzerverwaltung
 Neben einer Nutzerverwaltung in OpenSlides (_lokale_ Nutzer und Gruppen) können Nutzer aus externen Authentifizierungsservices in OpenSlides benutzt werden. Das impliziert das Login, aber auch die Verwendung der Nutzer, z.B: als Antragssteller oder auf der Redeliste. Dabei gibt es zwei Arten des Backends:
@@ -57,8 +57,8 @@ Neben einer Nutzerverwaltung in OpenSlides (_lokale_ Nutzer und Gruppen) können
 Zu 2): Der Server muss mit verschiedenen PKs (z.b. prefix des auth-backends: `local:3` `ldap:<uuid>`, ...) klarkommen. Es wird keine volle lokale Nutzerkopie angelegt, jedoch für OpenSlides spezifische Felder (z.B. ist Gremium, about_me, ...) ein Wrapper-Nutzer angelegt wird, der auf den externen Nutzer verlinkt, und diese Felder ergänzt. TODO: Vorschlag: Das Nutzermodell generell spalten in `base` und `advanced`: Für einen lokalen Nutzer müssen zwei Objekte angelegt werden, für externe nur das `advanced` und es wird vorausgesetzt, dass der externe Dienst alle Features des `base` Nutzers hat. (TODO: Verschiebe diese Argumente zu der logischen Modellierung!)
 
 TODO: Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundsetzliche Leitfrage: Wer darf wen wann sehen?
-- Globaler Admin: Alles, Darf Nutzer verwalten und Organisationen/Terminen zuweisen
-- Verwalter einer Organisation darf die *ihm zugewiesenen* Nutzer sehen (aber auch verwalten?)
+- Globaler Admin: Alles, Darf Nutzer verwalten und Gremien/Veranstaltungen zuweisen
+- Verwalter eines Gremiums darf die *ihm zugewiesenen* Nutzer sehen (aber auch verwalten?)
 - ...
 
 # Persönlche Benachichtigungen
@@ -81,8 +81,7 @@ Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Serve
 5) Klare Request-Routen
 6) Expliziter Offlinemodus
 7) Trennen von Verantwortungen in einzelne Services
-8) Mehrere Userbackends
-9) Vor-Ort Cache für große Konferenzen
+8) Vor-Ort Cache für große Konferenzen
 
 Die groben Lösungen sind hier angegeben:
 1) Event sourcing als Grundlegende DB-Architektur
@@ -93,39 +92,53 @@ Die groben Lösungen sind hier angegeben:
 6) Explizite Routen, um Daten abzufragen
 7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices)
 8) ? TODO
-9) ? TODO
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
 Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
 
-## 1) Event sourcing
+## 1) Event Sourcing
+Als Einleitung: https://www.youtube.com/watch?v=STKCRSUsyP0
 
-https://www.youtube.com/watch?v=STKCRSUsyP0
+Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Ein Eventdatensatz ist wie folgt aufgebaut:
+- Jedes Event gehört zu einem Modell. Die Modell-Id wird im Datensatz gespeichert und die Tabelle nach der Modell-Id partitioniert für kleine Indizes der Tabellenpartitionen
+- Es gibt eine globale Position aller Events (bigint). Diese bietet ausschließlich eine totale Ordnung, ist aber nicht zwangsläufig ohne Lücken.
+- Pro Modell gibt es eine Version. Version und Modell-Id sind eindeutig zusammen.
+- Eventtyp
+- Eventdaten als JSON.
 
-Viel TODO, aber zwei mögliche Vorschläge:
+Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem Erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
+1) Die Dantebank ist für die generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
+2) Erst nach einem erfolgriechen Schreiben in die Datenbank darf in das Messaging-System geschreiben werden.
 
-a) Eventstore, welches für Eventsourcing ausgelegt ist -> Messaging System (Kafka/RabbitMQ)
+Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten nicht nur an diese eine Instanz. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
 
-b) Events in Kafka injizieren -> Eigenimplementation eines Eventstores + Snapshot-system -> Views zum Abfragen von Daten (aktuell oder Zeitpunkt X)
+Der Eventstore soll folgende Schnittstellen bereitstellen:
+1) Lesen eines oder mehrere Modelle der aktuellen Version. Die aktuelle Version eines jeden Modells ist in der Antwort mit enthalten. Ob Modelle aus dem papierkorb mit zurückgegeben werden sollen kann durch eine zweite Methode (`getElements` vs `getElementsWithDeleted`) ausgedrückt werden. Im 2. Fall wird in der Antwort pro Modell mitgegeben, ob es gelöscht ist oder nicht: `Modell-id | [Modell-id, ...] => (Modell, Version, deleted?) | [(Modell, Version, gelöscht?), ...]`
+2) Lesen eines oder mehrerer Modelle mit gegebenen Versionen. Ist eine Version nicht vorhanden wird ein Fehler zurückgegeben: `(Modell-id, Version) | [(Modell-id, Version), ...] => Modell | [Modell, ...]`
+3) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
+4) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
+5) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
 
-Für a) müssten DBs mit diesem Feature bewertet werden. V.a. https://eventstore.org/ scheint eine gute Möglichkeit zu geben.
+Es gibt 4 Typen von Events in der Datenbank:
+- Create: Daten sind das volle Modell, version wird vernachlässigt (muss nicht gesendet werden).
+- Update: Daten ist ein partielles Modell: `{<key>: <value>}`. Die Versoin entspricht der ausgelesenen Versoin, d.h. es wird versucht version+1 in die Datenbank zu schreiben.
+- Delete: Löschen eines Modelles. Daten können ausgelassen werden.
+- Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
 
-Zu b): Man könnte Kafka auch zum Speichern der Events nutzen (https://www.confluent.io/blog/publishing-apache-kafka-new-york-times/), aber man sollte die Nachteile im Auge behalten, für die man wiederum Eigenlösungen entwickeln müsste (https://medium.com/serialized-io/apache-kafka-is-not-for-event-sourcing-81735c3cf5c). Ansich ist Kafka für das reine (persistente) Speichern ausgelegt: https://www.confluent.io/blog/okay-store-data-apache-kafka/
+Außer bei Create muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit ger gegebenen Modell-Id bereits existiert.
 
-Generell sollten Datenevents von folgenden 3 Typen im System erzeugt werden:
-- Create: Daten sind das volle Modell
-- Update: key->value aus dem Modell (siehe Modellstruktur)
-- Delete: boolean (ob es gelöscht oder wiederhergestellt wurde). Siehe Punkt (4).
+Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen) und über den Message-Bus zu verteilen. Es werden mehrere Events erzeugt:
+1) *Ein* Event, das zu jedem Modell den Eventtyp und die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
+2) Pro Modell ein Event, dass die aktuellen Daten beinhaltet.
+3) Pro Modell ein Event, dass (analog zu 1) nu die Keys/Eventtyp beinhaltet.
 
-Es sollte damit gerechnet werden, dass mehrere hundert Datenevents pro Sekunde generiert werden, wenn sich Termine in "heißen Phasen" befinden. Für einen Tag (18 h) und 100 Datenevents pro Sekunde entspricht dies 6.5 Millionen Events. Auf langer Sicht kann mit weniger Events pro Tag gerechnet werden, sodass die Anzahl an Datenevents nach einer langen Betriebszeit nicht all zu stark anwächst.
+Alle Events spezifizieren die Position und Version, sowie den Eventtyp.
 
-TODO: Eventposition erklären (Grob: ist das selbe wie change_id nur im event-sourcing-kontext)
+Alle 50 Versionen eines Modelles wird ein Snapshot angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Der Wert 50 muss einstellbar sein und ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist wie `version%50==0` wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
 
-Die Gestalt der Datenbank ist aus den folgenden Anwendungen festgelegt:
-- Dokumentenbasiert
-- Muss Datenevents (pro Key) unterstützen.
-- Relationen (ForeignKeys) in beiden Modellen speichern
+Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhed eine Beschleunigung bringt:
+der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
@@ -134,15 +147,17 @@ Die Gestalt der Datenbank ist aus den folgenden Anwendungen festgelegt:
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohlmöglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur Serverintern viele Datenevents generiert.
 
 ### 2b) Autoupdates:
-Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich Listen- und Detailansichten, und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_.
+Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_.
 
-Analog zu SQL-Modellierungen werden Modelldarstellungen definiert: Detail, Liste, ... Eine Darstellung ist dabei eine Menge an Keys des Modells. Eine Detaildarstellung enthält immer alle Keys, wobei die Keys in der Listendarstellung z.B. nur aus den Titel und selektierte Metainformationen bestehen. Dies ist in einer gewissen Weise ein full-vs.-restricted data, die nur nicht über Berechtigungen definiert ist, sondern der Sichtweise eines Nutzers. Es können weitere Darstellungen für z.B. Exportformate geben.
+Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Keys bekommen möchte und in wie weit die Fremdrelationen geflgt werden sollen. Z.B. kann in der Category-List alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier.
 
-Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt in der passenden Darstellung und gibt seine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
+Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt, gibt die benötigten Keys mit und gibt seine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
 
-Zudem achtet der Server auf Abhängigkeiten erster Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, aber keine weiterführenden. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: Falls die `groups_id` in der Darstellung eines Nutzers (möglicherweise in der Detail, aber nicht in der Liste) vorhanden ist, werden alle ebenfalls alle Gruppen dem Client gesendet, sowie alle Änderungen der Gruppen. Die Gruppen werden in der Listendarsellung gesendet (TODO: reicht das immer? Falls nicht, muss das in die Model description), da nur die Basisinformationen benötigt werden. Alle Relationen der Gruppen werden ignoriert. Dabei erweist es sich als Sinnvoll, die Schlüssel einer Relation in beiden Modellen zu speichern. Werden beispielsweise die Gruppen angefragt, könnte man so alle Nutzer bekommen. Diese redundante Datenhaltung erleichtert lesende Zugriffe und das Autoupdatesystem muss nicht mehr auf Relationen hören. Wird eine Nutzer-Gruppen-Relation geändert wird der Nutzer und die Gruppe geupdated, sodass kein Update verpasst wird.
+Zudem achtet der Server auf Abhängigkeiten einer beliebig vom Client gewählter Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, soweit der Client es verlangt. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: Falls die `groups_id` der Tiefe 1 eines Nutzers abonniert ist, werden ebenfalls alle Gruppen dem Client gesendet, sowie alle Änderungen der Gruppen. Alle weiteren Relationen der Gruppen (z.B. zu anderen Nutzern) werden ignoriert. Dabei erweist es sich als Sinnvoll, die Schlüssel einer Relation in beiden Modellen zu speichern. Werden beispielsweise die Gruppen angefragt, könnte man so alle Nutzer bekommen. Diese redundante Datenhaltung erleichtert lesende Zugriffe und das Autoupdatesystem muss nicht mehr auf Relationen hören. Wird eine Nutzer-Gruppen-Relation geändert wird der Nutzer und die Gruppe geupdated, sodass kein Update verpasst wird.
 
 Diese Denormalisierung ist hierbei Notwendig und auch ein Resltat des dokumentenbasierten Speicherns von Modellen. Eine weitere Denormalisierung wäre das (wieder-)vereinen von Redeliste und Item. Da (a) kein Schema vorgegeben ist, welches eine Trennung befürwortet und (b) Autoupdates nur per Schlüssel sind und daher kein Overhead besteht, könnnen bestimmte Modelle wieder vereint werden.
+
+TODO: Restricter Service
 
 Die Restriktion der Daten wird wie auch in OS3 auf einer Per-Nutzer-Basis kurz vor dem Senden eines Autoupdates durchgeführt. Eine Feinheit ist, dass bei der Restriktion immer die Detaildarstellung als Referenz benötigt wird. Es kann sein, dass die Sichtbarkeit einiger Keys von durch die Darstellung entfernten Keys abhängt (z.B. Motions is_submitter, wird möglicherweise für die Listendarstellung entfernt). Generell ist die Datenverarbeitung pro Nutzer folgender Prozess: Detaildarstellung --view(view_name)--> gewünschte Darstellung --restrict(detailmodel)--> Restriktive Darstellung des Modells.
 
