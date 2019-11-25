@@ -93,6 +93,11 @@ Die groben Lösungen sind hier angegeben:
 7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices)
 8) ? TODO
 
+Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an:
+9) Mediafiles
+10) Volltextsuche
+11) Daten-Views
+
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
 Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
@@ -106,6 +111,7 @@ Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässi
 - Pro Modell gibt es eine Version. Version und Modell-Id sind eindeutig zusammen.
 - Eventtyp
 - Eventdaten als JSON.
+- Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spaltn auslagern.
 
 Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem Erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
 1) Die Dantebank ist für die generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
@@ -116,9 +122,11 @@ Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)`
 Der Eventstore soll folgende Schnittstellen bereitstellen:
 1) Lesen eines oder mehrere Modelle der aktuellen Version. Die aktuelle Version eines jeden Modells ist in der Antwort mit enthalten. Ob Modelle aus dem papierkorb mit zurückgegeben werden sollen kann durch eine zweite Methode (`getElements` vs `getElementsWithDeleted`) ausgedrückt werden. Im 2. Fall wird in der Antwort pro Modell mitgegeben, ob es gelöscht ist oder nicht: `Modell-id | [Modell-id, ...] => (Modell, Version, deleted?) | [(Modell, Version, gelöscht?), ...]`
 2) Lesen eines oder mehrerer Modelle mit gegebenen Versionen. Ist eine Version nicht vorhanden wird ein Fehler zurückgegeben: `(Modell-id, Version) | [(Modell-id, Version), ...] => Modell | [Modell, ...]`
-3) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
-4) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
-5) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
+3) Lesen eines oder mehrerer Modelle bis zu einer Position: `(Modell-id, Position) | ([Modell-id, ...], Position) => Modell | [Modell, ...]`
+4) Discovery von Elementen: Ohne Wissen über die existenz eines Elementes kann dieses nicht abgefragt werden. Folglich müssen alle Objekte, die nicht zwangsweise einem anderen Zugeordnet sind, anfragbar sein. Dies sind aktuell Gremien Nutzer und Gruppen, da diese Modelle alleinstehend sind und alle anderen Modelle untergeordnet sind. TODO: Query-Mechanismus zum Simulieren verschachtelter Anfragen??
+5) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
+6) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
+7) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
 
 Es gibt 4 Typen von Events in der Datenbank:
 - Create: Daten sind das volle Modell, version wird vernachlässigt (muss nicht gesendet werden).
@@ -147,43 +155,54 @@ der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch se
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohlmöglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur Serverintern viele Datenevents generiert.
 
 ### 2b) Autoupdates:
-Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_.
+Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_. Dieser wird vom Client bestimmt.
 
-Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Keys bekommen möchte und in wie weit die Fremdrelationen geflgt werden sollen. Z.B. kann in der Category-List alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier.
+Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Keys bekommen möchte und in wie weit die Fremdrelationen geflgt werden sollen. Z.B. kann in der Kategory-Liste alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier. Auch möglich wären zu allen Anträgen ebenfalls deren Status, sodass die Abhängigkeitskette Kategory->Antrag->Status für den Client relevant ist, jedoch nicht die Antragsblöcke eines Antrages.
 
-Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt, gibt die benötigten Keys mit und gibt seine Eventposition mit (Caching). Der Server sendet entweder das gesammte Modell in der Darstellung falls die Position zuweit zurückliegt, oder die seitdem aufgetretenden Events. Alle folgenden Events werden ebenfalls zu dem Client gesendet.
+Das Anfrageformat für eine Subscription könnte wie folgt aussehen:
+```
+interface ModelDescriptor {
+  <key>: ModelDescriptor | null;
+}
+interface ModelRequest {
+  ids: number | number[] | null; // ein spezifisches Modell, mehrere spezifische Modelle oder alle Modelle (siehe event_id)
+  event_id: number; // Falls alle Modelle angefragt werden, muss eine event_id angegeben werden.
+  collection: string;
+  keys: ModelDescriptor | null; // Falls null, wird nur der Wert des keys zurückgegeben, ohne weitere Aktionen durchzuführen.
+}
+```
+Der Client fragt mehrere ModelRequests an, d.h. es können mehrere Subscriptions gleichzeitig stattfinden, wobei jede Subscription durch ein Handle gekennzeichnet ist und Subscriptions einzeln verwaltet werden können. Der Server führt folglich eine Liste an aktiven Subscriptions pro Client. Der Einsatzzweck für mehrere Subscriptions wäre beispielsweise der im Client angemeldete Nutzer (Operator) und in der Projector-Detail-View alle Countdowns, Messages und ein Projektor. Die Anzahl an subscriptions soll der Möglichkeit nach gering gehalten werden.
 
-Zudem achtet der Server auf Abhängigkeiten einer beliebig vom Client gewählter Ordnung, d.h. es werden alle Referenzen des fokussierten Modells gefolgt, soweit der Client es verlangt. Folglich können diese Events bei den Autoupdates mit berücksichtigt werden. Bsp.: Falls die `groups_id` der Tiefe 1 eines Nutzers abonniert ist, werden ebenfalls alle Gruppen dem Client gesendet, sowie alle Änderungen der Gruppen. Alle weiteren Relationen der Gruppen (z.B. zu anderen Nutzern) werden ignoriert. Dabei erweist es sich als Sinnvoll, die Schlüssel einer Relation in beiden Modellen zu speichern. Werden beispielsweise die Gruppen angefragt, könnte man so alle Nutzer bekommen. Diese redundante Datenhaltung erleichtert lesende Zugriffe und das Autoupdatesystem muss nicht mehr auf Relationen hören. Wird eine Nutzer-Gruppen-Relation geändert wird der Nutzer und die Gruppe geupdated, sodass kein Update verpasst wird.
+Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt in form des `ModelRequests`. Der Server sendet das gesammte Modell inklusive der Fremdrelationen und alle folgenden Events werden ebenfalls zu dem Client gesendet. Caching wird im ersten Konzept nicht berücksichtigt, da die Notwendigkeit fraglich ist (siehe ausführliche Diskussion unten) und der Aufwand nicht zu groß seien soll.
 
-Diese Denormalisierung ist hierbei Notwendig und auch ein Resltat des dokumentenbasierten Speicherns von Modellen. Eine weitere Denormalisierung wäre das (wieder-)vereinen von Redeliste und Item. Da (a) kein Schema vorgegeben ist, welches eine Trennung befürwortet und (b) Autoupdates nur per Schlüssel sind und daher kein Overhead besteht, könnnen bestimmte Modelle wieder vereint werden.
+Die referenzierten Modelle sollen nicht verschachtelt gesendet werden. Negativbeispiel: Die Liste von N Anträgen wird mit deren Kategorien abonniert und alle Anträge haben die selbe Kategorie. Für jeden Antrag soll die Kategorie-Id unter `category_id` inkludiert werden und die einzige Kategory ein Mal als selbstständiges Modell in der angeforderten Form anstatt N Mal in insgesamt jedem Antrag inkludiert zu sein. Eine Form der Art `{<collection>: {<id>: Modell | null}}` ist ausreichend, um auch das Löschen eines Modells zu berücksichtigen. Vermieden werden sollte die Notwendigkeit ein Modell auf zwei unterschiedlichen Darstellungsformen in einer Subscription anzufordern, da möglicherweise unterschiedliche Keys benöigt werden. Ein Fall der funktioniert ist die Subscription zum Operator (bei dem z.B. nur die Gruppen wichtig sind) und in der Nutzer-Detail-View der selbe Nutzer, nur mit mehr Informationen. Wird der Nutzer geupdated, erhalten beide Subscriptions die Daten, die unterschiedlich aufbereitet sind. Der Client kann genau dem Listener der Subscription die Daten geben, die er benötigt. Solche Dopplungen sollten bis auf den Operator nicht vorkommen.
 
-TODO: Restricter Service
+Es erweist sich als sinnvoll, die Schlüssel einer Relation in beiden Modellen zu speichern. Diese redundante Datenhaltung erleichtert lesende Zugriffe und das Autoupdatesystem muss nicht mehr auf Relationen hören. Wird eine Nutzer-Gruppen-Relation geändert wird der Nutzer und die Gruppe geupdated, sodass kein Update verpasst wird. Diese Denormalisierung ist hierbei Notwendig und auch ein Resltat des dokumentenbasierten Speicherns von Modellen. Eine weitere Denormalisierung wäre das (wieder-)vereinen von Redeliste und Item. Da (a) kein Schema vorgegeben ist, welches eine Trennung befürwortet und (b) Autoupdates nur per Schlüssel sind und daher kein Overhead besteht, könnnen bestimmte Modelle wieder vereint werden.
 
-Die Restriktion der Daten wird wie auch in OS3 auf einer Per-Nutzer-Basis kurz vor dem Senden eines Autoupdates durchgeführt. Eine Feinheit ist, dass bei der Restriktion immer die Detaildarstellung als Referenz benötigt wird. Es kann sein, dass die Sichtbarkeit einiger Keys von durch die Darstellung entfernten Keys abhängt (z.B. Motions is_submitter, wird möglicherweise für die Listendarstellung entfernt). Generell ist die Datenverarbeitung pro Nutzer folgender Prozess: Detaildarstellung --view(view_name)--> gewünschte Darstellung --restrict(detailmodel)--> Restriktive Darstellung des Modells.
+Es gibt einen statuslosen Restrictionsservice, der einen `ModelRequest`, eine Nutzer-Id und optional eine Position entgegennimmt, und daraus die beschnittenen Daten (authentication und nur angefragte Keys) aus dem aktuellen Datenstand (bzw. Datenstand zum Zeitpunkt der Position) berechnet. Diese Ergenisse lassen sich optional Cachen, wobei die Möglichkeiten und vielseitigkeit der Anfragen wahrscheinlich zu groß ist, sodass die Cach-Hit-Rate sehr gering seien wird.
 
 Was zuletzt noch betrachtet werden muss ist die Notwendigkeit vom Caching. Caching in OS3 hat folgende Gründe:
 - Schnelles initiales Laden
 - Offline Modus
-Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem wird das Caching wesentlich komplizierter, da es pro Modell eine Position gibt, sowie durch den Pub-Sub Ansatz, man auch die Positionen aller in einer Relatioen stehenden Objekte senden müsste. Ein Vorschlag wäre im ersten Aufschwung ganz auf Caching dieser Art zu verzichten, da auch die übertragenden Datenmengen weitaus geringer seien werden, als ein massiven initiales Laden aller Daten.
+Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem wird das Caching wesentlich komplizierter, da durch den Pub-Sub Ansatz, man die Positionen/Versionen aller in einer Relatioen stehenden Objekte senden müsste.
 
-Zusätzlich gibt es weitere Modelle (z.B. Config), die man immer benötigt. Diese könnte der Client dauerhaft abonnieren; es ist in keiner Weise so, dass pro Client maximal ein Abonnement möglich ist.
+In der ersten Implementation wird ganz auf Caching dieser Art verzichtet.
 
-Technisch: Pulling des Clients anstatt Pushing vom Server -> http://kafka.apache.org/documentation/#design_pull
-  * Clients geben Empfangsbereitschaft an -> kein traditionelles Polling notwendig
-  * Autoupdates können gebündelt werden, indem der Client möglciherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert.
+Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clients zu gewährleisten, wird von einem Pushen des Servers abgesehen. Die Clients geben Empfangsbereitschaft an (kein traditionelles Polling), sodass der Client die Flusssteuerung übernimmt. Dieses soll Pufferüberläufe am Server verhindern, sodass Verbindungen zu langamen Clients nicht abgebrochen werden. Der Server geht somit individueller auf jeden Client ein, denn es ist inakzeptabel, falls einige Clients benachteiligt werden, wenn die Verbindung dauerhaft abbricht. Zudem können Autoupdates gebündelt werden, indem der Client möglciherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert. Auch der Server könnte ein kleines Delay einbauen, um den Paketoverhead zu minimieren und nahe unter 1500 Bytes pro Autoupdate kommt. Fällt ein Client zu weit zurück (Wert für "zurückfallen", zeitlich, Datenmenge oder anhand der Events, muss ausprobiert werden), wird schnell ausgeholt, und analog zu einer SUbscription alle Werte neu gesendet.
 
 ## 3) Persönliche Benachichtigungen
 
 TODO
 
 ## 4) Papierkorb
+Da Objekte im Eventstore nicht gelöscht werden, sondern ein letztes Delete-Event gespeichert wird, kann dies Rückgängig gemacht werden. Ein Restore-Event kann das Delete-Event aufheben. Der Normalfall ist, dass Nutzer gelöschte Elemente nicht sehen können. Ein Admin kann über spezielle Views (nicht über das Autoupdate, für Views siehe 11), gelöschte Daten anfragen kann und potentiell wiederherstellen kann. Dabei kann es passieren, dass die Daten (z.B. durch Eindeutigkeitsbedingungen) mit dem aktuellen Datensatz inkompatibel sind.
 
-TODO
+TODO: Set validation im Allgemeinen ist noch ungeklärt.. + Querying im Eventstore
 
 ## 5) Aktionen
 Neben ein paar speziellen Routen (login, logout, whoami, ...) gibt es nur eine zentrale Route für _Aktionen_:
 
-Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezeiht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) in dem verteilten System sichergestellt werden.
+Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezieht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) in dem verteilten System sichergestellt werden.
 
 Eine Aktion ist wie folgt aufgebaut: Sie besitzt zwei Methoden `validate(data, user_id)` und `execute(data, user_id)` und ist dabei statefull. D.h. falls beim Validierungsschritt schon Daten aus der DB gelesen werden, müssen diese in der Ausführungsphase nicht noch ein eiteres Mal gelesen werden. `data` wird vom Client gesendet, die Nutzerid wird von dem Authentifizierungsdienst gestellt.
 
@@ -193,13 +212,28 @@ Die Route nimmt nicht nur eine Aktion, sondern ein Array an Aktionen an (z.B. `{
  * Erst alle Validieren, dann alle ausführen, alle Fehler melden (diese können nur durch Race-Conditions entstehen)
 Die Fehler können in einem Array zurückgegeben werden, sodass der Client jeden Fehler zu der gesendeten Action zuordnen kann (None im Array für Erfolgsfall). Das Array muss nicht gesendet werden, falls kein Fehler auftrat.
 
-Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents, die in die Datenbank geschrieben werden. Diese Events sind ausschlaggebend für die Autoupdates die gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer durch den Darstellungs-Restriktions-Stack laufen, sodass der Nutzer direkt in der Antwort das Autoupdate erhält. Es bietet sich an, diesen Stack in einen Service oder eine geteilte Bibliothek auszulagern.
-
-Liste von Aktionen: TODO
+Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pro Aktion, die in die Datenbank geschrieben werden und per Autoupdate gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer mit dem Restrictionsservice wie ein normales Autoupdate behadelt werden, sodass der Nutzer direkt in der Antwort das Autoupdate erhält.
 
 ## 6) Offlinemodus
+In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offlne agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum Initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Detals für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
 
 ## 7) Docker
+- Serivces sollen endenden Slash optional akzeptieren.
+
+## 8)
+
+## 9) Mediafiles
+Die Mediafiles werden über SFTP in ein [Tahoe-LAFS](www.tahoe-lafs.org) gespeichert, bevor die mediafile im Eventstore angelegt wird. Scheitert dies Final, wird die Datei wieder gelöscht. Ein Mediafile-Service kümmert sich um die Authentication der Mediafiles: Über eine einzige Route `/auth/<requested-path-to-mediafile>` wird eine 200 (Mediafile existiert und Zugriff gewährt) bzw. 403 (Mediafile existiert nicht oder kein Zugriff) Antwort berechnet. Dieser Service sammelt nur die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Der HaProxy macht einen Auth-Request an den Mediafile-Service, der den Zugriff zulassen oder blockieren muss. Die Mediafile wird im Erfolgsfall durch den HaProxy zum Dateisystem getunnelt. Die Struktur ist soweit ähnlich zu der in OS3.
+
+## 10) Volltextsuche
+Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
+
+TODO: Eine Möglichkeit wäre ein Elasticsearch-Cluster mit den aktuellen Daten zu pflegen und dort alle Modelle zu indizieren. Dies löst nicht den Eventstore ab, das Suchcluster nicht persistent ist, und keine Versionierung bietet. Zudem ist die Performance dort geringer da alle Daten jedes gremiums vorgehalten werden, anstatt im Eventstore die aktuell benötigten Daten gecached.
+
+## 11) Daten-Views
+Werden mehr Daten benötigt als in der fokussierten View des Clients, stellt ein Datenservice Abfragemöglichkeiten für Clients bereit. Diese können genutzt werden, falls einmalig Daten benötigt werden, z.B. zum Generieren von Antragslisten als PDF. Das Anfrageformat ist das selbe wie zum Autoupdateservice, jedoch ist dies nicht an Subscriptions gebunden. Die Daten werden einmalig berechnet (auch zu einer gegebenen Position) und dem Client übertragen. Dieser Dienst bietet neben einer Nutzerauthentifizierung eine Schnittstelle zum Restricter-Service.
+
+Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice die Daten einer Veranstaltung zusammenstellen kann und dem Client inklusive der aktuellen Position zurückschicken kann. Auch muss eine View angeboten werden, die nur die aktuelle Position zurückgibt, sodass der Client abfragen kann, wie weit die events vergangen sind (vllt. auch zeitlich).
 
 # III) Modellierungen
 
