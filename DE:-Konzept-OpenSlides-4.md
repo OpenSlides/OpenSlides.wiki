@@ -4,9 +4,7 @@
 
 ## Aufbau des Dokumentes
 
-Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features.
-
-TODO: Kapitel zum Client (hauptsächlich UI, wie soll ein Nutzer die neuen Features bedienen?)? -> Orga-Dashboard
+Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. Kapitel IV umfasst alle Änderungen am Client.
 
 Zu den TODOS: Diese lassen sich in drei Kategorien teilen (erschließbar aus Kontext):
 1) Noch gar nicht bearbeiteter Abschnitt oder nur sehr grob beschrieben (aber ohne wirklichen Inhalt)
@@ -113,20 +111,19 @@ Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässi
 - Eventdaten als JSON.
 - Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spaltn auslagern.
 
-Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem Erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
-1) Die Dantebank ist für die generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
-2) Erst nach einem erfolgriechen Schreiben in die Datenbank darf in das Messaging-System geschreiben werden.
+Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
+1) Die Datenbank ist für die Generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
+2) Erst nach einem erfolgreichen Schreiben in die Datenbank darf in das Messaging-System geschrieben werden.
 
-Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten nicht nur an diese eine Instanz. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
+Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand des Modells vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten durch ein Loadbalancing an potentiell alle Eventstore-Instanzen. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
 
 Der Eventstore soll folgende Schnittstellen bereitstellen:
-1) Lesen eines oder mehrere Modelle der aktuellen Version. Die aktuelle Version eines jeden Modells ist in der Antwort mit enthalten. Ob Modelle aus dem papierkorb mit zurückgegeben werden sollen kann durch eine zweite Methode (`getElements` vs `getElementsWithDeleted`) ausgedrückt werden. Im 2. Fall wird in der Antwort pro Modell mitgegeben, ob es gelöscht ist oder nicht: `Modell-id | [Modell-id, ...] => (Modell, Version, deleted?) | [(Modell, Version, gelöscht?), ...]`
+1) Lesen eines oder mehrere Modelle der aktuellen Version. Die aktuelle Version eines jeden Modells ist in der Antwort mit enthalten. Ob Modelle aus dem Papierkorb mit zurückgegeben werden sollen kann durch eine zweite Methode (`getElements` vs `getElementsWithDeleted`) ausgedrückt werden. Im 2. Fall wird in der Antwort pro Modell mitgegeben, ob es gelöscht ist oder nicht: `Modell-id | [Modell-id, ...] => (Modell, Version, deleted?) | [(Modell, Version, gelöscht?), ...]`
 2) Lesen eines oder mehrerer Modelle mit gegebenen Versionen. Ist eine Version nicht vorhanden wird ein Fehler zurückgegeben: `(Modell-id, Version) | [(Modell-id, Version), ...] => Modell | [Modell, ...]`
 3) Lesen eines oder mehrerer Modelle bis zu einer Position: `(Modell-id, Position) | ([Modell-id, ...], Position) => Modell | [Modell, ...]`
-4) Discovery von Elementen: Ohne Wissen über die existenz eines Elementes kann dieses nicht abgefragt werden. Folglich müssen alle Objekte, die nicht zwangsweise einem anderen Zugeordnet sind, anfragbar sein. Dies sind aktuell Gremien Nutzer und Gruppen, da diese Modelle alleinstehend sind und alle anderen Modelle untergeordnet sind. TODO: Query-Mechanismus zum Simulieren verschachtelter Anfragen??
-5) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
-6) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
-7) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
+4) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
+5) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
+6) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
 
 Es gibt 4 Typen von Events in der Datenbank:
 - Create: Daten sind das volle Modell, version wird vernachlässigt (muss nicht gesendet werden).
@@ -134,19 +131,25 @@ Es gibt 4 Typen von Events in der Datenbank:
 - Delete: Löschen eines Modelles. Daten können ausgelassen werden.
 - Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
 
-Außer bei Create muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit ger gegebenen Modell-Id bereits existiert.
+Außer bei Create muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
 
-Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen) und über den Message-Bus zu verteilen. Es werden mehrere Events erzeugt:
+Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Read-DB geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
 1) *Ein* Event, das zu jedem Modell den Eventtyp und die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
 2) Pro Modell ein Event, dass die aktuellen Daten beinhaltet.
 3) Pro Modell ein Event, dass (analog zu 1) nu die Keys/Eventtyp beinhaltet.
 
-Alle Events spezifizieren die Position und Version, sowie den Eventtyp.
+Alle Events spezifizieren die Position und Version, sowie den Eventtyp. Events 2 und 3 sind optional und können, falls sie nicht benötigt werden, vernachlässigt werden.
 
 Alle 50 Versionen eines Modelles wird ein Snapshot angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Der Wert 50 muss einstellbar sein und ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist wie `version%50==0` wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
 
 Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhed eine Beschleunigung bringt:
 der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
+
+Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
+In eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig, sowie die Einfügeraten gering seien werden (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
+- Filtern von Modellen nach einem/mehreren Key-Value-Werten
+- Verknüpfen von Modellen: "Gebe alle Gruppen zu Nutzer X", "Gebe die Vereinigung aller Gruppen zu Nutzern X1,...,Xn"
+Zudem muss die DB eine "diekte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. von den Webservern, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung. 
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
@@ -238,6 +241,11 @@ Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice di
 # III) Modellierungen
 
 TODO
+
+# IV) Client
+- Gremien-Dashboard
+- Ausgelagerte Nutzerverwaltung
+- Umbau des Repository-Systems
 
 # Alte Notizen
 
