@@ -43,6 +43,7 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
   * Farbe, Tagname
   * Zuweisbar zu Anträgen, Topics, ...
   * Es muss nach Labels sortierbar und filterbar sein
+- Sicherheitszentrale für jeden Nutzer
 
 ## 1) Veranstaltungen
 Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Eine Veranstaltung kann als Vorlage dienen, die man in eine neue Veranstaltung klonen kann. Ein Veranstaltungsbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Veranstaltungen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Gremien ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jedem Gremium die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter eines Gremiums angezeigt, der diese dann die passenden Veranstaltung zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
@@ -60,10 +61,14 @@ TODO: Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundset
 - ...
 
 # 3) Persönliche Benachrichtigungen
-Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt. Der Client erhält ein Benachrichtigungs-Center. Dabei gibt es zwei Möglichkeiten (TODO):
+Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Veranstaltung. Dabei gibt es zwei Möglichkeiten (TODO):
 1) Alle Benachrichtigungen erhalten ein "gesehen"-Flag, sodass die vollständige Benachrichtigungshistorie abgespeichert wird (ähnlich zu Facebook)
 2) Benachrichtigungen werden gelöscht, nachdem sie angesehen wurden (ähnlich zu Github)
-Neben einem manuellen Setzen des "gelesen"-Flags (oder dementsprechend dem Löschen einer Benachrichtigung), sollte eine Logik existieren, die beim Ansurfen einer Seite, die entsprechenden Benachrichtigungen markiert. Gibt es Benachrichtigungen zu einer Redeliste, soll diese Benachrichtigung markiert werden, wenn der Nutzer die Redeliste öffnet.
+
+Neben einem manuellen Setzen des "gelesen"-Flags (oder dementsprechend dem Löschen einer Benachrichtigung), sollte eine Logik existieren, die beim Aufrufen einer Seite, die entsprechenden Benachrichtigungen als gelesen markiert. Gibt es Benachrichtigungen zu einer Redeliste, soll diese Benachrichtigung markiert werden, wenn der Nutzer die Redeliste öffnet. In dem Benachrichtigungs-Center sollen alle Benachrichtigungen (gesamt und pro Veranstaltung) als gelesen markiert werden können, sowie (bei Option 1) der Benachrichtigungsverlauf angezeigt abgerufen werden können.
+
+## 4) Sicherheitszentrale
+Jeder Nutzer hat die Möglichkeit seine Logins und Logouts nachzuverfolgen. Zudem werden alle aktiven Nutzersessions aufgelistet mit der Option beliebige davon zu beenden.
 
 # II) Architektur
 
@@ -96,6 +101,7 @@ Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an
 10) Volltextsuche
 11) Daten-Views
 12) Projektor
+13) Authservice
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
@@ -267,6 +273,13 @@ Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice di
 ## 12) Projektor
 
 TODO
+
+## 13) Auth-Service
+- Routen
+- DB für Loginprotokoll
+- Sessionspeicher
+- Abfragen für Loginprotokoll, aktive sessions.
+- Events für login, logout -> autoupdate service
 
 # III) Modellierungen
 
