@@ -43,7 +43,7 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
   * Farbe, Tagname
   * Zuweisbar zu Anträgen, Topics, ...
   * Es muss nach Labels sortierbar und filterbar sein
-- Sicherheitszentrale für jeden Nutzer
+- Sicherheitszentrale für jeden Nutzer und 2FA
 
 ## 1) Veranstaltungen
 Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Eine Veranstaltung kann als Vorlage dienen, die man in eine neue Veranstaltung klonen kann. Ein Veranstaltungsbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Veranstaltungen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Gremien ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jedem Gremium die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter eines Gremiums angezeigt, der diese dann die passenden Veranstaltung zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
@@ -67,8 +67,10 @@ Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutze
 
 Neben einem manuellen Setzen des "gelesen"-Flags (oder dementsprechend dem Löschen einer Benachrichtigung), sollte eine Logik existieren, die beim Aufrufen einer Seite, die entsprechenden Benachrichtigungen als gelesen markiert. Gibt es Benachrichtigungen zu einer Redeliste, soll diese Benachrichtigung markiert werden, wenn der Nutzer die Redeliste öffnet. In dem Benachrichtigungs-Center sollen alle Benachrichtigungen (gesamt und pro Veranstaltung) als gelesen markiert werden können, sowie (bei Option 1) der Benachrichtigungsverlauf angezeigt abgerufen werden können.
 
-## 4) Sicherheitszentrale
-Jeder Nutzer hat die Möglichkeit seine Logins und Logouts nachzuverfolgen. Zudem werden alle aktiven Nutzersessions aufgelistet mit der Option beliebige davon zu beenden.
+## 4) Sicherheitszentrale und 2FA
+Jeder Nutzer hat die Möglichkeit seine Logins und Logouts nachzuverfolgen. Zudem werden alle aktiven Nutzersessions aufgelistet, sodass ein Nutzer diese Beenden kann. Im Gegensatz zu OpenSlides 3 soll es in den betroffenen Clients sofort ersichtlich sein, dass man ausgeloggt wurde.
+
+Als weitere Sicherheitsmaßnahme können Zwei-Faktor-Authentisierungen (2FA) angeboten werden. Ein nativ unterstütztes Verfahren sollte eine Verifikation per EMail sein. Mutzer können ein Verfahren aus den gebotenen auswählen, oder keins benutzen (TODO: möglicherweise möchte man Nutzer zwingen eine 2FA zu nutzen). TODO: Welche Verfahren werden noch angeboten?
 
 # II) Architektur
 
@@ -209,6 +211,8 @@ Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clie
 
 Eine weitere Funktion des Autoupdateservices ist die gesammelte Weiterleitung anderer Objekte. Da es nicht sinnvoll ist, dass jeder Dienst seine eigenen offenen Verbindungen hält, werden bestimmte Events des Messaging-Systems über den Autoupdateservice weitergeleitet. Dies betrifft z.B. Benachrichtigungsevents und Projektorupdates. Folglich muss die Kommunikation mit dem Client ebenfalls "Eventbasiert" sein, sodass jeder Nachricht ein Typ zugewiesen wird (was dann einem Event entspricht). Der Autoupdateservice muss dabei nur eine geringe Logik implementieren: Für Benachrichtigungsevents muss die Nutzer-ID passen (dann einfach weiterleiten) und für die Projektoren muss geprüft werden, ob der Nutzer die Projektordaten benötigt (mehr dazu in Abschnitt 12).
 
+Der Autoupdateservice hört auf Logout-Events des Authservices (Siehe 13). Falls eine Verbindung zum Client mit dem im Logout-Event gegebenen Session aufgebaut wurde, wird die Verbindung zum Client getrennt. Der Autoupdate muss sich sen Session-Identifier (siehe 13) jeder Verbindung merken.
+
 ## 3) Persönliche Benachichtigungen
 
 In einer Datenbank des Benachrichtigungsservice wird ein Mapping von Nutzer zu Objekten gehalten, bei dem drei Möglichkeiten modelliert werden:
@@ -274,12 +278,10 @@ Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice di
 
 TODO
 
-## 13) Auth-Service
-- Routen
-- DB für Loginprotokoll
-- Sessionspeicher
-- Abfragen für Loginprotokoll, aktive sessions.
-- Events für login, logout -> autoupdate service
+## 13) Authservice
+Der Authservice kümmert sich um die Nutzerauthentisierung und Session-Verwaltung. Es sind Routen für Login, Logout und Whoami vorhanden. Bei einem Login wird ein Sessioncookie mit einem Sessiontoken im Cookie generiert. Der Authservice speichert persistent die Zuordnung von Sessiontoken und Nutzer sowie einer Session-Id. Diese Id wird, anders als das Sessiontoken, intern zur Referenzierung zu der Session verwendet. Dies trennt die Sessiontokens von der internen Handhabung anderer Services (z.B. Autoupdateservice). Unter einer internen Route (`/auth/`) kann der Authservice angesprochen werden, um Requests zu authentisieren. Dabei werden alle HTTP-Header weitergeleitet, sodass der Authservice durch andere Authenticationbackends ersetzt werden kann. Auch hierbei dient die Session-Id zur Abstraktion des genutzten Authenticationbackends. Der Authservice verfügt über eine interne Schnittstelle, die Session-Ids jedes Nutzers abzufragen und eine Session (gegeben durch eine Session-Id) zu beenden. Für jedes Login und Logout soll ein Event veröffentlicht werden. 
+
+Ein AuthCenterService (abgekoppelt vom Authservice für die Flexibilität wechselbarer Authenticationbackends) protokolliert alle Logins und Logouts jedes Nutzers, indem die Events in eine Datenbank gespeichert werden. Zusätzlich wird ein timestamp und der User-Agent des Nutzers gespeichert. Dem Client werden Routen bereitgestellt den Loginverlauf des Nutzers abzufragen. Zudem können alle aktiven Sessions abgefragt werden, welche durch Timestamp und User-Agent charakterisiert werden und dem Client mit einem eindeutigen Handle versehen werden (z.B. md5 der Session-Id). Ein Client kann nun ausgewählte Sessions (gegeben durch das Handle) beenden. Der AuthCenterService loggt diese Session über den Authservice anhand der Session-Id aus. Für diese Aktionen sind die beiden internen Routen des Authservices vorgesehen.
 
 # III) Modellierungen
 
