@@ -44,10 +44,10 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
   * Zuweisbar zu Anträgen, Topics, ...
   * Es muss nach Labels sortierbar und filterbar sein
 
-## Veranstaltungen
+## 1) Veranstaltungen
 Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Eine Veranstaltung kann als Vorlage dienen, die man in eine neue Veranstaltung klonen kann. Ein Veranstaltungsbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Veranstaltungen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Gremien ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jedem Gremium die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter eines Gremiums angezeigt, der diese dann die passenden Veranstaltung zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
 
-## Nutzerverwaltung
+## 2) Nutzerverwaltung
 Neben einer Nutzerverwaltung in OpenSlides (_lokale_ Nutzer und Gruppen) können Nutzer aus externen Authentifizierungsservices in OpenSlides benutzt werden. Das impliziert das Login, aber auch die Verwendung der Nutzer, z.B: als Antragssteller oder auf der Redeliste. Dabei gibt es zwei Arten des Backends:
 1) (z.B. SAML) Erluabt ist nur eine reine Authentifizierung -> Beim Login *muss* ein lokaler Nutzer angelegt werden, da die Authentifizierungsservices teilweise nicht einmal eine ID pro Nutzer bieten (analog zum auth_type im OpenSlides 3) und keine Abfragemöglichkeiten für Nutzer existiert ("finde Name zu Nutzer x" nicht möglich).
 2) (z.B. ??) Systeme, die neben der reinen Authentifizierung ebend solche Abfragen zulassen: Referenzierung der Nutzer pro Id, Abfragen von ein order mehreren Nutzern pro Id, erhalten einer Nutzerliste (TODO: wird das benötigt? Wahrscheinlich ja: Ein Admin möchte gerne alle Nutzer sehen).
@@ -59,11 +59,11 @@ TODO: Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundset
 - Verwalter eines Gremiums darf die *ihm zugewiesenen* Nutzer sehen (aber auch verwalten?)
 - ...
 
-# Persönlche Benachichtigungen
-TODO
-- Ähnlich zu GitHub: Nutzer abonnieren Objekte, wie z.B. einem Antrag. Bei jeder Änderung erhält er eine Notifikation: "Antrag X wurde geändert."
-- Automatisches Abonnement, falls Nutzer irgendeine (initiale) Interaktion getan hat: erstellt, ist submitter, ...
-- Client: Übersicht über Benachichtigungen und Abonnements.
+# 3) Persönliche Benachrichtigungen
+Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt. Der Client erhält ein Benachrichtigungs-Center. Dabei gibt es zwei Möglichkeiten (TODO):
+1) Alle Benachrichtigungen erhalten ein "gesehen"-Flag, sodass die vollständige Benachrichtigungshistorie abgespeichert wird (ähnlich zu Facebook)
+2) Benachrichtigungen werden gelöscht, nachdem sie angesehen wurden (ähnlich zu Github)
+Neben einem manuellen Setzen des "gelesen"-Flags (oder dementsprechend dem Löschen einer Benachrichtigung), sollte eine Logik existieren, die beim Ansurfen einer Seite, die entsprechenden Benachrichtigungen markiert. Gibt es Benachrichtigungen zu einer Redeliste, soll diese Benachrichtigung markiert werden, wenn der Nutzer die Redeliste öffnet.
 
 # II) Architektur
 
@@ -82,7 +82,7 @@ Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Serve
 8) Vor-Ort Cache für große Konferenzen
 
 Die groben Lösungen sind hier angegeben:
-1) Event sourcing als Grundlegende DB-Architektur
+1) Eventsourcing als Grundlegende DB-Architektur
 2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
 3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
@@ -95,12 +95,13 @@ Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an
 9) Mediafiles
 10) Volltextsuche
 11) Daten-Views
+12) Projektor
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
 Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
 
-## 1) Event Sourcing
+## 1) Eventsourcing
 Als Einleitung: https://www.youtube.com/watch?v=STKCRSUsyP0
 
 Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Ein Eventdatensatz ist wie folgt aufgebaut:
@@ -146,16 +147,23 @@ Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhed eine Be
 der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
 
 Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
-In eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig, sowie die Einfügeraten gering seien werden (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
+
+In eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
 - Filtern von Modellen nach einem/mehreren Key-Value-Werten
 - Verknüpfen von Modellen: "Gebe alle Gruppen zu Nutzer X", "Gebe die Vereinigung aller Gruppen zu Nutzern X1,...,Xn"
-Zudem muss die DB eine "diekte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. von den Webservern, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung. 
+Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. von den Webservern, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung.
+
+Couchbase wird bevorzugt, da das Nutzungsszenario einer Datenbank entspricht, welche Couchbase ist. Bei Elasticsearch wird v.a. auf eine Volltextsuche, Bewertungen von Suchtreffern, automatische Pagination geachtet. Möglicherweise sollten beide Technologien parallel verwendet werden (siehe 19 Volltextsuche). TODO: Es müssen beide Technologien mit einem realistischen Datensatz verglichen werden in Hinsicht auf Querymöglichkeiten und -Ergebnisse sowie {Index, Insert}-Leistung und effektive Speichergröße.
+
+Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die Version des Modells abgelegt. Dies ermöglicht herauszufinden, welche Version eines Modells bei einer Abfrage der Read-DB vorliegt. Auch die Position wird in das Meta-Feld inkludiert. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
 ### 2a) Modellstruktur:
 - Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
-- Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohlmöglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur Serverintern viele Datenevents generiert.
+- Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohl möglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur serverintern viele Datenevents generiert.
+
+Jedes Modell hat ein reservierten Key "meta" (siehe 1 Eventsourcing), der nicht geschrieben werden darf und in dem strukturierte Informationen zu der Version/Position des Modells gespeichert sind. Möglicherweise folgen weitere Attribute.
 
 ### 2b) Autoupdates:
 Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_. Dieser wird vom Client bestimmt.
@@ -191,11 +199,26 @@ Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem 
 
 In der ersten Implementation wird ganz auf Caching dieser Art verzichtet.
 
-Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clients zu gewährleisten, wird von einem Pushen des Servers abgesehen. Die Clients geben Empfangsbereitschaft an (kein traditionelles Polling), sodass der Client die Flusssteuerung übernimmt. Dieses soll Pufferüberläufe am Server verhindern, sodass Verbindungen zu langamen Clients nicht abgebrochen werden. Der Server geht somit individueller auf jeden Client ein, denn es ist inakzeptabel, falls einige Clients benachteiligt werden, wenn die Verbindung dauerhaft abbricht. Zudem können Autoupdates gebündelt werden, indem der Client möglciherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert. Auch der Server könnte ein kleines Delay einbauen, um den Paketoverhead zu minimieren und nahe unter 1500 Bytes pro Autoupdate kommt. Fällt ein Client zu weit zurück (Wert für "zurückfallen", zeitlich, Datenmenge oder anhand der Events, muss ausprobiert werden), wird schnell ausgeholt, und analog zu einer SUbscription alle Werte neu gesendet.
+Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clients zu gewährleisten, wird von einem Pushen des Servers abgesehen. Die Clients geben Empfangsbereitschaft an (kein traditionelles Polling), sodass der Client die Flusssteuerung übernimmt. Dieses soll Pufferüberläufe am Server verhindern, sodass Verbindungen zu langsamen Clients nicht abgebrochen werden. Der Server geht somit individueller auf jeden Client ein, denn es ist inakzeptabel, falls einige Clients benachteiligt werden, wenn die Verbindung dauerhaft abbricht. Zudem können Autoupdates gebündelt werden, indem der Client möglicherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert. Auch der Server könnte ein kleines Delay einbauen, um den Paketoverhead zu minimieren und nahe unter 1500 Bytes pro Autoupdate kommt. Fällt ein Client zu weit zurück (Wert für "zurückfallen", zeitlich, Datenmenge oder anhand der Events, muss ausprobiert werden), wird schnell ausgeholt, und analog zu einer Subscription alle Werte neu gesendet.
+
+Eine weitere Funktion des Autoupdateservices ist die gesammelte Weiterleitung anderer Objekte. Da es nicht sinnvoll ist, dass jeder Dienst seine eigenen offenen Verbindungen hält, werden bestimmte Events des Messaging-Systems über den Autoupdateservice weitergeleitet. Dies betrifft z.B. Benachrichtigungsevents und Projektorupdates. Folglich muss die Kommunikation mit dem Client ebenfalls "Eventbasiert" sein, sodass jeder Nachricht ein Typ zugewiesen wird (was dann einem Event entspricht). Der Autoupdateservice muss dabei nur eine geringe Logik implementieren: Für Benachrichtigungsevents muss die Nutzer-ID passen (dann einfach weiterleiten) und für die Projektoren muss geprüft werden, ob der Nutzer die Projektordaten benötigt (mehr dazu in Abschnitt 12).
 
 ## 3) Persönliche Benachichtigungen
 
-TODO
+In einer Datenbank des Benachrichtigungsservice wird ein Mapping von Nutzer zu Objekten gehalten, bei dem drei Möglichkeiten modelliert werden:
+- Status "?": Ein Mapping zwischen Nutzer und Objekt existiert nicht.
+- Status "ja": Ein Mapping existiert mit einer Eigenschaft die "ja" repräsentiert (z.B. ein Boolean)
+- Status "nein": Siehe "ja", nur für "nein".
+Der Service hört auf den Eventstream und fragt für jedes Objekt alle Nutzer mit Status "ja" ab. für diese wird eine Benachrichtigung generiert. Der Nutzer, der für dieses Event verantwortlich war wird abgefragt: Ist der Status "?", wird der Status zu "ja" geändert, da der Nutzer "Interesse" in dem Objekt gezeigt hat, es aber nicht explizit deabonniert hat. Im "?" Status steht dem Server die Entscheidung zu, ob ein Nutzer das Objekt abonnieren soll, oder nicht.
+
+Alle Events werden in eine Tabelle mit den Spalten `(id, user-id, object-id, assembly-id, seen, timestamp, message)` gespeichert (Je nach Modellierung in I.3 kann `seen` wegfallen). Für Objekte, die keiner Veranstaltung zugeordnet werden können (z.B.: Veranstaltungen selbst, Gremien oder Nutzern) ist `assembly-id=null`. Es gibt mehrere Request-Endpunkte:
+- Abonnieren und Deabonnieren eines Objektes
+- Den Abonnementstatus eines Objektes abfragen ("?" ist dabei "nein")
+- Das Seen-Flag einer Benachrichtigung setzen
+- Abfragen aller Benachrichtigungen (für das Benachrichtigungs-Center). Dabei kann können alle nicht gelesenen Benachrichtigungen abgefragt werden oder, (Siehe I.3) falls die Benachrichtigungshistorie gewünscht ist, alle Events nach einem Timestamp X oder die letzten X Benachrichtigungen unabhängig des Seen-Flags abgefragt werden.
+- Bulk-Requests zum Setzen der Seen-Flags und zum (De-) Abonnieren.
+
+Neue Benachrichtigungen (=Zeilen in der Benachrichtigungstabelle) werden in den Message-Bus geschrieben und über das Autoupdatesystem an die passenden Nutzer verteilt.
 
 ## 4) Papierkorb
 Da Objekte im Eventstore nicht gelöscht werden, sondern ein letztes Delete-Event gespeichert wird, kann dies Rückgängig gemacht werden. Ein Restore-Event kann das Delete-Event aufheben. Der Normalfall ist, dass Nutzer gelöschte Elemente nicht sehen können. Ein Admin kann über spezielle Views (nicht über das Autoupdate, für Views siehe 11), gelöschte Daten anfragen kann und potentiell wiederherstellen kann. Dabei kann es passieren, dass die Daten (z.B. durch Eindeutigkeitsbedingungen) mit dem aktuellen Datensatz inkompatibel sind.
@@ -215,10 +238,10 @@ Die Route nimmt nicht nur eine Aktion, sondern ein Array an Aktionen an (z.B. `{
  * Erst alle Validieren, dann alle ausführen, alle Fehler melden (diese können nur durch Race-Conditions entstehen)
 Die Fehler können in einem Array zurückgegeben werden, sodass der Client jeden Fehler zu der gesendeten Action zuordnen kann (None im Array für Erfolgsfall). Das Array muss nicht gesendet werden, falls kein Fehler auftrat.
 
-Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pro Aktion, die in die Datenbank geschrieben werden und per Autoupdate gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer mit dem Restrictionsservice wie ein normales Autoupdate behadelt werden, sodass der Nutzer direkt in der Antwort das Autoupdate erhält.
+Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pro Aktion, die in die Datenbank geschrieben werden und per Autoupdate gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer mit dem Restrictionsservice wie ein normales Autoupdate behandelt werden, sodass der Nutzer direkt in der Antwort das Autoupdate erhält.
 
 ## 6) Offlinemodus
-In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offlne agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum Initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Detals für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
+In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offline agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum Initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Details für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
 
 ## 7) Docker
 - Serivces sollen endenden Slash optional akzeptieren.
@@ -231,12 +254,19 @@ Die Mediafiles werden über SFTP in ein [Tahoe-LAFS](www.tahoe-lafs.org) gespeic
 ## 10) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
 
-TODO: Eine Möglichkeit wäre ein Elasticsearch-Cluster mit den aktuellen Daten zu pflegen und dort alle Modelle zu indizieren. Dies löst nicht den Eventstore ab, das Suchcluster nicht persistent ist, und keine Versionierung bietet. Zudem ist die Performance dort geringer da alle Daten jedes gremiums vorgehalten werden, anstatt im Eventstore die aktuell benötigten Daten gecached.
+Es kann nicht einfach die Read-DB durchsucht werden, da möglicherweise nach Inhalten gesucht wird, die der Nutzer durch seine Berechtigungen nicht sehen darf. TODO: 3 Vorschläge:
+- Da Volltextsuchen möglicherweise (spekuliert; das kann sich durch OS4 auch ändern...) selten sind, können die Daten einer Veranstaltung kopiert und vollständig beschnitten werden. Dann kann in diesen Daten gesucht werden. Dies ist nicht performant, da die Daten nicht indiziert sind, sowie hierbei die Volltextsuche Veranstaltungsspezifisch ist. Auch ist es eine wage Prämisse, dass die Suche wenig verwendet wird.
+- Für einen Nutzer könnte man eine Query erstellen, die zunächst die Beschneidungen in der DB "simuliert" werden. Dabei ist die Abfrage nicht auf eine Veranstaltung beschränkt. Das muss getestet werden (auch in Kombination mit dem 3. Vorschlag)
+- Die Read-DB kann modifiziert in eine Suchengine (z.B. Elasticsearch) geklont werden, sodass nur Texte (oder "wichtige Informationen"; TODO) indiziert werden und Abfragen nur spezifisch stattfinden. Damit ist gemeint, dass beispielsweise immer Antragstexte, aber keine Kommentare durchsucht werden, sodass die Anfragen nicht mehr (oder nur wenig) nutzerspezifisch sind. Nutzerspezifische Aspekte können durch geeignete Abfragen oder nachträglich gefiltert werden.
 
 ## 11) Daten-Views
 Werden mehr Daten benötigt als in der fokussierten View des Clients, stellt ein Datenservice Abfragemöglichkeiten für Clients bereit. Diese können genutzt werden, falls einmalig Daten benötigt werden, z.B. zum Generieren von Antragslisten als PDF. Das Anfrageformat ist das selbe wie zum Autoupdateservice, jedoch ist dies nicht an Subscriptions gebunden. Die Daten werden einmalig berechnet (auch zu einer gegebenen Position) und dem Client übertragen. Dieser Dienst bietet neben einer Nutzerauthentifizierung eine Schnittstelle zum Restricter-Service.
 
-Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice die Daten einer Veranstaltung zusammenstellen kann und dem Client inklusive der aktuellen Position zurückschicken kann. Auch muss eine View angeboten werden, die nur die aktuelle Position zurückgibt, sodass der Client abfragen kann, wie weit die events vergangen sind (vllt. auch zeitlich).
+Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice die Daten einer Veranstaltung zusammenstellen kann und dem Client inklusive der aktuellen Position zurückschicken kann. Auch muss eine View angeboten werden, die nur die aktuelle Position zurückgibt, sodass der Client abfragen kann, wie weit die Events vergangen sind (vllt. auch zeitlich).
+
+## 12) Projektor
+
+TODO
 
 # III) Modellierungen
 
