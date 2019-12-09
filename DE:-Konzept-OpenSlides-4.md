@@ -49,13 +49,9 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
 Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Eine Veranstaltung kann als Vorlage dienen, die man in eine neue Veranstaltung klonen kann. Ein Veranstaltungsbackup kann erstellt werden (zum Experimentieren, soll nicht Chronik ersetzten). Es ist ein Im- und Export von Veranstaltungen geplant (Klonen kann systeminternes Exportieren und Importieren sein). Zweck der Gremien ist es, dass zwischen Ihnen eine Struktur der Kompetenzbereiche aufgebaut werden kann, sodass Anträge _weitergeleitet_ werden können. Dabei kann zu jedem Gremium die logisch höheren Organisaitonen angegeben werden. Weitergeleitete Anträge werden dem Verwalter eines Gremiums angezeigt, der diese dann die passenden Veranstaltung zuweist. Auch sollen Anträge von einem Temrin in einen anderen _vertagt_ werden können.
 
 ## 2) Nutzerverwaltung
-Neben einer Nutzerverwaltung in OpenSlides (_lokale_ Nutzer und Gruppen) können Nutzer aus externen Authentifizierungsservices in OpenSlides benutzt werden. Das impliziert das Login, aber auch die Verwendung der Nutzer, z.B: als Antragssteller oder auf der Redeliste. Dabei gibt es zwei Arten des Backends:
-1) (z.B. SAML) Erluabt ist nur eine reine Authentifizierung -> Beim Login *muss* ein lokaler Nutzer angelegt werden, da die Authentifizierungsservices teilweise nicht einmal eine ID pro Nutzer bieten (analog zum auth_type im OpenSlides 3) und keine Abfragemöglichkeiten für Nutzer existiert ("finde Name zu Nutzer x" nicht möglich).
-2) (z.B. ??) Systeme, die neben der reinen Authentifizierung ebend solche Abfragen zulassen: Referenzierung der Nutzer pro Id, Abfragen von ein order mehreren Nutzern pro Id, erhalten einer Nutzerliste (TODO: wird das benötigt? Wahrscheinlich ja: Ein Admin möchte gerne alle Nutzer sehen).
+Zunächst werden nur lokale Nutzer verwaltet, d.h. kein externe Authentifizierung vorgesehen.
 
-Zu 2): Der Server muss mit verschiedenen PKs (z.b. prefix des auth-backends: `local:3` `ldap:<uuid>`, ...) klarkommen. Es wird keine volle lokale Nutzerkopie angelegt, jedoch für OpenSlides spezifische Felder (z.B. ist Gremium, about_me, ...) ein Wrapper-Nutzer angelegt wird, der auf den externen Nutzer verlinkt, und diese Felder ergänzt. TODO: Vorschlag: Das Nutzermodell generell spalten in `base` und `advanced`: Für einen lokalen Nutzer müssen zwei Objekte angelegt werden, für externe nur das `advanced` und es wird vorausgesetzt, dass der externe Dienst alle Features des `base` Nutzers hat. (TODO: Verschiebe diese Argumente zu der logischen Modellierung!)
-
-TODO: Gruppen/Rechte/Sichtbarkeits-konzept muss noch erarbeitet werden. Grundsetzliche Leitfrage: Wer darf wen wann sehen?
+TODO: Gruppen/Rechte/Sichtbarkeits-Konzept muss noch erarbeitet werden. Grundsätzliche Leitfrage: Wer darf wen wann sehen?
 - Globaler Admin: Alles, Darf Nutzer verwalten und Gremien/Veranstaltungen zuweisen
 - Verwalter eines Gremiums darf die *ihm zugewiesenen* Nutzer sehen (aber auch verwalten?)
 - ...
@@ -95,7 +91,7 @@ Die groben Lösungen sind hier angegeben:
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
 5) Aktionen
 6) Explizite Routen, um Daten abzufragen
-7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices)
+7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices). Generelles zur Codeverwaltung und -qualität.
 8) ? TODO
 
 Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an:
@@ -104,6 +100,7 @@ Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an
 11) Daten-Views
 12) Projektor
 13) Authservice
+14) Servereinstellungen
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
@@ -115,10 +112,10 @@ Als Einleitung: https://www.youtube.com/watch?v=STKCRSUsyP0
 Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Ein Eventdatensatz ist wie folgt aufgebaut:
 - Jedes Event gehört zu einem Modell. Die Modell-Id wird im Datensatz gespeichert und die Tabelle nach der Modell-Id partitioniert für kleine Indizes der Tabellenpartitionen
 - Es gibt eine globale Position aller Events (bigint). Diese bietet ausschließlich eine totale Ordnung, ist aber nicht zwangsläufig ohne Lücken.
-- Pro Modell gibt es eine Version. Version und Modell-Id sind eindeutig zusammen.
+- Pro Modell gibt es eine Version. Version und Modell-Id sind eindeutig zusammen, indem die Version durch ein auto-increment hochgezählt wird. Dabei muss darauf geachtet werden, dass keine Sequenzen von Postgresql benutzt werden, da diese Lücken aufweisen können.
 - Eventtyp
 - Eventdaten als JSON.
-- Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spaltn auslagern.
+- Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spalten auslagern.
 
 Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
 1) Die Datenbank ist für die Generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
@@ -132,15 +129,19 @@ Der Eventstore soll folgende Schnittstellen bereitstellen:
 3) Lesen eines oder mehrerer Modelle bis zu einer Position: `(Modell-id, Position) | ([Modell-id, ...], Position) => Modell | [Modell, ...]`
 4) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
 5) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
-6) Schreiben von Daten: `{<Modell-id>: {version: Version, type: Typ, data: Daten}} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
+6) Schreiben von Daten: `{data: {<Collection:Modell-id:Key>: {version: Version, value: Daten}}|{<Collection:Modell-id>: {version: Version, type: Typ, data: Daten}}, general_keys: {<Collection:Key>: Position}
+} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
 
-Es gibt 4 Typen von Events in der Datenbank:
+Damit auf einer pro-Key-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen werden zu den geänderten Keys die Version und Position mit angegeben und die Events der letzten X Sekunden gespeichert (Keyhistorie). Wurde ein Key/Modell seit der Anfrage verändert, wird die Schreibanfrage abgelehnt. Es können einzelne Keys angegeben werden oder ganze Modelle für Create/Delete. Um z.B. bei Create einen unique-Key zu blocken, kann unter `general_keys` eine Position zu einem Key und eine Collection angegeben werden, sodass in dieser Key nicht in der Keyhistorie nach der angegebenen Position auftreten darf.
+
+Es gibt 5 Typen von Events in der Datenbank:
 - Create: Daten sind das volle Modell, version wird vernachlässigt (muss nicht gesendet werden).
 - Update: Daten ist ein partielles Modell: `{<key>: <value>}`. Die Versoin entspricht der ausgelesenen Versoin, d.h. es wird versucht version+1 in die Datenbank zu schreiben.
 - Delete: Löschen eines Modelles. Daten können ausgelassen werden.
 - Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
+- Noop: Macht nichts (=leeres update), kann ignoriert werden
 
-Außer bei Create muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
+Außer bei Create/Noop muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
 
 Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Read-DB geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
 1) *Ein* Event, das zu jedem Modell den Eventtyp und die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
@@ -149,14 +150,16 @@ Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Mode
 
 Alle Events spezifizieren die Position und Version, sowie den Eventtyp. Events 2 und 3 sind optional und können, falls sie nicht benötigt werden, vernachlässigt werden.
 
-Alle 50 Versionen eines Modelles wird ein Snapshot angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Der Wert 50 muss einstellbar sein und ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist wie `version%50==0` wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
+Nach einer bestimmten Metrik werden Snapshots eines Modelles angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist das Erstellkriterium erfüllt, wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
+
+Eine Metrik wäre das Anlagen nach X Events eines Modells. Der Wert 50 ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Anders könnte man Snapshots jede Nacht anlegen (soweit es genügend Änderungen gaben), oder die Zeit der Wiederherstellung eines Objektes messen. Ist dort die Zeit zu groß, wird ein Snapshot angelegt.
 
 Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhed eine Beschleunigung bringt:
 der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
 
 Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
 
-In eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
+Der Eventstore bietet verscheidene Views, die den Zugriff auf die Daten ermöglichen. Eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
 - Filtern von Modellen nach einem/mehreren Key-Value-Werten
 - Verknüpfen von Modellen: "Gebe alle Gruppen zu Nutzer X", "Gebe die Vereinigung aller Gruppen zu Nutzern X1,...,Xn"
 Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. von den Webservern, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung.
@@ -164,6 +167,8 @@ Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach d
 Couchbase wird bevorzugt, da das Nutzungsszenario einer Datenbank entspricht, welche Couchbase ist. Bei Elasticsearch wird v.a. auf eine Volltextsuche, Bewertungen von Suchtreffern, automatische Pagination geachtet. Möglicherweise sollten beide Technologien parallel verwendet werden (siehe 19 Volltextsuche). TODO: Es müssen beide Technologien mit einem realistischen Datensatz verglichen werden in Hinsicht auf Querymöglichkeiten und -Ergebnisse sowie {Index, Insert}-Leistung und effektive Speichergröße.
 
 Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die Version des Modells abgelegt. Dies ermöglicht herauszufinden, welche Version eines Modells bei einer Abfrage der Read-DB vorliegt. Auch die Position wird in das Meta-Feld inkludiert. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
+
+Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der vollen Daten wie in der Read-DB können hier die Daten parametrisiert für einen Nutzer angefordert werden, sodass dieser nur seine Daten erhält.
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
@@ -254,12 +259,16 @@ Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pr
 In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offline agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum Initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Details für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
 
 ## 7) Docker
-- Serivces sollen endenden Slash optional akzeptieren.
+Ein paar Anforderungen an alle Dienste:
+- Alle Dienste sollten einen endenden Slash optional akzeptieren, soweit es keinen Grund gibt einen zu fordern oder nicht.
+- Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Tritt ein Serverfehler auf, muss die aktuelle Operation abgebrochen werden. Clientfehler müssen immer dem Client zurückgegeben werden. Bei Diensten, die keine Interaktion mit Clients bieten, darf kein Clientfehler geworfen werden.
 
 ## 8)
 
 ## 9) Mediafiles
-Die Mediafiles werden über SFTP in ein [Tahoe-LAFS](www.tahoe-lafs.org) gespeichert, bevor die mediafile im Eventstore angelegt wird. Scheitert dies Final, wird die Datei wieder gelöscht. Ein Mediafile-Service kümmert sich um die Authentication der Mediafiles: Über eine einzige Route `/auth/<requested-path-to-mediafile>` wird eine 200 (Mediafile existiert und Zugriff gewährt) bzw. 403 (Mediafile existiert nicht oder kein Zugriff) Antwort berechnet. Dieser Service sammelt nur die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Der HaProxy macht einen Auth-Request an den Mediafile-Service, der den Zugriff zulassen oder blockieren muss. Die Mediafile wird im Erfolgsfall durch den HaProxy zum Dateisystem getunnelt. Die Struktur ist soweit ähnlich zu der in OS3.
+Die Mediafiles werden analog zu OS3 in Postgresql gespeichert. Damit die Mediafile sofort abrufbar ist, wird die (optimistisch) in Postgresql gespeichert bevor sie im Eventstore angelegt wird. Scheitert das Erstellen im Eventstore, wird die Datei wieder gelöscht.
+
+Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<requested-path-to-mediafile>` wird die angefragte Mediafile ausgeliefert, falls sie existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell- und Löschrequests entgegennehmen. 
 
 ## 10) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
@@ -275,13 +284,17 @@ Werden mehr Daten benötigt als in der fokussierten View des Clients, stellt ein
 Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice die Daten einer Veranstaltung zusammenstellen kann und dem Client inklusive der aktuellen Position zurückschicken kann. Auch muss eine View angeboten werden, die nur die aktuelle Position zurückgibt, sodass der Client abfragen kann, wie weit die Events vergangen sind (vllt. auch zeitlich).
 
 ## 12) Projektor
+Ein Projektorservice übernimmt das Erstellen von Projektordaten. Die Projektorelemente werden gezwungen genau auf ein content-objekt zu verweisen, d.h. jede Folie ist an ein Element gekoppelt, sodass die element_id verpflichtend ist. Alle weiteren Werte der Projektorelemente sind optional. Jede Folie für die Collection spezifiziert (deklarativ) Abhängigkeiten zu benötigten Objekten. Der Projektorservice kann nun für alle aktuellen Folien auf den Eventstram hören und falls Änderungen eines Objektes selbst oder einer Anhängigkeit festgestellt werden, werden die Projektordaten neu berechnet. Die Projektordaten werden über den Messagebus versendet.
 
-TODO
+Der Autoupdateservice hört auf dieses Topic des Messagebus und leitet die Nachrichten einfach an die Clients weiter. Dabei kann jeder Client (analog zu OS3) spezifizieren, welche Projektoren er gerne empfangen würde. Dies kann durch ein Array an Projektorids realisiert werden.
 
 ## 13) Authservice
 Der Authservice kümmert sich um die Nutzerauthentisierung und Session-Verwaltung. Es sind Routen für Login, Logout und Whoami vorhanden. Bei einem Login wird ein Sessioncookie mit einem Sessiontoken im Cookie generiert. Der Authservice speichert persistent die Zuordnung von Sessiontoken und Nutzer sowie einer Session-Id. Diese Id wird, anders als das Sessiontoken, intern zur Referenzierung zu der Session verwendet. Dies trennt die Sessiontokens von der internen Handhabung anderer Services (z.B. Autoupdateservice). Unter einer internen Route (`/auth/`) kann der Authservice angesprochen werden, um Requests zu authentisieren. Dabei werden alle HTTP-Header weitergeleitet, sodass der Authservice durch andere Authenticationbackends ersetzt werden kann. Auch hierbei dient die Session-Id zur Abstraktion des genutzten Authenticationbackends. Der Authservice verfügt über eine interne Schnittstelle, die Session-Ids jedes Nutzers abzufragen und eine Session (gegeben durch eine Session-Id) zu beenden. Für jedes Login und Logout soll ein Event veröffentlicht werden. 
 
 Ein AuthCenterService (abgekoppelt vom Authservice für die Flexibilität wechselbarer Authenticationbackends) protokolliert alle Logins und Logouts jedes Nutzers, indem die Events in eine Datenbank gespeichert werden. Zusätzlich wird ein timestamp und der User-Agent des Nutzers gespeichert. Dem Client werden Routen bereitgestellt den Loginverlauf des Nutzers abzufragen. Zudem können alle aktiven Sessions abgefragt werden, welche durch Timestamp und User-Agent charakterisiert werden und dem Client mit einem eindeutigen Handle versehen werden (z.B. md5 der Session-Id). Ein Client kann nun ausgewählte Sessions (gegeben durch das Handle) beenden. Der AuthCenterService loggt diese Session über den Authservice anhand der Session-Id aus. Für diese Aktionen sind die beiden internen Routen des Authservices vorgesehen.
+
+#14) Servereinstellungen
+Eine globale settings.py wird es in dieser Form nicht geben, da der Aufwand diese Datei für alle Services synchron zu halten (in Docker) schwierig ist. Ein Einstellungs-Dienst (Singleton?) stellt eine Route zum Abfragen von Settings zur Verfügung. Änderungen werden über den Messagebus verteilt. Live-Änderungen werden somit möglich, werden dem Client jedoch nicht verfügbar gemacht. Ein Script kann im Docker-context ausgeführt werden, welches eine bestimmte Nachricht in den Messagebus injiziert, auf die der Einstellungs-Dienst hört.
 
 # III) Modellierungen
 
