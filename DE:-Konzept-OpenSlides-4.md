@@ -269,7 +269,7 @@ Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: 
 ## 9) Mediafiles
 Die Mediafiles werden analog zu OS3 in Postgresql gespeichert. Damit die Mediafile sofort abrufbar ist, wird die (optimistisch) in Postgresql gespeichert bevor sie im Eventstore angelegt wird. Scheitert das Erstellen im Eventstore, wird die Datei wieder gelöscht.
 
-Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<requested-path-to-mediafile>` wird die angefragte Mediafile ausgeliefert, falls sie existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell- und Löschrequests entgegennehmen. 
+Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<requested-path-to-mediafile>` wird die angefragte Mediafile ausgeliefert, falls sie existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell-Requests entgegennehmen. Damit die Mediafiles zu jedem Zeitpunkt der Historie valide sind dürfen die Mediafiles nicht gelöscht werden.
 
 ## 10) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
