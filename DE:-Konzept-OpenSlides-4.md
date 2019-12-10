@@ -36,7 +36,7 @@ Ansich werden alle Features von OpenSlides 3 weiter behalten, sodass es kein Fea
 - Zentrale Nutzerverwaltung. Die Nutzer lassen sich Gremien und Veranstaltungen zuweisen, sind aber nicht gremien- oder veranstaltungspezifisch.
 - Verbindende Elemente zwischen Veranstaltungen: Weiterleiten/Vertagen von Anträgen, geteilte Nutzergruppen für Gremien und Veranstaltungen, ...
 - Die Chronik soll nicht nur für Anträge, sondern alle Anwendungsbereiche funktionieren.
-- Importer für OS3 Datenbanken (Möglicherweise über Import von Veranstaltungen (s.u.), sodass OS 3 eine "Export to OS4" Option bekommt?)
+- Importieren und Exportieren von Veranstaltungen und Importer für OS3 Datenbanken (Möglicherweise über "Export to OS4" Option in OS3).
 - Intrinsische Skalierbarkeit, mehr Logging
 - persönliche Benachrichtigungen
 - größere Personifizierung: Persönliche Notizen und Favoriten für mehr Objekte, User-Label statt Tags:
@@ -83,6 +83,7 @@ Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Serve
 6) Expliziter Offlinemodus
 7) Trennen von Verantwortungen in einzelne Services
 8) Vor-Ort Cache für große Konferenzen
+9) Im- und Export von Veranstaltungen
 
 Die groben Lösungen sind hier angegeben:
 1) Eventsourcing als Grundlegende DB-Architektur
@@ -92,15 +93,16 @@ Die groben Lösungen sind hier angegeben:
 5) Aktionen
 6) Explizite Routen, um Daten abzufragen
 7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices). Generelles zur Codeverwaltung und -qualität.
-8) ? TODO
+8) Docker?
+9) JSON-Serialisierung einer Veranstaltung.
 
 Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an:
-9) Mediafiles
-10) Volltextsuche
-11) Daten-Views
-12) Projektor
-13) Authservice
-14) Servereinstellungen
+10) Mediafiles
+11) Volltextsuche
+12) Daten-Views
+13) Projektor
+14) Authservice
+15) Servereinstellungen
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
@@ -266,12 +268,15 @@ Ein paar Anforderungen an alle Dienste:
 ## 8) Vor-Ort-Cache
 Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: Messagebus, Autoupdate-Service, Eventstore-Views) auf diesen beschränken. Welche Ressourcen dieser benötigt und ob das wirklich hilft muss getestet werden. Zumindest wird die Anzahl der Events des Messagebus über den Uplink gering sein, da erst die Autoupdate-Services die Events an die Clients verteilen. Gleichzeitig stellen diese jedoch viele Anfragen an die Eventstore-Views, sodass die Views (die selbst wiederum wenig Daten aus dem Messagebus und der dem Eventstore zugrunde liegender Datenbank benötigen) eine Art Vor-Ort-Cache bilden.
 
-## 9) Mediafiles
+## 9) JSON-Serialisierung einer Veranstaltung
+Veranstaltungen können exportiert werden indem alle Modelle (inkl. der Veranstaltung selbst und alle Nutzer) in ein JSON-Objekt gepackt werden. Diese Veranstaltung lassen sich in ein Gremium importieren. Beim Importieren muss auf das Verwalten der Nutzer geachtet werden. In OpenSlides 3 wird eine Option zum extrahieren der Daten in genau diesem Format angeboten.
+
+## 10) Mediafiles
 Die Mediafiles werden analog zu OS3 in Postgresql gespeichert. Damit die Mediafile sofort abrufbar ist, wird die (optimistisch) in Postgresql gespeichert bevor sie im Eventstore angelegt wird. Scheitert das Erstellen im Eventstore, wird die Datei wieder gelöscht.
 
 Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<requested-path-to-mediafile>` wird die angefragte Mediafile ausgeliefert, falls sie existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell-Requests entgegennehmen. Damit die Mediafiles zu jedem Zeitpunkt der Historie valide sind dürfen die Mediafiles nicht gelöscht werden.
 
-## 10) Volltextsuche
+## 11) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
 
 Es kann nicht einfach die Read-DB durchsucht werden, da möglicherweise nach Inhalten gesucht wird, die der Nutzer durch seine Berechtigungen nicht sehen darf. TODO: 3 Vorschläge:
@@ -279,27 +284,68 @@ Es kann nicht einfach die Read-DB durchsucht werden, da möglicherweise nach Inh
 - Für einen Nutzer könnte man eine Query erstellen, die zunächst die Beschneidungen in der DB "simuliert" werden. Dabei ist die Abfrage nicht auf eine Veranstaltung beschränkt. Das muss getestet werden (auch in Kombination mit dem 3. Vorschlag)
 - Die Read-DB kann modifiziert in eine Suchengine (z.B. Elasticsearch) geklont werden, sodass nur Texte (oder "wichtige Informationen"; TODO) indiziert werden und Abfragen nur spezifisch stattfinden. Damit ist gemeint, dass beispielsweise immer Antragstexte, aber keine Kommentare durchsucht werden, sodass die Anfragen nicht mehr (oder nur wenig) nutzerspezifisch sind. Nutzerspezifische Aspekte können durch geeignete Abfragen oder nachträglich gefiltert werden.
 
-## 11) Daten-Views
+## 12) Daten-Views
 Werden mehr Daten benötigt als in der fokussierten View des Clients, stellt ein Datenservice Abfragemöglichkeiten für Clients bereit. Diese können genutzt werden, falls einmalig Daten benötigt werden, z.B. zum Generieren von Antragslisten als PDF. Das Anfrageformat ist das selbe wie zum Autoupdateservice, jedoch ist dies nicht an Subscriptions gebunden. Die Daten werden einmalig berechnet (auch zu einer gegebenen Position) und dem Client übertragen. Dieser Dienst bietet neben einer Nutzerauthentifizierung eine Schnittstelle zum Restricter-Service.
 
 Ein weiterer Aspekt ist der explizite Offlinemodus, für den der Datenservice die Daten einer Veranstaltung zusammenstellen kann und dem Client inklusive der aktuellen Position zurückschicken kann. Auch muss eine View angeboten werden, die nur die aktuelle Position zurückgibt, sodass der Client abfragen kann, wie weit die Events vergangen sind (vllt. auch zeitlich).
 
-## 12) Projektor
+## 13) Projektor
 Ein Projektorservice übernimmt das Erstellen von Projektordaten. Die Projektorelemente werden gezwungen genau auf ein content-objekt zu verweisen, d.h. jede Folie ist an ein Element gekoppelt, sodass die element_id verpflichtend ist. Alle weiteren Werte der Projektorelemente sind optional. Jede Folie für die Collection spezifiziert (deklarativ) Abhängigkeiten zu benötigten Objekten. Der Projektorservice kann nun für alle aktuellen Folien auf den Eventstram hören und falls Änderungen eines Objektes selbst oder einer Anhängigkeit festgestellt werden, werden die Projektordaten neu berechnet. Die Projektordaten werden über den Messagebus versendet.
 
 Der Autoupdateservice hört auf dieses Topic des Messagebus und leitet die Nachrichten einfach an die Clients weiter. Dabei kann jeder Client (analog zu OS3) spezifizieren, welche Projektoren er gerne empfangen würde. Dies kann durch ein Array an Projektorids realisiert werden.
 
-## 13) Authservice
+## 14) Authservice
 Der Authservice kümmert sich um die Nutzerauthentisierung und Session-Verwaltung. Es sind Routen für Login, Logout und Whoami vorhanden. Bei einem Login wird ein Sessioncookie mit einem Sessiontoken im Cookie generiert. Der Authservice speichert persistent die Zuordnung von Sessiontoken und Nutzer sowie einer Session-Id. Diese Id wird, anders als das Sessiontoken, intern zur Referenzierung zu der Session verwendet. Dies trennt die Sessiontokens von der internen Handhabung anderer Services (z.B. Autoupdateservice). Unter einer internen Route (`/auth/`) kann der Authservice angesprochen werden, um Requests zu authentisieren. Dabei werden alle HTTP-Header weitergeleitet, sodass der Authservice durch andere Authenticationbackends ersetzt werden kann. Auch hierbei dient die Session-Id zur Abstraktion des genutzten Authenticationbackends. Der Authservice verfügt über eine interne Schnittstelle, die Session-Ids jedes Nutzers abzufragen und eine Session (gegeben durch eine Session-Id) zu beenden. Für jedes Login und Logout soll ein Event veröffentlicht werden. 
 
 Ein AuthCenterService (abgekoppelt vom Authservice für die Flexibilität wechselbarer Authenticationbackends) protokolliert alle Logins und Logouts jedes Nutzers, indem die Events in eine Datenbank gespeichert werden. Zusätzlich wird ein timestamp und der User-Agent des Nutzers gespeichert. Dem Client werden Routen bereitgestellt den Loginverlauf des Nutzers abzufragen. Zudem können alle aktiven Sessions abgefragt werden, welche durch Timestamp und User-Agent charakterisiert werden und dem Client mit einem eindeutigen Handle versehen werden (z.B. md5 der Session-Id). Ein Client kann nun ausgewählte Sessions (gegeben durch das Handle) beenden. Der AuthCenterService loggt diese Session über den Authservice anhand der Session-Id aus. Für diese Aktionen sind die beiden internen Routen des Authservices vorgesehen.
 
-## 14) Servereinstellungen
+## 15) Servereinstellungen
 Eine globale settings.py wird es in dieser Form nicht geben, da der Aufwand diese Datei für alle Services synchron zu halten (in Docker) schwierig ist. Ein Einstellungs-Dienst (Singleton?) stellt eine Route zum Abfragen von Settings zur Verfügung. Änderungen werden über den Messagebus verteilt. Live-Änderungen werden somit möglich, werden dem Client jedoch nicht verfügbar gemacht. Ein Script kann im Docker-context ausgeführt werden, welches eine bestimmte Nachricht in den Messagebus injiziert, auf die der Einstellungs-Dienst hört.
 
 # III) Modellierungen
 
-TODO
+## Organisation, Gremien, Veranstaltungen
+
+## Nutzerverwaltung
+- Gästegruppe als Default
+
+## Anonymous
+Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für jeden Client sichtbar, d.h. dort ist der Anonymous immer aktiv. Dieser sieht hingegen nur Gremien, wenn mindestens eine Veranstaltung dort freigegeben ist. Mit einer neuen Config-Variable kann ein "aufdringliches" Login eingeschaltet werden, sodass die Loginmaske immer erscheint, man sie aber wegklicken kann.
+
+Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
+
+## Config-Variablen
+Da es nun Modelle für Gremien und Veranstaltungen gibt, können viele Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Für Configs für die Organisation muss wieder ein eigenes Modell angelegt werden.
+
+Aufteilung der OS3-Config-Werte:
+Für die Organisation (Aus Allgemein-configs):
+- Organisationsname
+- Impressum
+- Datenschutz
+- Pushy Login Prompt (Bool, soll Loginmaske sofort auf dem Dashboard erscheinen,
+  wenn ein Nutzer nicht angemeldet ist?)
+- Login-Text
+- Theme
+- Benutzerdefinierte Übersetzungen
+
+Nutzerverwaltung (Ebenfalls unter dem Config-Modell gespeichert):
+- Alles von PDF-Export und Email
+
+Für jedes Gremium
+- Gremienname
+
+Für jede Veranstaltung
+- Teilnehmende: Allgemein
+- Rest von Allgemein:
+  * Veranstaltungstitel
+  * Veranstaltungsbeschreibung
+  * Verasntaltungsort
+  * Dauer
+  * Startseitentitel
+  * Startseitentext
+  * Anonyme Nutzer zulassen (!)
+  * Export-Sektion
+- Anträge, Wahlen
 
 # IV) Client
 - Gremien-Dashboard
