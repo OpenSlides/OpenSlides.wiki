@@ -238,7 +238,7 @@ Neue Benachrichtigungen (=Zeilen in der Benachrichtigungstabelle) werden in den 
 ## 4) Papierkorb
 Da Objekte im Eventstore nicht gelöscht werden, sondern ein letztes Delete-Event gespeichert wird, kann dies Rückgängig gemacht werden. Ein Restore-Event kann das Delete-Event aufheben. Der Normalfall ist, dass Nutzer gelöschte Elemente nicht sehen können. Ein Admin kann über spezielle Views (nicht über das Autoupdate, für Views siehe 11), gelöschte Daten anfragen kann und potentiell wiederherstellen kann. Dabei kann es passieren, dass die Daten (z.B. durch Eindeutigkeitsbedingungen) mit dem aktuellen Datensatz inkompatibel sind.
 
-TODO: Set validation im Allgemeinen ist noch ungeklärt.. + Querying im Eventstore
+Das Wiederherstellen übernimmt der Webserver. Das Objekt wird gelesen und für alle Referenzen und unique-Keys wird überprüft ob die Objekte existieren, bzw. die Bedingungen eingehalten werden. Ist dies der Falls, kann das Element wiederhergestellt werden. Der Eventstore sendet ein create-Event auf den Messagebus, sodass alle anderen Dienste das Objekt wie ein neu erstelltes behandeln können. Gibt es Konflikte (da ein Objekt nicht vorhanden ist, oder eine Bedingung verletzt wird), wird dem Client das Modell gesendet. Dabei werden alle fehlerhaften Referenzen entfernt und alle Keys mit verletzten Bedingungen auf None gesetzt. Gleichzeitig wird dem Client eine Liste an verletzten Keys mitgegeben. Der Nutzer kann die Werte ändern und dem Server erneut eine Anfrage auf Wiederherstellung des Modells schicken, jedoch sendet er die geänderten Keys mit. Es dürfen nur Keys geändert werden, die als verletzt markiert sind. Der Server startet einen neuen Wiederherstellungsvorgang, und ersetzt bei jedem Konflikt den Wert des verletzten Keys mit dem Wert des gleichen übergebenen Key. Wird ein Key nicht gefunden, muss der Vorgang wiederholt werden. Ansonsten schließt die Wiederherstellung erfolgreich ab.
 
 ## 5) Aktionen
 Neben ein paar speziellen Routen (login, logout, whoami, ...) gibt es nur eine zentrale Route für _Aktionen_:
@@ -263,7 +263,8 @@ Ein paar Anforderungen an alle Dienste:
 - Alle Dienste sollten einen endenden Slash optional akzeptieren, soweit es keinen Grund gibt einen zu fordern oder nicht.
 - Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Tritt ein Serverfehler auf, muss die aktuelle Operation abgebrochen werden. Clientfehler müssen immer dem Client zurückgegeben werden. Bei Diensten, die keine Interaktion mit Clients bieten, darf kein Clientfehler geworfen werden.
 
-## 8)
+## 8) Vor-Ort-Cache
+Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: Messagebus, Autoupdate-Service, Eventstore-Views) auf diesen beschränken. Welche Ressourcen dieser benötigt und ob das wirklich hilft muss getestet werden. Zumindest wird die Anzahl der Events des Messagebus über den Uplink gering sein, da erst die Autoupdate-Services die Events an die Clients verteilen. Gleichzeitig stellen diese jedoch viele Anfragen an die Eventstore-Views, sodass die Views (die selbst wiederum wenig Daten aus dem Messagebus und der dem Eventstore zugrunde liegender Datenbank benötigen) eine Art Vor-Ort-Cache bilden.
 
 ## 9) Mediafiles
 Die Mediafiles werden analog zu OS3 in Postgresql gespeichert. Damit die Mediafile sofort abrufbar ist, wird die (optimistisch) in Postgresql gespeichert bevor sie im Eventstore angelegt wird. Scheitert das Erstellen im Eventstore, wird die Datei wieder gelöscht.
@@ -293,7 +294,7 @@ Der Authservice kümmert sich um die Nutzerauthentisierung und Session-Verwaltun
 
 Ein AuthCenterService (abgekoppelt vom Authservice für die Flexibilität wechselbarer Authenticationbackends) protokolliert alle Logins und Logouts jedes Nutzers, indem die Events in eine Datenbank gespeichert werden. Zusätzlich wird ein timestamp und der User-Agent des Nutzers gespeichert. Dem Client werden Routen bereitgestellt den Loginverlauf des Nutzers abzufragen. Zudem können alle aktiven Sessions abgefragt werden, welche durch Timestamp und User-Agent charakterisiert werden und dem Client mit einem eindeutigen Handle versehen werden (z.B. md5 der Session-Id). Ein Client kann nun ausgewählte Sessions (gegeben durch das Handle) beenden. Der AuthCenterService loggt diese Session über den Authservice anhand der Session-Id aus. Für diese Aktionen sind die beiden internen Routen des Authservices vorgesehen.
 
-#14) Servereinstellungen
+## 14) Servereinstellungen
 Eine globale settings.py wird es in dieser Form nicht geben, da der Aufwand diese Datei für alle Services synchron zu halten (in Docker) schwierig ist. Ein Einstellungs-Dienst (Singleton?) stellt eine Route zum Abfragen von Settings zur Verfügung. Änderungen werden über den Messagebus verteilt. Live-Änderungen werden somit möglich, werden dem Client jedoch nicht verfügbar gemacht. Ein Script kann im Docker-context ausgeführt werden, welches eine bestimmte Nachricht in den Messagebus injiziert, auf die der Einstellungs-Dienst hört.
 
 # III) Modellierungen
