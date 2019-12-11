@@ -307,38 +307,40 @@ Eine globale settings.py wird es in dieser Form nicht geben, da der Aufwand dies
 # III) Modellierungen
 
 ## Organisation, Gremien, Veranstaltungen
-[ER-Diagramm](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R7V1bc%2BI2FP41vHQmGSxZvjwm2Uu3291um862eco4oAV3jMXKJiT59ZVBAiwJMBdLcnZfEizbwj7nO1cdHXrwZvL0nibT8ScyxFkP9IdPPfimB4DnhRH7V408L0eCyF8OjGg65BetB27TF8wH%2B3x0lg5xUbuwJCQr02l9cEDyHA%2FK2lhCKZnXL%2FtGsvq3TpMRVgZuB0mmjv6TDssxHw2Qvz7xK05HY%2F7VAMJgeWaSiKv5qxTjZEjmG0PwbQ%2FeUELK5afJ0w3OKuoJwizve7fl7OrJKM7LJjd8%2Fo3Oo%2B%2FFVTEPHwd3d09o%2Bmd2Ud1QTfOYZDP%2Byvxpy2dBA0pm%2BRBXs3g9eD0fpyW%2BnSaD6uyccZ2NjctJxk8Pk2K8upbPjWmJn7Y%2BtbeiBUMRJhNc0md2Cb8hDjn5OIA8xI%2FnG%2ByI%2Bdh4gxNQQCjhEBit5l4TiX3gdDqAZl60g0R99tqElmMyInmS%2FU7IlNPiP1yWzxzgyawkdbLhp7T8t7r9EvGjOz5Z9fnN0%2BbBszjI2dts3FQd3on5qoP1bYuj9X3Dq0o02GFOcrwceZdWRFicX74dHiqSIfGMUYDM6ADvIhUX2YSOcLnjukiPAYqzpEwf689xdn4KhG3IwEThcEWOW37IqdYS072jmN7vHtODeKfkX%2FQv%2FT6sCz%2FnVGNc8Mm%2FkJS9xPoS8u1bwR5NBs7qGU7AUqxgyTOMJXAEmLwalNbI6g6YQrQPTJEvgQm4DiZPwdJ7iifpTNVOdfjsMdFnsMo%2BrFtlECHVKgONVQ7aMsq%2BapTbFbPwVels0FDM%2FMCmpY6hTSY39cYc9cWasjgGNlmsxiNfMU3yokyycpaPrGu%2B0HNN8wWoAw6Gu5oPNvVWt%2BDCjFgEgWEm%2F5g8hjZ5HKlxaG6W65vGboWAzoYOTbke%2BvtCB4RQUI8dnA9EI2gZTF4NTKAhmvqdR1O0xX1aoylcfWlnItHYtmryjlFNrwBMe1NkEQjrqukiPA1MYmrpjvawpSqqz7PyBVPrrr6c5PCtu%2Fq%2BQqr3dDadYuukWq3KOEMqpJDqhuTfUgcCSAlVCIFL28QSE1tQ5o1jC%2BBqcBE01OVbEtSG4kdFHHogyNjjXs%2FYh1H14SN%2BFmPsK1bDKjKyLJ0W2IiwBJEkLH2dsAS65d%2FWFEtsVFYOi8SNgT7sAuhDBfRfFx9tIjpEqAGiQ5OIjvbrhs%2FJBDunHHxYJyWAlgkp4rhOR0nAoTApbqhlduOEUSLugxpUPO5Juxtxe2pYtLsoZQ2bt%2BtRy7nBMwfgOHtYnKy0RjpI2PD1YEYfpXIzp5AXoKiOvAvvxPjcQLJHQd4cM11Os%2BqvqtDomEweZoURlQ9iSeUjVeVHGpUftaXygZoYM1zvc4xcupuz984jeBfMjkli53zGXjxMp72HLkIJHAYl95HkqRp8nJRWFXfQ3182oQvjW0t5RWpGxHDRb03amq6Puau5QeM1jf2VmlFQN%2FOB6xIHVG%2F9ijEisZ9u9vpS6LPSX9ayzUDNzX9MSjwiNHVgJUOhV2SdXqqq%2BlBi%2B0XAjFR1pQ51e3PMkkpN%2BV1eXiqUYu9c1smRZOkoZ58H7N0xZQMixrziJybpcLiMqHGRviQPi6kqOk8rJbN4D3TdQ28q0rLpmNovlhagLVx6oWpBoYbWoDVaq3nD10prH1imNfwZZp7XWTkxNuhOVAl%2FRpWWkLPXzfWB2C3G4RQ7Dyaz%2By9%2BWOhYLUOG%2Fk8mm2Cy1Z1UwL0UURQ6liKCuqIZWTIUZGlrOPpMc27CPNqDc3bwBdOUvUflIC%2FGNI0VzgPYLXvvN6iONFRHJ3o%2BnOmxLxUOijV8McXy%2Bflda4aqE0llddCTJloKpDLR2UyjGnk2AEuNqZvIOdaF5ohj3kVdr8LDAXdOjDUtFwJb6p3NgHHVR0SkHdGRYAQSqoO%2BYTBqS3q%2Bz6pWM9d%2F3MKLD9WGyvxlPahgtZNheyApE03YrmsV01rYjjQ6wDlXyt3KWnhilG7IX1Zdqb%2FTMrNbZhj4UqEEUFOz2to41BKVkMsbWI0h2j91E7He3oTbXGdD9sZXk0y37CvVeMJm7bgXhk0rbVsTArOh9Svbxe2DLpgD8ZQbsvCWsdOqKMhF5y6IguGuFccIQuisJPidkAR1u%2BI1LgZjitMHXSsXkxIRAcliiofdU0janjyYXc97baGCcHcdlwi18kXZavNh6NxGm0CKqwEKFWHxdXF11BYdNcV7pExJXtz%2FIqj3QAXtkqJIR%2FmEvazu7KzAtLgndIhpWikl%2FfkpxQOcD%2FD9Y4rnmq%2FIMjK%2FTxjKnydkVqgX6CojjHoAkjMMdVVNOh7GrSk80w37jvKFnXUBUNOUqtW2VUiXFXdf4SHZOxBLQbYUXqAG2F2goy8VCKJAF3foFvVAW2onCM2qnU0%2Fy5UsVHCqE6TPQvnS8gnyzWahAjXy%2FotkGc4z%2FFj9LIFNhSI3%2FYgbB%2BCt9fxQS9YrVydf7PS2qTPQlrUza4Qy7KgcoDG2uCkONZ0NmmYqrJY8BWqmIi0qzVbiyZTQ3g3sXfnUrgaRlpQR0mkQkfc3krIIrZWWtpSrPiZWOKesNF3u3CIrq03n5%2F7ZBAFBqfWxHxxaHmHg9xcsunfN02iuBpWNERhaTaOJx9xQPJ%2FScpSljKUy901WMPrrVm4izRJGOj9Po6VD2JaWVr3iQZLfT5K8%2BukrmyYNSrs8fU3%2Fnlhn0NoiVaQaNJt7gvepE3PNvnY3SO5fQghbsThAqmtADYs6jVqcbb5jardVCgSSdDmgitSyxA40OHfXXIdNF732yW8EpHKxC887TYANyJ26lmZ7B4PcnQgK22tL4CJVN5k1aGdZZnYonSGaeZ3YU6bqAS%2BU4UrioOsSJ15%2Bs%2F10UljuKwPqjgcMVJETK421HQNtrdRE6opXB2yctM3EpR6QUVMjtxso1e%2F%2FySJ3VFsZ9t7J88YFfHPDVh82kPLZYpPJGmTLGc2Ls2pAl33%2BXmYOdPqTS5pjtV5Bt5WjtUZ%2Fse3Y8DBTuifRucW33WdpzynW5%2BnOVvmuonROiPWJ2%2Bi3ABDGErQciD0jNRGW5HNcMG7btcoekhJhuq1Ywu2tbeZta7EiVp2XZZj%2BldDMdiYskn9UsOma5%2BHUYofrn5xf4pC90fgTGeLqiv8B)
+[ER-Diagramm](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#R7V1bd6M2EP41fuk58TESQvCYZC9tt91e0m67T3uIrdi0GLwCx0l%2BfUUs2QjJtuyAkLd52TUCE5j55tPMaDQewOv5w3saL2Y%2F5xOSDsBo8jCAbwYAeB4O2X%2FVyON6BEO4HpjSZMIv2g7cJE%2BED4746DKZkEK6sMzztEwW8uA4zzIyLqWxmNJ8JV92l6fyX13EU6IM3IzjVB39K5mUMz4aIH974nuSTGf8TwMIg%2FWZeSyu5q9SzOJJvqoNwbcDeE3zvFx%2Fmj9ck7SSnhDM%2BnvvdpzdPBklWWnyhY8%2F0lX4tbgsVvh%2B%2FPnzA1r8ll5UX6hucx%2BnS%2F7K%2FGnLRyEDmi%2BzCanu4g3g1WqWlORmEY%2BrsyumdTY2K%2BcpPz2Ji9nmWvUR%2BVPfE1qSh9oQf%2BT3JJ%2BTkj6yS%2FjZCHPxcQB5iB%2BvauqI%2BNispgkoIBRzCEw3994KiX3gcjpCZl64R0Qj9to5LWf5NM%2Fi9Kc8X3BZ%2FEPK8pEDPF6WuSw28pCUf1dfHyJ%2B9JnfrPr85qF%2B8CgOMvY2tS9Vh5%2FF%2FaqD7deej7bfm1xWpsEOszwj65F3SSWE5%2FM7tVbkSzom%2ByTDLTSmU1LuuY4LkEwk41MxQEkal8m9bIut61MgrGYDc0XD1bPe8EMutY6U7p2k9JHzSg8iQ61zy78YDf0RlI2fa8oYF%2Fzmv%2BYJe6vtJfndXcGetQmczTO8gBsUKL2nZJ4sVUDJ6DnAqi0QqQ9lIgUhUokUaIg06IpHfZVHu7UyfM5mBgzNzA%2BcItcI9qlk0wnUjenTVMURcErFqgv5idA4K8o4LZfZtHfmw55rzBcgy0YBzpn5oKmD4TllFkHw6kS2r2PolI5DNXTIrGrdq%2Bm8NvcdM9%2FVMOCs2rF%2FdOwQhoEcPIio093gIYROoQl8q2gKTf2nLZrw5ilEKApcR1PkFjd9s2A6Pq3BPNBAAhN2CEt313f%2FPsUfLh6K6d93n%2B7fjf%2F8envhv0LpSqvm1rClFTs8hCQfRjItXQQOQWnfu9eg9HFZPhGq4KnvBJnfe5iIFFFd59ld0n9EHSFZVMjXLMrYjahHilBs8ZFxqAUcibUCw5kNGU5slsJpxRgGIEjZ818t2Ydp9eEDeRRj7E9shlVkpGmyKIgdUxk1WCVSTSXQLV92RiqRVUs5Li3RFeTxWUIeK5D%2F9PyxVzxjdBDP2Caew8O88DGeE%2BeIwYeyIAFU3Q2rghQR7Vk7%2BaC%2FgDEy5BjTLDXHCZNENAISVDwejrnr5Huql7%2B%2FpGILm7fb0RZnIQfiR5LePp%2BsKCIZx2z4aryk94eLpfpDXoBCGXkXnkupin3CqCFvRRiX07T6VyU0Osvnt8vCCuWzuEmmfKRSfqih%2FLArygdqitBTJNSpd3iKXXrt2uXpdud1ZHhVirBhds4XPm2s4Zy9hzOAEnghlNxHkqcy%2BCwueyXuYHS4gkQXxHeW7grVbIjlklXJ2kxXCp1hbmC8umOaEZAWnuVp3vmUPFC99UumiLj%2FRLM3aoQ%2BG%2F7qLdMM1Kz8h7gk05wmamamf3mFvctLpar3dLlYOCEsmdahbm%2BJXWGpKb%2FhcKhIir1gKYsjTpNpxj6PmTgIZQMiyrzkJ%2BbJZLKOqUmRPMW3z7eq5LyoaOb5PdDVAL2pRMtux4i%2FWM8BXSHTw%2BocCjWyBp3JWs0cfquy9kHPsoavgeaL3JW2o4PziSvha1xpBznHO7o%2BwJFEM5HzYLK7GeX%2FAh23arKh%2F6rkDpTs1rYy4F6SKMSOJYmgrmSmaRkKsrQ1HCPGnHWYhwdwzg5%2BJTRh71E5yM9jZo0BDgPWdO94TepII3X0Qs9HlEP4stI3q%2FriFusX4t%2FaKlS9UaP6EHqNG60tVLlRa1OjGnkagEVSah05p7rQHHHMu5B5FR4PuBdgzLRcSLCQI2Dc9MEQiUd0IhhBA9XByDIYtUU9X5dVq5SrX27gxQ%2FV7tLsaTuoYPUsw%2FagQSaasF3X6qSzsB1pOMA5V8qZulrYdpRuyV9WXak%2FkjLtt8ww8BulEkBNzWqr41BHUkIu7%2BbtCtF%2B6zuq9fMN3uU6W5pvfDXJdMP%2BpBpPWDWBUBaKh%2FHQsES0MyOwG1qf95Z2H5zldCAeu2YLb5k6ezUFjOTZwAVTsNzC4xRDwK5Ygn%2BelqDuer0ixXhGSXKr62tj0yJC0JgxxcMeKCXtzh7sruedeaggvNtzswi19kXZbPPDxLmtNkEjrgYIK8bi6%2BLqsCs5asr38jLJs%2BLLd0J6t1TILi6KZJrN2fvrzi4LQosvOZ0QmlSkpD%2B%2FoGRMsjH5cp%2BQleZPpGm%2B%2BhIzlD%2FO82WhXqCrjLDqATScYaira9LpMOqM8Gx3LzzJF3bFBUCmKVW3enghXVbcfcJDTe9ALAX1RXiBGmCfgxz9RoEgCnRxh25RD3RFOwG2Szt1P6unLFTQuhOkz0L5jeUT5NvNQon3rBnJ73makiwl91Vb%2FT4JpbE6iSLjALyzjh9q0Xrl6mTPe7375Ay0Y%2B2sN0FZdlSOYIwdbkp%2FHXgD00yFWyVPgZqpSIqK2UoyX%2BR0cA0Hlz7tl0EaS8oI6RhE5P2tpCxwb6WlHeWqT4kVXmArpsudpray2Xbedtt%2FAcFGH2g%2FOLY8ovsKVdyje2eeRnMkqDRGIHYrjSaeu0Y8PyflNE2YSpvat1nB6CMwlBdaIA51fp6GpTHsiqVVr3g9t30idBWnpaZzoM15DTY2e%2FqaNj6RblZrQV7anpHqpHbot0d6Ln7G7VQ%2Ft9KYExuvVAUH5rAIQiABw%2FldwHiXE5n02zUFwyYrIbG9rS9OClVR2d1%2B38ryV39hlugq1Ha3i9HQC0VzLOE7eq7bnRBGfYN0XPS7lwFFshQhUi1OLIBIhcxdJZBDNRFvdxvgSZ5yo%2Fq9x%2BZ0oemC85GtikbD0Be%2F8Sk2lZ4007H3jh9rF%2FCa653BXNBIs4na9y3I1ne0b87qGvm6AdnT0oEWZM1KS033Tl2FeWcdyCITd9WdmfRA%2FmVHhHxoon2BWXfUNqpqOikCL%2BF0vWwe3YE%2FGDWQtWONxaoFq%2BF5nK1IwZTdq%2B0GHmo4wptEWd0Rhqr5NhNd7ZnvzuA8p2n108p9huZh83ffTFdiWpCWNjRXZ4bRcHgWdXMdxA3Hxuu7fyDDlP72sB0GIvG66YzhUqPTfe9eQ9P%2B1Z4jqUqxM42GdlOViBc2qXbN9p12iIodbn9DfS3b7U%2FRw7f%2FAQ%3D%3D)
 
 Rollenlevel auf Organisationsebene:
+
 0) Keine Berechtigungen (Standard). Ein Nutzer darf die Gremien sehen, in der er Mitglied ist, oder in einer Veranstaltung Gast.
-1) Gremien-Manager. Darf alle Gremien sehen, Gremien erstellen (dabei ist er dann eiziger Verwalter des Gremiums, s.u.) und die Weiterleitungsstruktur bearbeiten
-2) Nutzer-Manager: Darf Nutzer verwalten (erstellen, temporär zu fest, bearbeiten, Löschen, Passwort managen, sperren)
-3) Organisations-Manager: Gremien-Manager + Nutzer-Manager
-4) erweiterter Organisations-Manager: Organisations-Manager mit Löschrechten für Gremien
-5) Superadmin: Wie erweiterter Organisations-Manager, hat jedoch in allen Gremien und Veranstaltungen alle Rechte
+1) Nutzer-Manager: Darf Nutzer verwalten (erstellen, temporär zu fest, bearbeiten, Löschen, Passwort managen, sperren)
+2) Organisations-Manager: Nutzer-Manager + Darf alle Gremien sehen, erstellen, löschen, Nutzer zuweisen, Nutzer als Verwalter im Gremium ernennen und die Weiterleitungsstruktur bearbeiten.
+3) Superadmin: Wie Organisations-Manager, hat jedoch in allen Gremien und Veranstaltungen alle Rechte
 
 In Gremien:
 - Mitglieder können Verwalter sein.
 - Superadmins auf Organisationsebene sind Verwalter.
-- Gruppen sind nun greminespezifisch.
 - Verwalter können Veranstaltungen verwalten: Erstellen, Löschen, Kopieren, Vorlage auswählen, Importieren, Exportieren, Eigenschaften der Veranstaltung ändern.
-- Verwalter können Gruppen verwalten: Anlegen, Bearbeiten, Löschen, Mitglieder zuweisen (Gäste sind in der Standardgruppe).
 - Mitglieder und Gäste sehen alle/ausgewählte Veranstaltungen.
 
 In Veranstaltungen:
 - Rechte auf Basis der Gruppenzuweisung des Gremiums.
 - Superadmins auf Organisationsebene haben alle Rechte.
+- Gremienverwalter haben alle Rechte.
+- Es gibt eine Superadmingruppe.
+- Admins können Nutzer Gruppen zuweisen und Gruppenberechtigungen einstellen.
+- Nutzer bekommen neues Feld "Funktion", damit die Gruppen nur für die Rechtezuweisungen benutzt werden.
 
 ## Weiterleitungen
 
 ## Nutzerverwaltung
 - Gästegruppe als Default
-- temporäre Nutzer
+- Temporäre Nutzer: Admins in Veranstaltungen können temporäre Nutzer anlegen. Diese sind normale Nutzer, haben ein temporär-Flag, nur einen Nutzernamen, haben Gruppenzuweisungen, können sich einloggen (optional, wenn Password vergeben) und sind genau einer Veranstaltung zugeordnet. Nur diese Veranstaltung können temporäre Nutzer sehen. Admins können diese Nutzer löschen. In der zentralen Nutzerverwaltung können temporäre Nutzer in "echte" Nutzer umgewandelt werden. Dabei muss es möglich sein, mehrere temporäre Nutzer mehrerer Veranstaltungen zu einem Nutzer zusammenzufassen, sodass alle Nutzerreferenzen angepasst werden müssen.
+
+## URLs
+Veranstaltungen sind unter `org.openslides.com/<veranstaltungs-id>/` erreichbar. Unter `/` Ist das Dashboard. Für Unterseiten des Dashboards (Nutzerverwaltung, ...) gibt es `/dashboard/` und für Login `/login/`. Veranstaltungen können eine eindeutige Subdomain angeben, z.B. `event3` Anstatt der Veranstaltungsid kann auch diese Subdomein (soweit konfiguriert) verwendet werden: `org.openslides.com/<subdomain>/`. Folglich gibt es reservierte Namen, wie z.B: `dashboard`. Der Server kann so konfiguriert werden, dass `<subdomain>.org.openslides.com/` intern als `org.openslides.com/<subdomain>/` umgeschrieben wird, sodass der Nutzer beide Schreibweisen nutzen kann. Zumindest könnte es ein redirect geben.
 
 ## Anonymous
-Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für jeden Client sichtbar, d.h. dort ist der Anonymous immer aktiv. Dieser sieht hingegen nur Gremien, wenn mindestens eine Veranstaltung dort freigegeben ist. Mit einer neuen Config-Variable kann ein "aufdringliches" Login eingeschaltet werden, sodass die Loginmaske immer erscheint, man sie aber wegklicken kann.
-
-Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
+Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
 
 ## Config-Variablen
 Da es nun Modelle für Gremien und Veranstaltungen gibt, können viele Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Für Configs für die Organisation muss wieder ein eigenes Modell angelegt werden.
@@ -348,11 +350,9 @@ Für die Organisation (Aus Allgemein-configs):
 - Organisationsname
 - Impressum
 - Datenschutz
-- Pushy Login Prompt (Bool, soll Loginmaske sofort auf dem Dashboard erscheinen,
-  wenn ein Nutzer nicht angemeldet ist?)
 - Login-Text
 - Theme
-- Benutzerdefinierte Übersetzungen
+- Logos, Schriftarten für Dashboard und weiteres.
 
 Nutzerverwaltung (Ebenfalls unter dem Config-Modell gespeichert):
 - Alles von PDF-Export und Email
@@ -372,8 +372,10 @@ Für jede Veranstaltung
   * Anonyme Nutzer zulassen (!)
   * Export-Sektion
 - Anträge, Wahlen
+- Benutzerdefinierte Übersetzungen
 
 # IV) Client
 - Gremien-Dashboard
 - Ausgelagerte Nutzerverwaltung
+- Verwaltung des Dashboards/der Organisation (Logos, Schriftarten, ...)
 - Umbau des Repository-Systems
