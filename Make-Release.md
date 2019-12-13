@@ -49,8 +49,9 @@ Steps to make an OpenSlides release:
           $ git clone git://github.com/OpenSlides/OpenSlides.git release-x.y
           $ cd release-x.y
           $ git checkout x.y
-          $ yarn
-          $ node_modules/.bin/gulp --production  # This is important because the files are not minified by default.
+          $ cd client
+          $ npm install
+          $ npm run build
           $ find . -type f -name "*.pyc" -o -name "*.swp" -o -name "*.swo" -o -name "*~" | grep -v "./node_modules"  # Checks that there are no temporary files.
           $ python3 --version  # This should return Python >= 3.4
           $ python3 setup.py sdist
