@@ -57,7 +57,7 @@ TODO: Gruppen/Rechte/Sichtbarkeits-Konzept muss noch erarbeitet werden. Grundsä
 - ...
 
 # 3) Persönliche Benachrichtigungen
-Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Veranstaltung. Dabei gibt es zwei Möglichkeiten (TODO):
+Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Verabehandletnstaltung. Dabei gibt es zwei Möglichkeiten (TODO):
 1) Alle Benachrichtigungen erhalten ein "gesehen"-Flag, sodass die vollständige Benachrichtigungshistorie abgespeichert wird (ähnlich zu Facebook)
 2) Benachrichtigungen werden gelöscht, nachdem sie angesehen wurden (ähnlich zu Github)
 
@@ -92,19 +92,26 @@ Die groben Lösungen sind hier angegeben:
 2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
 3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
-5) Aktionen
+5) Aktionen und Domain-Logik
 6) Explizite Routen, um Daten abzufragen
 7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices). Generelles zur Codeverwaltung und -qualität.
 8) Docker?
 9) JSON-Serialisierung einer Veranstaltung.
 
-Es schließen sich weitere neue Überlegungen aus den vorgestellten Konzepten an:
+Es schließen sich weitere Vorgaben aus den vorgestellten Konzepten an:
 10) Mediafiles
 11) Volltextsuche
 12) Daten-Views
 13) Projektor
 14) Authservice
 15) Servereinstellungen
+
+Nicht-Serivce spezifisch, aber wichtig!
+16) Logging
+17) Einheitliche Namensgebung (Architektur-Ebene)
+18) Fehlerbehandlung
+19) Testing
+20) Codestyle innerhalb der Services
 
 Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
@@ -121,9 +128,9 @@ Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässi
 - Eventdaten als JSON.
 - Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spalten auslagern.
 
-Der Eventstore ist mit dem Messaging-Bus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
+Der Eventstore ist mit dem Messagebus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
 1) Die Datenbank ist für die Generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
-2) Erst nach einem erfolgreichen Schreiben in die Datenbank darf in das Messaging-System geschrieben werden.
+2) Erst nach einem erfolgreichen Schreiben in die Datenbank darf in den Messagebus geschrieben werden.
 
 Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand des Modells vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten durch ein Loadbalancing an potentiell alle Eventstore-Instanzen. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
 
@@ -147,7 +154,7 @@ Es gibt 5 Typen von Events in der Datenbank:
 
 Außer bei Create/Noop muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
 
-Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Read-DB geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
+Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Views geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
 1) *Ein* Event, das zu jedem Modell den Eventtyp und die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
 2) Pro Modell ein Event, dass die aktuellen Daten beinhaltet.
 3) Pro Modell ein Event, dass (analog zu 1) nu die Keys/Eventtyp beinhaltet.
@@ -163,16 +170,16 @@ der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch se
 
 Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
 
-Der Eventstore bietet verscheidene Views, die den Zugriff auf die Daten ermöglichen. Eine weitere Read-Only Datenbank (Im Auge: Elasticsearch, Couchbase) werden die aktuellen Modelle gespeichert. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore ab. Für die Read-DB ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
+Der Eventstore bietet verschiedene Views, die den Zugriff auf die Daten ermöglichen. Eine spezielle Full-Data-View verwendet eine Datenbank (Im Auge: Elasticsearch, Couchbase), in der die aktuellen Modelle gespeichert werden. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore. Für die Datenbank selbst ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
 - Filtern von Modellen nach einem/mehreren Key-Value-Werten
 - Verknüpfen von Modellen: "Gebe alle Gruppen zu Nutzer X", "Gebe die Vereinigung aller Gruppen zu Nutzern X1,...,Xn"
 Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. von den Webservern, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung.
 
 Couchbase wird bevorzugt, da das Nutzungsszenario einer Datenbank entspricht, welche Couchbase ist. Bei Elasticsearch wird v.a. auf eine Volltextsuche, Bewertungen von Suchtreffern, automatische Pagination geachtet. Möglicherweise sollten beide Technologien parallel verwendet werden (siehe 19 Volltextsuche). TODO: Es müssen beide Technologien mit einem realistischen Datensatz verglichen werden in Hinsicht auf Querymöglichkeiten und -Ergebnisse sowie {Index, Insert}-Leistung und effektive Speichergröße.
 
-Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die Version des Modells abgelegt. Dies ermöglicht herauszufinden, welche Version eines Modells bei einer Abfrage der Read-DB vorliegt. Auch die Position wird in das Meta-Feld inkludiert. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
+Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die Version des Modells abgelegt. Dies ermöglicht herauszufinden, welche Version eines Modells bei einer Abfrage einer View vorliegt. Auch die Position wird in das Meta-Feld inkludiert. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
 
-Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der vollen Daten wie in der Read-DB können hier die Daten parametrisiert für einen Nutzer angefordert werden, sodass dieser nur seine Daten erhält.
+Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der vollen Daten in der Full-Data-View können hier die Daten parametrisiert für einen Nutzer angefordert werden, sodass dieser nur seine Daten erhält.
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
@@ -218,7 +225,7 @@ In der ersten Implementation wird ganz auf Caching dieser Art verzichtet.
 
 Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clients zu gewährleisten, wird von einem Pushen des Servers abgesehen. Die Clients geben Empfangsbereitschaft an (kein traditionelles Polling), sodass der Client die Flusssteuerung übernimmt. Dieses soll Pufferüberläufe am Server verhindern, sodass Verbindungen zu langsamen Clients nicht abgebrochen werden. Der Server geht somit individueller auf jeden Client ein, denn es ist inakzeptabel, falls einige Clients benachteiligt werden, wenn die Verbindung dauerhaft abbricht. Zudem können Autoupdates gebündelt werden, indem der Client möglicherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert. Auch der Server könnte ein kleines Delay einbauen, um den Paketoverhead zu minimieren und nahe unter 1500 Bytes pro Autoupdate kommt. Fällt ein Client zu weit zurück (Wert für "zurückfallen", zeitlich, Datenmenge oder anhand der Events, muss ausprobiert werden), wird schnell ausgeholt, und analog zu einer Subscription alle Werte neu gesendet.
 
-Eine weitere Funktion des Autoupdateservices ist die gesammelte Weiterleitung anderer Objekte. Da es nicht sinnvoll ist, dass jeder Dienst seine eigenen offenen Verbindungen hält, werden bestimmte Events des Messaging-Systems über den Autoupdateservice weitergeleitet. Dies betrifft z.B. Benachrichtigungsevents und Projektorupdates. Folglich muss die Kommunikation mit dem Client ebenfalls "Eventbasiert" sein, sodass jeder Nachricht ein Typ zugewiesen wird (was dann einem Event entspricht). Der Autoupdateservice muss dabei nur eine geringe Logik implementieren: Für Benachrichtigungsevents muss die Nutzer-ID passen (dann einfach weiterleiten) und für die Projektoren muss geprüft werden, ob der Nutzer die Projektordaten benötigt (mehr dazu in Abschnitt 12).
+Eine weitere Funktion des Autoupdateservices ist die gesammelte Weiterleitung anderer Objekte. Da es nicht sinnvoll ist, dass jeder Dienst seine eigenen offenen Verbindungen hält, werden bestimmte Events des Messagebussess über den Autoupdateservice weitergeleitet. Dies betrifft z.B. Benachrichtigungsevents und Projektorupdates. Folglich muss die Kommunikation mit dem Client ebenfalls "Eventbasiert" sein, sodass jeder Nachricht ein Typ zugewiesen wird (was dann einem Event entspricht). Der Autoupdateservice muss dabei nur eine geringe Logik implementieren: Für Benachrichtigungsevents muss die Nutzer-ID passen (dann einfach weiterleiten) und für die Projektoren muss geprüft werden, ob der Nutzer die Projektordaten benötigt (mehr dazu in Abschnitt 12).
 
 Der Autoupdateservice hört auf Logout-Events des Authservices (Siehe 13). Falls eine Verbindung zum Client mit dem im Logout-Event gegebenen Session aufgebaut wurde, wird die Verbindung zum Client getrennt. Der Autoupdate muss sich sen Session-Identifier (siehe 13) jeder Verbindung merken.
 
@@ -244,12 +251,12 @@ Da Objekte im Eventstore nicht gelöscht werden, sondern ein letztes Delete-Even
 
 Das Wiederherstellen übernimmt der Webserver. Das Objekt wird gelesen und für alle Referenzen und unique-Keys wird überprüft ob die Objekte existieren, bzw. die Bedingungen eingehalten werden. Ist dies der Falls, kann das Element wiederhergestellt werden. Der Eventstore sendet ein create-Event auf den Messagebus, sodass alle anderen Dienste das Objekt wie ein neu erstelltes behandeln können. Gibt es Konflikte (da ein Objekt nicht vorhanden ist, oder eine Bedingung verletzt wird), wird dem Client das Modell gesendet. Dabei werden alle fehlerhaften Referenzen entfernt und alle Keys mit verletzten Bedingungen auf None gesetzt. Gleichzeitig wird dem Client eine Liste an verletzten Keys mitgegeben. Der Nutzer kann die Werte ändern und dem Server erneut eine Anfrage auf Wiederherstellung des Modells schicken, jedoch sendet er die geänderten Keys mit. Es dürfen nur Keys geändert werden, die als verletzt markiert sind. Der Server startet einen neuen Wiederherstellungsvorgang, und ersetzt bei jedem Konflikt den Wert des verletzten Keys mit dem Wert des gleichen übergebenen Key. Wird ein Key nicht gefunden, muss der Vorgang wiederholt werden. Ansonsten schließt die Wiederherstellung erfolgreich ab.
 
-## 5) Aktionen
-Neben ein paar speziellen Routen (login, logout, whoami, ...) gibt es nur eine zentrale Route für _Aktionen_:
+## 5) Aktionen und Domain-Logik
+Neben ein paar speziellen Routen (auth, mediafiles, Benachrichtigungen, ...) gibt es eine zentrale Route für die Domain-Logik. Diese wird von _Webservern_ ausgeführt. Die Requests der Clients enthalten _Aktionen_:
 
-Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezieht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) in dem verteilten System sichergestellt werden.
+Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezieht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) (OCC) in dem verteilten System sichergestellt werden. Dazu unten mehr.
 
-Eine Aktion ist wie folgt aufgebaut: Sie besitzt zwei Methoden `validate(data, user_id)` und `execute(data, user_id)` und ist dabei statefull. D.h. falls beim Validierungsschritt schon Daten aus der DB gelesen werden, müssen diese in der Ausführungsphase nicht noch ein eiteres Mal gelesen werden. `data` wird vom Client gesendet, die Nutzerid wird von dem Authentifizierungsdienst gestellt.
+Eine Aktion ist wie folgt aufgebaut: Sie besitzt zwei Methoden `validate(data, user_id)` und `execute(data, user_id)` und ist dabei statefull. D.h. falls beim Validierungsschritt schon Daten aus der DB gelesen werden, müssen diese in der Ausführungsphase nicht noch ein weiteres Mal gelesen werden. `data` wird vom Client gesendet, die Nutzerid wird von dem Authentifizierungsdienst gestellt.
 
 Die Route nimmt nicht nur eine Aktion, sondern ein Array an Aktionen an (z.B. `{"actions": [{action: "agenda/delete", data: {id: 8}}, {action: "motion/set_category", data: {motion_id: 2, category_id: 3}}], "mode": 2}`). Falls mehrere Aktionen gegeben sind, gibt es verschiedene Möglichkeiten, mit Fehlern umzugehen:
  * Sukzessive bearbeiten, nach dem Validieren sofort ausführen, beim ersten Fehler abbrechen
@@ -259,13 +266,15 @@ Die Fehler können in einem Array zurückgegeben werden, sodass der Client jeden
 
 Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pro Aktion, die in die Datenbank geschrieben werden und per Autoupdate gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer mit dem Restrictionsservice wie ein normales Autoupdate behandelt werden, sodass der Nutzer direkt in der Antwort das Autoupdate erhält.
 
+Im 3. Modus (bulk-Validieren und bulk-Ausführen) kann es gerade durch die OCC zu Problemen kommen. Wenn zwei Aktionen den selben Key der selben Modellinstanz bearbeiten ist klar, das die letztere Aktion beim Schreiben in den Eventstore fehlschlagen wird. Dabei ist es vom Client die Aufgabe sicherzustellen, dass dies nicht vorkommt. Gibt es Anfragen, die dies benötigen, muss eine passende Aktion dafür geschrieben werden (z.B. Hinzufügen eines Submitters und Sortieren der neuen Liste). Der Webserver kann diese Fälle erkennen und eine Warnung loggen, sodass diese Fälle von Entwicklern behandelt werden können.
+
 ## 6) Offlinemodus
 In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offline agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum Initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Details für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
 
 ## 7) Docker
 Ein paar Anforderungen an alle Dienste:
 - Alle Dienste sollten einen endenden Slash optional akzeptieren, soweit es keinen Grund gibt einen zu fordern oder nicht.
-- Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Tritt ein Serverfehler auf, muss die aktuelle Operation abgebrochen werden. Clientfehler müssen immer dem Client zurückgegeben werden. Bei Diensten, die keine Interaktion mit Clients bieten, darf kein Clientfehler geworfen werden.
+- Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Zu den Fehlern ansich siehe den Abschnitt Fehlerbehandlung.
 
 ## 8) Vor-Ort-Cache
 Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: Messagebus, Autoupdate-Service, Eventstore-Views) auf diesen beschränken. Welche Ressourcen dieser benötigt und ob das wirklich hilft muss getestet werden. Zumindest wird die Anzahl der Events des Messagebus über den Uplink gering sein, da erst die Autoupdate-Services die Events an die Clients verteilen. Gleichzeitig stellen diese jedoch viele Anfragen an die Eventstore-Views, sodass die Views (die selbst wiederum wenig Daten aus dem Messagebus und der dem Eventstore zugrunde liegender Datenbank benötigen) eine Art Vor-Ort-Cache bilden.
@@ -281,10 +290,10 @@ Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über ei
 ## 11) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
 
-Es kann nicht einfach die Read-DB durchsucht werden, da möglicherweise nach Inhalten gesucht wird, die der Nutzer durch seine Berechtigungen nicht sehen darf. TODO: 3 Vorschläge:
+Es kann nicht einfach die Full-Data-View durchsucht werden, da möglicherweise nach Inhalten gesucht wird, die der Nutzer durch seine Berechtigungen nicht sehen darf. TODO: 3 Vorschläge:
 - Da Volltextsuchen möglicherweise (spekuliert; das kann sich durch OS4 auch ändern...) selten sind, können die Daten einer Veranstaltung kopiert und vollständig beschnitten werden. Dann kann in diesen Daten gesucht werden. Dies ist nicht performant, da die Daten nicht indiziert sind, sowie hierbei die Volltextsuche Veranstaltungsspezifisch ist. Auch ist es eine wage Prämisse, dass die Suche wenig verwendet wird.
 - Für einen Nutzer könnte man eine Query erstellen, die zunächst die Beschneidungen in der DB "simuliert" werden. Dabei ist die Abfrage nicht auf eine Veranstaltung beschränkt. Das muss getestet werden (auch in Kombination mit dem 3. Vorschlag)
-- Die Read-DB kann modifiziert in eine Suchengine (z.B. Elasticsearch) geklont werden, sodass nur Texte (oder "wichtige Informationen"; TODO) indiziert werden und Abfragen nur spezifisch stattfinden. Damit ist gemeint, dass beispielsweise immer Antragstexte, aber keine Kommentare durchsucht werden, sodass die Anfragen nicht mehr (oder nur wenig) nutzerspezifisch sind. Nutzerspezifische Aspekte können durch geeignete Abfragen oder nachträglich gefiltert werden.
+- Die Full-Data-View kann modifiziert in eine Suchengine (z.B. Elasticsearch) geklont werden, sodass nur Texte (oder "wichtige Informationen"; TODO) indiziert werden und Abfragen nur spezifisch stattfinden. Damit ist gemeint, dass beispielsweise immer Antragstexte, aber keine Kommentare durchsucht werden, sodass die Anfragen nicht mehr (oder nur wenig) nutzerspezifisch sind. Nutzerspezifische Aspekte können durch geeignete Abfragen oder nachträglich gefiltert werden.
 
 ## 12) Daten-Views
 Werden mehr Daten benötigt als in der fokussierten View des Clients, stellt ein Datenservice Abfragemöglichkeiten für Clients bereit. Diese können genutzt werden, falls einmalig Daten benötigt werden, z.B. zum Generieren von Antragslisten als PDF. Das Anfrageformat ist das selbe wie zum Autoupdateservice, jedoch ist dies nicht an Subscriptions gebunden. Die Daten werden einmalig berechnet (auch zu einer gegebenen Position) und dem Client übertragen. Dieser Dienst bietet neben einer Nutzerauthentifizierung eine Schnittstelle zum Restricter-Service.
@@ -303,6 +312,48 @@ Ein AuthCenterService (abgekoppelt vom Authservice für die Flexibilität wechse
 
 ## 15) Servereinstellungen
 Eine globale settings.py wird es in dieser Form nicht geben, da der Aufwand diese Datei für alle Services synchron zu halten (in Docker) schwierig ist. Ein Einstellungs-Dienst (Singleton?) stellt eine Route zum Abfragen von Settings zur Verfügung. Änderungen werden über den Messagebus verteilt. Live-Änderungen werden somit möglich, werden dem Client jedoch nicht verfügbar gemacht. Ein Script kann im Docker-context ausgeführt werden, welches eine bestimmte Nachricht in den Messagebus injiziert, auf die der Einstellungs-Dienst hört.
+
+## 16) Logging
+Docker erlaubt eine einheitliche und zentrale Sammlung von Stdout/Stderr jeder Container. Ein ELK-Stack wird zur Visualisierung, Speicherung und Auswertung aller Logs verwendet. Dabei sollte auf ein ausreichendes, aber nicht zu gesprächiges/unnötiges Logging geachtet werden. Dazu zählen:
+- Logging von Konfigurationen beim Startup (einmalige Logs). Diese dienen v.a. zur Verifikation der richtigen Einstellungen und werden nicht visualisiert.
+- Loggen von externen Requests inkl. der Authentifizierung.
+- Loggen von Security-Events, z.B. Login eines Nutzers (Nuter-Id) mit der internen Session-Id, Logout.
+- Loggen zum Erstellen von Performance-Metriken. Dies sollte hauptsächlich vom Messagebus geschehen. Auch Dienste sollen Statistiken über Dauern wichtiger und zentraler Vorgänge loggen.
+- Loggen zum Erstellung von Nutzungs-Metriken: Anzahl an verbundenen Clients, eingeloggten Nutzern, Sessionlänge, Projektoren, Schreibe-Requests aufgeteilt nach Veranstaltung/Gremium/Collection...
+- Loggen von Fehlerfällen aller Art (siehe 18).
+
+TODO: Einheitliches Loggingformat. Dazu sollte geklärt werden, welche Meta-Informationen Docker den Zeilen mitgibt (Node, Container, Service, ...).
+
+## 17) Einheitliche Namensgebung
+Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichtiger Bestandteil eines einheitliches Gesamtsystems. An folgende Namen sollten sich alle Dienste halten:
+- _eventstore_: Die Datenspeicher und -Versionierungseinheit. Dazu folgende weitere Begriffe:
+  * _writer_: Schreib-Part des Eventstores
+  * _database_: In Bezug auf den Eventstore die Speichereinheit
+  * _views_:  Zugriffsdienste des Eventstores zum Bereitstellen von Daten. Eine spezielle View ist die _Full-Data-View_.
+   * _position_: Generelle Eventposition. Eindeutig im ganzen System.
+   * _version_: Die Version eines jeden Modells. Ist für jede Modellinstanz eindeutig. 
+- _messagebus_: Der Bus, über dem die _Events_ verteilt werden. Dabei gibt es _Producer_ und _Consumer_, sowie die Nachrichten in _Topics_ gegliedert werden.
+- _event_: Bezieht sich auf Events, nicht auf Veranstaltungen
+- _assembly_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
+- _committee_: Ein Gremium (angelehnt an OS3). TODO: könnte auch "council" sein.
+- _organisation_: Die Organisation der OS4-Instanz.
+- _action_: Eine definierte Aktion in der Domain-Logik.
+
+Namen, die nicht einfach so genutzt werden sollten:
+- _database_ (im allgemeinen/losen Kontext): Ist in diesem Fall zu allgemein, da das System mehrere Dantebanken und -technologien verwendet.
+
+## 18) Fehlerbehandlung
+Damit ist die Behandlung und Weitergabe an Fehlern auf der Service-Ebene gemeint. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Clientfehler können nur bei externen Requests (=Requests vom Client) auftreten. Diese werden dem Client gemeldet, sodass er diese behandlen kann. Diese Fehler sind Nutzerfehler (Client als Benutzer des Servers) und müssen nicht geloggt werden. Tritt ein Serverfehler (interner Fehler) auf, muss die aktuelle Operation abgebrochen werden und der Fehler geloggt werden. Mögliche Fehler müssen immer in der API mit spezifiziert werden. Wichtig ist eine konsequente Behandlung aller Fehler. Tritt einer auf, sollte der Code so gebaut sein, dass kein Recovery notwendig ist, d.h. es muss auf atomare Operationen geachtet werden. Vor allem in Bezug auf den Eventstore ist es nicht möglich, geschriebene Event zu entfernen. Man kann diese zwar Rückgängig machen, jedoch könnte das System in diesem Fall kurzzeitig in einem inkonsistenten Zustand sein. Serverfehler lassen sich grob in Kategorien teilen:
+
+1) Inter-Service Kommunikationsfehler ("Auf Docker/Netzwerk-Ebene"): Ein benötigter Dienst ist nicht erreichbar, oder der Timeout der Anfrage ist abgelaufen. Dies sollte zunächst geloggt werden, sodass Sysadmins diese Fehler in der Visualisierung sehen können. Weiterhin muss die Anfrage abgebrochen werden.
+2) Programmierfehler ("Auf Service-Ebene"): Werden wie Inter-Service-Kommunikationsfehler behandelt.
+3) Logikfehler: Diese können möglicherweise behandlet werden. Falls nicht, kann ein solcher Fehler an den Client weitergegeben werden (bei einem externen Request; Propagation von Services zum initialen, sodass aus dem Serverfehler ein Clientfehler wird), oder dieser wird die 1) und 2) behandelt.
+
+## 19) Testing
+TODO
+
+## 20) Codestyle innerhalb der Services
+[Vorschlag](https://moderatemisbehaviour.github.io/clean-code-smells-and-heuristics/)
 
 # III) Modellierungen
 
@@ -390,3 +441,4 @@ Für jede Veranstaltung
 - Ausgelagerte Nutzerverwaltung
 - Verwaltung des Dashboards/der Organisation (Logos, Schriftarten, ...)
 - Umbau des Repository-Systems
+- erweiterte Fehlerbehandlung: Abgebrochene Requests, da dienste nicht verfügbar sind, ...
