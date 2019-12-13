@@ -276,6 +276,8 @@ Ein paar Anforderungen an alle Dienste:
 - Alle Dienste sollten einen endenden Slash optional akzeptieren, soweit es keinen Grund gibt einen zu fordern oder nicht.
 - Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Zu den Fehlern ansich siehe den Abschnitt Fehlerbehandlung.
 
+TODO: https://docs.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication
+
 ## 8) Vor-Ort-Cache
 Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: Messagebus, Autoupdate-Service, Eventstore-Views) auf diesen beschränken. Welche Ressourcen dieser benötigt und ob das wirklich hilft muss getestet werden. Zumindest wird die Anzahl der Events des Messagebus über den Uplink gering sein, da erst die Autoupdate-Services die Events an die Clients verteilen. Gleichzeitig stellen diese jedoch viele Anfragen an die Eventstore-Views, sodass die Views (die selbst wiederum wenig Daten aus dem Messagebus und der dem Eventstore zugrunde liegender Datenbank benötigen) eine Art Vor-Ort-Cache bilden.
 
