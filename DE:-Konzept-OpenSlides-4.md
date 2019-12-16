@@ -146,9 +146,10 @@ Der Eventstore soll folgende Schnittstellen bereitstellen:
 
 Damit auf einer pro-Key-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen werden zu den geänderten Keys die Version und Position mit angegeben und die Events der letzten X Sekunden gespeichert (Keyhistorie). Wurde ein Key/Modell seit der Anfrage verändert, wird die Schreibanfrage abgelehnt. Es können einzelne Keys angegeben werden oder ganze Modelle für Create/Delete. Um z.B. bei Create einen unique-Key zu blocken, kann unter `general_keys` eine Position zu einem Key und eine Collection angegeben werden, sodass in dieser Key nicht in der Keyhistorie nach der angegebenen Position auftreten darf.
 
-Es gibt 5 Typen von Events in der Datenbank:
-- Create: Daten sind das volle Modell, version wird vernachlässigt (muss nicht gesendet werden).
-- Update: Daten ist ein partielles Modell: `{<key>: <value>}`. Die Versoin entspricht der ausgelesenen Versoin, d.h. es wird versucht version+1 in die Datenbank zu schreiben.
+Es gibt 6 Typen von Events in der Datenbank:
+- Create: Daten sind das volle Modell, Version wird vernachlässigt (muss nicht gesendet werden).
+- Update: Daten ist ein partielles Modell: `{<key>: <value>}`. Die Version entspricht der ausgelesenen Version, d.h. es wird versucht version+1 in die Datenbank zu schreiben.
+- DeleteKeys: Eine Liste an Keys eines Modells wird gelöscht.
 - Delete: Löschen eines Modelles. Daten können ausgelassen werden.
 - Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
 - Noop: Macht nichts (=leeres update), kann ignoriert werden
