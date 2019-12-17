@@ -15,6 +15,9 @@ Service-spezifische/architektonische TODOS:
 - Logging in Docker
 - Einheitliche Namensgebungen erweitern ("Ubiquitous Language" erschaffen, vllt. kleines Glossar)
 - Migrationen klären.
+- Liste an Actions aus dem Client extrahieren
+- Beispieldatenfluss erstellen
+- Liste wichtiger Dienste erstellen. Priorisieren von Entwicklungsschritten
 
 Allgemeine TODOS:
 - TDD. Regeln aufstellen
