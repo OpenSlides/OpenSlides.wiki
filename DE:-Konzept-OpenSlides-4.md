@@ -124,50 +124,41 @@ Als Einleitung: https://www.youtube.com/watch?v=STKCRSUsyP0
 Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Ein Eventdatensatz ist wie folgt aufgebaut:
 - Jedes Event gehört zu einem Modell. Die Modell-Id wird im Datensatz gespeichert und die Tabelle nach der Modell-Id partitioniert für kleine Indizes der Tabellenpartitionen
 - Es gibt eine globale Position aller Events (bigint). Diese bietet ausschließlich eine totale Ordnung, ist aber nicht zwangsläufig ohne Lücken.
-- Pro Modell gibt es eine Version. Version und Modell-Id sind eindeutig zusammen, indem die Version durch ein auto-increment hochgezählt wird. Dabei muss darauf geachtet werden, dass keine Sequenzen von Postgresql benutzt werden, da diese Lücken aufweisen können.
 - Eventtyp
 - Eventdaten als JSON.
 - Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spalten auslagern.
 
-Der Eventstore ist mit dem Messagebus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (Dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
-1) Die Datenbank ist für die Generierung von Position/Version zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
+Der Eventstore ist mit dem Messagebus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
+1) Der Eventstore ist für die Generierung von Position zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
 2) Erst nach einem erfolgreichen Schreiben in die Datenbank darf in den Messagebus geschrieben werden.
 
-Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand des Modells vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten durch ein Loadbalancing an potentiell alle Eventstore-Instanzen. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
+[TODO: Der Abschnitt passt nicht mehr] Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand des Modells vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten durch ein Loadbalancing an potentiell alle Eventstore-Instanzen. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
 
-Der Eventstore soll folgende Schnittstellen bereitstellen:
-1) Lesen eines oder mehrere Modelle der aktuellen Version. Die aktuelle Version eines jeden Modells ist in der Antwort mit enthalten. Ob Modelle aus dem Papierkorb mit zurückgegeben werden sollen kann durch eine zweite Methode (`getElements` vs `getElementsWithDeleted`) ausgedrückt werden. Im 2. Fall wird in der Antwort pro Modell mitgegeben, ob es gelöscht ist oder nicht: `Modell-id | [Modell-id, ...] => (Modell, Version, deleted?) | [(Modell, Version, gelöscht?), ...]`
-2) Lesen eines oder mehrerer Modelle mit gegebenen Versionen. Ist eine Version nicht vorhanden wird ein Fehler zurückgegeben: `(Modell-id, Version) | [(Modell-id, Version), ...] => Modell | [Modell, ...]`
-3) Lesen eines oder mehrerer Modelle bis zu einer Position: `(Modell-id, Position) | ([Modell-id, ...], Position) => Modell | [Modell, ...]`
-4) Erhalten aller Events seit einer gegebenen Position: `Position => [Event, ...]`
-5) Erhalten aller Events pro Modell ab einer Version `(Modell-id, Version) => [Event, ...]`
-6) Schreiben von Daten: `{data: {<Collection:Modell-id:Key>: {version: Version, value: Daten}}|{<Collection:Modell-id>: {version: Version, type: Typ, data: Daten}}, general_keys: {<Collection:Key>: Position}
-} => {<Modell-id>: Version}` (Optional könnte der Rückgabetyp `{<Modell-id>: Modell}` oder `[Modell, ...]` sein) Hierzu ausführlich, wie das Schreiben funktioniert:
-
-Damit auf einer pro-Key-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen werden zu den geänderten Keys die Version und Position mit angegeben und die Events der letzten X Sekunden gespeichert (Keyhistorie). Wurde ein Key/Modell seit der Anfrage verändert, wird die Schreibanfrage abgelehnt. Es können einzelne Keys angegeben werden oder ganze Modelle für Create/Delete. Um z.B. bei Create einen unique-Key zu blocken, kann unter `general_keys` eine Position zu einem Key und eine Collection angegeben werden, sodass in dieser Key nicht in der Keyhistorie nach der angegebenen Position auftreten darf.
+Schreiben und Optimisic Concurrency Control (OCC):
+Damit auf einer pro-Key-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen wird zu den geänderten Keys die Position mit angegeben. Die in den letzten X Sekunden betroffenen Keys und Modelle aller Events werden in einer Keyhistorie gespeichert. Wurde ein Key eines Modells seit der Anfrage verändert, wird die Schreibanfrage abgelehnt. Es können einzelne Keys angegeben werden oder ganze Modelle für Create/Delete. Um z.B. bei Create einen unique-Key zu blocken, kann unter `general_keys` eine Position zu einem Key und einer Collection angegeben werden, sodass in dieser Key nicht in der Keyhistorie nach der angegebenen Position auftreten darf.
 
 Es gibt 6 Typen von Events in der Datenbank:
-- Create: Daten sind das volle Modell, Version wird vernachlässigt (muss nicht gesendet werden).
-- Update: Daten ist ein partielles Modell: `{<key>: <value>}`. Die Version entspricht der ausgelesenen Version, d.h. es wird versucht version+1 in die Datenbank zu schreiben.
+- Create: Daten sind das volle Modell.
+- Update: Daten ist ein partielles Modell: `{<key>: <value>}`.
 - DeleteKeys: Eine Liste an Keys eines Modells wird gelöscht.
 - Delete: Löschen eines Modelles. Daten können ausgelassen werden.
 - Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
 - Noop: Macht nichts (=leeres update), kann ignoriert werden
 
-Außer bei Create/Noop muss die ausgelesene Version mitgegeben werden. Dies ermöglicht "optimistic Concurrency", bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
+Außer bei Create/Noop muss die ausgelesene Position mitgegeben werden. Dies ermöglicht OCC, bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
 
 Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Views geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
-1) *Ein* Event, das zu jedem Modell den Eventtyp und die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
+1) *Ein* Event, das zu jedem Modell die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
 2) Pro Modell ein Event, dass die aktuellen Daten beinhaltet.
-3) Pro Modell ein Event, dass (analog zu 1) nu die Keys/Eventtyp beinhaltet.
+3) Pro Modell ein Event, dass (analog zu 1) nur die Keys/Eventtyp beinhaltet.
 
-Alle Events spezifizieren die Position und Version, sowie den Eventtyp. Events 2 und 3 sind optional und können, falls sie nicht benötigt werden, vernachlässigt werden.
+Eine Schreibanfrage kann mehrere Events beinhalten, z.B. Das Gleichzeitige Update eines Modells und das Löschen von Keys des selben Modells. Der Eventstore muss sicherstellen, dass jeder Key eindeutig verwendet wird. Da diese Events mehrere Positionen ergeben werden zu den oben genannten Events eine Positionsspanne mit angegeben.
 
 Nach einer bestimmten Metrik werden Snapshots eines Modelles angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist das Erstellkriterium erfüllt, wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
 
 Eine Metrik wäre das Anlagen nach X Events eines Modells. Der Wert 50 ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Anders könnte man Snapshots jede Nacht anlegen (soweit es genügend Änderungen gaben), oder die Zeit der Wiederherstellung eines Objektes messen. Ist dort die Zeit zu groß, wird ein Snapshot angelegt.
 
-Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhed eine Beschleunigung bringt:
+Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhead eine Beschleunigung bringt:
 der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
 
 Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
@@ -179,7 +170,7 @@ Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach d
 
 Couchbase wird bevorzugt, da das Nutzungsszenario einer Datenbank entspricht, welche Couchbase ist. Bei Elasticsearch wird v.a. auf eine Volltextsuche, Bewertungen von Suchtreffern, automatische Pagination geachtet. Möglicherweise sollten beide Technologien parallel verwendet werden (siehe 19 Volltextsuche). TODO: Es müssen beide Technologien mit einem realistischen Datensatz verglichen werden in Hinsicht auf Querymöglichkeiten und -Ergebnisse sowie {Index, Insert}-Leistung und effektive Speichergröße.
 
-Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die Version des Modells abgelegt. Dies ermöglicht herauszufinden, welche Version eines Modells bei einer Abfrage einer View vorliegt. Auch die Position wird in das Meta-Feld inkludiert. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
+Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die aktuelle Position des Modells abgelegt. Dies ermöglicht herauszufinden, welche Position eines Modells bei einer Abfrage einer View vorliegt. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
 
 Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der vollen Daten in der Full-Data-View können hier die Daten parametrisiert für einen Nutzer angefordert werden, sodass dieser nur seine Daten erhält.
 
@@ -188,7 +179,7 @@ Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der v
 ### 2a) Modellstruktur:
 - Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohl möglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur serverintern viele Datenevents generiert.
-- Jedes Modell hat ein reservierten Key "meta" (siehe 1 Eventsourcing), der nicht geschrieben werden darf und in dem strukturierte Informationen zu der Version/Position des Modells gespeichert sind. Möglicherweise folgen weitere Attribute.
+- Jedes Modell hat ein reservierten Key "meta" (siehe 1 Eventsourcing), der nicht geschrieben werden darf und in dem strukturierte Informationen zu der Position des Modells gespeichert sind. Möglicherweise folgen weitere Attribute.
 - Jedes Modell muss ein `id` Feld haben. TODO: kann es auch ein String sein? Spricht irgendeine verwendete Technologie dagegen?
 - Die Keys eines Modells bestehen aus `a-z_`. Um eine Struktur innerhalb eines Keys anzudeuten kann `:` als Trenner verwendet werden. Für die geänderten Paragraphen eines Antragen ist z.B. `amendment_paragraphs:3` der 3. geänderte Paragraph.
 - Die Modelle sind in _Collections_ unterteilt. Dabei fällt im Vergleich zu OS3 der App-prefix weg, da dieser meist unnötig ist und sich von der App-Einteilung gelöst werden kann. Beispiel: `topic`, `projector`, `motion-state`. `workflow` und `state` müssen mit `motion-` geprefixed werden, da es möglicherweise mehrere Status- und Workflow-Modelle für andere Objekte geben kann.
@@ -231,7 +222,7 @@ Es gibt einen statuslosen Restrictionsservice, der einen `ModelRequest`, eine Nu
 Was zuletzt noch betrachtet werden muss ist die Notwendigkeit vom Caching. Caching in OS3 hat folgende Gründe:
 - Schnelles initiales Laden
 - Offline Modus
-Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem wird das Caching wesentlich komplizierter, da durch den Pub-Sub Ansatz, man die Positionen/Versionen aller in einer Relatioen stehenden Objekte senden müsste.
+Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem wird das Caching wesentlich komplizierter, da durch den Pub-Sub Ansatz, man die Positionen aller in einer Relationen stehenden Objekte senden müsste.
 
 In der ersten Implementation wird ganz auf Caching dieser Art verzichtet.
 
@@ -353,7 +344,6 @@ Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichti
   * _database_: In Bezug auf den Eventstore die Speichereinheit
   * _views_:  Zugriffsdienste des Eventstores zum Bereitstellen von Daten. Eine spezielle View ist die _Full-Data-View_.
    * _position_: Generelle Eventposition. Eindeutig im ganzen System.
-   * _version_: Die Version eines jeden Modells. Ist für jede Modellinstanz eindeutig. 
 - _messagebus_: Der Bus, über dem die _Events_ verteilt werden. Dabei gibt es _Producer_ und _Consumer_, sowie die Nachrichten in _Topics_ gegliedert werden.
 - _event_: Bezieht sich auf Events, nicht auf Veranstaltungen
 - _assembly_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
