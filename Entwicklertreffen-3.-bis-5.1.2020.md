@@ -14,9 +14,10 @@ Service-spezifische/architektonische TODOS:
 - Docker-Kapitel aufräumen (@Finn)
 - Logging in Docker
 - Einheitliche Namensgebungen erweitern ("Ubiquitous Language" erschaffen, vllt. kleines Glossar)
-- Migrationen klären.
+- Migrationen klären
 - Liste an Actions aus dem Client extrahieren
 - Beispieldatenfluss erstellen
+- Beschreibungsformat für Schnittstellen eines Services
 - Liste wichtiger Dienste erstellen. Priorisieren von Entwicklungsschritten
 
 Allgemeine TODOS:
@@ -24,6 +25,17 @@ Allgemeine TODOS:
 - Codestyle:
   * Allgemeine Art und weise Code zu schreiben -> [Smells und Heuristiken](https://moderatemisbehaviour.github.io/clean-code-smells-and-heuristics/). Dabei möglicherweise zu relaxierende Regeln benennen.
   * Für jede genutzte Programmiersprache um sprachenspezifische Regeln erweitern
-- Benennung der Services.
+- Benennung der Services
 
-Fortsetzung folgt...
+Die Service-spezifischen/architektonischen TODOS können in Workshops von einer kleineren Gruppe getrennt und parallel bearbeitet werden. Die Lösung (oder Lösungen)  sollte kurz der Gesamtheit vorgestellt werden und Pro/Contra/Alternativen genannt werden. Wie genau eine Lösung gesucht wird, evaluiert und vorgestellt wird, ist jeder Gruppe selbst überlassen. Für einige Themen (v.a. Inter-Service-Kommunikation) ist es auch sinnvoll, Technologien zu testen. Gibt es keine weiteren Anmerkungen bei der Vorstellung, kann die Lösung übernommen werden. Das Ziel ist es letztendlich, das Konzeptdokument mit der gefundenen Lösung zu füllen.
+
+Die Lösungen der allgemeinen TODOS werden ebenfalls in das Konzeptdokument übernommen, bedürfen aber (voraussichtlich) die Abstimmung aller an OS4 Entwickelnden.
+
+Danach sollte das Konzept der Architektur abgeschlossen seien, sodass sich um jeden Service einzeln gekümmert werden kann. Dazu werden die "wichtigen" Services aufgeteilt, um in Gruppen/Alleine die Schnittstellen eines Services zu spezifizieren. Dies beinhaltet die bereitgestellten Schnittstellen (Funktionen via HTTP/RPC/..., produzierte Events) im sinnvollen Kontext der Architektur (mit einem Auge, was andere Services benötigen!) und benötigten Schnittstellen anderer Services. Die benötigten Schnittstellen können schwammig angegeben werden (=Stichpunkte mit Text, keine Definitionen). Anschließend sollten die Schnittstellen gematched werden: Werden alle benötigten Schnittstellen implementiert? Sind alle benötigten Events vorhanden?
+
+Gleichzeitig sollte die Repositorystruktur des OpenSlides-Repositories angelegt werden und für jeden Service ein weiteres Repository mit einer einheitlichen Benennung und {Sprachen,Framework}-Unabhängigen Aufbau.
+
+Ziel der Schnittstellencharakterisierung ist es, die Services anschließend parallel und unabhängig entwerfen und entwickeln zu können. Die selben Personen, die die Schnittstellen geplant haben, sollten auch den Service entwerfen. Deshalb empfiehlt es sich, dass (falls in einer Gruppe gearbeitet wurde) diese Gruppe auf sehr wenige Personen zu beschränken. Dies ist ebenfalls durch die Vielzahl an Services, die entworfen werden müssen, sinnvoll.
+
+Letztendlich sollte ein Entwurf erstellt werden, der generelle Fragen nach Sprache, Framework und/oder Bibliotheken, Testen in der Sprache, Technologien und die Einbettung in Docker klärt. Diese Rahmenbedingungen sind wichtig um darauf basierend sich Gedanken über das Softwarelayout zu machen. Durch die Schnittstellen werden möglicherweise Module abgeleitet, und mögliche Abstraktionsschichten werden klarer. Wichtig ist auch das Vorgehen zur Abkapslung von Drittanbietern, z.B. durch das Erstellen von passenden Adaptern und einer Isolation im eigenen Quelltext (siehe Dependency Inversion Principle). _Nachdem_ ein Servicekonzept vorliegt, kann eine Erstimplementation beginnen.
+
