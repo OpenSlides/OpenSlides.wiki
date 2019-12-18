@@ -1,16 +1,10 @@
 # OpenSlides 4
 
-... skalierbare Multi-Instanzen
+... skalierbare Multi-Instanzen. Link zum Entwicklertreffen: [[Entwicklertreffen 3. bis 5.1.2020]]
 
 ## Aufbau des Dokumentes
 
 Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. Kapitel IV umfasst alle Änderungen am Client.
-
-Zu den TODOS: Diese lassen sich in drei Kategorien teilen (erschließbar aus Kontext):
-1) Noch gar nicht bearbeiteter Abschnitt oder nur sehr grob beschrieben (aber ohne wirklichen Inhalt)
-2) Es ist eine grobe Idee beschrieben. Dafür muss mehr recherchiert werden
-3) Bestimmte Aspekte eines Vorschlages sind fragwürdig und stehen zur Diskussion. An dieser Stelle sollte das Problem erst diskutiert werden.
-
 Generell ist das Dokument Diskussionsgrundlage! Es sind zwar schon Ideen, neue Konzepte vorgeschlagen, dies soll als Basis dienen.
 
 ## Erfahrungen von Instanzgrößen aus OpenSlides 3
@@ -74,6 +68,7 @@ Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten 
 ## Motivation
 
 Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Server-Kommunikation verfolgt:
+
 1) Nachvollziehbarkeit: Chronik für das ganze System -> Event log
 2) Weniger Daten für Autoupdates und gezieltere Autoupdates, um weniger overhead bei personifizierten Daten zu haben:
 3) Persönliche Benachichtigungen, Labels, und Notizen (nicht nur für Anträge).
@@ -85,6 +80,7 @@ Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Serve
 9) Im- und Export von Veranstaltungen
 
 Die groben Lösungen sind hier angegeben:
+
 1) Eventsourcing als Grundlegende DB-Architektur
 2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
 3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
@@ -96,6 +92,7 @@ Die groben Lösungen sind hier angegeben:
 9) JSON-Serialisierung einer Veranstaltung.
 
 Es schließen sich weitere Vorgaben aus den vorgestellten Konzepten an:
+
 10) Mediafiles
 11) Volltextsuche
 12) Daten-Views
@@ -106,6 +103,7 @@ Es schließen sich weitere Vorgaben aus den vorgestellten Konzepten an:
 17) Inter-Client-Kommunikation (ICC)
 
 Nicht-Service spezifisch, aber wichtig!
+
 18) Logging
 19) Einheitliche Namensgebung (Architektur-Ebene)
 20) Fehlerbehandlung
