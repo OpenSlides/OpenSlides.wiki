@@ -87,8 +87,8 @@ Die groben Lösungen sind hier angegeben:
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
 5) Aktionen und Domain-Logik
 6) Explizite Routen, um Daten abzufragen
-7) Service-Orientiertes und orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices). Generelles zur Codeverwaltung und -qualität.
-8) Docker?
+7) Service-Orientiertes, orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices) und Code-Organisation
+8) Docker
 9) JSON-Serialisierung einer Veranstaltung.
 
 Es schließen sich weitere Vorgaben aus den vorgestellten Konzepten an:
@@ -108,7 +108,7 @@ Nicht-Service spezifisch, aber wichtig!
 19) Einheitliche Namensgebung (Architektur-Ebene)
 20) Fehlerbehandlung
 21) Testing
-22) Codestyle innerhalb der Services
+22) Codestyle und Design innerhalb der Services
 23) Migrationen
 24) Inter-Service-Kommunikation
 
@@ -123,6 +123,7 @@ Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässi
 - Jedes Event gehört zu einem Modell. Die Modell-Id wird im Datensatz gespeichert und die Tabelle nach der Modell-Id partitioniert für kleine Indizes der Tabellenpartitionen
 - Es gibt eine globale Position aller Events (bigint). Diese bietet ausschließlich eine totale Ordnung, ist aber nicht zwangsläufig ohne Lücken.
 - Eventtyp
+- Veranstaltungs_id: Dies ist zum gezielten Nachschlagen von Modellen einer bestimmten Instanz beim betrachten vergangener Datenstände wichtig. TODO: Kann in einer Meta-Tabelle gespeichert werden (Zuordnung veranstaltung<->Modell) und hier darauf verlinkt.
 - Eventdaten als JSON.
 - Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spalten auslagern.
 
@@ -275,9 +276,6 @@ In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederze
 ## 7) Docker
 Ein paar Anforderungen an alle Dienste:
 - Alle Dienste sollten einen endenden Slash optional akzeptieren, soweit es keinen Grund gibt einen zu fordern oder nicht.
-- Durch den verteilten Aufbau werden wesentlich mehr inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout (10s?) geachtet werden und mindestens drei Versuche unternommen werden, bevor der Dienst selbst einen Fehler zurückgibt. Zu den Fehlern ansich siehe den Abschnitt Fehlerbehandlung.
-
-TODO: https://docs.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication
 
 ## 8) Vor-Ort-Cache
 Idee: Einen Vor-Ort Server in den Swarm integrieren und wichtige Services (z.B: Messagebus, Autoupdate-Service, Eventstore-Views) auf diesen beschränken. Welche Ressourcen dieser benötigt und ob das wirklich hilft muss getestet werden. Zumindest wird die Anzahl der Events des Messagebus über den Uplink gering sein, da erst die Autoupdate-Services die Events an die Clients verteilen. Gleichzeitig stellen diese jedoch viele Anfragen an die Eventstore-Views, sodass die Views (die selbst wiederum wenig Daten aus dem Messagebus und der dem Eventstore zugrunde liegender Datenbank benötigen) eine Art Vor-Ort-Cache bilden.
@@ -355,21 +353,38 @@ Namen, die nicht einfach so genutzt werden sollten:
 - _collectionstring_: `collection` ist besser und enthäöt redundanten `string`-Teil nicht.
 
 ## 20) Fehlerbehandlung
-Damit ist die Behandlung und Weitergabe an Fehlern auf der Service-Ebene gemeint. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Clientfehler können nur bei externen Requests (=Requests vom Client) auftreten. Diese werden dem Client gemeldet, sodass er diese behandlen kann. Diese Fehler sind Nutzerfehler (Client als Benutzer des Servers) und müssen nicht geloggt werden. Tritt ein Serverfehler (interner Fehler) auf, muss die aktuelle Operation abgebrochen werden und der Fehler geloggt werden. Mögliche Fehler müssen immer in der API mit spezifiziert werden. Wichtig ist eine konsequente Behandlung aller Fehler. Tritt einer auf, sollte der Code so gebaut sein, dass kein Recovery notwendig ist, d.h. es muss auf atomare Operationen geachtet werden. Vor allem in Bezug auf den Eventstore ist es nicht möglich, geschriebene Event zu entfernen. Man kann diese zwar Rückgängig machen, jedoch könnte das System in diesem Fall kurzzeitig in einem inkonsistenten Zustand sein. Serverfehler lassen sich grob in Kategorien teilen:
+Mit der in diesem Kapitel angesprochenen Fehlerbehandlung ist die Behandlung und Weitergabe an Fehlern zwischen Services gemeint. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Clientfehler können nur bei externen Requests (=Requests vom Client) auftreten. Diese werden dem Client gemeldet, sodass er diese behandlen kann. Diese Fehler sind Nutzerfehler (Client als Benutzer des Servers) und müssen nicht geloggt werden. Tritt ein Serverfehler (interner Fehler) auf, muss die aktuelle Operation abgebrochen werden und der Fehler geloggt werden. Mögliche Fehler müssen immer in der API mit spezifiziert werden. Wichtig ist eine konsequente Behandlung aller Fehler. Tritt ein Fehler auf, sollte der Code so gebaut sein, dass kein Recovery notwendig ist, d.h. es muss auf atomare Operationen geachtet werden. Vor allem in Bezug auf den Eventstore ist es nicht möglich, geschriebene Event zu entfernen. Man kann diese zwar Rückgängig machen, jedoch könnte das System in diesem Fall kurzzeitig in einem inkonsistenten Zustand sein. Serverfehler lassen sich grob in Kategorien teilen:
 
-1) Inter-Service Kommunikationsfehler ("Auf Docker/Netzwerk-Ebene"): Ein benötigter Dienst ist nicht erreichbar, oder der Timeout der Anfrage ist abgelaufen. Dies sollte zunächst geloggt werden, sodass Sysadmins diese Fehler in der Visualisierung sehen können. Weiterhin muss die Anfrage abgebrochen werden.
+1) Inter-Service Kommunikationsfehler ("Auf Docker/Netzwerk-Ebene"): Ein benötigter Dienst ist nicht erreichbar, oder der Timeout der Anfrage ist abgelaufen. Dies sollte zunächst geloggt werden, sodass Sysadmins diese Fehler in der Visualisierung sehen können. Weiterhin muss die aktuelle Operation abgebrochen werden.
 2) Programmierfehler ("Auf Service-Ebene"): Werden wie Inter-Service-Kommunikationsfehler behandelt.
-3) Logikfehler: Diese können möglicherweise behandlet werden. Falls nicht, kann ein solcher Fehler an den Client weitergegeben werden (bei einem externen Request; Propagation von Services zum initialen, sodass aus dem Serverfehler ein Clientfehler wird), oder dieser wird die 1) und 2) behandelt.
+3) Logikfehler: Diese können möglicherweise behandlet werden. Falls nicht, kann ein solcher Fehler an den Client weitergegeben werden (bei einem externen Request; Propagation von Services zum initialen Service, sodass aus dem Serverfehler ein Clientfehler erstellt werden kann), oder dieser wird die 1) und 2) behandelt.
+
+Durch den verteilten Aufbau werden wesentlich mehr Inter-Service Requests durchgeführt. Im Allgemeinen sollte auf ein eher geringes Timeout geachtet werden. Falls die Aktion idempotent war, kann mehrfach versucht werden, die Aktion druchzuführen. Bei nicht-idempotenten Aktionen ist es möglich, dass diese ausgeführt wurden, jedoch die Antwort nicht übermittelt wurde. Folglich darf diese Aktion nicht wiederholt werden.
 
 ## 21) Testing
-TODO
+Test Driven Development (TDD) wird für jeden Service verpflichtend (!) vorausgesetzt. Die drei Gesetze des TDD (nach Robert C. Martin):
 
-## 22) Codestyle innerhalb der Services
-Die [Smells und Heuristiken](https://moderatemisbehaviour.github.io/clean-code-smells-and-heuristics/) aus Clen Code werden als grundsätzliche Regeln verwendet. Für jede Sprache müssen nicht behandelte Regeln geklärt und in einem Code-Formatting-Tool implementiert werden!
+1) Erst Produktionscode schreiben, wenn ein scheiternder Unit-Test geschrieben wurde.
+2) Der Unit-Test darf nicht mehr Code enthalten, als für das Scheitern (und Kompilieren) des Testes notwendig ist.
+3) Nur soviel Produktionscode schreiben, wie für das Bestehen des scheiternden Tests erforderlich ist.
+
+Für Unit-Tests sollte das _Build-Check-Operate_-Pattern eingehalten werden. Um gleichzeitig die Tests einfach zu halten, muss eine domänenspezifische Testsprache entwickelt werden. Für Unit-Tests sollte das F.I.R.S.T.-Prinzip eingehalten werden. Für jeden behobenen Fehler (im späteren Entwicklungszyklus) muss ein Regression-Test geschrieben werden.
+
+## 22) Codestyle und Design innerhalb der Services
+Die [Smells und Heuristiken](https://moderatemisbehaviour.github.io/clean-code-smells-and-heuristics/) aus Clean Code werden als grundsätzliche Regeln für den Codestyle verwendet. Für jede Sprache müssen nicht behandelte (oder passende) Regeln geklärt, dokumentiert und in einem Code-Formatting-Tool implementiert werden!
+
+Das Design eines Services muss die fünf Design-Prinzipien von _SOLID_ einhalten. Dies wird durch das TDD begünstigt, da man durch die Tests gezwungen ist, eine überzeugende Abstraktion und De-Isolation im Quelltext zu haben.
 
 ## 23) Migrationen
+Zwei Vorschläge (TODO):
+
+1) Einführen einer `schema_id` für jedes Event. Da Events nicht geändert werden dürfen, werden bei einer Migration Events erstellt, die z.B. alte Keys löschen und die Daten zu neuen Keys eines Modells konvertieren (=Migrationslogik ausführen). Dabei muss das System offline genommen werden. Die aktuelle Version der Daten entspricht dem aktuellen Schema-Stand. Falls vergangene Daten abgerufen werden sollen, müssen die Schema-Stände der einzelnen Modelle Schritt für Schritt migriert werden, sodass alle Modelle im Anschluss auf dem aktuellen Stand sind.
+2) Eine Datenabstraktionsschicht wrappt die Views des Eventstores (oder pro View?). Es werden die Daten immer mit der aktuellen Version zum Lesen angeboten und zum Schreiben entgegengenommen. Intern (hinter der Schicht) können alte Datenstände verarbeitet werden, sodass die Schicht beim ausgeben der Daten mögliche Migrationen durchführt. Beim Schreiben wird der Datenbestand langsam migriert: Ist ein altes Schema in den Daten vorhanden wird es gelöscht und die neue Form geschrieben. Dieses Prinzip ermöglicht Schemaänderungen und Updates des Systems, ohne dass es offline genommen werden muss. Die Daten werden wieder versioniert, d.h. Services fragen Daten in einer bestimmten Version an. Nach einer Schemaänderung kann die alte und neue Version aus der Datenabstraktionsschicht gelesen werden. Im 2. Schritt werden alle Services auf das neue Schema umgestellt. Als drittes wird das alte Schema zum Lesen und Schreiben aus der Datenabstraktionsschicht entfernt.
+
+Gibt es noch weitere Möglichkeiten?
 
 ## 24) Inter-Service-Kommunikation
+Etwas Generelles vorweg: Einige Services müssen einen HTTP-Server implementieren, soweit sie eine Interaktion mit dem Client bieten. Dies sind v.a. die Services, zu denen im Schaubild ein Pfeil vom HaProxy ausgeht. Dementsprechend sollte HTTP die erste Wahl sein, da es gute HTTP-Frameworks (für den Webserver) und Request-Bibliotheken für alle Sprachen gibt. Bibliotheken, um Anfragen über andere Protokolle zu stellen, sollten sich in der Regel ebenfalls gut einbinden lassen. Bedacht sollte auf Services gelegt werden, die Schnittstellen für mehrere Protokolle implementieren: Falls die Selbe Schnittstelle auf mehreren Wegen angesprochen werden kann, muss für eine passende Abstraktion im Quelltext gesorgt werden. Wenn zwei Technologien verwendet werden, die jeweils einen Server (=Code der auf einen Socket binded) verwenden, muss geprüft werden, ob beide Server in einer Programminstanz laufen oder ebenfalls die Schnittstellen abstrahiert und zwei Versionen des Services gestartet werden muss. Dabei gibt es eine Version für Protokoll A, weine weitere für Protokoll B, usw.
 
 # III) Modellierungen
 
