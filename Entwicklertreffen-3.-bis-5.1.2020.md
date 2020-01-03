@@ -12,6 +12,7 @@ Service-spezifische/architektonische TODOS:
 
 - Inter-Service-Kommunikation: Einige Services müssen HTTP unterstützen. Innerhalb des Servers können andere Technologien/Protokolle unterstützt werden. Beachte dabei: Jedes zusätzliche bereitgestellte Protokoll eines Services muss auch von allen abhängigen Services implementiert werden. Das Protokoll soll klare Vorteile bieten. Möglicherweise müssen Schnittstellen mit mehreren Protokollen erreichbar sein; dann ist eine gute Trennung im Code wichtig.
 - Volltextsuche: Beachte die Gedankenansätze im Konzeptdokument
+- Autoupdates: Performantere Technologien als Websockets.
 - Persönliche Benachrichtigungen: Es fehlt eine konkrete Modellierung. Was wollen wir genau? Wie offen muss das Design für spätere Erweiterungen sein?
 - IDs für Modelle: Immer Integers?
 - Maximallänge von HTML-Strings?
