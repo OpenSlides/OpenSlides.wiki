@@ -19,10 +19,14 @@ Welcome to the OpenSlides wiki!
 * [[Typescript Coding Guidelines]]
 
 ### Concepts / Ideas
+* [Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
+
+outdated:
 * [[De: Konzept Wahlen in OpenSlides]]
+* [[De:Konzept Notify-System]]
+* [[De:Konzept Multiprojektor]]
 * [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
 * [[De:Konzept-Antragsverwaltung]]
 * [[De:Konzept für die automatische Nummerierung der Tagesordnung]]
-* [[De:Konzept Multiprojektor]]
 * [[Multi instance server]]
-* [[De:Konzept Notify-System]]
+
