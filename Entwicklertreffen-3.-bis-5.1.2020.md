@@ -4,7 +4,7 @@ Der [Fahrplan](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&laye
 
 (Separation of Concerns: [Dijkstra: On the role of scientific thought.](https://www.cs.utexas.edu/users/EWD/transcriptions/EWD04xx/EWD447.html))
 
-Das hauptsätzliche Ziel ist es, alle "wichtigen" Services (s.u.) konzeptionell soweit fertigzustellen, dass parallel und unabhängig an einzelnen Services gearbeitet werden kann. Zum aktuellen Stand ist das Gesamtkonzept/Architektur noch nicht fertiggestellt. Dies Übrigen TODOS müssen zuerst geklärt werden.
+Das hauptsätzliche Ziel ist es, alle "wichtigen" Services (s.u.) konzeptionell soweit fertigzustellen, dass parallel und unabhängig an einzelnen Services gearbeitet werden kann. Zum aktuellen Stand ist das Gesamtkonzept/Architektur noch nicht fertiggestellt. Die Übrigen TODOS müssen zuerst geklärt werden.
 
 Service-spezifische/architektonische TODOS:
 
