@@ -119,8 +119,8 @@ Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten 
 Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Server-Kommunikation verfolgt:
 
 1) Nachvollziehbarkeit: Chronik für das ganze System -> Event log
-2) Weniger Daten für Autoupdates und gezieltere Autoupdates, um weniger overhead bei personifizierten Daten zu haben:
-3) Persönliche Benachichtigungen, Labels, und Notizen (nicht nur für Anträge).
+2) Weniger Daten für Autoupdates und gezieltere Autoupdates, um weniger Overhead bei personifizierten Daten zu haben:
+3) Persönliche Benachichtigungen, Labels und Notizen (nicht nur für Anträge).
 4) Papierkorb für alle Elemente
 5) Klare Request-Routen
 6) Expliziter Offlinemodus
@@ -161,7 +161,7 @@ Nicht-Service spezifisch, aber wichtig!
 23) Migrationen
 24) Inter-Service-Kommunikation
 
-Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen Fanout im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
+Generell sollte über folgendes Nutzungsmuster nachgedacht werden: Es werden i.A. wenig Requests abgesendet, die geänderten Daten betreffen jedoch potentiell viele Nutzer. Es wird also wenig geschrieben aber viel gelesen, sodass der Server einen großen "Fanout" im Bezug auf die Datenmenge hat. Deutlich wird dies durch die Zahlen von (I) und (V) (siehe Abschnitt "Erfahrungen von Instanzgrößen aus OS3"): Bei 7 Tagen und angenommenen 18 Stunden ergibt dies ca. 250 History-Einträge pro Stunde. Dabei werden die Requests pro Stunde deutlich niedriger sein, da pro Request mehrere Einträge geschrieben werden können.
 
 Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zusätzlichen Aufwand (z.B dem Folgen von Rückwärtsbeziehungen) zu minimieren. Die Latenz des Systems soll möglichst gering gehalten werden.
 
