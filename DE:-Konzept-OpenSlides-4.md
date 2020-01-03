@@ -2,6 +2,55 @@
 
 ... skalierbare Multi-Instanzen. Link zum Entwicklertreffen: [[Entwicklertreffen 3. bis 5.1.2020]]
 
+## Inhaltsverzeichnis
+- [Aufbau des Dokumentes](#aufbau-des-dokumentes)
+- [Erfahrungen von Instanzgrößen aus OpenSlides 3](#erfahrungen-von-instanzgr--en-aus-openslides-3)
+- [I) Features](#i--features)
+  * [1) Veranstaltungen](#1--veranstaltungen)
+  * [2) Nutzerverwaltung](#2--nutzerverwaltung)
+  * [3) Persönliche Benachrichtigungen](#3--pers-nliche-benachrichtigungen)
+  * [4) Sicherheitszentrale und 2FA](#4--sicherheitszentrale-und-2fa)
+- [II) Architektur](#ii--architektur)
+  * [Motivation](#motivation)
+  * [1) Eventsourcing](#1--eventsourcing)
+  * [2) Autoupdates: Server-Client-Kommunikation](#2--autoupdates--server-client-kommunikation)
+    + [2a) Modellstruktur:](#2a--modellstruktur-)
+    + [2b) Autoupdates:](#2b--autoupdates-)
+  * [3) Persönliche Benachichtigungen](#3--pers-nliche-benachichtigungen)
+  * [4) Papierkorb](#4--papierkorb)
+  * [5) Aktionen und Domain-Logik](#5--aktionen-und-domain-logik)
+  * [6) Offlinemodus](#6--offlinemodus)
+  * [7) Docker](#7--docker)
+  * [8) Vor-Ort-Cache](#8--vor-ort-cache)
+  * [9) JSON-Serialisierung einer Veranstaltung](#9--json-serialisierung-einer-veranstaltung)
+  * [10) Mediafiles](#10--mediafiles)
+  * [11) Volltextsuche](#11--volltextsuche)
+  * [12) Presenter](#12--presenter)
+  * [13) Projektor](#13--projektor)
+  * [14) Authservice](#14--authservice)
+  * [15) Servereinstellungen](#15--servereinstellungen)
+  * [16) API-Gateway](#16--api-gateway)
+  * [17) Inter-Client-Kommunikation (ICC)](#17--inter-client-kommunikation--icc-)
+  * [18) Logging](#18--logging)
+  * [19) Einheitliche Namensgebung](#19--einheitliche-namensgebung)
+  * [20) Fehlerbehandlung](#20--fehlerbehandlung)
+  * [21) Testing](#21--testing)
+  * [22) Codestyle und Design innerhalb der Services](#22--codestyle-und-design-innerhalb-der-services)
+  * [23) Migrationen](#23--migrationen)
+  * [24) Inter-Service-Kommunikation](#24--inter-service-kommunikation)
+- [III) Modellierungen](#iii--modellierungen)
+  * [Organisation, Gremien, Veranstaltungen](#organisation--gremien--veranstaltungen)
+  * [Berechtigungen in der Organisationsstruktur](#berechtigungen-in-der-organisationsstruktur)
+  * [Weiterleitungen](#weiterleitungen)
+  * [Nutzerverwaltung](#nutzerverwaltung)
+  * [URLs](#urls)
+  * [Anonymous](#anonymous)
+  * [Config-Variablen](#config-variablen)
+- [IV) Client](#iv--client)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Aufbau des Dokumentes
 
 Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. Kapitel IV umfasst alle Änderungen am Client.
@@ -47,7 +96,7 @@ Zunächst werden nur lokale Nutzer verwaltet, d.h. kein externe Authentifizierun
 
 Gruppen und Berechtigungen sind für jede Veranstaltung einzeln einstellbar. Auf der Organisations- und Gremienebene gibt es keine Berechtigungen, die feingranular einstellbar sind. Nutzer können dort Rollen einnehmen, von denen es nur wenige gibt. Es muss Nutzer auf Organisationsebene geben, die alle Nutzer verwalten dürfen und zu Gremien zuordnen können. Diese Mitglieder eines Gremiums können innerhalb des Gremiums Verwalter sein. Innerhalb eines Gremiums können nur die Verwalter alle Mitglieder sehen und Veranstaltungen zuweisen. Innerhalb der Veranstaltung kan durch `can_see_names` die Sichtbarkeit von Teilnehmenden in der Veranstaltung geregelt werden.
 
-# 3) Persönliche Benachrichtigungen
+## 3) Persönliche Benachrichtigungen
 Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte Objekte, oder modifizierte Objekte sind automatisch abonniert, solange sie nicht explizit deabonniert sind. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Verabehandletnstaltung. Dabei gibt es zwei Möglichkeiten (TODO):
 1) Alle Benachrichtigungen erhalten ein "gesehen"-Flag, sodass die vollständige Benachrichtigungshistorie abgespeichert wird (ähnlich zu Facebook)
 2) Benachrichtigungen werden gelöscht, nachdem sie angesehen wurden (ähnlich zu Github)
