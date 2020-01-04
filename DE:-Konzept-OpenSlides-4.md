@@ -398,8 +398,8 @@ Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichti
    * _position_: Generelle Eventposition. Eindeutig im ganzen System.
 - _messagebus_: Der Bus, über dem die _Events_ verteilt werden. Dabei gibt es _Producer_ und _Consumer_, sowie die Nachrichten in _Topics_ gegliedert werden.
 - _event_: Bezieht sich auf Events, nicht auf Veranstaltungen
-- _assembly_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
-- _committee_: Ein Gremium (angelehnt an OS3). TODO: könnte auch "council" sein.
+- _meeting_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
+- _committee_: Ein Gremium. Weiterhin gibt es _is_committee_ als Flag pro User.
 - _organisation_: Die Organisation der OS4-Instanz.
 - _action_: Eine definierte Aktion in der Domain-Logik.
 
