@@ -392,22 +392,37 @@ TODO: Einheitliches Loggingformat. Dazu sollte geklärt werden, welche Meta-Info
 
 ## 19) Einheitliche Namensgebung
 Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichtiger Bestandteil eines einheitliches Gesamtsystems. An folgende Namen sollten sich alle Dienste halten:
-- _eventstore_: Die Datenspeicher und -Versionierungseinheit. Dazu folgende weitere Begriffe:
-  * _writer_: Schreib-Part des Eventstores
-  * _database_: In Bezug auf den Eventstore die Speichereinheit
-  * _views_:  Zugriffsdienste des Eventstores zum Bereitstellen von Daten. Eine spezielle View ist die _Full-Data-View_.
-   * _position_: Generelle Eventposition. Eindeutig im ganzen System.
+- _datastore_: Die Datenspeicher und -Versionierungseinheit (Konzept: Eventsourcing). Implementiert als Eventstore. Dazu folgende weitere Begriffe:
+  * _writer_: Schreib-Part des Datastores
+  * _database_: In Bezug auf den Datastore die Speichereinheit
+  * reader:  Zugriffsdienst des Datastores zum Bereitstellen von Daten.
+  * _position_: Generelle Eventposition. Eindeutig im ganzen System.
 - _messagebus_: Der Bus, über dem die _Events_ verteilt werden. Dabei gibt es _Producer_ und _Consumer_, sowie die Nachrichten in _Topics_ gegliedert werden.
 - _event_: Bezieht sich auf Events, nicht auf Veranstaltungen
 - _meeting_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
 - _committee_: Ein Gremium. Weiterhin gibt es _is_committee_ als Flag pro User.
 - _organisation_: Die Organisation der OS4-Instanz.
-- _action_: Eine definierte Aktion in der Domain-Logik.
+- _action_: Eine definierte Aktion in der Domain-Logik. Eine schreib-View
+- _presenter_: Eine lese-View.
+- _configuration_ (config): Servereinstellungen (OS3: settings.py)
+- _settings_: Einstellungen im Client auf Organisations-, Gremien- und Veranstaltungsebene. Betreffen alle Nutzer.
+- _preferences_: Nutzerspezifische Präferenzen (Einstellungen). Noch nicht vorgesehen, aber der Begriff ist reserviert. z.B. Speichern der persönlichen Filtereinstellungen, oder Dark-Mode.
+- _group_: Rechtegruppe auf Veranstaltnugsebene
+- _role_: Rechtegruppe (oder auch Rechterolle) auf organisationebene
+- _collection_: Modelltyp, z.B: `motion`, `item`. Elaubte Namen: `[a-z]+ | [a-z][a-z_]*[a-z]`. Also: Kein Unterstrich am Anfang oder Ende.
+- _id_: Eine numerische ID eines Modells. Erlaubte IDs: `[1-9][0-9]*`
+- _field_: Ein Feld eines Modells, z.B. `username` in der `user` collection. Erlaubte Namen: `[a-z][a-z0-9_]*`
+- _fqid_ (full-qualified id): Zusammensetzung von collection und einer ID. Trenner ist ein Slash: `<collection>/<id>`
+- _fqfield_: (full-qualified field): Zusammensetzung von collection, ID und einem Field. Trenner ist ein Slash: `<collection>/<id>/<field>`
+- _collectionField_: Zusmmensetzung aus collection und field. Trenner ist ein Slash: `<collection>/<field>`
+- _component_: Logische (Software-)Komponente. Sollte als ein Modul abgekapselt sein. Auf Architekturebene sind Komponenten Größer zu fassen (z.B. Datastore) als in der Eigentlichen Implementierung (Executor des Writers des Eventstores). Komponenten haben per se nicht mit Services zutun.
+- _service_: Eine strukturelle Zusammensetzung mehrerer Komponenten, die als ein Programm ausgeliefert werden.
 
 Namen, die nicht einfach so genutzt werden sollten:
 - _database_ (im allgemeinen/losen Kontext): Ist in diesem Fall zu allgemein, da das System mehrere Datenbanken und -technologien verwendet.
 - _webserver_: Damit ist nicht klar, welcher dienst gemeint ist, ob eine Menge an Diensten gemeint ist oder der ganze Server.
-- _collectionstring_: `collection` ist besser und enthäöt redundanten `string`-Teil nicht.
+- _collectionstring_: `collection` ist besser und enthält redundanten `string`-Teil nicht.
+- _change_id_: Durch position ersetzt. Ist keine ID in Sinne des Eventsourcings.
 
 ## 20) Fehlerbehandlung
 Mit der in diesem Kapitel angesprochenen Fehlerbehandlung ist die Behandlung und Weitergabe an Fehlern zwischen Services gemeint. Bei Fehlern soll (analog zu HTTP) zwischen Client- und Serverfehler unterschieden werden. Clientfehler können nur bei externen Requests (=Requests vom Client) auftreten. Diese werden dem Client gemeldet, sodass er diese behandlen kann. Diese Fehler sind Nutzerfehler (Client als Benutzer des Servers) und müssen nicht geloggt werden. Tritt ein Serverfehler (interner Fehler) auf, muss die aktuelle Operation abgebrochen werden und der Fehler geloggt werden. Mögliche Fehler müssen immer in der API mit spezifiziert werden. Wichtig ist eine konsequente Behandlung aller Fehler. Tritt ein Fehler auf, sollte der Code so gebaut sein, dass kein Recovery notwendig ist, d.h. es muss auf atomare Operationen geachtet werden. Vor allem in Bezug auf den Eventstore ist es nicht möglich, geschriebene Event zu entfernen. Man kann diese zwar Rückgängig machen, jedoch könnte das System in diesem Fall kurzzeitig in einem inkonsistenten Zustand sein. Serverfehler lassen sich grob in Kategorien teilen:
