@@ -12,5 +12,8 @@ Optional:
 - Bei Klick auf Banner direkt Filter in Poll List setzen
 
 Gabriel:
-- Legende für alle Diagramme hinzufügen
+- Diagramme für Motion Polls
+  - Tabelle hinzufügen (siehe Assignment Polls)
 - Diagramme für Assignment Polls
+  - Analog: Votesinvalid, ... zur Tabelle hinzufügen
+  - Named/Pseudo: Kreisdiagramm
