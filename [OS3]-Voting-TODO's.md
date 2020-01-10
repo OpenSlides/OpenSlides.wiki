@@ -17,3 +17,7 @@ Gabriel:
 - Diagramme für Assignment Polls
   - Analog: Votesinvalid, ... zur Tabelle hinzufügen
   - Named/Pseudo: Kreisdiagramm
+
+Joshua:
+- Assignment Poll
+  - Kandidaten nur nummerieren, wenn Haken gesetzt
