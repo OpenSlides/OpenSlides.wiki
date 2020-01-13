@@ -1,6 +1,6 @@
 # OpenSlides 4
 
-... skalierbare Multi-Instanzen. Link zum Entwicklertreffen: [[Entwicklertreffen 3. bis 5.1.2020]]
+[Schaubilder](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=OpenSlides4-diagram#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1G6RP76oEozLd9RPcb8jUiYi3XH4aMr8r%26export%3Ddownload)
 
 ## Inhaltsverzeichnis
 - [Aufbau des Dokumentes](#aufbau-des-dokumentes)
@@ -109,9 +109,6 @@ Jeder Nutzer hat die Möglichkeit seine Logins und Logouts nachzuverfolgen. Zude
 Als weitere Sicherheitsmaßnahme können Zwei-Faktor-Authentisierungen (2FA) angeboten werden. Ein nativ unterstütztes Verfahren sollte eine Verifikation per EMail sein. Mutzer können ein Verfahren aus den gebotenen auswählen, oder keins benutzen (TODO: möglicherweise möchte man Nutzer zwingen eine 2FA zu nutzen). TODO: Welche Verfahren werden noch angeboten?
 
 # II) Architektur
-
-![Schaubild](https://raw.githubusercontent.com/OpenSlides/OpenSlides/openslides4-dev/docs/OpenSlides4-systemarchitecture.png)
-[drawio](https://raw.githubusercontent.com/OpenSlides/OpenSlides/openslides4-dev/docs/OpenSlides4-systemarchitecture.drawio)
 
 Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten gibt es, wie sind einige davon aufgebaut/strukturiert und wie kommunizieren diese Komponenten miteinander. Zudem wird die Datenbanktechnologie festgelegt und Richtlinien/Beschränkungen für die Repräsentation von Modellen gegeben.
 
