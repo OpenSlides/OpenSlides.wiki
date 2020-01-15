@@ -11,7 +11,6 @@
   - Diagramm erstellen für "only yes"
   - Named voting mit "Fixed amount of votes ..." -> max 1 Stimme pro Kandidat (nicht nur eine Stimme)
   - Named voting mit "Fixed amount of votes ..." -> Globales Nein/globale Enthaltung beachten
-- Farbe des Offlinebanners
 - Motionpoll-Detail
   - Header in Motion-Title ändern
 - Naming der "ChangeState"-Chips (Motionpoll)
