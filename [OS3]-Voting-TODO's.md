@@ -2,7 +2,6 @@
   - matrix/tabelle mit einzelstimmen bei abgeschlossenem poll (filterbar; an mediafiles-list orientieren)
   - bei laufendem poll progress bar (X von Y haben bereits abgestimmt)
   - Naming der Ergebnistabelle (plus Icons aus OS3)
-- Global no und Global abstain bei type=votes umsetzen
 - Majority Service
 - Projector stuff for polls
 - genau definieren, wann wer was sehen darf und entsprechend umsetzen
