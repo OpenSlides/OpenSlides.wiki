@@ -1,6 +1,4 @@
 - Detail seite für polls
-  - matrix/tabelle mit einzelstimmen bei abgeschlossenem poll (filterbar; an mediafiles-list orientieren)
-  - bei laufendem poll progress bar (X von Y haben bereits abgestimmt)
   - Naming der Ergebnistabelle (plus Icons aus OS3)
 - Majority Service
 - Projector stuff for polls
@@ -30,5 +28,6 @@ Gabriel:
   - Named/Pseudo: Kreisdiagramm
 
 Joshua:
+- matrix/tabelle mit einzelstimmen filterbar machen (an mediafiles-list orientieren)
 - Assignment Poll
   - Kandidaten nur nummerieren, wenn Haken gesetzt
