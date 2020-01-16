@@ -15,6 +15,8 @@
   - Header in Motion-Title ändern
 - Naming der "ChangeState"-Chips (Motionpoll)
 - Breadcrumbs: Buttons statt Text nutzen (bspw. ButtonGroup vom Material Design)
+- Config für Default-Gruppen bei Polls
+- Yes/No bei MotionPolls entfernen (nur Y/N/A)
 
 Optional:
 - PDF generierung für Einzelstimmen
