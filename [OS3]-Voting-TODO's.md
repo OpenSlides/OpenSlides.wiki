@@ -9,8 +9,9 @@
 - Assignmentpoll-Detail
   - Ergebnisse für Admin auch schon in State 3 einsehbar (plus Diagramm)
   - Diagramm erstellen für "only yes"
-  - Named voting mit "Fixed amount of votes ..." -> max 1 Stimme pro Kandidat (nicht nur eine Stimme)
-  - Named voting mit "Fixed amount of votes ..." -> Globales Nein/globale Enthaltung beachten
+  - Named voting mit method=votes
+    - max n Kandidaten auswählen
+    - Globales Nein/globale Enthaltung beachten
 - Motionpoll-Detail
   - Header in Motion-Title ändern
 - Naming der "ChangeState"-Chips (Motionpoll)
