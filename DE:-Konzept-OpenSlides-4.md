@@ -48,9 +48,6 @@
   * [Config-Variablen](#config-variablen)
 - [IV) Client](#iv-client)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-
 ## Aufbau des Dokumentes
 
 Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. Kapitel IV umfasst alle Änderungen am Client.
@@ -459,22 +456,24 @@ Etwas Generelles vorweg: Einige Services müssen einen HTTP-Server implementiere
 
 ## Organisation, Gremien, Veranstaltungen
 
-[ER-Diagramm](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#R7V3bcts2EP0avXTGGpHg9dF2EqdNk6Z1mjZ9ydASLLGlCAWkLNtfX9ACJBKAJEgiATCTF5sELyIXZw92F4vlAFzPH29wspi9RxOYDdzR5HEAXg1c1%2FGciPyrWp7WLaHjrRumOJ3Qk7YNt%2BkzpI0j2rpMJ7BonFgilJXpotk4RnkOx2WjLcEYrZqn3aOs%2BauLZAqFhttxkomtf6WTckZbA9%2FbHngL0%2BmM%2FrQLQLA%2BMk%2FY2fRVilkyQataE3g9ANcYoXK9NX%2B8hlklPSaY9XVvdhzdPBmGealywYdf8Cr6VlwWq%2FBh%2FOXLo7%2F4PbuoLqhu85BkS%2FrK9GnLJyYDjJb5BFZ3cQbgajVLS3i7SMbV0RXpddI2K%2BcZPTxJitnmXPER6VM%2FQFzCx1oTfeQbiOawxE%2FkFHo0Dqn4KICc0F%2Fvr2rdEdNzZrWeAAxCCYXAdHPvrZDIBpXTETJjmJaKaEReG%2BFyhqYoT7JfEVpQWfwLy%2FKJAjxZlqgpNviYln9Xlw99uveF3qzafvVY33liOzl5m9pF1e4Xdr9qZ3vZy972usllpRpkN0c5XLe8SSshvBzf2WsFWuIx3CcZqqEJnsJyz3lUgHDSUD4RAxhmSZk%2BNHWx9f5kCKvpwFzo4epZb%2BkulVpHne6c1Okj6zs9iBV7nWr%2BxWjojUBT%2BWlPKeOC3vwjSslbbU9B9%2FcFeVYeOJtnOIMbBCjdYDhPlyKgmug5wKotEKkHmkTqRhIidSVEGnTFo57Io91qWdhnNXMV1cwLrCLXGJjsZNUB1I7hU7WLY9eqLhZNyM8QJ3lRJlm5zKfGmS90bGO%2BwNesFG6fmQ%2BoGhiOVWoRBD%2BMyPb7GFjVx5HoOuRae92p9Xlt7DtmvKthwNpuD72jfYcoCprOA%2FM67XUeImAVmtzvFU2Rqv20RVO4eQrmirq2oym2i5u%2BWzAdH9YgFmjQAFNoEZbur%2B%2F%2Fe07eXTwW07%2FvPz%2B8Gf%2F57e7C%2BwGldqEklbKqbVMLkIG4SUsXgUVQ2ieMGpQ%2BLMtniAU8mQ6QecbdRF8Q1TXK71PzHnXMicr3XcOiYjc2wEfKrpZria8VKI5sviIdaXKnBWUYuEFGnv9qSTam1cY7%2BMTayE9smkVkZFm6KKAWVYkiTlVGoqoEsunLzkgl1qopx4UluoJ82EvIhwLkP79smsRz7PsH8RzqxHN0mBc%2BJHNoHTF4oClIF4jmhlZBMo%2B210a%2Ba87KjxU5RjVKTXFCJBEzHWOxB%2BqO2WvkO6KVvz%2BlYgub19vWFkchC%2FxHmN29HKwoIh0npPlqvMQPh5OlzCEv8KMm8i4cm0IV%2B4RRQ94KEi7HWfVXJDQ8Q%2FO7ZaGF8sng2aR8X6T8SEL5UVeU74ohQkeQUKfW4Sl66bSrl6frndOR4lUhQk7trE982mhDn62HHkDJPRNK9iPJERl8lpRGiTsYHc4gkTnxnYW7IjEaojlltaFtqjOF1jC3qzy7oxoRaEw8N4d560PyrmitX5KOSMwHmp0R5%2FrIvGS9kWZXjMq%2FS0o4RTgVIzPG5QVGxuUlUtUNXi4WVgirSetAtrZEr7DEkN9wOBQkRV6wbIojydJpTrbHRBwQkwbmZV7SA%2FN0Mln71LBIn5O7l1tVcl5UNPPyHv7VwH9ViZbcjhB%2FsR4DOtNkJvyasIFE1m5nshYjh9%2BrrD3fsKzBD0fzLHOlbe%2BgP34lMOZXdhUGPMFf1YGc4w1dzw3jBs3EXYFpe86OBATAM9daMPSqDlCpd1VLv2Mb6hhsPblbET2eZvR4P9DTAXpaX%2FhmJ3pc%2B%2BJjUWhZfAzIsoV4lRMgK01fGRGur%2BtPdECByM5HiFPyHpVv8NLWqIlwqnV5hgbJl9urqFQs7%2FZat%2FqSbvXPtCqZonlNVHk8XHYo2vEauxZEd3wvevUKaGygRmaYHuueUEgTy605IoDjEX0GGFVTsRjNHaRzPWDc1BhhQV1%2BUrY3YJQmTH1bVmVorn67BRc%2FVyt38%2Bdto4DVXoZEAo5MJCERWRmZzkIivoQDrDMCrclZBm1HQPRkcALRVvuUlpnZFM7A49JQXFEVpJmHfleqYPNK6a4Q7bW%2BWl0%2B3oS7bHNN440nBvBuyU%2BKDotWFeCy8p0wHCqm33amBHqDAv0uF%2BC5vRwO2GPXdOE16U6jqhByCf02qILm8iinKEJoiyZ4%2FdQEcUXxFSzGMwzTO1nNIK1LtlxuxGQPeyBNtzt90DtX2nNXgVm3fdMIMa9IWMj088S6ZUwB51e7figoiyfzq6Ou5ChJjURlivLi609MeneYyS4pinSaz8n7y44uC4iLrwhPIE4rUpIfX2A4hvkYfn1I4UryE1mGVl8TgvKnOVoW4gmyrBOtFgBnDINI9AcdWR%2FGnRGe7sqQJ9nCtpgAvmpI1a76aL4sKm4%2F4fm8dcDmmkwRXiA62H2Qo8clX%2FqBzO%2BQzRq6XdFOEOqlnbqdZSgKFbRuBMmjUB43feJ7eqNQ7D1rSvIHyjKYZ%2FCh%2BmSBSULhi6nEyg54Z9VUxAUBlamTv6yjN8kZPjcJJ8lu1ysozYbKEYyxw0wxV904UI1U2FXiMxAjFWlRMVsJ5wuEB9dgcOlhswzCJUr4voxBWNxfS8giNJ%2B2226s%2BhRf4QxdUZ3uPLJkXPufVGAQ5GpsewGHrIPpEd2nkocGzTv1MJolTqUyAkO7wmjsuWvE8z4tp1lKupTvfZ0pkp7vDpsTLSCMZHaehKVD0BVLi1bxemz7DPEqyUpJVUad4xrgFtJ6ksWfsWxUa0Fe0gKd4qB26LsuhtO2Q3N526HyxJRq3vZmDIsBcBvAsH6FdbjLiEzNVqQJAc9K0npuOjkpEkWlt7RBK9Nf5twsVrGp7Uoio6ETscJjzHZ0bNc7Joz64vOkMLtYwo%2BbUgSS4rlsAqSRyNxVADkSA%2FF6S%2FecZClz2e8GC%2F9FqhPOR5aBGg0jL4waWDmtvDd57%2BSpdgLNud7pzAVcmI3lvm9Btr6jfnUW58jXxd2elxaUd%2BMzLWNxGlWWYd5ZdbdYxVy1ZyQ9EH%2FZ4SEfGmjPUOuOSnJVBT2Z48WMrvPG0R34AzGHrB1zLFo1WHTPk3wFC9LZRnU3cHzOEN4EyuqGMBDVlw90tae%2BO51zhLPqs9UmXfOI%2F6ae6kxMC9KSuubiyDAaDnuRN6ffb9j38ZH22S50WeCVGTFWFZHdJ4wamvbP9milKuYv8MtiNRBVAPL8I3r%2Fycluxm%2Bf%2F8n9fy5Syfc%2F9%2Btdx7We21DDduLuwoLrA3opla7yWm1wSA8Dr6mHNn0PT%2Frqx34Oz8oi4p3kRVuGrJBzU60qK7Xv3WvQegvxf8v8%2FuzYkEDkks7ZKUuhcpukkEZLFcLJLkbV%2Bu6tWMkbzd6jCazO%2BB8%3D)
+[ER-Diagramm](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=modellierung.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FOpenSlides%2FOpenSlides%2Fopenslides4-dev%2Fdocs%2Fmodellierung.drawio)
 
 [Schaubild](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R5Vhdb5swFP01PFYCDCR5TNoum7Ssk6qtH29ucMETYGpMk%2FTX7xpMAthRUy1kkfqS2Mfm2j7n3usLFrpM13OO83jBQpJYrh2uLXRlua7jOWP4k8imRkaOVwMRp6GatANu6RtRoK3Qkoak6EwUjCWC5l1wybKMLEUHw5yzVXfaM0u6q%2BY4Ihpwu8SJjt7RUMQKDXxvN%2FCV0ChWS7sIBfVIipvZ6ihFjEO2akHo2kKXnDFRt9L1JUkkew0x9XNf9oxud8ZJJg554E%2B54C8P3t3jt0X68KsokySeXygrrzgp1YnVZsWmoYCzMguJNGJbaLaKqSC3OV7K0RWIDlgs0gR6DjT1TTUrEC7IugWpTc4JS4ngG5iiRt2RImzTOJHqr3YCjAKFxS3uUfMgVqJHW9s7WqChmPkAS66BpSCBZWdP0IhEdfAaeGZw8DZ%2FwUvJmoGLonLwKUxwgny9G2ys3PAIZ7TAgrKssQg7ro12FwK4tXhPM6BadIXBCY0yaC9BGMIBkIJQcPSpGkhpGMrHZ5zALvFTZUoqnjOaiYpRf2b5V3I5MFcKVh%2FmaLKP%2Fa7sji77FmvL7g6lOtqr%2Br%2BJrPnOj1K8Ef5KVjgRZRaZFd7jDP87WCe9YA0MweoaVBsPpZp3hhmtR5J7KEkuGool%2F1QZbc5JSsv0syWzSTeZbe%2B0luKTU%2Bay4CNR4ZwkKoLePe%2BOfI0jhAwkbW%2BBo7M0eZ8lsAK1J3mfIenmqp6FmvcojCG3yxiyda9yPRNjg%2FlVI0WLst%2BEy4sM4vKsuOvlYGTIwY5t4M4bjDq99l5QESWUhAbuTp0EB5DAs3sSuLoE41MmRUev6%2B8IOCZP5G8ml5Q%2F1RVWde8tF1ayH%2Bq%2FR00keMXLZbMQRHp0TjiFnUpxKujnrv9uBNA1aV6HB5LD78nhIV0OdNqI2F9xH7kqgRyFs0Jo9fZnqE2CfjU6MWRCYzU6mO56zT63LpE19SBqzuoWGXsHcGeqWYaLGb2yEyTNGa8J5MCfXb9fnjWRyPCRZzAib0rbJ9gLrmi4uHkWM%2Fr9%2FsXwJWyasWyTsrI4NnMaTQYyDw7fIZmD7u77ZDXW%2BsyLrv8C)
 
-Die Organisation stellt die höchste Verwaltungsstruktur dar. Innerhalb dieser gibt es mehrere Gremien und in diesen Veranstaltungen. TODO: Ausführen...
+Die Organisation stellt die höchste Verwaltungsstruktur dar. Innerhalb dieser gibt es mehrere Gremien und in diesen Veranstaltungen.
 
 ## Berechtigungen in der Organisationsstruktur
 
-Rollenlevel auf Organisationsebene:
+Rollen auf Organisationsebene sind analog zu Gruppen auf Veanstaltungsebene zu sehen. Jedoch kann ein Nutzer nur genau einer Rolle zugewiesen werden, da nur wenige Rollen erwartet werden. Folgende Rollenberechtigungen können einer Rolle zugewiesen werden:
 
-0) Keine Berechtigungen (Standard). Ein Nutzer darf die Gremien sehen, in der er Mitglied ist, oder in einer Veranstaltung Gast.
-1) Nutzer-Manager: Darf Nutzer verwalten (erstellen, temporär zu fest, bearbeiten, Löschen, Passwort managen, sperren)
-2) Organisations-Manager: Nutzer-Manager + Darf alle Gremien sehen, erstellen, löschen, Nutzer zuweisen, Nutzer als Verwalter im Gremium ernennen und die Weiterleitungsstruktur bearbeiten.
-3) Superadmin: Wie Organisations-Manager, hat jedoch in allen Gremien und Veranstaltungen alle Rechte
+* `can_manage_users`: Darf Nutzer erstellen, temporär zu fest, bearbeiten, löschen, sperren (aktiv setzen).
+* `can_manage_passwords`: Darf Passworte managen, d.h. Diese zurücksetzen (auf das Default), ändern, Passwortwiederherstellung einleiten (soweit implementiert).
+* `can_manage_roles`: Darf Rollen verwalten und Nutzers diese zuweisen (soweit `can_manage_users` vergeben ist)
+* `can_manage_committees`: Darf alle Gremien sehen, erstellen, löschen und die Weiterleitungsstruktur bearbeiten.
+* `can_manage_organisation`: Darf Einstellungen der Organisation ändern, z.B. Name, und die Ressourcen verwalten.
+* `is_superadmin` (Technisch: Nicht als Berechtigung gespeichert): Besitzt alle Rollenrechte und besitzt in allen Gremien und Veranstaltungen transitiv alle Rechte.
 
-Jeder darf seine eigene Rolle ändern, jedoch nur herabstufen. Alle Nutzer mit einem Rollenlevel ab (inkl.) 1 dürfen die Rollen anderer Nutzer setzen, jedoch nur auf seine eigene Rolle, oder eine darunterliegende. Beispiel Nutzer X hat das Rollenlevel 2, darf somit allen anderen Nutzern die Rollenlevel 0, 1 und 2 zuweisen. Es muss immer ein Nutzer im System mit dem Rollenlevel 3 geben.
+Nutzer zu Gremien zuzuweisen und Nutzer als Verwalter im Gremium ernennen können nur Nutzer mit `can_manage_users` und `can_manage_organisation`. Es Gibt keine Abstufung Nutzer auf der Organisationebene sehen zu können.
 
 In Gremien:
 - Mitglieder können Verwalter sein.
@@ -492,7 +491,7 @@ In Veranstaltungen:
 
 ## Weiterleitungen
 
-Ein Nutzer ab Rollenlevel 2 kann die Weiterleitungsstruktur bestimmen. Jedem Gremium können mehrere Gremien zugewiesen werden, an die Weitergeleitet werden kann. Zyklische Abhängigkeiten und Selbstzuweisungen sind dabei erlaubt.
+Jedem Gremium können mehrere Gremien zugewiesen werden, an die Weitergeleitet werden kann. Zyklische Abhängigkeiten und Selbstzuweisungen sind dabei erlaubt.
 
 ## Nutzerverwaltung
 - Gästegruppe als Default
@@ -504,8 +503,8 @@ Veranstaltungen sind unter `org.openslides.com/<veranstaltungs-id>/` erreichbar.
 ## Anonymous
 Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
 
-## Config-Variablen
-Da es nun Modelle für Gremien und Veranstaltungen gibt, können viele Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Für Configs für die Organisation muss wieder ein eigenes Modell angelegt werden.
+## OS3 Config-Variablen
+Da es nun Modelle für die Organisation, Gremien und Veranstaltungen gibt, können alle Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Es gibt kein eigenes Config-Modell mehr. Logos und Schriftarten werden als Ressourcen nun anders verwaltet.
 
 Aufteilung der OS3-Config-Werte:
 Für die Organisation (Aus Allgemein-configs):
@@ -514,7 +513,6 @@ Für die Organisation (Aus Allgemein-configs):
 - Datenschutz
 - Login-Text
 - Theme
-- Logos, Schriftarten für Dashboard und weiteres.
 
 Nutzerverwaltung (Ebenfalls unter dem Config-Modell gespeichert):
 - Alles von PDF-Export und Email
@@ -527,7 +525,7 @@ Für jede Veranstaltung
 - Rest von Allgemein:
   * Veranstaltungstitel
   * Veranstaltungsbeschreibung
-  * Verasntaltungsort
+  * Veranstaltungsort
   * Dauer
   * Startseitentitel
   * Startseitentext
