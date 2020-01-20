@@ -45,7 +45,7 @@
   * [Nutzerverwaltung](#nutzerverwaltung)
   * [URLs](#urls)
   * [Anonymous](#anonymous)
-  * [Config-Variablen](#config-variablen)
+  * [Config-Variablen](#os3-config-variablen)
 - [IV) Client](#iv-client)
 
 ## Aufbau des Dokumentes
