@@ -50,8 +50,7 @@
 
 ## Aufbau des Dokumentes
 
-Als erstes werden neue Features(I) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen(II), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen(III) v.a. von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. Kapitel IV umfasst alle Änderungen am Client.
-Generell ist das Dokument Diskussionsgrundlage! Es sind zwar schon Ideen, neue Konzepte vorgeschlagen, dies soll als Basis dienen.
+Als erstes werden neue Features ([Kapitel 1](#i-features)) und Größenordnungen vorgestellt die als feste Anorderungen für OpenSlides 4 im Vordergrund stehen. Dann folgen architektonische Grundlagen und Ideen ([Kapitel II](#ii-architektur)), um die Anforderungen aus einer Systemsicht zu erfüllen. Als drittes gibt es logische Betrachtungen ([Kapitel III](#iii-modellierungen)) vor allem von den Datenmodellen (wie werden Anträge gespeichert, wie ist der Meta-Aufbau aus Gremien, Veranstaltungen, Nutzern...) für existierende Features aus OpenSlides 3 und auch Modellierungsvorschläge für neue Features. [Kapitel IV](#iv-client) umfasst alle Änderungen am Client.
 
 ## Erfahrungen von Instanzgrößen aus OpenSlides 3
 Aus zwei großen Konferenzen kann man die Nutzung gut anhand der Chronik beurteilen. Diese umfasst mehr als 99% der Datenbank und spiegelt zeitaufgelöst die Nutzung von OpenSlides im Bezug auf verschiedene Teile der Anwendung wieder:
@@ -396,13 +395,13 @@ Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichti
 - _meeting_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
 - _committee_: Ein Gremium. Weiterhin gibt es _is_committee_ als Flag pro User.
 - _organisation_: Die Organisation der OS4-Instanz.
-- _action_: Eine definierte Aktion in der Domain-Logik. Eine schreib-View
+- _action_: Eine definierte Aktion in der Domain-Logik. Eine schreib-View.
 - _presenter_: Eine lese-View.
 - _configuration_ (config): Servereinstellungen (OS3: settings.py)
 - _settings_: Einstellungen im Client auf Organisations-, Gremien- und Veranstaltungsebene. Betreffen alle Nutzer.
 - _preferences_: Nutzerspezifische Präferenzen (Einstellungen). Noch nicht vorgesehen, aber der Begriff ist reserviert. z.B. Speichern der persönlichen Filtereinstellungen, oder Dark-Mode.
 - _group_: Rechtegruppe auf Veranstaltnugsebene
-- _role_: Rechtegruppe (oder auch Rechterolle) auf organisationebene
+- _role_: Rechtegruppe (oder auch Rechterolle) auf Organisationebene
 - _collection_: Modelltyp, z.B: `motion`, `item`. Elaubte Namen: `[a-z]+ | [a-z][a-z_]*[a-z]`. Also: Kein Unterstrich am Anfang oder Ende.
 - _id_: Eine numerische ID eines Modells. Erlaubte IDs: `[1-9][0-9]*`
 - _field_: Ein Feld eines Modells, z.B. `username` in der `user` collection. Erlaubte Namen: `[a-z][a-z0-9_]*`
