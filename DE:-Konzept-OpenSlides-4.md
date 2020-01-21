@@ -90,10 +90,10 @@ Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein
 ## 2) Nutzerverwaltung
 Zunächst werden nur lokale Nutzer verwaltet, d.h. es ist keine externe Authentifizierung vorgesehen.
 
-Gruppen und Berechtigungen sind für jede Veranstaltung einzeln einstellbar. Auf der Organisations- und Gremienebene gibt es keine Berechtigungen, die feingranular einstellbar sind. Nutzer können dort Rollen einnehmen, von denen es nur wenige gibt. Es muss Nutzer auf Organisationsebene geben, die alle Nutzer verwalten dürfen und zu Gremien zuordnen können. Diese Mitglieder eines Gremiums können innerhalb des Gremiums Verwalter sein. Innerhalb eines Gremiums können nur die Verwalter alle Mitglieder sehen und Veranstaltungen zuweisen. Innerhalb der Veranstaltung kann durch `can_see_names` die Sichtbarkeit von Teilnehmenden in der Veranstaltung geregelt werden.
+Gruppen und Berechtigungen sind für jede Veranstaltung einzeln einstellbar. Auf der Organisationsebene gibt es wenige Berechtigungen, die in Rollen zusammengefasst werden. Es muss Nutzer auf Organisationsebene geben, die alle Nutzer verwalten dürfen und zu Gremien zuordnen können. Diese Mitglieder eines Gremiums können innerhalb des Gremiums Verwalter sein. Innerhalb eines Gremiums können nur die Verwalter alle Mitglieder sehen und Veranstaltungen zuweisen. Innerhalb der Veranstaltung kann durch `can_see_names` die Sichtbarkeit von Teilnehmenden in der Veranstaltung geregelt werden.
 
 ## 3) Persönliche Benachrichtigungen
-Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte oder modifizierte Objekte sind automatisch abonniert solange sie nicht explizit deabonniert werden. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Veranstaltung. Dabei gibt es zwei Möglichkeiten (TODO):
+(Anmerkung: Optional) Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte oder modifizierte Objekte sind automatisch abonniert solange sie nicht explizit deabonniert werden. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Veranstaltung. Dabei gibt es zwei Möglichkeiten:
 1) Alle Benachrichtigungen erhalten ein "gesehen"-Flag, sodass die vollständige Benachrichtigungshistorie abgespeichert wird (ähnlich zu Facebook)
 2) Benachrichtigungen werden gelöscht, nachdem sie angesehen wurden (ähnlich zu Github)
 
@@ -124,7 +124,7 @@ Folgende Ziele werden mit einer Neukonzipierung des Servers und der Client-Serve
 
 Die groben Lösungen sind hier angegeben:
 
-1) Eventsourcing als Grundlegende DB-Architektur
+1) Eventsourcing als grundlegende DB-Architektur
 2) Nur einzelne Keys im Autoupdate und beschränkte Modellstruktur
 3) Pub-Sub Autoupdates und weiterleiten von Events aus dem Eventsourcing
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
@@ -162,71 +162,34 @@ Folglich können Schreibzugriffe aufwändiger sein, um beim Lesen möglichen zus
 ## 1) Eventsourcing
 Als Einleitung: https://www.youtube.com/watch?v=STKCRSUsyP0
 
-Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Ein Eventdatensatz ist wie folgt aufgebaut:
-- Jedes Event gehört zu einem Modell. Die Modell-Id wird im Datensatz gespeichert und die Tabelle nach der Modell-Id partitioniert für kleine Indizes der Tabellenpartitionen
-- Es gibt eine globale Position aller Events (bigint). Diese bietet ausschließlich eine totale Ordnung, ist aber nicht zwangsläufig ohne Lücken.
-- Eventtyp
-- Veranstaltungs_id: Dies ist zum gezielten Nachschlagen von Modellen einer bestimmten Instanz beim betrachten vergangener Datenstände wichtig. TODO: Kann in einer Meta-Tabelle gespeichert werden (Zuordnung veranstaltung<->Modell) und hier darauf verlinkt.
-- Eventdaten als JSON.
-- Meta Spalte als JSON für zusätzliche Infos (User, verbose Beschreibung, timestamp...). Verpflichtende Infos (User, verbose Beschreibung, ?) könnte man in einzelne Spalten auslagern.
-
-Der Eventstore ist mit dem Messagebus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
+Der Eventstore wird selbst implementiert und mit Postgresql auf eine zuverlässige Datenbank zum Speichern von Events gesetzt. Der Eventstore ist mit dem Messagebus verbunden und gibt die Events nach dem erfolgreichen Schreiben an das System weiter (dazu unten mehr). Dabei bleibt die Datenbank die einzige Quelle der Wahrheit. Daraus folgen zwei Beobachtungen:
 1) Der Eventstore ist für die Generierung von Position zuständig und hält Eindeutigkeitsbedingungen dieser Werte ein.
 2) Erst nach einem erfolgreichen Schreiben in die Datenbank darf in den Messagebus geschrieben werden.
 
-[TODO: Der Abschnitt passt nicht mehr] Zudem besitzt der Eventstore einen LRU-Cache, der zum Key `(Modell-Id, Version)` den aktuellen Stand des Modells vorhält. Dies entlastet das System, falls nach einem Update viele Services genau die dazugehörigen Daten anfragen. Gibt es ein Cache-Miss, muss das Modell aus der Datenbank aufgebaut werden. Das Ergebnis wiederum kann in den Cache gelegt werden. Es ist davon auszugehen, dass von einem Modell mehrere Versionen im Cache liegen können. Gleichzeitig hilft der Cache bei der Skalierung: Nachdem eine Eventstore-Instanz eine Schreibanfrage bearbeitet hat, kommen Anfragen für die Daten durch ein Loadbalancing an potentiell alle Eventstore-Instanzen. Liegen die Daten im Cache, können alle Instanzen die Anfragen beantworten.
-
 Schreiben und Optimisic Concurrency Control (OCC):
-Damit auf einer pro-Key-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen wird zu den geänderten Keys die Position mit angegeben. Die in den letzten X Sekunden betroffenen Keys und Modelle aller Events werden in einer Keyhistorie gespeichert. Wurde ein Key eines Modells seit der Anfrage verändert, wird die Schreibanfrage abgelehnt. Es können einzelne Keys angegeben werden oder ganze Modelle für Create/Delete. Um z.B. bei Create einen unique-Key zu blocken, kann unter `general_keys` eine Position zu einem Key und einer Collection angegeben werden, sodass in dieser Key nicht in der Keyhistorie nach der angegebenen Position auftreten darf.
+Damit auf einer pro-Feld-Basis auf verpasste Änderungen geprüft werden kann, wird der Schreibpart des Eventstores als Single-Writer ausgelegt. Um Konflikte zu erkennen wird zu den geänderten Feldes die Position mit angegeben.
 
-Es gibt 6 Typen von Events in der Datenbank:
-- Create: Daten sind das volle Modell.
-- Update: Daten ist ein partielles Modell: `{<key>: <value>}`.
-- DeleteKeys: Eine Liste an Keys eines Modells wird gelöscht.
-- Delete: Löschen eines Modelles. Daten können ausgelassen werden.
-- Restore: Wiederherstellen eines Modelles. Daten können ausgelassen werden. Siehe Punkt (4).
-- Noop: Macht nichts (=leeres update), kann ignoriert werden
+Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Views geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert.
 
-Außer bei Create/Noop muss die ausgelesene Position mitgegeben werden. Dies ermöglicht OCC, bei dem angenommen wird, dass potentiell weniger Konflikte auftreten. Bei Create wird geprüft, ob es ein Modell mit der gegebenen Modell-Id bereits existiert.
+Eine Schreibanfrage kann mehrere Events beinhalten, z.B. Das Gleichzeitige Update eines Modells und das Löschen von Feldern des selben Modells. Der Eventstore muss sicherstellen, dass jedes Feld eindeutig verwendet wird. Da diese Events mehrere Positionen ergeben werden zu den oben genannten Events eine Positionsspanne mit angegeben.
 
-Nach einem erfolgreichen Schreiben in die Datenbank werden alle betroffenen Modelle berechnet. D.h. es wird die aktuelle Version der Modelle aus der Datenbank zusammengestellt, um diese in den Cache zu sichern (Nach einem Update wird es Autoupdates geben, die genau diese Daten benötigen). Danach werden die Modelle in die Views geschrieben (siehe unten). Als letztes werden Events über den Message-Bus verteilt und alle weiteren Dienste über Änderungen informiert. Es werden mehrere Events erzeugt:
-1) *Ein* Event, das zu jedem Modell die dazugehörigen Keys enthält, aber keine Daten. Folglich sind die Daten bei Delete/Restore leer, Create enthält alle Keys und Update die geänderten.
-2) Pro Modell ein Event, dass die aktuellen Daten beinhaltet.
-3) Pro Modell ein Event, dass (analog zu 1) nur die Keys/Eventtyp beinhaltet.
-
-Eine Schreibanfrage kann mehrere Events beinhalten, z.B. Das Gleichzeitige Update eines Modells und das Löschen von Keys des selben Modells. Der Eventstore muss sicherstellen, dass jeder Key eindeutig verwendet wird. Da diese Events mehrere Positionen ergeben werden zu den oben genannten Events eine Positionsspanne mit angegeben.
-
-Nach einer bestimmten Metrik werden Snapshots eines Modelles angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Die Snapshots werden nicht beim Speichern angelegt. Es kümmert sich ein spezieller Snapshot-Worker (Singleton oder mehrere in einer Consumer-Group) um das Erstellen der Snapshots, indem er auf Messages pro Modell hört. Ist das Erstellkriterium erfüllt, wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
+Nach einer bestimmten Metrik werden Snapshots eines Modelles angelegt: Das berechnete Modell wird in einer zweiten Snapshot-Tabelle gesichert, sodass das Berechnen von späteren Versionen immer auf dem letzten Snapshoteintrag vor der zu berechnenden Version basieren kann. Ist das Erstellkriterium erfüllt, wird ein neuer Eintrag in der Snaptshottabelle angelegt. Das Ziel dabei ist es, so viel Arbeit wie möglich von dem Eventstore abzukoppeln.
 
 Eine Metrik wäre das Anlagen nach X Events eines Modells. Der Wert 50 ist aktuell ein guter Wert aus Erfahrungen der großen Konferenzen. Anders könnte man Snapshots jede Nacht anlegen (soweit es genügend Änderungen gaben), oder die Zeit der Wiederherstellung eines Objektes messen. Ist dort die Zeit zu groß, wird ein Snapshot angelegt.
 
-Dazu eine weitere Idee. Dabei ist jedoch fraglich, inwiefern der Overhead eine Beschleunigung bringt:
-der Eventstore berechnet die Daten vor und lädt den Cache mit diesen, jedoch sendet er nur ein Event. Durch eine Eventtransformation kann aus einem Event mehrere Events erstellt werden.
-
-Zugriff auf aktuelle Elemente, Suchanfragen und Element-Discovery:
-
-Der Eventstore bietet verschiedene Views, die den Zugriff auf die Daten ermöglichen. Eine spezielle Full-Data-View verwendet eine Datenbank (Im Auge: Elasticsearch, Couchbase), in der die aktuellen Modelle gespeichert werden. Diese Datenbank ermöglicht Abfragen, Suchen und (effiziente) Element-Discoveries in dem aktuellen Stand aller Daten. Diese DB löst Anfragetyp 1 (s.o.: Lesen von aktuellen Daten) von dem Eventstore. Für die Datenbank selbst ist Persistenz nicht wichtig und die Einfügeraten werden gering seien (~1000 Elemente/Minute). Wichtiger ist eine skalierende Datenhaltung (Erwartet werden >1TB an Daten), auf denen performante Abfragen dieser Arten unterstützt werden müssen:
-- Filtern von Modellen nach einem/mehreren Key-Value-Werten
-- Verknüpfen von Modellen: "Gebe alle Gruppen zu Nutzer X", "Gebe die Vereinigung aller Gruppen zu Nutzern X1,...,Xn"
-Zudem muss die DB eine "direkte" Konsistenz unterstützen, da die Modelle nach dem Einfügen vom Eventstore sofort abrufbar seien müssen (Couchbase unterstützt dies, Elasticsearch muss recherchiert werden). Diese Abfragen werden systemintern v.a. vom Application-Service, aber auch für kleine Dienste benötigt. Häufige (zumindest erwartete) Abfragen sind Config-Werte, Nutzer und Gruppen für die Authentisierung.
-
-Couchbase wird bevorzugt, da das Nutzungsszenario einer Datenbank entspricht, welche Couchbase ist. Bei Elasticsearch wird v.a. auf eine Volltextsuche, Bewertungen von Suchtreffern, automatische Pagination geachtet. Möglicherweise sollten beide Technologien parallel verwendet werden (siehe 19 Volltextsuche). TODO: Es müssen beide Technologien mit einem realistischen Datensatz verglichen werden in Hinsicht auf Querymöglichkeiten und -Ergebnisse sowie {Index, Insert}-Leistung und effektive Speichergröße.
-
 Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventsourcings sind, erhält jedes Modell ein Meta-Feld: In diesem wird z.B: die aktuelle Position des Modells abgelegt. Dies ermöglicht herauszufinden, welche Position eines Modells bei einer Abfrage einer View vorliegt. Diese Daten setzt der Eventstore bei jedem herausgegebenen Datensatz.
-
-Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der vollen Daten in der Full-Data-View können hier die Daten parametrisiert für einen Nutzer angefordert werden, sodass dieser nur seine Daten erhält.
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
 ### 2a) Modellstruktur:
-- Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Key-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
+- Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Field-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
+- Felder können strukturiert sein.
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohl möglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur serverintern viele Datenevents generiert.
-- Jedes Modell hat ein reservierten Key "meta" (siehe 1 Eventsourcing), der nicht geschrieben werden darf und in dem strukturierte Informationen zu der Position des Modells gespeichert sind. Möglicherweise folgen weitere Attribute.
-- Jedes Modell muss ein `id` Feld haben. TODO: kann es auch ein String sein? Spricht irgendeine verwendete Technologie dagegen?
-- Die Keys eines Modells bestehen aus `a-z_`. Um eine Struktur innerhalb eines Keys anzudeuten kann `:` als Trenner verwendet werden. Für die geänderten Paragraphen eines Antragen ist z.B. `amendment_paragraphs:3` der 3. geänderte Paragraph.
+- Jedes Modell hat ein reservierten Feld "meta" (siehe 1 Eventsourcing), der nicht geschrieben werden darf und in dem strukturiert Informationen zu dem Modell (z.B: Position und Gelöscht-Status) gespeichert sind. Dabei ist "meta" als Prefix zu verwenden (z.B: "meta_position").
+- Jedes Modell muss ein `id` Feld haben. Die Id ist eine ganzzahlig Zahl.
 - Die Modelle sind in _Collections_ unterteilt. Dabei fällt im Vergleich zu OS3 der App-prefix weg, da dieser meist unnötig ist und sich von der App-Einteilung gelöst werden kann. Beispiel: `topic`, `projector`, `motion-state`. `workflow` und `state` müssen mit `motion-` geprefixed werden, da es möglicherweise mehrere Status- und Workflow-Modelle für andere Objekte geben kann.
-- Der Zusammenschluss aus collection und id bezeichnet genau eine Modellinstanz und wird mit _fqid_ (full-qualified-id; nicht element_id, da nicht immer klar ist, was ein Element überhaut ist) bezeichnet. Als Trenner wird `/` benutzt. Um einen Key anzugeben (fqkey), wird dieser ebenfalls mit einem `/` angehängt. Beispiel: `motions/3982/amendment_paragraphs:62`. Dies hat den Vorteil, dass man fqids und fqkeys als URL verwenden kann.
-- Ein Key, unter dem ein String gespeichert ist, kann in drei Kategorien geteilt werden:
+- Der Zusammenschluss aus collection und id bezeichnet genau eine Modellinstanz und wird mit _fqid_ (full-qualified-id; nicht element_id, da nicht immer klar ist, was ein Element überhaut ist) bezeichnet. Als Trenner wird `/` benutzt. Um ein Feld anzugeben (fqfield), wird dieser ebenfalls mit einem `/` angehängt. Beispiel: `motions/3982/amendment_paragraphs_62`. Dies hat den Vorteil, dass man fqids und fqfields als URL verwenden kann.
+- Ein Field, unter dem ein String gespeichert ist, kann in drei Kategorien geteilt werden:
   1) Der String wird vom Server geschrieben und niemals vom Client
   2) Der Client kann den String schreiben, enthält aber kein HTML
   3) Wie 2, nur mit HTML. Diese enthalten im Allgemeinen viel Text.
@@ -235,25 +198,11 @@ Der Restriction-Service stellt auch eine View des Eventstores dar: Anstatt der v
 ### 2b) Autoupdates:
 Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_. Dieser wird vom Client bestimmt.
 
-Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Keys bekommen möchte und in wie weit die Fremdrelationen gefolgt werden sollen. Z.B. kann in der Kategory-Liste alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier. Auch möglich wären zu allen Anträgen ebenfalls deren Status, sodass die Abhängigkeitskette Kategory->Antrag->Status für den Client relevant ist, jedoch nicht die Antragsblöcke eines Antrages.
+Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Felder bekommen möchte und in wie weit die Fremdrelationen gefolgt werden sollen. Z.B. kann in der Kategory-Liste alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier. Auch möglich wären zu allen Anträgen ebenfalls deren Status, sodass die Abhängigkeitskette Kategory->Antrag->Status für den Client relevant ist, jedoch nicht die Antragsblöcke eines Antrages.
 
-Das Anfrageformat für eine Subscription könnte wie folgt aussehen:
-```
-interface ModelDescriptor {
-  <key>: ModelDescriptor | null;
-}
-interface ModelRequest {
-  ids: number | number[] | null; // ein spezifisches Modell, mehrere spezifische Modelle oder alle Modelle (siehe event_id)
-  event_id: number; // Falls alle Modelle angefragt werden, muss eine event_id angegeben werden.
-  collection: string;
-  keys: ModelDescriptor | null; // Falls null, wird nur der Wert des keys zurückgegeben, ohne weitere Aktionen durchzuführen.
-}
-```
-Der Client fragt mehrere ModelRequests an, d.h. es können mehrere Subscriptions gleichzeitig stattfinden, wobei jede Subscription durch ein Handle gekennzeichnet ist und Subscriptions einzeln verwaltet werden können. Der Server führt folglich eine Liste an aktiven Subscriptions pro Client. Der Einsatzzweck für mehrere Subscriptions wäre beispielsweise der im Client angemeldete Nutzer (Operator) und in der Projector-Detail-View alle Countdowns, Messages und ein Projektor. Die Anzahl an subscriptions soll der Möglichkeit nach gering gehalten werden.
+Der Client kann mherere Anfragen parallel stellen, d.h. es können mehrere Subscriptions gleichzeitig stattfinden, wobei jede Subscription durch ein Handle gekennzeichnet ist und Subscriptions einzeln verwaltet werden können. Der Server führt folglich eine Liste an aktiven Subscriptions pro Client. Der Einsatzzweck für mehrere Subscriptions wäre beispielsweise der im Client angemeldete Nutzer (Operator) und in der Projector-Detail-View alle Countdowns, Messages und ein Projektor. Die Anzahl an subscriptions soll der Möglichkeit nach gering gehalten werden.
 
 Wird nun eine Ansicht im Client geöffnet, abonniert der Client die Daten für das fokussierte Objekt in Form des `ModelRequests`. Der Server sendet das gesamte Modell inklusive der Fremdrelationen und alle folgenden Events werden ebenfalls zu dem Client gesendet. Caching wird im ersten Konzept nicht berücksichtigt, da die Notwendigkeit fraglich ist (siehe ausführliche Diskussion unten) und der Aufwand nicht zu groß seien soll.
-
-Eine für den Autoupdateservice wichtige Eigenschaft ist die aktuell betrachtete Veranstaltung (oder `null`, falls der Nutzer im Dashboard ist). Änderung der _aktiven Veranstaltung_ übergibt der Client immer dem Server.
 
 Die referenzierten Modelle sollen nicht verschachtelt gesendet werden. Negativbeispiel: Die Liste von N Anträgen wird mit deren Kategorien abonniert und alle Anträge haben die selbe Kategorie. Für jeden Antrag soll die Kategorie-Id unter `category_id` inkludiert werden und die einzige Kategory ein Mal als selbstständiges Modell in der angeforderten Form anstatt N Mal in insgesamt jedem Antrag inkludiert zu sein. Eine Form der Art `{<collection>: {<id>: Modell | null}}` ist ausreichend, um auch das Löschen eines Modells zu berücksichtigen. Vermieden werden sollte die Notwendigkeit ein Modell auf zwei unterschiedlichen Darstellungsformen in einer Subscription anzufordern, da möglicherweise unterschiedliche Keys benöigt werden. Ein Fall der funktioniert ist die Subscription zum Operator (bei dem z.B. nur die Gruppen wichtig sind) und in der Nutzer-Detail-View der selbe Nutzer, nur mit mehr Informationen. Wird der Nutzer geupdated, erhalten beide Subscriptions die Daten, die unterschiedlich aufbereitet sind. Der Client kann genau dem Listener der Subscription die Daten geben, die er benötigt. Solche Dopplungen sollten bis auf den Operator nicht vorkommen.
 
@@ -269,8 +218,6 @@ Beide Aspekte sind in dieser Form in diesem Konzept nicht mehr vorhanden. Zudem 
 In der ersten Implementation wird ganz auf Caching dieser Art verzichtet.
 
 Um die Clients zu entlasten und die optimale Zustellung aller Daten an alle Clients zu gewährleisten, wird von einem Pushen des Servers abgesehen. Die Clients geben Empfangsbereitschaft an (kein traditionelles Polling), sodass der Client die Flusssteuerung übernimmt. Dieses soll Pufferüberläufe am Server verhindern, sodass Verbindungen zu langsamen Clients nicht abgebrochen werden. Der Server geht somit individueller auf jeden Client ein, denn es ist inakzeptabel, falls einige Clients benachteiligt werden, wenn die Verbindung dauerhaft abbricht. Zudem können Autoupdates gebündelt werden, indem der Client möglicherweise einige Sekunden wartet, bis er eine Empfangsbereitschaft signalisiert. Auch der Server könnte ein kleines Delay einbauen, um den Paketoverhead zu minimieren und nahe unter 1500 Bytes pro Autoupdate kommt. Fällt ein Client zu weit zurück (Wert für "zurückfallen", zeitlich, Datenmenge oder anhand der Events, muss ausprobiert werden), wird schnell ausgeholt, und analog zu einer Subscription alle Werte neu gesendet.
-
-Eine weitere Funktion des Autoupdateservices ist die gesammelte Weiterleitung anderer Objekte. Da es nicht sinnvoll ist, dass jeder Dienst seine eigenen offenen Verbindungen hält, werden bestimmte Events des Messagebussess über den Autoupdateservice weitergeleitet. Dies betrifft z.B. Benachrichtigungsevents und Projektorupdates. Folglich muss die Kommunikation mit dem Client ebenfalls "Eventbasiert" sein, sodass jeder Nachricht ein Typ zugewiesen wird (was dann einem Event entspricht). Der Autoupdateservice muss dabei nur eine geringe Logik implementieren: Für Benachrichtigungsevents muss die Nutzer-ID passen (dann einfach weiterleiten) und für die Projektoren muss geprüft werden, ob der Nutzer die Projektordaten benötigt (mehr dazu in Abschnitt 12).
 
 Der Autoupdateservice hört auf Logout-Events des Authservices (Siehe 13). Falls eine Verbindung zum Client mit dem im Logout-Event gegebenen Session aufgebaut wurde, wird die Verbindung zum Client getrennt. Der Autoupdate muss sich sen Session-Identifier (siehe 13) jeder Verbindung merken.
 
@@ -294,10 +241,10 @@ Neue Benachrichtigungen (=Zeilen in der Benachrichtigungstabelle) werden in den 
 ## 4) Papierkorb
 Da Objekte im Eventstore nicht gelöscht werden, sondern ein letztes Delete-Event gespeichert wird, kann dies Rückgängig gemacht werden. Ein Restore-Event kann das Delete-Event aufheben. Der Normalfall ist, dass Nutzer gelöschte Elemente nicht sehen können. Ein Admin kann über spezielle Views (nicht über das Autoupdate, für Views siehe 11), gelöschte Daten anfragen und potentiell wiederherstellen. Dabei kann es passieren, dass die Daten (z.B. durch Eindeutigkeitsbedingungen) mit dem aktuellen Datensatz inkompatibel sind.
 
-Das Wiederherstellen übernimmt der Application-Service. Das Objekt wird gelesen und für alle Referenzen und unique-Keys wird überprüft, ob die Objekte existieren bzw. die Bedingungen eingehalten werden. Ist dies der Fall, kann das Element wiederhergestellt werden. Der Eventstore sendet ein create-Event auf den Messagebus, sodass alle anderen Dienste das Objekt wie ein neu erstelltes behandeln können. Gibt es Konflikte (da ein Objekt nicht vorhanden ist oder eine Bedingung verletzt wird), wird dem Client das Modell gesendet. Dabei werden alle fehlerhaften Referenzen entfernt und alle Keys mit verletzten Bedingungen auf None gesetzt. Gleichzeitig wird dem Client eine Liste an verletzten Keys mitgegeben. Der Nutzer kann die Werte ändern und dem Server erneut eine Anfrage auf Wiederherstellung des Modells schicken, jedoch sendet er die geänderten Keys mit. Es dürfen nur Keys geändert werden, die als verletzt markiert sind. Der Server startet einen neuen Wiederherstellungsvorgang und ersetzt bei jedem Konflikt den Wert des verletzten Keys mit dem Wert des gleichen übergebenen Key. Wird ein Key nicht gefunden, muss der Vorgang wiederholt werden. Ansonsten schließt die Wiederherstellung erfolgreich ab.
+Das Wiederherstellen übernimmt der Application-Service. Das Objekt wird gelesen und für alle Referenzen und unique-Felder wird überprüft, ob die Objekte existieren bzw. die Bedingungen eingehalten werden. Ist dies der Fall, kann das Element wiederhergestellt werden. Der Eventstore sendet ein create-Event auf den Messagebus, sodass alle anderen Dienste das Objekt wie ein neu erstelltes behandeln können. Gibt es Konflikte (da ein Objekt nicht vorhanden ist oder eine Bedingung verletzt wird), wird dem Client das Modell gesendet. Dabei werden alle fehlerhaften Referenzen entfernt und alle Felder mit verletzten Bedingungen auf None gesetzt. Gleichzeitig wird dem Client eine Liste an verletzten Felder mitgegeben. Der Nutzer kann die Werte ändern und dem Server erneut eine Anfrage auf Wiederherstellung des Modells schicken, jedoch sendet er die geänderten Felder mit. Es dürfen nur Felder geändert werden, die als verletzt markiert sind. Der Server startet einen neuen Wiederherstellungsvorgang und ersetzt bei jedem Konflikt den Wert des verletzten Felder mit dem Wert des gleichen übergebenen Feld. Wird ein Feld nicht gefunden, muss der Vorgang wiederholt werden. Ansonsten schließt die Wiederherstellung erfolgreich ab.
 
 ## 5) Aktionen und Domain-Logik
-Neben ein paar speziellen Routen (auth, mediafiles, Benachrichtigungen, ...) gibt es eine zentrale Route für die Domain-Logik. Diese wird von dem _Application-Service_ ausgeführt. Die Requests der Clients enthalten _Aktionen_:
+Neben ein paar speziellen Routen (auth, mediafiles, Benachrichtigungen, ...) gibt es eine zentrale Route für die Domain-Logik. Diese wird von dem _Action-Service_ ausgeführt. Die Requests der Clients enthalten _Aktionen_:
 
 Eine Aktion beschreibt eine atomare Aktion auf den Daten (die meist zu einer Änderung führen). Beispiel: motion/set_state, user/add_group, group/create, agenda/speak, assignment/add_to_agenda, ... Eine Aktion kann durch einen Identifikator (Vorschlag: Das Namensschema wie oben: <Modell>/<action>) aufgerufen werden und erwartet Daten, die vom Client gegeben werden (auch None). Das Wort "atomar" bezieht sich hierbei nicht nur auf die Logik, sondern auch auf die Datenveränderung. Dies kann durch [Optimistic Concurrency](https://de.wikipedia.org/wiki/Optimistic_Concurrency) (OCC) in dem verteilten System sichergestellt werden. Dazu unten mehr.
 
@@ -311,13 +258,13 @@ Die Fehler können in einem Array zurückgegeben werden, sodass der Client jeden
 
 Das Ausführen der Aktionen führt letztendlich zu einer Menge an Datenevents pro Aktion, die in die Datenbank geschrieben werden und per Autoupdate gesendet werden. Ein oft in OpenSlides 3 bemängelter Aspekt ist die hohe Latenz für den Nutzer, der den Request abgesendet hat. Dieser bekommt möglicherweise sehr spät das Autoupdate, falls viele andere Clients vor ihm sind, und erhält erst spät eine Reaktion auf den Request. Die generierten Datenevents können speziell für die Aktion und den Request-Nutzer mit dem Restrictionsservice wie ein normales Autoupdate behandelt werden, sodass der Nutzer direkt in der Antwort das Autoupdate erhält.
 
-Im 3. Modus (bulk-Validieren und bulk-Ausführen) kann es gerade durch die OCC zu Problemen kommen. Wenn zwei Aktionen den selben Key der selben Modellinstanz bearbeiten ist klar, das die letztere Aktion beim Schreiben in den Eventstore fehlschlagen wird. Dabei ist es vom Client die Aufgabe sicherzustellen, dass dies nicht vorkommt. Gibt es Anfragen, die dies benötigen, muss eine passende Aktion dafür geschrieben werden (z.B. Hinzufügen eines Submitters und Sortieren der neuen Liste). Der Application-Service kann diese Fälle auch vor dem Speichern erkennen und eine Warnung loggen, sodass diese Fälle von Entwicklern behandelt werden können.
+Im 3. Modus (bulk-Validieren und bulk-Ausführen) kann es gerade durch die OCC zu Problemen kommen. Wenn zwei Aktionen den selben Feld der selben Modellinstanz bearbeiten ist klar, das die letztere Aktion beim Schreiben in den Eventstore fehlschlagen wird. Dabei ist es vom Client die Aufgabe sicherzustellen, dass dies nicht vorkommt. Gibt es Anfragen, die dies benötigen, muss eine passende Aktion dafür geschrieben werden (z.B. Hinzufügen eines Submitters und Sortieren der neuen Liste). Der Application-Service kann diese Fälle auch vor dem Speichern erkennen und eine Warnung loggen, sodass diese Fälle von Entwicklern behandelt werden können.
 
 ## 6) Offlinemodus
 In OpenSlides 3 wurde ein impliziter Offlinemodus genutzt: Da der Client jederzeit immer alle Daten hatte, konnte er offline agieren. Durch die partiellen Autoupdates ist dies nicht mehr der Fall. Ein Nutzer kann explizit Snapshots des Systems zu dem aktuellen Zeitpunkt laden, d.h. ein Service (siehe 11) bietet alle Daten (analog zum initialen Autoupdate) dem Nutzer an. Der Client speichert sich diese Daten und die dazugehörige Position und kann von Zeit zu Zeit diese Daten aktualisieren (z.B. jede Stunde), falls es vom Nutzer gewünscht ist. Der Nutzer kann, falls gewünscht, sofort in den Offlinemodus wechseln, sodass die Verbindungen zum Server getrennt werden. Dies sind viele Details für die Clientimplementation, sodass hier nur wichtig ist, dass Daten bereitgestellt werden, sowie eine View existiert zum Abfragen der aktuellen Datenposition.
 
 ## 7) Docker
-Das OpenSlides-Repository wird nur für Meta-Informationen (Authors, Changelog, ...) verwendet und enthält Scripte und Dateien zur Orchestrierung der einzelnen Services. Jeder Service wird in einem eigenen Repository mit dem Namensschema `openslides-<Servicename>` verwaltet. TODO: Eine Defaultstruktur muss festgelegt werden.
+Das OpenSlides-Repository wird nur für Meta-Informationen (Authors, Changelog, ...) verwendet und enthält Scripte und Dateien zur Orchestrierung der einzelnen Services. Jeder Service wird in einem eigenen Repository mit dem Namensschema `openslides-<Servicename>` verwaltet.
 
 Das OpenSlides-Repository bindet über eine Komposition aus docker-compose-Dateien alle Services ein (Beachte möglicherweise [#3874](https://github.com/docker/compose/issues/3874)). Unterstützende Scripts helfen bei Setup und Verwaltung. Es muss möglich sein (wenn Docker installiert ist) nach dem Klonen des Repositories mit einem einzigen Befehl OpenSlides zu starten (produktiv sowie zum Entwickeln).
 
