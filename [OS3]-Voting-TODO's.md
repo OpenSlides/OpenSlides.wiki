@@ -15,7 +15,7 @@
 - Naming der "ChangeState"-Chips (Motionpoll)
 - Breadcrumbs: Buttons statt Text nutzen (bspw. ButtonGroup vom Material Design)
 - Config für Default-Gruppen bei Polls
-- Yes/No bei MotionPolls entfernen (nur Y/N/A)
+- Client: Yes/No bei MotionPolls entfernen (nur Y/N/A) (Server done in https://github.com/OpenSlides/OpenSlides/pull/5179)
 
 Optional:
 - PDF generierung für Einzelstimmen
