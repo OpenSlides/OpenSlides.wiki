@@ -16,6 +16,7 @@
 - Config für Default-Gruppen bei Polls
 - Client: Yes/No bei MotionPolls entfernen (nur Y/N/A) (Server done in https://github.com/OpenSlides/OpenSlides/pull/5179)
 - Bug: Neuladen bei Navigation von der poll list
+- set default votes_amount from underlying assignment
 
 Optional:
 - PDF generierung für Einzelstimmen
