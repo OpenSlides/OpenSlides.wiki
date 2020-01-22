@@ -16,7 +16,6 @@
 - Breadcrumbs: Buttons statt Text nutzen (bspw. ButtonGroup vom Material Design)
 - Config für Default-Gruppen bei Polls
 - Client: Yes/No bei MotionPolls entfernen (nur Y/N/A) (Server done in https://github.com/OpenSlides/OpenSlides/pull/5179)
-- Typ des Polls nach pseudoanonymize auf pseudoanonymize ändern? (Namenstabelle etc macht dann keinen sinn mehr)
 
 Optional:
 - PDF generierung für Einzelstimmen
@@ -30,6 +29,5 @@ Gabriel:
   - Named/Pseudo: Kreisdiagramm
 
 Joshua:
-- matrix/tabelle mit einzelstimmen filterbar machen (an mediafiles-list orientieren)
 - Assignment Poll
   - Kandidaten nur nummerieren, wenn Haken gesetzt
