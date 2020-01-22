@@ -5,7 +5,6 @@
 - genau definieren, wann wer was sehen darf und entsprechend umsetzen
 - tooltip für icons in poll list
 - Assignmentpoll-Detail
-  - Ergebnisse für Admin auch schon in State 3 einsehbar (plus Diagramm)
   - Diagramm erstellen für "only yes"
   - Named voting mit method=votes
     - max n Kandidaten auswählen
