@@ -22,6 +22,7 @@ Optional:
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
 - Bei Klick auf Banner direkt Filter in Poll List setzen
 - Diagramm neben der Ergebnistabelle
+- Bug: Votes-per-user-Tabelle updated momentan nicht nach pseudoanonymize, da die Detail View kein Update für die neuen votes bekommt
 
 Gabriel:
 - Diagramme für Assignment Polls
