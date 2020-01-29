@@ -9,6 +9,17 @@
 - Naming der "ChangeState"-Chips (Motionpoll)
 - Config für Default-Gruppen bei Polls
 - Bug: Neuladen bei Navigation von der poll list
+- Sicherheitsabfrage bei State-Wechsel, wenn Votes vorhanden sind
+- Poll-Methode bei Motion Create/Update komplett entfernen (Server, Client)
+- Motion Poll PDF reparieren
+- Result-Table als Statische Tabelle und nicht als Data-Table
+- VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
+  - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
+- Analog/eVoting als eigene Klassen und nicht nur als Property
+- einzelne Requests für abgegebene Stimmen bei Assignment eVoting
+- Ballot Paper PDF in dot-menu bei Assignment-Wahlgang
+- Sicherheitsabfrage beim State-Wechsel in Wahlgängen
+- Kritischer Fehler: AutoUpdate zerstört Formeingabe
 
 Optional:
 - PDF generierung für Einzelstimmen
