@@ -1,4 +1,3 @@
-- Naming der Ergebnistabelle (plus Icons aus OS3)
 - Permissions: genau definieren, wann wer was sehen darf und entsprechend umsetzen
 - ChangeState Chips:
   - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
@@ -22,6 +21,8 @@ Optional:
 Gabriel:
 - Assignmentpoll-Detail
   - Diagramm erstellen für "only yes"
+- Naming der Ergebnistabelle (plus Icons aus OS3)
+- Result-table: Statische Tabelle statt Data-table
 
 Joshua:
 - Projector stuff for polls
