@@ -6,13 +6,9 @@
 - tooltip für icons in poll list
 - Assignmentpoll-Detail
   - Diagramm erstellen für "only yes"
-  - Named voting mit method=votes
-    - max n Kandidaten auswählen
-    - Globales Nein/globale Enthaltung beachten
 - Naming der "ChangeState"-Chips (Motionpoll)
 - Config für Default-Gruppen bei Polls
 - Bug: Neuladen bei Navigation von der poll list
-- set default votes_amount from underlying assignment
 
 Optional:
 - PDF generierung für Einzelstimmen
@@ -27,3 +23,7 @@ Gabriel:
 Joshua:
 - Assignment Poll
   - Kandidaten nur nummerieren, wenn Haken gesetzt
+  - Named voting mit method=votes
+    - max n Kandidaten auswählen
+    - Globales Nein/globale Enthaltung beachten
+  - set default votes_amount from underlying assignment
