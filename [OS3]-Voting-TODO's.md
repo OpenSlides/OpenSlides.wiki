@@ -20,6 +20,7 @@
 - Ballot Paper PDF in dot-menu bei Assignment-Wahlgang
 - Sicherheitsabfrage beim State-Wechsel in Wahlgängen
 - Kritischer Fehler: AutoUpdate zerstört Formeingabe
+- Config für 100% Base wird nicht ausgelesen (Assignment Poll Form)
 
 Optional:
 - PDF generierung für Einzelstimmen
