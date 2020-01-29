@@ -1,23 +1,13 @@
-- Detail seite für polls
-  - Naming der Ergebnistabelle (plus Icons aus OS3)
-- Majority Service
-- Projector stuff for polls
-- genau definieren, wann wer was sehen darf und entsprechend umsetzen
-- tooltip für icons in poll list
-- Naming der "ChangeState"-Chips (Motionpoll)
-- Config für Default-Gruppen bei Polls
-- Bug: Neuladen bei Navigation von der poll list
-- Sicherheitsabfrage bei State-Wechsel, wenn Votes vorhanden sind
-- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
+- Naming der Ergebnistabelle (plus Icons aus OS3)
+- Permissions: genau definieren, wann wer was sehen darf und entsprechend umsetzen
+- ChangeState Chips:
+  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
+  - Sicherheitsabfrage bei State-Wechsel, wenn Votes vorhanden sind
+  - Sicherheitsabfrage beim State-Wechsel in Wahlgängen
+- Bug: Neuladen bei Navigation von der gemeinsamen poll list
 - Motion Poll PDF reparieren
-- Result-Table als Statische Tabelle und nicht als Data-Table
-- VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
-  - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
 - Analog/eVoting als eigene Klassen und nicht nur als Property
-- einzelne Requests für abgegebene Stimmen bei Assignment eVoting
 - Ballot Paper PDF in dot-menu bei Assignment-Wahlgang
-- Sicherheitsabfrage beim State-Wechsel in Wahlgängen
-- Kritischer Fehler: AutoUpdate zerstört Formeingabe
 - Config für 100% Base wird nicht ausgelesen (Assignment Poll Form)
 
 Optional:
@@ -25,15 +15,27 @@ Optional:
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
 - Bei Klick auf Banner direkt Filter in Poll List setzen
 - Bug: Votes-per-user-Tabelle updated momentan nicht nach pseudoanonymize, da die Detail View kein Update für die neuen votes bekommt
+- State chips: nicht mehr clickbar, dafür actions buttons daneben
+- bei Y/N/A für assignment einzeln pro Kandidat abstimmen (auch leere Zeilen erlauben)
+- Majority Service
 
 Gabriel:
 - Assignmentpoll-Detail
   - Diagramm erstellen für "only yes"
 
 Joshua:
+- Projector stuff for polls
 - Assignment Poll
   - Kandidaten nur nummerieren, wenn Haken gesetzt
   - Named voting mit method=votes
     - max n Kandidaten auswählen
     - Globales Nein/globale Enthaltung beachten
   - set default votes_amount from underlying assignment
+- gemeinsame poll list
+  - namen von motions + nummern
+  - tooltips bei icons
+- bei analog poll nur Created und Finished als states
+- Config für Default-Gruppen bei Polls
+- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
+- VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
+  - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
