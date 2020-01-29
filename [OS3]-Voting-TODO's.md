@@ -10,7 +10,7 @@
 - Config für Default-Gruppen bei Polls
 - Bug: Neuladen bei Navigation von der poll list
 - Sicherheitsabfrage bei State-Wechsel, wenn Votes vorhanden sind
-- Poll-Methode bei Motion Create/Update komplett entfernen (Server, Client)
+- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
 - Motion Poll PDF reparieren
 - Result-Table als Statische Tabelle und nicht als Data-Table
 - VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
