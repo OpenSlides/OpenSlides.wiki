@@ -4,8 +4,6 @@
 - Projector stuff for polls
 - genau definieren, wann wer was sehen darf und entsprechend umsetzen
 - tooltip für icons in poll list
-- Assignmentpoll-Detail
-  - Diagramm erstellen für "only yes"
 - Naming der "ChangeState"-Chips (Motionpoll)
 - Config für Default-Gruppen bei Polls
 - Bug: Neuladen bei Navigation von der poll list
@@ -29,8 +27,8 @@ Optional:
 - Bug: Votes-per-user-Tabelle updated momentan nicht nach pseudoanonymize, da die Detail View kein Update für die neuen votes bekommt
 
 Gabriel:
-- Diagramme für Assignment Polls
-  - Named/Pseudo: Kreisdiagramm
+- Assignmentpoll-Detail
+  - Diagramm erstellen für "only yes"
 
 Joshua:
 - Assignment Poll
