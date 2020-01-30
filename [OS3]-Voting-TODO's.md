@@ -22,12 +22,6 @@ Gabriel:
 
 Joshua:
 - Projector stuff for polls
-- bei analog poll nur Created und Finished als states
-- Config für Default-Gruppen bei Polls
-- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
-- ChangeState Chips:
-  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
-  - Sicherheitsabfrage bei Reset, wenn Votes vorhanden sind
 - VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
   - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
 - Reihenfolge der Assignment polls?
@@ -43,3 +37,9 @@ Testing:
   - namen von motions + nummern
   - tooltips bei icons
   - Bug: Neuladen bei Navigation von der gemeinsamen poll list
+- bei analog poll nur Created und Finished als states
+- Config für Default-Gruppen bei Polls
+- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
+- ChangeState Chips:
+  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
+  - Sicherheitsabfrage bei Reset, wenn Votes vorhanden sind
