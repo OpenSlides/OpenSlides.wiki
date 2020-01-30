@@ -1,6 +1,5 @@
 - Permissions: genau definieren, wann wer was sehen darf und entsprechend umsetzen
 - Sicherheitsabfrage beim State-Wechsel in Wahlgängen
-- Bug: Neuladen bei Navigation von der gemeinsamen poll list
 - Motion Poll PDF reparieren
 - Analog/eVoting als eigene Klassen und nicht nur als Property
 - Ballot Paper PDF in dot-menu bei Assignment-Wahlgang
@@ -43,3 +42,4 @@ Testing:
 - gemeinsame poll list
   - namen von motions + nummern
   - tooltips bei icons
+  - Bug: Neuladen bei Navigation von der gemeinsamen poll list
