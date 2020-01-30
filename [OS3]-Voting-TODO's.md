@@ -40,3 +40,4 @@ Joshua:
 - Poll-Methode bei Motion Create/Update komplett entfernen (Client)
 - VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
   - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
+- Reihenfolge der Assignment polls?
