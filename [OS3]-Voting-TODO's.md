@@ -1,8 +1,5 @@
 - Permissions: genau definieren, wann wer was sehen darf und entsprechend umsetzen
-- ChangeState Chips:
-  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
-  - Sicherheitsabfrage bei State-Wechsel, wenn Votes vorhanden sind
-  - Sicherheitsabfrage beim State-Wechsel in Wahlgängen
+- Sicherheitsabfrage beim State-Wechsel in Wahlgängen
 - Bug: Neuladen bei Navigation von der gemeinsamen poll list
 - Motion Poll PDF reparieren
 - Analog/eVoting als eigene Klassen und nicht nur als Property
@@ -29,6 +26,9 @@ Joshua:
 - bei analog poll nur Created und Finished als states
 - Config für Default-Gruppen bei Polls
 - Poll-Methode bei Motion Create/Update komplett entfernen (Client)
+- ChangeState Chips:
+  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
+  - Sicherheitsabfrage bei Reset, wenn Votes vorhanden sind
 - VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
   - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
 - Reihenfolge der Assignment polls?
