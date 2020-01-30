@@ -26,12 +26,6 @@ Gabriel:
 
 Joshua:
 - Projector stuff for polls
-- Assignment Poll
-  - Kandidaten nur nummerieren, wenn Haken gesetzt
-  - Named voting mit method=votes
-    - max n Kandidaten auswählen
-    - Globales Nein/globale Enthaltung beachten
-  - set default votes_amount from underlying assignment
 - gemeinsame poll list
   - namen von motions + nummern
   - tooltips bei icons
@@ -41,3 +35,11 @@ Joshua:
 - VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
   - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
 - Reihenfolge der Assignment polls?
+
+Testing:
+- Assignment Poll
+  - Kandidaten nur nummerieren, wenn Haken gesetzt
+  - Named voting mit method=votes
+    - max n Kandidaten auswählen
+    - Globales Nein/globale Enthaltung beachten
+  - set default votes_amount from underlying assignment
