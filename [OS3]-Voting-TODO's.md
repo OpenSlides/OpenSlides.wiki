@@ -26,9 +26,6 @@ Gabriel:
 
 Joshua:
 - Projector stuff for polls
-- gemeinsame poll list
-  - namen von motions + nummern
-  - tooltips bei icons
 - bei analog poll nur Created und Finished als states
 - Config für Default-Gruppen bei Polls
 - Poll-Methode bei Motion Create/Update komplett entfernen (Client)
@@ -43,3 +40,6 @@ Testing:
     - max n Kandidaten auswählen
     - Globales Nein/globale Enthaltung beachten
   - set default votes_amount from underlying assignment
+- gemeinsame poll list
+  - namen von motions + nummern
+  - tooltips bei icons
