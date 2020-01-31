@@ -1,5 +1,4 @@
 - Permissions: genau definieren, wann wer was sehen darf und entsprechend umsetzen
-- Sicherheitsabfrage beim State-Wechsel in Wahlgängen
 - Motion Poll PDF reparieren
 - Analog/eVoting als eigene Klassen und nicht nur als Property
 - Ballot Paper PDF in dot-menu bei Assignment-Wahlgang
@@ -15,8 +14,6 @@ Optional:
 - Majority Service
 
 Gabriel:
-- Assignmentpoll-Detail
-  - Diagramm erstellen für "only yes"
 - Naming der Ergebnistabelle (plus Icons aus OS3)
 - Result-table: Statische Tabelle statt Data-table
 
