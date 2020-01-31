@@ -25,18 +25,4 @@ Joshua:
 
 Testing:
 - Assignment Poll
-  - Kandidaten nur nummerieren, wenn Haken gesetzt
-  - Named voting mit method=votes
-    - max n Kandidaten auswählen
-    - Globales Nein/globale Enthaltung beachten
-  - set default votes_amount from underlying assignment
-- gemeinsame poll list
-  - namen von motions + nummern
-  - tooltips bei icons
-  - Bug: Neuladen bei Navigation von der gemeinsamen poll list
-- bei analog poll nur Created und Finished als states
-- Config für Default-Gruppen bei Polls
-- Poll-Methode bei Motion Create/Update komplett entfernen (Client)
-- ChangeState Chips:
-  - Naming der Chips (Motionpoll) (nicht neuen state namen nehmen, sondern aktion: "start" vs. "started")
-  - Sicherheitsabfrage bei Reset, wenn Votes vorhanden sind
+  - Kandidaten nur nummerieren, wenn Haken gesetzt -> Projektor/PDF noch testen
