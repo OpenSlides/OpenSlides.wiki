@@ -14,8 +14,8 @@
   * [Motivation](#motivation)
   * [1) Eventsourcing](#1-eventsourcing)
   * [2) Autoupdates: Server-Client-Kommunikation](#2-autoupdates-server-client-kommunikation)
-    + [2a) Modellstruktur:](#2a-modellstruktur)
-    + [2b) Autoupdates:](#2b-autoupdates)
+    + [2a) Modellstruktur](#2a-modellstruktur)
+    + [2b) Autoupdates](#2b-autoupdates)
   * [3) Persönliche Benachichtigungen](#3-persönliche-benachichtigungen)
   * [4) Papierkorb](#4-papierkorb)
   * [5) Aktionen und Domain-Logik](#5-aktionen-und-domain-logik)
@@ -181,7 +181,7 @@ Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventso
 
 ## 2) Autoupdates: Server-Client-Kommunikation
 
-### 2a) Modellstruktur:
+### 2a) Modellstruktur
 - Modelle sind Dokumentenbasiert mit beliebigen Schlüsseln aufgebaut. _Nicht_ unterstützt werden verschachtelte Modelle in Hinsicht auf Autoupdates und DB-Änderungen (siehe Datenevents). D.h. das kleinst mögliche Autoupdate beinhaltet ein Field-Value-Paar eines Modells, jedoch kann der Wert aus komplexen Daten (JSON-Struktur) bestehen.
 - Felder können strukturiert sein.
 - Referenzen zwischen zwei Modellen A und B werden in beiden gespeichert. Folglich kann B_id in A eine Zahl oder ein Array an Zahlen sein (analog für B), wobei anhand des Types (1:1, 1:N, N:1, N:M) erkannt werden kann, welches von beiden Varianten bei welchem Model erwartet wird. Schreibrequests benötigen daher mehr Zeit, um alle Referenzen anzupassen und erzeugen dabei wohl möglich viele Dantenevents und Autoupdates. Ein Beispiel ist das Löschen einer Kategorie, bei der die category_id aller Anträge der Kategorie geändert werden müssen. Durch einen anderen Autoupdate-Ansatz wird jedoch keine Flut an Autoupdates zu den Clients ausgelöst und nur serverintern viele Datenevents generiert.
@@ -195,7 +195,7 @@ Damit alle Implementationen unabhängig der speziellen Eigenschaften des Eventso
   3) Wie 2, nur mit HTML. Diese enthalten im Allgemeinen viel Text.
   Strings vom Typ 2 und 3 erhalten eine Maximallänge. Diese ist fest vorgegeben: Typ 2 ist maximal 256 Zeichen Lang und Typ 3 ist maximal 100.000 Zeichen lang. Neben einer HTML-Validierung von Typ 3 verhindert dies ungewolltes Hochladen von Megabytes an Texten und einer Flutung des Systems. Dies stellt der Application-Dienst sicher. Für bestimmte Veranstaltungen muss das Limit für Typ 3 geändert werden können. TODO: Entweder in den Settings oder der Veranstaltungsverwaltung - muss geklärt werden.
 
-### 2b) Autoupdates:
+### 2b) Autoupdates
 Anstatt dem wahllosen Senden jeder geänderten Daten an jeden (berechtigten) Client können die Autoupdates selektiver stattfinden. In OpenSlides gibt es grundsätzlich verschiedene Ansichten (z.B. Listen- und Detailansichten), und jeder Client hat von diesen genau eine geöffnet. Die Liste eines Modells oder ein spezifisches Modell liegt somit im _Fokus_. Dieser wird vom Client bestimmt.
 
 Der Client kann bestimmen, von welchen Modellen (dem fokussierten oder den fokussierten) welche Felder bekommen möchte und in wie weit die Fremdrelationen gefolgt werden sollen. Z.B. kann in der Kategory-Liste alle Kategorien nur mit Prefix und Titel angefordert werden, oder auch alle Anträge dazu, aber von diesen nur Titel und Identifier. Auch möglich wären zu allen Anträgen ebenfalls deren Status, sodass die Abhängigkeitskette Kategory->Antrag->Status für den Client relevant ist, jedoch nicht die Antragsblöcke eines Antrages.
@@ -444,7 +444,35 @@ Jedem Gremium können mehrere Gremien zugewiesen werden, an die Weitergeleitet w
 - Temporäre Nutzer: Admins in Veranstaltungen können temporäre Nutzer anlegen. Diese sind normale Nutzer, haben ein temporär-Flag, nur einen Nutzernamen, haben Gruppenzuweisungen, können sich einloggen (optional, wenn Password vergeben) und sind genau einer Veranstaltung zugeordnet. Nur diese Veranstaltung können temporäre Nutzer sehen. Admins können diese Nutzer löschen. In der zentralen Nutzerverwaltung können temporäre Nutzer in "echte" Nutzer umgewandelt werden. Dabei muss es möglich sein, mehrere temporäre Nutzer mehrerer Veranstaltungen zu einem Nutzer zusammenzufassen, sodass alle Nutzerreferenzen angepasst werden müssen.
 
 ## URLs
-Veranstaltungen sind unter `org.openslides.com/<veranstaltungs-id>/` erreichbar. Unter `/` Ist das Dashboard. Für Unterseiten des Dashboards (Nutzerverwaltung, ...) gibt es `/dashboard/` und für Login `/login/`. Veranstaltungen können eine eindeutige Subdomain angeben, z.B. `event3` Anstatt der Veranstaltungsid kann auch diese Subdomein (soweit konfiguriert) verwendet werden: `org.openslides.com/<subdomain>/`. Folglich gibt es reservierte Namen, wie z.B: `dashboard`. Der Server kann so konfiguriert werden, dass `<subdomain>.org.openslides.com/` intern als `org.openslides.com/<subdomain>/` umgeschrieben wird, sodass der Nutzer beide Schreibweisen nutzen kann. Zumindest könnte es ein redirect geben.
+
+Eine Übersicht über das URL-Schema im Server:
+
+- `org.os.com/system/` ist die einzige URL, die vom HaProxy zu den internen Services geroutet wird
+- Alle anderen Requests werden an den Client-Service (=Nginx o.ä.) weitergeleitet, der die Single-Page-Application ausliefert
+- `/system/<service>/` Gibt an, zu welchem Service geroutet wird. Z.B. `/system/actions/`, `/system/presenters/` oder `/system/autoupdate/`
+- Unter `/system/` liegen nur *öffentlich zugängliche* Endpunkte.
+- Unter '/internal/<service>/' liegen interne Endpunkte.
+- Jeder Service kann daraufhin die URL weiter strukturieren. Z.B.:
+   * /internal/datastore/writer/write
+   * /internal/datastore/reader/filter
+   * /system/actions/handle_request
+   * /system/autoupdate/get_data
+   * /system/auth/login
+   * /internal/auth/check_token
+- URLs von Endpunkten haben keinen trailing-slash
+- `<part>.org.os.com` wird vom HaProxy nach `org.os.com/part/` umgeschrieben. Der Client modifiziert die URL nicht, behandelt es jedoch gleich
+
+Für jeden Service:
+
+- `/system/<servicename>/` und `/internal/<servicename>/` sind für die eigentliche Schnittstelle vorgesehen
+- `/health` ist ein Dummy-Endpunkt, der einen 200-OK zurückgeben soll. Spezifikation folgt später
+- `/discovery` ist ein Dummy-Endpunkt. Spezifikation folgt später
+
+Routing im Client:
+
+- `org.os.com/`: Automagischer Dispatch zum Dashboard oder der aktuellen Veranstaltung
+- Es gibt reservierte "Haupturls": `org.os.com/dashboard/`, `org.os.com/users/`, `org.os.com/login/`, ...
+- Unter `org.os.com/<meeting_id | meeting_identificator>/` wird ein Meeting aufgerufen (=Catch-All für `org.os.com/*/`)
 
 ## Anonymous
 Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
