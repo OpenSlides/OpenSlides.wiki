@@ -19,6 +19,7 @@ Gabriel:
 
 Joshua:
 - Projector stuff for polls
+- remove default group from group selector
 - Reihenfolge der Assignment polls?
 
 Testing:
