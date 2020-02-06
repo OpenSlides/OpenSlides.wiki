@@ -19,10 +19,9 @@ Gabriel:
 
 Joshua:
 - Projector stuff for polls
-- VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
-  - Beispiel: https://shlomiassaf.github.io/ngrid/stories/action-row
 - Reihenfolge der Assignment polls?
 
 Testing:
 - Assignment Poll
   - Kandidaten nur nummerieren, wenn Haken gesetzt -> Projektor/PDF noch testen
+- VScroll/Ngrid + Filter für Einzelstimmennachweistabelle
