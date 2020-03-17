@@ -14,7 +14,7 @@
  - Assignment Poll Card:
 
  - Assignment Poll Chart:
-   - Chart zeigt "null"
+   - Chart zeigt "null" (X)
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge
      - Assignment Poll Detail hat keine Probleme
    - Trigger recreating/repainting the diagram after changes
