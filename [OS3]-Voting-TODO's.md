@@ -25,7 +25,7 @@
  - Assignment Detail:
 
  - Assignment Poll Vote:
-   - Noch verfügbare stimmen (N/N) - und rückwärts zählen
+   - Noch verfügbare stimmen (N/N) - und rückwärts zählen (X)
    - Button Klasse von Generelle Enthaltung
 
  - Assignment Poll Detail:
