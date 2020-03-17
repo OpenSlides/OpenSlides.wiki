@@ -5,7 +5,7 @@
  - Motion Poll Card:
 
  - Motion PDF mit Poll:
-   - Prozente passen nicht zu absoluten stimmen
+   - Prozente passen nicht zu absoluten stimmen (X)
      - Zwei Polls erstellen
 
  - Assignment Poll Create Form:
