@@ -412,9 +412,7 @@ Die Organisation stellt die höchste Verwaltungsstruktur dar. Innerhalb dieser g
 
 Rollen auf Organisationsebene sind analog zu Gruppen auf Veanstaltungsebene zu sehen. Jedoch kann ein Nutzer nur genau einer Rolle zugewiesen werden, da nur wenige Rollen erwartet werden. Folgende Rollenberechtigungen können einer Rolle zugewiesen werden:
 
-* `can_manage_users`: Darf Nutzer erstellen, temporär zu fest, bearbeiten, löschen, sperren (aktiv setzen).
-* `can_manage_passwords`: Darf Passworte managen, d.h. Diese zurücksetzen (auf das Default), ändern, Passwortwiederherstellung einleiten (soweit implementiert).
-* `can_manage_roles`: Darf Rollen verwalten und Nutzers diese zuweisen (soweit `can_manage_users` vergeben ist)
+* `can_manage_users`: Darf Nutzer erstellen, temporär zu fest, bearbeiten, löschen, sperren (aktiv setzen), Rollen verwalten, Nutzer Rollen zuweisen,Passworte managen (zurücksetzen (auf das Default), ändern, Passwortwiederherstellung einleiten).
 * `can_manage_committees`: Darf alle Gremien sehen, erstellen, löschen und die Weiterleitungsstruktur bearbeiten.
 * `can_manage_organisation`: Darf Einstellungen der Organisation ändern, z.B. Name, und die Ressourcen verwalten.
 * `is_superadmin` (Technisch: Nicht als Berechtigung gespeichert): Besitzt alle Rollenrechte und besitzt in allen Gremien und Veranstaltungen transitiv alle Rechte.
