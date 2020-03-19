@@ -13,6 +13,8 @@
 
  - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich
 
+ - Redelistenverwaltung: Select-Feld zum Hinzufügen neuer Redner zu schmal
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
