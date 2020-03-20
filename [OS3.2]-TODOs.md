@@ -20,6 +20,10 @@
 
  - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector
 
+Server (Finn):
+ - default projektor sollte gleich in 16:9 erstellt werden
+
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
