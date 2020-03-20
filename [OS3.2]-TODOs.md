@@ -1,9 +1,8 @@
- - Assignment Poll Slide: wie motion
+ - Assignment Poll Slide: wie motion (X)
  
  - Assignment Poll Chart:
-   - ! reload in assignment poll detail, chart hat merkwürdige Reihenfolge
-     - Assignment Poll Detail hat keine Probleme
-   - Trigger recreating/repainting the diagram after changes
+   - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
+   - Trigger recreating/repainting the diagram after changes (X)
 
  - Assignment Poll Create Form: Doppelte Form-values zurücksetzen
 
