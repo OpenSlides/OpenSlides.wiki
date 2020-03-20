@@ -20,6 +20,10 @@
 
  - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector
 
+ - shift-Enter im poll dialog geht nicht
+
+ - ÜBersetzung fehlt bei Projektor-Edit-Dialog-Name-Field
+
 Server (Finn):
  - default projektor sollte gleich in 16:9 erstellt werden
 
