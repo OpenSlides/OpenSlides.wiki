@@ -14,6 +14,10 @@
 
  - Redelistenverwaltung: Select-Feld zum Hinzufügen neuer Redner zu schmal
 
+ - List of electronic votes (/polls): 
+  - Filter reduzieren auf beide tooltips 
+  - analoge polls rausnehmen
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
