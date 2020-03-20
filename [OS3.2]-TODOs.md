@@ -24,6 +24,8 @@
 
  - ÜBersetzung fehlt bei Projektor-Edit-Dialog-Name-Field
 
+ - Impressum: update-für-alle Funktion nicht mehr nötig raus (Finn)
+
 Server (Finn):
  - default projektor sollte gleich in 16:9 erstellt werden
 
