@@ -18,6 +18,8 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
+ - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
