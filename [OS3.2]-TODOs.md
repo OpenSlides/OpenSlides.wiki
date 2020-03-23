@@ -20,7 +20,7 @@
 
  - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector
 
- - shift-Enter im poll dialog geht nicht
+ - shift-Enter im poll dialog geht nicht (X)
 
  - ÜBersetzung fehlt bei Projektor-Edit-Dialog-Name-Field
 
