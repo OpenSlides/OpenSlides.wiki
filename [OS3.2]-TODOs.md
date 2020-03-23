@@ -10,7 +10,7 @@
 
  - Einstellungen > Allgemein: Ändern eines Editorfeldes (z.B. Impressum), anschl. Speichern -> Speicherbutton weiterhin aktiv, obwohl alle Felder korrekt gespeichert wurden. Das führt zur Meldung "Wollen Sie die Seite wirklich verlassen?" wenn man wegnavigiert. Workaround: Teilweise hilft mehrmaliges Speichern...
 
- - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich
+ - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich (Finn)
 
  - Redelistenverwaltung: Select-Feld zum Hinzufügen neuer Redner zu schmal
 
