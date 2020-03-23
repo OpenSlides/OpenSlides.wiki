@@ -9,13 +9,11 @@
 
  - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich (Finn #5271)
 
- - Redelistenverwaltung: Select-Feld zum Hinzufügen neuer Redner zu schmal (X #5272)
-
  - List of electronic votes (/polls): 
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
- - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector
+ - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector (X #5273)
 
  - Übersetzung fehlt bei Projektor-Edit-Dialog-Name-Field
 
