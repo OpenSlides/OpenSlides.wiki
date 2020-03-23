@@ -13,9 +13,7 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
- - Newly created projectors have reference_projector_id of "null", set to current reference_projector_id projector (X #5273)
-
- - Übersetzung fehlt bei Projektor-Edit-Dialog-Name-Field
+ - Übersetzung fehlt bei Projektor-Edit-Dialog-Name-Field (X)
 
  - Impressum: update-für-alle Funktion nicht mehr nötig raus (Finn)
 
