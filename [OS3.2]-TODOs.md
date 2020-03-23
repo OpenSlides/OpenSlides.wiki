@@ -13,8 +13,6 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
- - Übersetzung fehlt bei Projektor-Edit-Dialog-Name-Field (X)
-
  - Impressum: update-für-alle Funktion nicht mehr nötig raus (Finn)
 
 Server (Finn):
