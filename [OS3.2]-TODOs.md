@@ -1,7 +1,7 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - Assignment Poll Create Form: Doppelte Form-values zurücksetzen
+ - Assignment Poll Create Form: Doppelte Form-values zurücksetzen (#5276)
 
  - Assignment Poll Detail: Single Vote Assignment Tabelle mit Icons und Farben (Nice2Have)
 
