@@ -1,11 +1,9 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - Assignment Poll Create Form: Doppelte Form-values zurücksetzen (#5276)
-
  - Assignment Poll Detail: Single Vote Assignment Tabelle mit Icons und Farben (Nice2Have)
 
- - Einstellungen > Allgemein: Ändern eines Editorfeldes (z.B. Impressum), anschl. Speichern -> Speicherbutton weiterhin aktiv, obwohl alle Felder korrekt gespeichert wurden. Das führt zur Meldung "Wollen Sie die Seite wirklich verlassen?" wenn man wegnavigiert. Workaround: Teilweise hilft mehrmaliges Speichern...
+ - Einstellungen > Allgemein: Ändern eines Editorfeldes (z.B. Impressum), anschl. Speichern -> Speicherbutton weiterhin aktiv, obwohl alle Felder korrekt gespeichert wurden. Das führt zur Meldung "Wollen Sie die Seite wirklich verlassen?" wenn man wegnavigiert. Workaround: Teilweise hilft mehrmaliges Speichern... (#5278)
 
  - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich (Finn #5271)
 
