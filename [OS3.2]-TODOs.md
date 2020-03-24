@@ -9,7 +9,7 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
- - aktive Nutzer indexed_db vs localstorate noch unterscheiden?
+ - aktive Nutzer zählen: indexed_db/localstorate rauswerfen
 
 
 ### Optionale eVoting-Erweiterungen:
