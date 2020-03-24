@@ -9,6 +9,8 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
+ - aktive Nutzer indexed_db vs localstorate noch unterscheiden?
+
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
