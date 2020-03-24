@@ -351,7 +351,7 @@ Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichti
 - _role_: Rechtegruppe (oder auch Rechterolle) auf Organisationebene
 - _collection_: Modelltyp, z.B: `motion`, `item`. Elaubte Namen: `[a-z]+ | [a-z][a-z_]*[a-z]`. Also: Kein Unterstrich am Anfang oder Ende.
 - _id_: Eine numerische ID eines Modells. Erlaubte IDs: `[1-9][0-9]*`
-- _field_: Ein Feld eines Modells, z.B. `username` in der `user` collection. Erlaubte Namen: `[a-z][a-z0-9_]*`
+- _field_: Ein Feld eines Modells, z.B. `username` in der `user` collection. Erlaubte Namen: `[a-z][a-z0-9_]*$?[a-z0-9_]*`
 - _fqid_ (full-qualified id): Zusammensetzung von collection und einer ID. Trenner ist ein Slash: `<collection>/<id>`
 - _fqfield_: (full-qualified field): Zusammensetzung von collection, ID und einem Field. Trenner ist ein Slash: `<collection>/<id>/<field>`
 - _collectionField_: Zusmmensetzung aus collection und field. Trenner ist ein Slash: `<collection>/<field>`
