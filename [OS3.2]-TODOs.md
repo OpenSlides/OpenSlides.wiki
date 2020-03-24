@@ -5,13 +5,9 @@
 
  - Einstellungen > Allgemein: Ändern eines Editorfeldes (z.B. Impressum), anschl. Speichern -> Speicherbutton weiterhin aktiv, obwohl alle Felder korrekt gespeichert wurden. Das führt zur Meldung "Wollen Sie die Seite wirklich verlassen?" wenn man wegnavigiert. Workaround: Teilweise hilft mehrmaliges Speichern... (#5278)
 
- - Workflow-Manager: Zurücksetzen/Leeren eines Empfehlungsstrings nicht möglich (Finn #5271)
-
  - List of electronic votes (/polls): 
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
-
- - Impressum: update-für-alle Funktion nicht mehr nötig raus (Finn)
 
 
 ### Optionale eVoting-Erweiterungen:
