@@ -15,9 +15,6 @@
 
  - Impressum: update-für-alle Funktion nicht mehr nötig raus (Finn)
 
-Server (Finn):
- - default projektor sollte gleich in 16:9 erstellt werden
-
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
