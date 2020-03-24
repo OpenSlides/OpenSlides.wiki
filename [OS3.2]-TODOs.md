@@ -11,6 +11,8 @@
 
  - aktive Nutzer zählen: indexed_db/localstorate rauswerfen
 
+ - Workflow-Manager: horizontale besser sichtbar machen_ horizontaler Scrollbar
+
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
