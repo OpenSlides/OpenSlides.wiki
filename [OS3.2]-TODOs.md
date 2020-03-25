@@ -11,7 +11,7 @@
 
  - aktive Nutzer zählen: indexed_db/localstorate rauswerfen (#5279)
 
- - Workflow-Manager: horizontale besser sichtbar machen_ horizontaler Scrollbar
+ - Workflow-Manager: horizontale besser sichtbar machen_ horizontaler Scrollbar (#5280)
 
 
 ### Optionale eVoting-Erweiterungen:
