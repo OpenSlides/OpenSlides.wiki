@@ -1,7 +1,7 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - List of electronic votes (/polls): 
+ - List of electronic votes (/polls): (#5281)
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
