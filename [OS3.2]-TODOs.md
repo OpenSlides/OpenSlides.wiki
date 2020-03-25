@@ -9,7 +9,7 @@
    - Filter reduzieren auf beide tooltips 
    - analoge polls rausnehmen / Titel auf "electronic voting" ändern
 
- - aktive Nutzer zählen: indexed_db/localstorate rauswerfen
+ - aktive Nutzer zählen: indexed_db/localstorate rauswerfen (#5279)
 
  - Workflow-Manager: horizontale besser sichtbar machen_ horizontaler Scrollbar
 
