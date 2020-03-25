@@ -7,6 +7,8 @@
 
  - Slider um einen user anwesend zu setzen im User-Menu
 
+ - Seitenverhältnis für bar charts berechnen (10+Teilnehmer)
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
