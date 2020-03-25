@@ -13,6 +13,7 @@
 
  - Workflow-Manager: horizontale besser sichtbar machen_ horizontaler Scrollbar (#5280)
 
+ - Slider um einen user anwesend zu setzen im User-Menu
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
