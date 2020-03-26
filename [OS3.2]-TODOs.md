@@ -1,11 +1,11 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - Slider um einen user anwesend zu setzen im User-Menu (#5283)
+ - Slider um einen user anwesend zu setzen im User-Menu (#5283 @finn)
 
  - Seitenverhältnis für bar charts berechnen (10+Teilnehmer)
 
- - Formular 'Neues Kommentarfeld': Formularfelder nicht übersetzt
+ - Formular 'Neues Kommentarfeld': Formularfelder nicht übersetzt (#5284)
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
