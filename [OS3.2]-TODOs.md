@@ -1,7 +1,7 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - Slider um einen user anwesend zu setzen im User-Menu
+ - Slider um einen user anwesend zu setzen im User-Menu (#5283)
 
  - Seitenverhältnis für bar charts berechnen (10+Teilnehmer)
 
