@@ -9,6 +9,8 @@
 
  - Seitenverhältnis für bar charts berechnen (10+Teilnehmer)
 
+ - Formular 'Neues Kommentarfeld': Formularfelder nicht übersetzt
+
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
