@@ -3,7 +3,7 @@
 
  - Slider um einen user anwesend zu setzen im User-Menu (#5283 @finn)
 
- - Seitenverhältnis für bar charts berechnen (10+Teilnehmer)
+ - Seitenverhältnis für bar charts berechnen (10+Teilnehmer) (#5282)
 
 ### Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
