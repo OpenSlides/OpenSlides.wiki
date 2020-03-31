@@ -1,8 +1,6 @@
  - Assignment Poll Chart:
    - reload in assignment poll detail, chart hat merkwürdige Reihenfolge (Backlog)
 
- - Slider um einen user anwesend zu setzen im User-Menu (#5283 @finn)
-
  - Assignment Ballot leer für mehr als ca. 20 Kandidaten 
 
 ### Optionale eVoting-Erweiterungen:
