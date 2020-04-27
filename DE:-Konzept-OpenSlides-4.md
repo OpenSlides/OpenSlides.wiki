@@ -447,16 +447,16 @@ Eine Übersicht über das URL-Schema im Server:
 
 - `org.os.com/system/` ist die einzige URL, die vom HaProxy zu den internen Services geroutet wird
 - Alle anderen Requests werden an den Client-Service (=Nginx o.ä.) weitergeleitet, der die Single-Page-Application ausliefert
-- `/system/<service>/` Gibt an, zu welchem Service geroutet wird. Z.B. `/system/actions/`, `/system/presenters/` oder `/system/autoupdate/`
+- `/system/<service>/` Gibt an, zu welchem Service geroutet wird. Z.B. `/system/action/`, `/system/presenter/` oder `/system/autoupdate/`
 - Unter `/system/` liegen nur *öffentlich zugängliche* Endpunkte.
-- Unter '/internal/<service>/' liegen interne Endpunkte.
+- Unter `/internal/<service>/` liegen interne Endpunkte.
 - Jeder Service kann daraufhin die URL weiter strukturieren. Z.B.:
-   * /internal/datastore/writer/write
-   * /internal/datastore/reader/filter
-   * /system/actions/handle_request
-   * /system/autoupdate/get_data
-   * /system/auth/login
-   * /internal/auth/check_token
+   * `/internal/datastore/writer/write`
+   * `/internal/datastore/reader/filter`
+   * `/system/actions/handle_request`
+   * `/system/autoupdate/get_data`
+   * `/system/auth/login`
+   * `/internal/auth/check_token`
 - URLs von Endpunkten haben keinen trailing-slash
 - `<part>.org.os.com` wird vom HaProxy nach `org.os.com/part/` umgeschrieben. Der Client modifiziert die URL nicht, behandelt es jedoch gleich
 
