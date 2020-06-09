@@ -44,6 +44,7 @@
   * [Weiterleitungen](#weiterleitungen)
   * [Nutzerverwaltung](#nutzerverwaltung)
   * [URLs](#urls)
+  * [Default ports](#default-ports)
   * [Anonymous](#anonymous)
   * [Config-Variablen](#os3-config-variablen)
 - [IV) Client](#iv-client)
@@ -471,6 +472,24 @@ Routing im Client:
 - `org.os.com/`: Automagischer Dispatch zum Dashboard oder der aktuellen Veranstaltung
 - Es gibt reservierte "Haupturls": `org.os.com/dashboard/`, `org.os.com/users/`, `org.os.com/login/`, ...
 - Unter `org.os.com/<meeting_id | meeting_identificator>/` wird ein Meeting aufgerufen (=Catch-All für `org.os.com/*/`)
+
+## Default ports
+
+- HaProxy 9000 (intern), z.B. 8000 (extern)
+- Client (Nginx) 9001
+- Actions 9002
+- Presenter 9003
+- Authentication 9004
+- Permission 9005
+- Mediafile 9006
+- ICC 9007
+- Configuration 9008
+- Search 9009
+- Datastore Reader 9010
+- Datastore Writer 9011
+- Autoupdate 9012
+- Restricter 9013
+- Projector 9014
 
 ## Anonymous
 Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
