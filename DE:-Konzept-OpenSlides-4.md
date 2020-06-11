@@ -454,7 +454,7 @@ Eine Übersicht über das URL-Schema im Server:
 - Jeder Service kann daraufhin die URL weiter strukturieren. Z.B.:
    * `/internal/datastore/writer/write`
    * `/internal/datastore/reader/filter`
-   * `/system/actions/handle_request`
+   * `/system/action/handle_request`
    * `/system/autoupdate/get_data`
    * `/system/auth/login`
    * `/internal/auth/check_token`
@@ -477,7 +477,7 @@ Routing im Client:
 
 - HaProxy 9000 (intern), z.B. 8000 (extern)
 - Client (Nginx) 9001
-- Actions 9002
+- Action 9002
 - Presenter 9003
 - Authentication 9004
 - Permission 9005
