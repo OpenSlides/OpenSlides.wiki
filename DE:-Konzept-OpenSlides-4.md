@@ -490,6 +490,7 @@ Routing im Client:
 - Autoupdate 9012
 - Restricter 9013
 - Projector 9014
+- [WSProxy](https://github.com/openslides/openslides-wsproxy) 9015
 
 ## Anonymous
 Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
