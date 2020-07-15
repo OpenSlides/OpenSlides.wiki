@@ -88,8 +88,8 @@ Steps to make an OpenSlides release:
 
         $ python3 setup.py sdist bdist_wheel
         $ pip install twine
-        $ twine upload --repository-url https://test.pypi.org/legacy/ dist/openslides-x.y*  # for testing
-        $ twine upload dist/openslides-x.y*  
+        $ twine upload --repository-url https://test.pypi.org/legacy/ dist/openslides-x.y*  # for testing, note: also *.sig file!
+        $ twine upload --repository-url https://upload.pypi.org/legacy/ dist/openslides-x.y*  
 
   Or manually:
   * Open https://pypi.python.org/pypi/openslides and login.
