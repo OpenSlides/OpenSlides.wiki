@@ -5,6 +5,7 @@
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
 - Übersetzungen fehlen:
   * History löschen Dialog
+  * TN aktiv schalten (Multi-Action-Dialog)
 - Profil ändern Seite: Delegierte kann "Gruppe" ändern (wird aber nicht gespeichert) 
 
 ## Optionale eVoting-Erweiterungen:
