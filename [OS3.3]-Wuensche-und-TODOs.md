@@ -1,5 +1,5 @@
 ## Wünsche
-
+- TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
 
 ## Probleme/Optimierungen
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
