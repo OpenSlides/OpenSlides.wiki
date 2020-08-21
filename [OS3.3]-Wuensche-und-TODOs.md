@@ -3,6 +3,7 @@
 - Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
 
 ## Probleme/Optimierungen
+- Teilnehmer löschen, der Kandidat einer Wahl ist -> Fehler in der assignment-detail-Ansicht
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
 - Übersetzungen fehlen:
   * History löschen Dialog
