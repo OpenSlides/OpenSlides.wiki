@@ -10,7 +10,6 @@
   * History löschen Dialog
   * TN aktiv schalten (Multi-Action-Dialog)
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
-- Profil ändern Seite: Delegierte kann "Gruppe" ändern (wird aber nicht gespeichert) 
 
 ## Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
