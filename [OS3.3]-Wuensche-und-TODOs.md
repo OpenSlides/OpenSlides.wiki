@@ -1,6 +1,7 @@
 ## Wünsche
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
 - Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
+- Tagesordnung optional inkl. Topic-Beschreibung als PDF exportieren
 
 ## Probleme/Optimierungen
 - Teilnehmer löschen, der Kandidat einer Wahl ist -> Fehler in der assignment-detail-Ansicht
