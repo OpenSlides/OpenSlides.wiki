@@ -1,5 +1,6 @@
 ## Wünsche
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
+- Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
 
 ## Probleme/Optimierungen
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
