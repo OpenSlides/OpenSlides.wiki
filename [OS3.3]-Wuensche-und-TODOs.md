@@ -1,9 +1,31 @@
-## Wünsche
-- TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
-- Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
-- Tagesordnung optional inkl. Topic-Beschreibung als PDF exportieren
+## Wünsche / Features
+(in Reihenfolge ihrer Priorität und Umsetzbarkeit):
+
+- Error Service überarbeiten
+- Sprache in local Store speichern
+- Tab schließen verhindern wenn in Jitsi Konferenz
 - CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
   - v-scroll nötig.
+- chat in OpenSlides ( über Jitsi (?) )
+- TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
+- ÄÖÜ in Settings Input Feldern sind nicht zu erkennen (CSS)
+- Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
+  - unklar formuliert.
+- Tagesordnung optional inkl. Topic-Beschreibung als PDF exportieren
+- mxGraph / OS for Workshops (heavy) (X Prototype unter branch: sean/integrate-mx-graph)
+- mute-indicator in user-liste (jisi)
+- Convergence Server / Colaboration (heavy)
+- Ellipsis für Projector
+- iOS warnung für Jitsi einbauen
+- Schlagwörter in der Tagesordnung per Mehrfachauswahl hinzufügen/entfernen [Wunsch ver.di]
+
+(zurückgestellt)
+- Pro Nutzer optional eine Grafik zuweisen, die vor dem aktuellen Redner angezeigt werden kann (z.B. Flagge)
+- neues Recht (can_see_list-of-speakers) um Redelisten-Buttons auszublenden
+- Benachrichtigung über neue Anträge
+- Default-Beamer pro Nutzer speichern
+- Jitsi-Sound (beim Ein-/Austreten) ein/ausschaltbar
+  - keine möglicchkiet hierfür im jitsi frame
 
 ## Probleme/Optimierungen
 - Angular 10, nGrid 2 stable
