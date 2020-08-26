@@ -28,6 +28,7 @@
   - keine möglicchkiet hierfür im jitsi frame
 
 ## Probleme/Optimierungen
+- Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
 - Angular 10, nGrid 2 stable
 - Chage Reco eines Amendments kann nicht projiziert werden (bug)
   - zurückgestellt - projector / server Anpassungen?
