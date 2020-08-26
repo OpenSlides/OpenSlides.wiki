@@ -17,7 +17,7 @@
 - Convergence Server / Colaboration (heavy)
 - Ellipsis für Projector
 - iOS warnung für Jitsi einbauen
-- Schlagwörter in der Tagesordnung per Mehrfachauswahl hinzufügen/entfernen [Wunsch ver.di]
+- Schlagwörter in der Tagesordnung per Mehrfachauswahl hinzufügen/entfernen
 
 (zurückgestellt)
 - Pro Nutzer optional eine Grafik zuweisen, die vor dem aktuellen Redner angezeigt werden kann (z.B. Flagge)
