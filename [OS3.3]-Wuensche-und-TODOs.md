@@ -9,7 +9,7 @@
 - chat in OpenSlides ( über Jitsi (?) )
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
 - ÄÖÜ in Settings Input Feldern sind nicht zu erkennen (CSS)
-- Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://youtribe.io/)
+- Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://yotribe.io/)
   - unklar formuliert.
 - Tagesordnung optional inkl. Topic-Beschreibung als PDF exportieren
 - mxGraph / OS for Workshops (heavy) (X Prototype unter branch: sean/integrate-mx-graph)
