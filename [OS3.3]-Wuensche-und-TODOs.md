@@ -20,6 +20,7 @@
 - Schlagwörter in der Tagesordnung per Mehrfachauswahl hinzufügen/entfernen
 - Voting: Sprungmarke zur Abstimmung
 - "alle Änderungen anzeigen" ergänzen um "nur offene Änderungen anzeigen"
+- Stimmungsbilder in Agenda aka Wahlen in Topics mit beliebigen Strings statt Teilnehmern 
 
 (zurückgestellt)
 - Pro Nutzer optional eine Grafik zuweisen, die vor dem aktuellen Redner angezeigt werden kann (z.B. Flagge)
