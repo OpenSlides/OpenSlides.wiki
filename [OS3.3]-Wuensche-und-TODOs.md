@@ -33,6 +33,7 @@
 ## Probleme/Optimierungen
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
 - Angular 10, nGrid 2 stable
+- Change Reco PDF in Bullet Points
 - Chage Reco eines Amendments kann nicht projiziert werden (bug)
   - zurückgestellt - projector / server Anpassungen?
 - Motion Detail - virtuell durch amendments Absätze scrollen
