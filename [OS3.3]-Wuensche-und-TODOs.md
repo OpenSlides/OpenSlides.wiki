@@ -1,17 +1,17 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
+  - v-scroll nötig.
 - mat-select-search mit vscroll optimieren
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Tab schließen verhindern wenn in Jitsi Konferenz
-- CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
-  - v-scroll nötig.
 - chat in OpenSlides ( über Jitsi (?) )
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
 - ÄÖÜ in Settings Input Feldern sind nicht zu erkennen (CSS)
 - Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://yotribe.io/)
-  - unklar formuliert.
+  - mit jitsi-meet nicht lösbar, benötigt prosody plugin um räume abzufragen
 - Tagesordnung optional inkl. Topic-Beschreibung als PDF exportieren
 - mxGraph / OS for Workshops (heavy) (X Prototype unter branch: sean/integrate-mx-graph)
 - mute-indicator in user-liste (jisi)
