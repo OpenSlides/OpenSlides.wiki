@@ -1,6 +1,7 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- mat-select-search mit vscroll optimieren
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Tab schließen verhindern wenn in Jitsi Konferenz
