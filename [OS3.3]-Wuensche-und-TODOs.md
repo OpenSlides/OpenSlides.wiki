@@ -1,9 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
-  - v-scroll nötig.
-- mat-select-search mit vscroll optimieren
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Tab schließen verhindern wenn in Jitsi Konferenz
@@ -21,9 +18,9 @@
 - Schlagwörter in der Tagesordnung per Mehrfachauswahl hinzufügen/entfernen
 - Voting: Sprungmarke zur Abstimmung
 - "alle Änderungen anzeigen" ergänzen um "nur offene Änderungen anzeigen"
-- Stimmungsbilder in Agenda aka Wahlen in Topics mit beliebigen Strings statt Teilnehmern 
+- Stimmungsbilder in Agenda aka Wahlen in Topics mit beliebigen Strings statt Teilnehmern
 
-(zurückgestellt)
+#### zurückgestellt
 - Pro Nutzer optional eine Grafik zuweisen, die vor dem aktuellen Redner angezeigt werden kann (z.B. Flagge)
 - neues Recht (can_see_list-of-speakers) um Redelisten-Buttons auszublenden
 - Benachrichtigung über neue Anträge
@@ -33,11 +30,11 @@
 
 ## Probleme/Optimierungen
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
-- Angular 10, nGrid 2 stable
 - Change Reco PDF in Bullet Points
 - Chage Reco eines Amendments kann nicht projiziert werden (bug)
   - zurückgestellt - projector / server Anpassungen?
 - Motion Detail - virtuell durch amendments Absätze scrollen
+  - geringe Prio, da Amendments nun schnell genug sind
 - Flackernde Autoupdates:
   - Projector List View wenn Motion Updates reinkommen
   - Chart.js animationen flackern
@@ -61,6 +58,12 @@
   * History löschen Dialog
   * TN aktiv schalten (Multi-Action-Dialog)
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
+
+## Umgesetzt:
+- CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
+  - v-scroll nötig.
+- mat-select-search mit vscroll optimieren
+- Angular 10, nGrid 2 stable
 
 ## Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
