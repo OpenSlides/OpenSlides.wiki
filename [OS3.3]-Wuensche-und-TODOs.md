@@ -58,6 +58,7 @@
   * History löschen Dialog
   * TN aktiv schalten (Multi-Action-Dialog)
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
+- Geschlecht in der CSV-Import-Beispieldatei klar mit "männlich"/"weiblich" benennen (aktuelle Beispiel mit "m"/"f" passt nicht, da die Dropdowns im Client dann nicht korrekt vorausgewählt werden in der User-Edit-Form)
 
 ## Umgesetzt:
 - CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
