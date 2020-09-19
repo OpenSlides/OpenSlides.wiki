@@ -3,6 +3,7 @@
 
 - Error Service überarbeiten
 - Sprache in local Store speichern
+- Zeilennummern von Anträgen im Amendment Create Wizzard.
 - Tab schließen verhindern wenn in Jitsi Konferenz
 - chat in OpenSlides ( über Jitsi (?) )
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
@@ -30,6 +31,7 @@
   - keine möglicchkiet hierfür im jitsi frame
 
 ## Probleme/Optimierungen
+- Ellipsis / maximale länger in der Projector Warteliste fehlt.
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
 - Change Reco PDF in Bullet Points
 - Chage Reco eines Amendments kann nicht projiziert werden (bug)
