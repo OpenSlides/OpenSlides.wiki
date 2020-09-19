@@ -19,6 +19,7 @@
 - Voting: Sprungmarke zur Abstimmung
 - "alle Änderungen anzeigen" ergänzen um "nur offene Änderungen anzeigen"
 - Stimmungsbilder in Agenda aka Wahlen in Topics mit beliebigen Strings statt Teilnehmern
+- für Wahlen mit nur 1 Kandidat mit YNA: Kreisdiagramm anstatt Tabelle anzeigen
 
 #### zurückgestellt
 - Pro Nutzer optional eine Grafik zuweisen, die vor dem aktuellen Redner angezeigt werden kann (z.B. Flagge)
@@ -59,6 +60,8 @@
   * TN aktiv schalten (Multi-Action-Dialog)
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
 - Geschlecht in der CSV-Import-Beispieldatei klar mit "männlich"/"weiblich" benennen (aktuelle Beispiel mit "m"/"f" passt nicht, da die Dropdowns im Client dann nicht korrekt vorausgewählt werden in der User-Edit-Form)
+- namentliche Wahlen n aus m (bei n<m und n>3). Im einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
+- Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
 
 ## Umgesetzt:
 - CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
