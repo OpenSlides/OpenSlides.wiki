@@ -51,18 +51,13 @@
   - 5. Topic anlegen - ist vor dem zweiten Topic in der List view
     - weight ist 1000 in allen topics
 - Teilnehmer löschen, der Kandidat einer Wahl ist -> Fehler in der assignment-detail-Ansicht
-- Icon für Änderungsempfehlung im Titel hängt nach unten, ebenso der Favoriten-Stern
-  - beides vertikal zentrieren
-  - generische css-lösung nötig.
+- Icon für Änderungsempfehlung im Titel hängt nach unten, ebenso der Favoriten-Stern; beides vertikal zentrieren -> generische CSS-Lösung nötig.
 - Motion list view mit Status und Empfehlung: Empfehlung margin button anders bei Reload
   - Nachvollziehbar, Ursache jedoch unklar. nGrid? (geringe prio)
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
 - Übersetzungen fehlen:
-  * History löschen Dialog
-  * TN aktiv schalten (Multi-Action-Dialog)
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
-- Geschlecht in der CSV-Import-Beispieldatei klar mit "männlich"/"weiblich" benennen (aktuelle Beispiel mit "m"/"f" passt nicht, da die Dropdowns im Client dann nicht korrekt vorausgewählt werden in der User-Edit-Form)
-- namentliche Wahlen n aus m (bei n<m und n>3). Im einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
+- namentliche Wahlen n aus m (bei n<m und n>3). Im Einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
 - Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
 
 ## Umgesetzt:
