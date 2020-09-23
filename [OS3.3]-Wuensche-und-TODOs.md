@@ -56,6 +56,7 @@
   - Nachvollziehbar, Ursache jedoch unklar. nGrid? (geringe prio)
 - Bestätigungsmeldung fehlt, wenn History erfolgreich gelöscht
 - Übersetzungen fehlen:
+  * can see the autopilot
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
 - namentliche Wahlen n aus m (bei n<m und n>3). Im Einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
 - Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
