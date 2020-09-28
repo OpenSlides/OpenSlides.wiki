@@ -1,6 +1,13 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- **Vote delegation TODOs:**
+  - Einzelstimmennachweis Tabelle: Nutzer vertreten durch XYZ
+  - Filter für "Stimmrechtsgeber" und "Stimmrechtsnehmer"
+  - Suchfilter: Übertragung beim Suchen auch beachten
+  - base poll - voted_id kann nur von admin gesehen werden
+    - Voraussichtlich permission / Server sendet nicht ?
+    - Nutzer weiß nicht ob er schon für Übertragung abgestimmt hat
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
