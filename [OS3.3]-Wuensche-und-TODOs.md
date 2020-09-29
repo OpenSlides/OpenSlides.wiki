@@ -5,9 +5,6 @@
   - Einzelstimmennachweis Tabelle: Nutzer vertreten durch XYZ
   - Filter für "Stimmrechtsgeber" und "Stimmrechtsnehmer"
   - Suchfilter: Übertragung beim Suchen auch beachten
-  - base poll - voted_id kann nur von admin gesehen werden
-    - Voraussichtlich permission / Server sendet nicht ?
-    - Nutzer weiß nicht ob er schon für Übertragung abgestimmt hat
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
@@ -38,6 +35,7 @@
   - keine möglicchkiet hierfür im jitsi frame
 
 ## Probleme/Optimierungen
+- Von assignment zu assignment über die Voting-Notification navigieren
 - Ellipsis / maximale länger in der Projector Warteliste fehlt.
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
 - Change Reco PDF in Bullet Points
