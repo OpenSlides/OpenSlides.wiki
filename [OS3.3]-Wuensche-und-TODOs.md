@@ -35,6 +35,8 @@
   - keine möglicchkiet hierfür im jitsi frame
 
 ## Probleme/Optimierungen
+
+- **Angeda item - Zugriffsbeschränkung in Workflow - Anträge, Wenn Deligierter den Antrag nicht sehen kann, gibt es ein leeres Agenda item, Angeda liste wirft: "getIdentifiers of undef error"**
 - Von assignment zu assignment über die Voting-Notification navigieren
 - Ellipsis / maximale länger in der Projector Warteliste fehlt.
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
