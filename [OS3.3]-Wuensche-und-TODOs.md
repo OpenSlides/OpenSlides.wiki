@@ -3,8 +3,6 @@
 
 - **Vote delegation TODOs:**
   - Einzelstimmennachweis Tabelle: Nutzer vertreten durch XYZ
-  - Filter für "Stimmrechtsgeber" und "Stimmrechtsnehmer"
-  - Suchfilter: Übertragung beim Suchen auch beachten
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
