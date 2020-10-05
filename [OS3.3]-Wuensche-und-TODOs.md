@@ -1,6 +1,7 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- videoJS player bei 404 des Videos nichtanzeigen // platzhalter/Bild wenn Stream nicht erreichbar sein wird
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
