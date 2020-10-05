@@ -1,8 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- **Vote delegation TODOs:**
-  - Einzelstimmennachweis Tabelle: Nutzer vertreten durch XYZ
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
@@ -34,6 +32,7 @@
 
 ## Probleme/Optimierungen
 
+- [ ... ] - Menü in Dateien nicht für deligierte sichtbar - können nicht mehrere herunterladen.
 - **Angeda item - Zugriffsbeschränkung in Workflow - Anträge, Wenn Deligierter den Antrag nicht sehen kann, gibt es ein leeres Agenda item, Angeda liste wirft: "getIdentifiers of undef error"**
 - Von assignment zu assignment über die Voting-Notification navigieren
 - Ellipsis / maximale länger in der Projector Warteliste fehlt.
