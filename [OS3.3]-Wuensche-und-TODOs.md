@@ -65,12 +65,6 @@
 - namentliche Wahlen n aus m (bei n<m und n>3). Im Einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
 - Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
 
-## Umgesetzt:
-- CSV-Import-Vorschau mit Pagination o.ä.! (5000 User lassen sich nicht anzeigen! Performanceprobleme)
-  - v-scroll nötig.
-- mat-select-search mit vscroll optimieren
-- Angular 10, nGrid 2 stable
-
 ## Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
 - spinner bei votes speichern, snackbar o.Ä. bei erfolg
