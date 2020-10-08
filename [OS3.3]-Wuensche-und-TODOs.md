@@ -34,13 +34,9 @@
 
 ## Probleme/Optimierungen
 
-- **Angeda item - Zugriffsbeschränkung in Workflow - Anträge, Wenn Deligierter den Antrag nicht sehen kann, gibt es ein leeres Agenda item, Angeda liste wirft: "getIdentifiers of undef error"**
 - Von assignment zu assignment über die Voting-Notification navigieren
 - Ellipsis / maximale länger in der Projector Warteliste fehlt.
 - Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
-- Change Reco PDF in Bullet Points
-- Chage Reco eines Amendments kann nicht projiziert werden (bug)
-  - zurückgestellt - projector / server Anpassungen?
 - Motion Detail - virtuell durch amendments Absätze scrollen
   - geringe Prio, da Amendments nun schnell genug sind
 - Flackernde Autoupdates:
@@ -63,12 +59,10 @@
 - Übersetzungen fehlen:
   * can see the autopilot
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
-- namentliche Wahlen n aus m (bei n<m und n>3). Im Einzelstimmenergebnis werden nur max 3 Zeilen (gewählte Namen) angezeigt, erst nach Reload sind alle n Zeilen sichbar (Zeilenhöhenberechnung mit ngrid fehlerhaft) -> ngrid ohne virtual scrolling nutzen
 - Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
 
 ## Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
-- spinner bei votes speichern, snackbar o.Ä. bei erfolg
 - Bei Klick auf Banner direkt Filter in Poll List setzen
 - Majority Service
 - Assignment Poll Detail: Single Vote Assignment Tabelle mit Icons und Farben (Nice2Have)
