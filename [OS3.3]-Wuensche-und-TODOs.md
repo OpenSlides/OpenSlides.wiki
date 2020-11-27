@@ -1,6 +1,25 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- Wahl, "Gewählten nutzer" löschen macht viele Fehler in der Konsole
+- streaming url trimmen in vjs component
+- Motion zu Motion muss immer default eingestellte Darstellung zeigen
+- Laufende Nummer auch im PDF ausblenden (config)
+- Wahlen: Poll-Kachel für normale deligierte in "started" verstecken
+- Wahlen: Infos aus der Poll-Detail-View in Poll Cart anzeigen
+  + Gruppen (umbenennen in Stimmberechtigte)
+  + 100-%-Basis
+  + Wahlmethode
+  + Kandidaten (als Liste)
+- 404 Fall mit posterimage
+- LiveStream URL ist nicht gesetzt,
+  Jitsi ist da, aber nicht verbunden,
+  - wechsel zu liveStreamURL
+    -> wechsel in live stream modus
+- poll create dialog layout
+- Gender filter user list
+---
+
 - **videoJS player bei 404 des Videos nichtanzeigen // platzhalter/Bild wenn Stream nicht erreichbar sein wird**
 - GO Anträge als Extra-Knopf auf der Redeliste / besonderer Redner
 - Error Service überarbeiten
