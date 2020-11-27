@@ -54,9 +54,7 @@
 
 ## Probleme/Optimierungen
 
-- Von assignment zu assignment über die Voting-Notification navigieren
 - Ellipsis / maximale länger in der Projector Warteliste fehlt.
-- Abstimmungsergebnisse im Antrags-PDF voneinander abtrennen mit Teilüberschrift ("Abstimmung 1", "Abstimmung 2", etc.)
 - Motion Detail - virtuell durch amendments Absätze scrollen
   - geringe Prio, da Amendments nun schnell genug sind
 - Flackernde Autoupdates:
@@ -79,7 +77,6 @@
 - Übersetzungen fehlen:
   * can see the autopilot
   * Passwort-Zurücksetzen-E-Mail (serverseitig) übersetzen
-- Search-Value-Selector bei Datei-Zugriffsgruppen: virtual-Scrolling-Buffer bei sehr viele Gruppen fehlerhaft (selektieren schlecht möglich!)
 
 ## Optionale eVoting-Erweiterungen:
 - PDF generierung für Einzelstimmen
