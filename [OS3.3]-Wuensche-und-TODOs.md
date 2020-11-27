@@ -1,7 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- Wahl, "Gewählten nutzer" löschen macht viele Fehler in der Konsole
 - streaming url trimmen in vjs component
 - Motion zu Motion muss immer default eingestellte Darstellung zeigen
 - Laufende Nummer auch im PDF ausblenden (config)
