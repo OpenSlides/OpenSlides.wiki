@@ -17,6 +17,9 @@
   - wechsel zu liveStreamURL
     -> wechsel in live stream modus
 - poll create dialog layout
+- pip in vjs
+- codec Probleme auf mobil
+- youtube stream
 - Gender filter user list
 ---
 
