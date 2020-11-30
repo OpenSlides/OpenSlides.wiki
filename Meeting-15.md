@@ -1,5 +1,8 @@
 **15. OpenSlides-Entwicklertreffen | Osnabrück bzw. virtuell, 7.-9.1.2021**
 
+Thema: OS4-Code-Sprint
+
+
 ## Teilnehmer
 1. Emanuel
 1. Norman
