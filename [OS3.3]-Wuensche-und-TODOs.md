@@ -2,7 +2,6 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - Motion zu Motion muss immer default eingestellte Darstellung zeigen
-- Wahlen: Poll-Kachel für normale deligierte in "started" verstecken
 - Wahlen: Infos aus der Poll-Detail-View in Poll Cart anzeigen
   + Gruppen (umbenennen in Stimmberechtigte)
   + 100-%-Basis
