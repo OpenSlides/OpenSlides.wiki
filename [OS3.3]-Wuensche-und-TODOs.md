@@ -2,7 +2,6 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - Motion zu Motion muss immer default eingestellte Darstellung zeigen
-- 404 Fall mit posterimage
 - LiveStream URL ist nicht gesetzt,
   Jitsi ist da, aber nicht verbunden,
   - wechsel zu liveStreamURL
