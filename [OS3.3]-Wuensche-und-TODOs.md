@@ -2,10 +2,6 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - Motion zu Motion muss immer default eingestellte Darstellung zeigen
-- LiveStream URL ist nicht gesetzt,
-  Jitsi ist da, aber nicht verbunden,
-  - wechsel zu liveStreamURL
-    -> wechsel in live stream modus
 - poll create dialog layout
 - codec Probleme auf mobil
 - youtube stream
