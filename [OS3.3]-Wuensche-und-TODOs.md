@@ -2,9 +2,11 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - poll create dialog layout
-- codec Probleme auf mobil
 - youtube stream
 - Gender filter user list
+- codec Probleme auf mobil
+  - nachvollziehbar nur auf .openslides.com remote Instanzen; meine eigenen OpenSlides installationen funktionieren.
+  - Zurückgestellt
 ---
 
 - Error Service überarbeiten
