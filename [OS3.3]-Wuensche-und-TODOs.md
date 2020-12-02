@@ -45,8 +45,6 @@
   - geringe Prio, da Amendments nun schnell genug sind
 - Flackernde Autoupdates:
   - Projector List View wenn Motion Updates reinkommen
-  - Chart.js animationen flackern
-  - Redeliste Search Value Selector wird komisch
 - Agenda Topics werden in falscher Reihenfolge angelegt
   - 1. Topic anlegen
   - 2. Topic anlegen
