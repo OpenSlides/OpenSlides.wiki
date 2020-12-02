@@ -1,7 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- Motion zu Motion muss immer default eingestellte Darstellung zeigen
 - poll create dialog layout
 - codec Probleme auf mobil
 - youtube stream
