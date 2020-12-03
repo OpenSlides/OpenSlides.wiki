@@ -315,6 +315,7 @@ Der Authservice authentifiziert Benutzer und verwaltet die Sitzungen der Benutze
 Zur Authentifizierung wird zurzeit eine Benutzername-Passwort-Kombination verwendet. Dabei werden sämtliche Daten eines Benutzers, das heißt auch Benutzername und Passwort, vom Datastore-Service persistiert. 
 
 Mithilfe einer Bibliothek werden JSONWebToken (JWT) verwendet. Signierte JWT werden dabei als Token und Cookie verwendet. Das heißt, sie liegen als String vor und werden mit dem Präfix "Bearer " versehen, um zu kennzeichnen, dass sie vom AuthService ausgestellt wurden. Zur Vereinheitlichung sind sowohl Cookies als auch Tokens als Header in einer Antwort enthalten. Cookies sind dabei unter der Kennung "refreshId" zu lesen, Tokens werden unter dem Header "Authentication" abgelegt. Als Schutzmaßnahme vor XSS-Angriffe werden solche Cookies mit der Eigenschaft "httpOnly" erstellt, wodurch sie nur serverseitig gelesen werden können. JWT im Authentication-Header sind nur 10 Minuten lang gültig.
+Warum welche Entscheidungen getroffen wurden und weitere Informationen können in folgendem Dokument gelesen werden: [Implementierung eines Authentifizierungsdienstes](https://github.com/OpenSlides/openslides-auth-service/blob/master/res/Ausarbeitung_Endfassung.pdf)
 
 Im Nachfolgenden sind die internen und externen Routen aufgelistet und beschrieben, was sie bewirken:
 
