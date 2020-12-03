@@ -2,11 +2,14 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - poll create dialog layout
+- Navigation nach löschen eines Elementes fehlt
 - youtube stream
 - Gender filter user list
 - codec Probleme auf mobil
   - nachvollziehbar nur auf .openslides.com remote Instanzen; meine eigenen OpenSlides installationen funktionieren.
   - Zurückgestellt
+- ~zoom tests integration:~
+  - zoom SDK proprietär, API schlüssel erforderlich, API schlüssel muss in JS hinterlegt werden
 ---
 
 - Error Service überarbeiten
