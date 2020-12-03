@@ -1,6 +1,7 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
+- poll progress bar autopilot
 - poll create dialog layout
   - Counting of votes is in progress ...
 - Navigation nach löschen eines Elementes fehlt
