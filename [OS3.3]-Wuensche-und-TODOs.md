@@ -2,6 +2,7 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 - poll create dialog layout
+  - Counting of votes is in progress ...
 - Navigation nach löschen eines Elementes fehlt
 - youtube stream
 - Gender filter user list
