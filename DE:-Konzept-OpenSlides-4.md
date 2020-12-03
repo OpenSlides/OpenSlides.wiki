@@ -103,7 +103,13 @@ Neben einem manuellen Setzen des "gelesen"-Flags (oder dementsprechend dem Lösc
 ## 4) Sicherheitszentrale und 2FA
 Jeder Nutzer hat die Möglichkeit seine Logins und Logouts nachzuverfolgen. Zudem werden alle aktiven Nutzersessions aufgelistet, sodass ein Nutzer diese Beenden kann. Im Gegensatz zu OpenSlides 3 soll es in den betroffenen Clients sofort ersichtlich sein, dass man ausgeloggt wurde.
 
-Als weitere Sicherheitsmaßnahme können Zwei-Faktor-Authentisierungen (2FA) angeboten werden. Ein nativ unterstütztes Verfahren sollte eine Verifikation per EMail sein. Mutzer können ein Verfahren aus den gebotenen auswählen, oder keins benutzen (TODO: möglicherweise möchte man Nutzer zwingen eine 2FA zu nutzen). TODO: Welche Verfahren werden noch angeboten?
+Als weitere Sicherheitsmaßnahme können Zwei-Faktor-Authentisierungen (2FA) angeboten werden. Ein nativ unterstütztes Verfahren sollte eine Verifikation per E-Mail sein. Benutzer können ein Verfahren aus den angebotenen auswählen. (TODO: möglicherweise möchte man Nutzer zwingen eine 2FA zu nutzen). TODO: Welche Verfahren werden noch angeboten?
+Es ist angedacht, eine Zwei-Faktor-Authentifizierung unter Verwendung von FIDO2 mit den nachfolgenden Verfahren zu unterstützen:
+* PIN mittels SMS empfangen (sofern eine kostenfreie Möglichkeit gesichtet wird)
+* PIN mittels E-Mail empfangen (sofern der kostenfreie Versand von SMS nicht angeboten werden kann)
+* TOTP mittels Authenticator-App
+
+Zurzeit befindet sich eine Zwei-Faktor-Authentifizierung in Planung. Ein Konzept zur Implementierung erfolgt.
 
 # II) Architektur
 
