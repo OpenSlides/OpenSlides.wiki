@@ -8,13 +8,14 @@
   - Counting of votes is in progress ...
 - Navigation nach löschen eines Elementes fehlt
 - youtube stream
-- Gender filter user list
+- Minimum amount of votes
 - codec Probleme auf mobil
   - nachvollziehbar nur auf .openslides.com remote Instanzen; meine eigenen OpenSlides installationen funktionieren.
   - Zurückgestellt
 - ~zoom tests integration:~
   - zoom SDK proprietär, API schlüssel erforderlich, API schlüssel muss in JS hinterlegt werden
 ---
+- Gender filter user list
 
 - Error Service überarbeiten
 - Sprache in local Store speichern
