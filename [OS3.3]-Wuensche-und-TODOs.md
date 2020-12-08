@@ -5,7 +5,6 @@
 - poll progress bar autopilot
 - browser title
 - poll create dialog layout
-  - Counting of votes is in progress ...
 - Navigation nach löschen eines Elementes fehlt
 - youtube stream
 - Minimum amount of votes
