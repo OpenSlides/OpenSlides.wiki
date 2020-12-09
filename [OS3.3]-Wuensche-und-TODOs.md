@@ -1,8 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- poll progress bar autopilot
-- browser title
 - poll create dialog layout
 - Navigation nach löschen eines Elementes fehlt
 - youtube stream
