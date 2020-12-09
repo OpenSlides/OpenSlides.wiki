@@ -1,7 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- poll create dialog layout
 - Navigation nach löschen eines Elementes fehlt
 - youtube stream
 - Minimum amount of votes
