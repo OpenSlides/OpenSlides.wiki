@@ -1,7 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- pr jw
 - poll progress bar autopilot
 - browser title
 - poll create dialog layout
