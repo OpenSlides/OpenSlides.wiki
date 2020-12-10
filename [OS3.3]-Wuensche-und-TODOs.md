@@ -1,12 +1,14 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-- Navigation nach löschen eines Elementes fehlt
+
 - youtube stream
 - Minimum amount of votes
 - codec Probleme auf mobil
   - nachvollziehbar nur auf .openslides.com remote Instanzen; meine eigenen OpenSlides installationen funktionieren.
   - Zurückgestellt
+- Navigation nach löschen eines Elementes fehlt
+  - server sendet kein "OK" nach delete requests. Zurückgestellt.
 - ~zoom tests integration:~
   - zoom SDK proprietär, API schlüssel erforderlich, API schlüssel muss in JS hinterlegt werden
 ---
