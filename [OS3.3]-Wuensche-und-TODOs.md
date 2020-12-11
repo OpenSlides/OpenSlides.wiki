@@ -7,6 +7,7 @@
 - codec Probleme auf mobil
   - nachvollziehbar nur auf .openslides.com remote Instanzen; meine eigenen OpenSlides installationen funktionieren.
   - Zurückgestellt
+- mat chip list in os-search-value-selector nicht responsiv
 - Navigation nach löschen eines Elementes fehlt
   - server sendet kein "OK" nach delete requests. Zurückgestellt.
 - ~zoom tests integration:~
