@@ -16,6 +16,7 @@
 - ~zoom tests integration:~
   - zoom SDK proprietär, API schlüssel erforderlich, API schlüssel muss in JS hinterlegt werden
 ---
+- mehr responsive design für Autopilot (z.B. RL-Buttons)
 - Error Service überarbeiten
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
