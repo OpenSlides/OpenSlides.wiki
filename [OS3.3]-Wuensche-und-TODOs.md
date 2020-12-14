@@ -1,8 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-
-- youtube stream
 - Minimum amount of votes
 - mat chip list in os-search-value-selector nicht responsiv
 - stimmrechtsübertragung in user liste überarbeiten
