@@ -8,7 +8,6 @@
   - beidseitiges übertragen
   - indikator für die vollachtgeber
   - vollmachtnehmer unter den usernamen andeuten (evtl tooltip)
-- Doppelte Jitsi-Fenster
 ( --- release --- )
 - YouTube stream anpassungen
 - Minimum amount of votes
