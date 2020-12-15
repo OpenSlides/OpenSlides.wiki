@@ -2,8 +2,7 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 
-- mat chip list in os-search-value-selector nicht responsiv
-  - list of speaker component buttons
+- list of speaker component buttons
 - stimmrechtsübertragung in user liste überarbeiten
   - beidseitiges übertragen
   - indikator für die vollachtgeber
