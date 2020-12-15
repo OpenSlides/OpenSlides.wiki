@@ -3,6 +3,7 @@
 
 - Minimum amount of votes
 - mat chip list in os-search-value-selector nicht responsiv
+  - list of speaker component buttons
 - stimmrechtsübertragung in user liste überarbeiten
   - beidseitiges übertragen
   - indikator für die vollachtgeber
