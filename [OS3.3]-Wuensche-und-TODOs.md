@@ -2,7 +2,6 @@
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
 
-- list of speaker component buttons
 - stimmrechtsübertragung in user liste überarbeiten
   - beidseitiges übertragen
   - indikator für die vollachtgeber
