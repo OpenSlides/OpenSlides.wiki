@@ -7,8 +7,10 @@
 - stimmrechtsübertragung in user liste überarbeiten
   - beidseitiges übertragen
   - indikator für die vollachtgeber
-  - vollmachtnehmer unter den usernamen andeuten (evtl tooltip)
+  - vollmachtnehmer unter den usernamen andeuten(evtl tooltip)
+
 ( --- release --- )
+
 - YouTube stream anpassungen
 - Minimum amount of votes
 - codec Probleme auf mobil
