@@ -1,13 +1,6 @@
 ## Wünsche / Features
 (in Reihenfolge ihrer Priorität und Umsetzbarkeit):
 
-
-- stimmrechtsübertragung in user liste überarbeiten
-  - beidseitiges übertragen in quick form
-  - indikator für geber und nehmer in meta info spalte
-
-( --- release --- )
-
 - YouTube stream anpassungen
 - Minimum amount of votes
 - codec Probleme auf mobil
