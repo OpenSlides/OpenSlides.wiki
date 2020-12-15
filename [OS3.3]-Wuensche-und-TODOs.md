@@ -3,9 +3,8 @@
 
 
 - stimmrechtsübertragung in user liste überarbeiten
-  - beidseitiges übertragen
-  - indikator für die vollachtgeber
-  - vollmachtnehmer unter den usernamen andeuten(evtl tooltip)
+  - beidseitiges übertragen in quick form
+  - indikator für geber und nehmer in meta info spalte
 
 ( --- release --- )
 
