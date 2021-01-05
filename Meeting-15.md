@@ -1,4 +1,4 @@
-**15. OpenSlides-Entwicklertreffen | virtuell, 7.-7.1.2021**
+**15. OpenSlides-Entwicklertreffen | virtuell, 7.-8.1.2021**
 
 Thema: OS4-Code-Sprint
 
