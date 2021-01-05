@@ -17,8 +17,9 @@ Thema: OS4-Code-Sprint
 
 ## Themen / Aufgaben
 - models.yml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
-- opentelemetry (André)
+- opentelemetry [André]
 - OS4-Gesamtsystem startbar machen (example-Daten sollten geladen werden)
 - Permission-Service 
   - Permissionstrings in permissions.yml prüfen (inkl. issue #106)
   - anschließend neue Permissionstrings in Clients übernehmen
+  - Anpassung Interface [Oskar/Norman/Finn]
