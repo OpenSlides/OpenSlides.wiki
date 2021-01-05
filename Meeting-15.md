@@ -36,7 +36,6 @@ OS4-Aufgaben:
 - Dokumentation [alle]
 - opentelemetry [André]
 
-- OS3+
+Sonstiges:
+- OS3+ (Blocker: abbrechende Autoupdates)
 - Lasttests (für OS3/3+/4) [Sean/André]
-
-=> 
