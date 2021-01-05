@@ -15,6 +15,8 @@ Thema: OS4-Code-Sprint
 1. Ralph
 1. ..
 
-## Themen
-- models.yaml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
+## Themen / Aufgaben
+- models.yml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
 - opentelemetry (André)
+- OS4-Gesamtsystem startbar machen (example-Daten sollten geladen werden)
+- Permission-Service (Permissionstrings permissions.yml abgelichen und in Clients übertragen)
