@@ -16,4 +16,5 @@ Thema: OS4-Code-Sprint
 1. ..
 
 ## Themen
-- models.yaml anpassen (Synchronisationspunkte)
+- models.yaml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
+- opentelemetry (André)
