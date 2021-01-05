@@ -19,5 +19,6 @@ Thema: OS4-Code-Sprint
 - models.yml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
 - opentelemetry (André)
 - OS4-Gesamtsystem startbar machen (example-Daten sollten geladen werden)
-- Permission-Service (Permissionstrings permissions.yml abgleichen)
- - anschließend neue Permissionstrings in Clients übernehmen
+- Permission-Service 
+  - Permissionstrings in permissions.yml prüfen (inkl. issue #106)
+  - anschließend neue Permissionstrings in Clients übernehmen
