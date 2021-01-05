@@ -24,7 +24,7 @@ OS4:
   - Permissionstrings in permissions.yml prüfen (inkl. issue #106)
   - anschließend neue Permissionstrings in Clients übernehmen
   - Anpassung Interface [Oskar/Norman/Finn]
-  - Testsystem [Sskar]
+  - Testsystem [Oskar]
 
 - OS3+
 - Lasttests (für OS3/3+/4) [Sean/André]
