@@ -14,3 +14,6 @@ Thema: OS4-Code-Sprint
 1. Joshua
 1. Ralph
 1. ..
+
+## Themen
+- models.yaml anpassen (Synchronisationspunkte)
