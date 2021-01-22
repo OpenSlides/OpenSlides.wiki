@@ -7,13 +7,11 @@ Thema: OS4-Code-Sprint
 1. Emanuel
 1. Norman
 1. Oskar
-1. André
 1. Finn 
 1. Sean
 1. Gabriel
 1. Joshua
-1. Ralph
-1. ..
+1. Ludwig
 
 ## Themen
 
