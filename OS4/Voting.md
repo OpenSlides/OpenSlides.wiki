@@ -124,6 +124,8 @@ Next to integers (>= 0) special values can be given:
 - -1: Majority
 - -2: Undocumented
 
+_Undocumented_ is the default value for all fields in an analog poll. So, every field, that is sent as `undefined` or `-2`, will be converted to `-2` => _Undocumented_. Then, the client notice, that those fields are not set.
+
 The state is directly set to _finished_. If the flag `publish_immediately` is set to true in the payload, the state is set to _published_.
 
 One can update the results in the poll with `poll.update` and the `yes`, `no` and `abstain` for each option with `option.update`. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
