@@ -14,9 +14,8 @@
 * [[HTML-Coding-Guidelines]]
 * [[Typescript-Coding-Guidelines]]
 
-## OpenSlides 4
-[Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
-
+## [[OpenSlides 4 Documentation]]
+1. [[DE:Konzept OpenSlides 4]]
 1. Introduction to functionality
    1. [[Agenda]]
    1. [[List of speakers]]
@@ -37,4 +36,4 @@
 1. Technical details
    1. [[Backend-Repository]]
    1. [[Models]]
-1. [[OS4-Wuensche,-Abweichungen-von-3]]
+1. [[Whishes and changes to OS3]]
