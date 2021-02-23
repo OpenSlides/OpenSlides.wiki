@@ -2,6 +2,7 @@
 
 Before editing in this wiki see the [[How To]]!
 
+1. [[DE:Konzept OpenSlides 4]]
 1. Introduction to functionality
    1. [[Agenda]]
    1. [[List of speakers]]
@@ -22,4 +23,4 @@ Before editing in this wiki see the [[How To]]!
 1. Technical details
    1. [[Backend-Repository]]
    1. [[Models]]
-1. [[OS4-Wuensche,-Abweichungen-von-3]]
+1. [[Whishes and changes to OS3]]

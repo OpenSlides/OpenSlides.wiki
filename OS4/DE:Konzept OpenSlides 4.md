@@ -1,5 +1,7 @@
 # OpenSlides 4
 
+**Achtung**: Dieses Dokument beinhaltet ursprüngliche Ideen für OpenSlides 4 um November 2019 herum. Es ist nicht mehr aktuell und nur für Interessenten für die Hintergründe um OpenSlides 4 noch vorhanden.
+
 [Schaubilder](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=OpenSlides4-diagram#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1G6RP76oEozLd9RPcb8jUiYi3XH4aMr8r%26export%3Ddownload)
 
 ## Inhaltsverzeichnis
