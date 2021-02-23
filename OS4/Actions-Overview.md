@@ -1,0 +1,78 @@
+## Committees
+
+- [[committee.create]]
+- [[committee.update]]
+- [[committee.delete]]
+
+## Meetings
+
+- [[meeting.create_from_template]]
+- [[meeting.create]]
+- [[meeting.delete]]
+- [[meeting.set_font]]
+- [[meeting.set_logo]]
+- [[meeting.update]]
+- [[meeting.unset_font]]
+- [[meeting.unset_logo]]
+
+## Assignments
+
+- [[assignment.create]]
+- [[assignment.delete]]
+- [[assignment.update]]
+- [[assignment_candidate.create]]
+- [[assignment_candidate.delete]]
+- [[assignment_candidate.sort]]
+
+## Groups
+
+- [[group.create]]
+- [[group.delete]]
+- [[group.set_permission]]
+- [[group.update]]
+
+## List of speakers (LOS)
+
+- [[meeting.delete_all_speakers_of_all_lists]]
+
+## Personal notes
+
+- [[personal_note.create]]
+- [[personal_note.delete]]
+- [[personal_note.update]]
+
+## Temporary users
+
+- [[user.create_temporary]]
+- [[user.delete_temporary]]
+- [[user.update_temporary]]
+- [[user.generate_new_password_temporary]]
+- [[user.reset_password_to_default_temporary]]
+- [[user.set_password_temporary]]
+
+## Users
+
+- [[user.create]]
+- [[user.delete]]
+- [[user.update]]
+- [[user.generate_new_password]]
+- [[user.reset_password_to_default]]
+- [[user.set_password]]
+- [[user.merge_to_non_temporary]]
+
+## Operator requests
+
+- [[user.set_password_self]]
+- [[user.update_self]]
+
+## Projector and Projection
+- [projector.create](projection#projectorcreate)
+- [projector.update](projection#projectorupdate)
+- [projector.delete](projection#projectordelete)
+- [projector.control_view](projection#projectorcontrol_view)
+- [projector.project](projection#project-something-projectorproject)
+- [projection.delete](projection#unproject-without-historyprojectiondelete)
+- [projector.next](projection#projectornext)
+- [projector.previous](projection#projectorprevious)
+- [projector.add_to_preview](projection#projectoradd_to_preview)
+- [projector.project_preview](projection#projectorproject_preview)

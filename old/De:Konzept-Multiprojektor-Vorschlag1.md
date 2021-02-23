@@ -1,8 +1,9 @@
 # Multiprojektor Vorschlag 1
 Anmerkungen:
+
 Mit "aktiv" meine ich im aktuellen Fall, dass die Schaltfläche blau ist (CSS-Klasse `btn-primary`).
 
-###Generell:
+### Generell:
 
 1. Jeder Projektor hat ein Name und eine ID. Die URL lautet `/projector/{id}`
 2. Es gibt einen Standardprojektor "Defaultprojector" (ID: 1).
@@ -22,7 +23,7 @@ In einem Auswahlmenü (Dropdown, ...) von Projektor A darf man eine gesetzte Sta
 Zu 9.)
 In der Konfiguration sollte wählbar sein, ob das Bild schwarz oder weiß ist. Andere Farben sind nicht notwendig?
 
-###Projektorschaltfläche:
+### Projektorschaltfläche:
 
 1. Neben der Projektorschaltfläche ist ein Dropdownmenü mit allen gelisteten Projektoren. Man kann einen auswählen.
 2. Klickt man auf die Projektorschaltfläche wird das Objekt auf dem Projektor mit der dazugehörigen Standardprojektion projiziert. Die Projektorschaltfläche wird aktiv.
@@ -32,14 +33,14 @@ Zu 3.)
 Wie sollen die Fälle gelöst werden, bei denen das Menü jetzt schon vorhanden ist (z.B. Agenda: Nur Hauptpunkt oder Unterpunkte)?
 Es soll die Wahl nicht gespeichert werden: Ist Projektor A für diese Standardprojektion vorgesehen und es wird Projektor B gewählt, dann wird beim Klick auf die Projektorschaltfläche Projektor A gewählt.
 
-###Messages und Countdown:
+### Messages und Countdown:
 
 1. Neben der Projektorschaltfläche ist ein Dropdownmenü mit allen gelisteten Projektoren. Man kann beliebig viele anwählen.
 2. Im Menü gibt es die Möglichkeit alle Projektoren anzuwählen oder abzuwählen.
 3. Standardmäßig sind alle Projektoren ausgewählt.
 4. Wird die Projektorschaltfläche gedrückt, wird auf die gewählten Projektoren projiziert. Wie Auswahl muss gespeichert werden.
 
-###Projektorvorschau:
+### Projektorvorschau:
 
 1. In der Vorschau wird immer nur ein Projektor angezeigt (Platz- und Estetikgründe).
 2. Es gibt ein Dropdownmenü zum wählen des gezeigten Projektors.
@@ -48,12 +49,12 @@ Es soll die Wahl nicht gespeichert werden: Ist Projektor A für diese Standardpr
 5. Es gibt ein Dropdownmenü für die Standardprojektionen.
 6. Es gibt eine Schaltfläche, um auf die Projektorverwaltungsansicht zu gelangen.
 
-###Projektorverwaltungsansicht:
+### Projektorverwaltungsansicht:
 
 1. Es gibt eine neue Ansicht mit allen Vorschauansichten.
 2. Hier werden die Schaltflächen "Identifizieren", "Hinzufügen" und "Löschen" implementiert (Löschen jeweils pro Vorschau).
 3. Für jede Ansicht wird der Titel und die ID angezeigt. Es gibt eine Schaltfläche, um den Namen zu bearbeiten.
 
-###Sonstiges:
+### Sonstiges:
 
 1. Es gibt keine neuen Rechte. Für die Verwaltung wird `projector.can_manage` benutzt.

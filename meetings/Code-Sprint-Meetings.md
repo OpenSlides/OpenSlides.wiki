@@ -11,5 +11,5 @@
 * [[Meeting 11]] | Osnabrück, 19.-21.1.2018
 * [[Meeting 12]] | Osnabrück, 22.-24.8.2018
 * Meeting 13 | Osnabrück, 17.-20.1.2019
-* Meeting 14 | Osnabrück, 3.-5.1.2020
+* [[Meeting 14]] | Osnabrück, 3.-5.1.2020
 * [[Meeting 15]] | virtuell, 7.-8.1.2021

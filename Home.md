@@ -1,32 +1,34 @@
 Welcome to the OpenSlides wiki!
 
-
-## For OpenSlides Users
 * [Release Notes](Releases)
-* [[CSV Import]]
-* [Edit database with sqlite](Sqlite)
-
-## For OpenSlides Developers
-* [[Labels]]
-* [[De:Plugins]]
 * [[De:Wuensche]]
-* [[De:Eigenen Code beitragen]]
-* [[De:Code-Richtlinien für OpenSlides]]
-* [[De:Repository Struktur]]
-* [[Make Release]]
+* [[De:Datenschutzerklärung]]
 * [[Code Sprint Meetings]]
-* [[List of commit ids of old development versions]]
-* [[Typescript Coding Guidelines]]
 
-### Concepts / Ideas
+## OpenSlides 3
+* [[Coding-Guidelines]]
+* [[De:Eigenen-Code-beitragen]]
+* [[De:Repository-Struktur]]
+* [[De:Wünsche-und-TODOs]]
+* [[Make-Release]]
+* [[HTML-Coding-Guidelines]]
+* [[Typescript-Coding-Guidelines]]
+
+## OpenSlides 4
 * [Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
+* [OpenSlides 4 menu](OpenSlides4Home)
 
-outdated:
-* [[De: Konzept Wahlen in OpenSlides]]
-* [[De:Konzept Notify-System]]
-* [[De:Konzept Multiprojektor]]
-* [[De:Konzept für Personen Gruppen Teilnehmer Benutzer in OpenSlides]]
+## Outdated (mostly OpenSlides Version <= 2):
+* [[CSV Import]]
+* [[De:Code-Richtlinien-für-OpenSlides]]
 * [[De:Konzept-Antragsverwaltung]]
-* [[De:Konzept für die automatische Nummerierung der Tagesordnung]]
-* [[Multi instance server]]
-
+* [[De:Konzept-für-die-automatische-Nummerierung-der-Tagesordnung]]
+* [[De:Konzept-für-Personen-Gruppen-Teilnehmer-Benutzer-in-OpenSlides]]
+* [[De:Konzept-Multiprojektor-Vorschlag1]]
+* [[De:Konzept-Multiprojektor]]
+* [[De:Konzept-Notify-System]]
+* [[De:Konzept-PlugPlay-Veranstaltungssystem]]
+* [[De:Konzept-Wahlen-in-OpenSlides]]
+* [[De:Plugins]]
+* [[Multi-instance-server]]
+* [[Sqlite]]

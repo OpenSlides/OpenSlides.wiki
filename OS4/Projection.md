@@ -1,0 +1,157 @@
+## General structure
+A meeting has multiple projectors that can project some models within this meeting. There is at least one projector in the meeting and one *reference projector*. This projector cannot be deleted and gives a "hint" for the *current list of speakers* where to look for the "current" item.
+
+## Projectors
+Projectors have many fields, that plainly can be updated. The `scale` and `scroll` fields have a dedicated action to control them. The `projector/used_as_reference_projector_meeting_id` can only be updated by updating the `meeting/reference_projector_id`.
+
+Projectors can be the default projectors for something to project. The structured relation `meeting/default_projector_$_id` provides the default projector id for each type of default (Look in the models.yml to see a list of all template replacements). It is also only settable by updating the meeting.
+
+All projector management actions:
+
+### `projector.create`
+Payload
+
+    // Required
+    name: string;
+    meeting_id: Id;
+
+    // Optional
+    width: number
+    aspect_ratio_numerator: number
+    aspect_ratio_denominator: number
+    color: string
+    background_color: string
+    header_background_color: string
+    header_font_color: string
+    header_h1_color: string
+    chyron_background_color: string
+    chyron_font_color: string
+    show_header_footer: boolean
+    show_title: boolean
+    show_logo: boolean
+    show_clock: boolean
+
+All color strings must match `^#[0-9a-f]{6}$`
+
+### `projector.update`
+Payload
+
+    // Required
+    id: Id;
+
+    // Optional
+    name: string;
+    width: number
+    aspect_ratio_numerator: number
+    aspect_ratio_denominator: number
+    color: string
+    background_color: string
+    header_background_color: string
+    header_font_color: string
+    header_h1_color: string
+    chyron_background_color: string
+    chyron_font_color: string
+    show_header_footer: boolean
+    show_title: boolean
+    show_logo: boolean
+    show_clock: boolean
+
+All color strings must match `^#[0-9a-f]{6}$`
+
+### `projector.delete`
+Payload
+
+    id: Id;
+
+This must be prevented, if the `projector/used_as_reference_projector_meeting_id` is set. If the meeting had some defaults assigned to the projector to delete (`meeting/default_projector_$_id`), these must change to the `meeting/reference_projector_id`.
+
+### `projector.control_view`
+Payload:
+
+    field: "scale" | "scroll"
+    direction: "up" | "down" | "reset"
+    step?: number
+
+Calling this action modifies the given field. Directions:
+
+- up: Add `step` (1 as default) to the field
+- down: Subtract `step` (1 as default) from the field
+- reset: Set the field to 0
+
+If the given `step` is less than 1 it is set to 1.
+
+## Projections
+A *projection* is a kind of M2M model connecting projectors and the projected objects. The projected object is referenced through `projection/content_object_id`. The projector is referenced through `projection/current_projector_id`. (Note: for `preview_projector_id` and `history_projector_id` see [Preview and history](#preview-and-history)). The projection holds optional `options` in a client-defined JSON object. A projection can be stable or unstable (boolean field `stable`). This allows for these projections to stay projected, something else is projected on the projector. Each projection has a `weight` so they can be ordered and a `type`. The type is an optional string the client can provide. It allows for distinguishing between two projections of with the same `content_object_id`
+
+A projector can have multiple current projections, but there can be at most only one unstable projection.
+
+Two projections are called *equal* if their `content_object_id`, `stable` and `type` are equal.
+
+## Project something (`projector.project`)
+Payload:
+
+    ids: Id[]; // you can project on multiple projectors
+    content_object_id: Fqid;
+    options?: JSON;
+    stable?: boolean;
+    type?: string;
+
+As an example, we are going to project `motion/1` on projector 1 and 2 (unstable and no type). First it is checked, that the content object (the motion) can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
+
+If the stable flag is `false`, check **all other projectors except the given ones** of this meeting, if there is a current equal projection (here: `content_object_id="motion/1"`, `stable=False` and `type=None`). Unset all these `projector/current_projection_ids` relations and append these projections to the history of the corresponding projector.
+
+Additionally, if the stable flag is `false`, move all unstable projections on the given projectors to the history.
+
+Now create a projection for each projector to project on. In our example two projections, one for projector 1 and one for projector 2, must be created. These projections are added to the corresponding `projector/current_element_ids`.
+
+Note that the `ids` in the payload can be an empty array. This is intentional and used to unproject a certain content object.
+
+## Unproject without history (`projection.delete`)
+Payload
+
+    id: Id; // projection id
+
+It is only allowed to do so for projections with the `current_projector_id` relation set.
+
+## Preview and history
+A projector has two relations `projector/preview_projection_ids` and `projector/history_projection_ids` holding the preview and history. Referenced projections are only allowed to be unstable. Both relations are ordered through `projection/weight`:
+
+- Preview: The projection with the lowest weight is the next one to project. New projections in the preview get `max(weight)+1`.
+- History: The projection with the lowest weight is the oldest. New projections in the history get `max(weight)+1`.
+
+It might be possible, that multiple projections must be moved into the preview or history. They must get different weights, but the order is not given, so the backend is free to choose an order.
+
+Invariant: A projection must always have exactly one of `preview_projector_id`, `current_projector_id` and `history_projector_id` set.
+
+To navigate projections between preview, current and history, there are two actions:
+
+### `projector.next`
+Payload:
+
+    id: Id; // projector id
+
+If there is no projection in the `projector/preview_projection_ids` do nothing. Move all unstable projections in `projector/current_projection_ids` to the history. Add the lowest-weight projection in `projector/preview_projection_ids` to `projector/current_projection_ids` and remove it from the preview.
+
+### `projector.previous`
+Payload:
+
+    id: Id; // projector id
+
+If there is no projection in the `projector/history_projection_ids` do nothing. Move all unstable projections in `projector/current_projection_ids` to the front of the preview, so they get `min(weight)-1` weight. Add the highest-weight projection in `projector/history_projection_ids` to `projector/current_projection_ids` and remove it from the history.
+
+## Manage the preview
+The preview is a bit more managed than the history:
+
+### `projector.add_to_preview`
+This action has the same payload as `projector.project`, but it adds the implied projection to the end of each projector's preview. Each projection gets the weight of `max(weight)+1` per projector preview.
+
+### `projector.project_preview`
+Payload:
+
+    id: Id; // projection id
+
+The given projection must be in a preview of a projector. Move all unstable projections in `projector/current_projection_ids` to the history. Add the given projection to `projector/current_projection_ids` and remove it from the preview.
+
+## Permissions
+
+For all actions `projector.can_manage` is required.

@@ -1,3 +1,0 @@
-Hi
-
-Link to [[B]]
