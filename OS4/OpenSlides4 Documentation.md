@@ -1,5 +1,3 @@
-# OpenSlides 4 Documentation
-
 ### Table of contents
 
 Before editing in this wiki see the [[How To]]!

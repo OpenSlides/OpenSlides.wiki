@@ -15,8 +15,9 @@ Welcome to the OpenSlides wiki!
 * [[Typescript-Coding-Guidelines]]
 
 ## OpenSlides 4
-* [Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
-* [OpenSlides 4 menu](OpenSlides4-Home)
+* [[DE:Konzept OpenSlides 4]]
+* [[OpenSlides4 Documentation]]
+* [[OS4-Wuensche,-Abweichungen-von-3]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[CSV Import]]
