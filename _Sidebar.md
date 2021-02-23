@@ -15,20 +15,26 @@
 * [[Typescript-Coding-Guidelines]]
 
 ## OpenSlides 4
-* [Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
-* [OpenSlides 4 menu](OpenSlides4Home)
+[Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
 
-## Outdated (mostly OpenSlides Version <= 2):
-* [[CSV Import]]
-* [[De:Code-Richtlinien-für-OpenSlides]]
-* [[De:Konzept-Antragsverwaltung]]
-* [[De:Konzept-für-die-automatische-Nummerierung-der-Tagesordnung]]
-* [[De:Konzept-für-Personen-Gruppen-Teilnehmer-Benutzer-in-OpenSlides]]
-* [[De:Konzept-Multiprojektor-Vorschlag1]]
-* [[De:Konzept-Multiprojektor]]
-* [[De:Konzept-Notify-System]]
-* [[De:Konzept-Plug&Play-Veranstaltungssystem]]
-* [[De:Konzept-Wahlen-in-OpenSlides]]
-* [[De:Plugins]]
-* [[Multi-instance-server]]
-* [[Sqlite]]
+1. Introduction to functionality
+   1. [[Agenda]]
+   1. [[List of speakers]]
+   1. [[Motions]]
+      1. [[State and Workflow]]
+   1. [[Assignments]]
+   1. [[Voting]]
+   1. [[Projection]]
+   1. [[Permission System]]
+   1. [[Organisation level]]
+1. [[Actions|Actions-Overview]]
+1. [[Buildsystem]]
+1. [[Development organization]]
+1. Services
+   1. [[Auth Service]]
+   1. [[Action Service]]
+   1. [[Presenter Service]]
+1. Technical details
+   1. [[Backend-Repository]]
+   1. [[Models]]
+1. [[OS4-Wuensche,-Abweichungen-von-3]]

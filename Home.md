@@ -16,7 +16,7 @@ Welcome to the OpenSlides wiki!
 
 ## OpenSlides 4
 * [Konzept OpenSlides 4.0](https://github.com/OpenSlides/OpenSlides/wiki/DE%3A-Konzept-OpenSlides-4)
-* [OpenSlides 4 menu](OpenSlides4Home)
+* [OpenSlides 4 menu](OpenSlides4-Home)
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[CSV Import]]
@@ -27,7 +27,7 @@ Welcome to the OpenSlides wiki!
 * [[De:Konzept Multiprojektor Vorschlag1]]
 * [[De:Konzept Multiprojektor]]
 * [[De:Konzept Notify System]]
-* [[De:Konzept PlugPlay Veranstaltungssystem]]
+* [[De:Konzept Plug-and-Play Veranstaltungssystem]]
 * [[De:Konzept Wahlen in OpenSlides]]
 * [[De:Plugins]]
 * [[Multi-instance-server]]
