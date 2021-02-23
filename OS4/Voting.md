@@ -124,7 +124,7 @@ Next to integers (>= 0) special values can be given:
 - -1: Majority
 - -2: Undocumented
 
-_Undocumented_ is the default value for all fields in an analog poll. So, every field, that is sent as `undefined` or `-2`, will be converted to `-2` => _Undocumented_. Then, the client notice, that those fields are not set.
+_Undocumented_ is the default value for all fields in an analog poll. So, every field, that is not set in the payload must be set to `-2` in the action service.
 
 The state is directly set to _finished_. If the flag `publish_immediately` is set to true in the payload, the state is set to _published_.
 

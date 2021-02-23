@@ -6,3 +6,22 @@ TODO:
 - auto-creation of agenda items
 - creating agenda items manually
 - agenda item tree, visibilities, calculated fields
+
+## Additional fields during creation of agenda content objects
+
+During creation of agenda content object additional fields can be given to modify the behavior of the created agenda item:
+- `agenda_create: boolean;`
+- `agenda_type: number;`
+- `agenda_parent_id: number;`
+- `agenda_comment: string;`
+- `agenda_duration: number;`
+- `agenda_weight: number;`
+
+Regarding `agenda_create`: This field indicates, if the agenda item should be created (true), should not be created (false) or use the default (undefined/null). Note: There is a setting (`meeting/agenda_item_creation`) which takes control over this field:
+
+- `always`: force set `agenda_create` to true
+- `never`: force set `agenda_create` to false
+- `default_yes`: set `agenda_create` to true, if it was undefined/null
+- `default_no`: force set `agenda_create` to false, if it was undefined/null
+
+All other fields are used for the created agenda item directly.

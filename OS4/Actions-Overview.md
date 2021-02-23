@@ -1,8 +1,8 @@
 ## Committees
 
 - [[committee.create]]
-- [[committee.update]]
 - [[committee.delete]]
+- [[committee.update]]
 
 ## Meetings
 
@@ -34,6 +34,25 @@
 ## List of speakers (LOS)
 
 - [[meeting.delete_all_speakers_of_all_lists]]
+
+## Motions
+
+- [[motion_block.create]]
+- [[motion_block.delete]]
+- [[motion_block.update]]
+- [[motion_category.create]]
+- [[motion_category.delete]]
+- [[motion_category.number_motions]]
+- [[motion_category.sort_motions_in_category]]
+- [[motion_category.sort]]
+- [[motion_category.update]]
+- [[motion_statute_paragraph.create]]
+- [[motion_statute_paragraph.delete]]
+- [[motion_statute_paragraph.sort]]
+- [[motion_statute_paragraph.update]]
+- [[motion_submitter.create]]
+- [[motion_submitter.delete]]
+- [[motion_submitter.sort]]
 
 ## Personal notes
 
