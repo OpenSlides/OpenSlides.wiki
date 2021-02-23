@@ -1,4 +1,4 @@
-[[Home]]
+**[[Home]]**
 
 * [Release Notes](Releases)
 * [[De:Wuensche]]
@@ -27,7 +27,7 @@
 * [[De:Konzept-Multiprojektor-Vorschlag1]]
 * [[De:Konzept-Multiprojektor]]
 * [[De:Konzept-Notify-System]]
-* [[De:Konzept-PlugPlay-Veranstaltungssystem]]
+* [[De:Konzept-Plug&Play-Veranstaltungssystem]]
 * [[De:Konzept-Wahlen-in-OpenSlides]]
 * [[De:Plugins]]
 * [[Multi-instance-server]]
