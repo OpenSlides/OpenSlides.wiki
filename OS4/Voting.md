@@ -4,7 +4,7 @@ The general voting structure consists of three models: _poll_, _option_ and _vot
 
 A poll can have a `content_object_id` referring to the object that is voted about. This may be an assignment or a motion, but the relation can also be empty. This would be a standalone poll.
 
-A poll has a `type`, which can be `analog`, `named` or `pseudoanonymous`. The two latter types are forms of _electronic voting_, which are only allowed types if `organisation/enable_electronic_voting` is true. If the analog type is choosen, poll results can directly be entered and updated after creation. This is only for editorial purposes and OpenSlides does not support some kind of single-votes entering. Only a ballot paper can be generated in the client. The electronic voting types are fully integrated in OpenSlides. Votes must be given by actual users, furthermore modifying them afterwards is not possible. There is the possibility of getting a record of each vote after the voting next to the accumulated result.
+A poll has a `type`, which can be `analog`, `named` or `pseudoanonymous`. The two latter types are forms of _electronic voting_, which are only allowed types if `organisation/enable_electronic_voting` is true. If the analog type is chosen, poll results can directly be entered and updated after creation. This is only for editorial purposes and OpenSlides does not support some kind of single-votes entering. Only a ballot paper can be generated in the client. The electronic voting types are fully integrated in OpenSlides. Votes must be given by actual users, furthermore modifying them afterwards is not possible. There is the possibility of getting a record of each vote after the voting next to the accumulated result.
 
 The `pollmethod` determines the way users can vote about options. Currently, there are four methods:
 - `Y`: It is allowed to give Yes-votes to options
@@ -43,7 +43,7 @@ For analog polls, six fields `votes*` and `amount_global_*` can also be given (s
 It is possible to give global votes, so a user must not vote for one or more options. If these global votes should be enabled can be set in `global_yes`, `global_no` and `global_abstain`. If such a global vote is given, the value is saved to the _global option_ (`poll/global_option_id`).
 
 ## Electronic voting
-The main flow of states and the way the models are organised is mainly focused on electronic votes. This type of votes fits well in the modellation, but analog votes (see below) do have many specialities.
+The main flow of states and the way the models are organized is mainly focused on electronic votes. This type of votes fits well in the modellation, but analog votes (see below) do have many specialities.
 
 Some fields can be given on creation, which have effects on electronic voting (they are ignored in the analog case):
 - `entitled_group_ids`: Determines which users are allowed to vote. If not provided, the relation is empty.
@@ -77,7 +77,7 @@ The payload for [poll.vote](https://github.com/OpenSlides/openslides-backend-coo
     value: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
 }
 ```
-In general, exactly one of the four possibilities for `value` must be given and the last three ones are for global votes. If one is given and the corresponsing `global_*` is false, this will raise an error. If an option is omitted, no votes are created for the option. At least one option with one vote has to be present. This is enforced through `min_votes_amount` since it must always be >= 1.
+In general, exactly one of the four possibilities for `value` must be given and the last three ones are for global votes. If one is given and the corresponding `global_*` is false, this will raise an error. If an option is omitted, no votes are created for the option. At least one option with one vote has to be present. This is enforced through `min_votes_amount` since it must always be >= 1.
 
 For the pollmethod `Y` and `N` the amount of votes is provided by the client and must be an integer >= 0. The value can only be 0 or 1.
 
@@ -90,7 +90,7 @@ If the vote is valid, vote objects are created, one for each given option with t
 ## User in vote objects
 The key `user_id` in the vote payload allowes the request user to vote for other users. This is the feature _vote delegation_. If the user id is omitted, the request user votes for himself. So there are two users, which may be equal:
 1) The _request user_, which votes about the _vote user_
-2) The user given by `user_id` (or the request user itself) is the _vote user_. This is the userfor which the votes are created.
+2) The user given by `user_id` (or the request user itself) is the _vote user_. This is the user for which the votes are created.
 
 If the request user and vote user are different users, it must be checked if the request user actually can vote for the vote user. This is the case if the request user is the user linked in the vote users `user/vote_delegated_$_to_id` for the current implicit meeting. In contrast, if both users are equal (voting for ones own), the user must not have his vote delegated, so `user/vote_delegated_$_to_id` must be empty.
 
