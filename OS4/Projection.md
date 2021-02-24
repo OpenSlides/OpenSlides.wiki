@@ -68,9 +68,10 @@ This must be prevented, if the `projector/used_as_reference_projector_meeting_id
 ### `projector.control_view`
 Payload:
 
-    field: "scale" | "scroll"
-    direction: "up" | "down" | "reset"
-    step?: number
+    id: Id;
+    field: "scale" | "scroll";
+    direction: "up" | "down" | "reset";
+    step?: number;
 
 Calling this action modifies the given field. Directions:
 
