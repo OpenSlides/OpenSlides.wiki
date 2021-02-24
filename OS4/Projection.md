@@ -114,7 +114,7 @@ Payload
 
     id: Id; // projection id
 
-It is only allowed to do so for projections with the `current_projector_id` relation set.
+It is only allowed to do so for projections with the `current_projector_id` or `preview_projector_id` relation set.
 
 ## Preview and history
 A projector has two relations `projector/preview_projection_ids` and `projector/history_projection_ids` holding the preview and history. Referenced projections are only allowed to be unstable. Both relations are ordered through `projection/weight`:
@@ -154,6 +154,14 @@ Payload:
     id: Id; // projection id
 
 The given projection must be in a preview of a projector. Move all unstable projections in `projector/current_projection_ids` to the history. Add the given projection to `projector/current_projection_ids` and remove it from the preview.
+
+### `projector.sort_preview`
+Payload:
+
+    id: Id; // projector id
+    projection_ids: Id[];
+
+All projections from the projectors `projector/preview_projection_ids` must be given. The `projection/weight` must be changed accordingly.
 
 ## Permissions
 

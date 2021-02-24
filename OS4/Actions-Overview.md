@@ -95,3 +95,4 @@
 - [projector.previous](projection#projectorprevious)
 - [projector.add_to_preview](projection#projectoradd_to_preview)
 - [projector.project_preview](projection#projectorproject_preview)
+- [projector.sort_preview](projection#projectorsort_preview)
