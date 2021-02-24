@@ -101,7 +101,9 @@ As an example, we are going to project `motion/1` on projector 1 and 2 (unstable
 
 If the stable flag is `false`, check **all other projectors except the given ones** of this meeting, if there is a current equal projection (here: `content_object_id="motion/1"`, `stable=False` and `type=None`). Unset all these `projector/current_projection_ids` relations and append these projections to the history of the corresponding projector.
 
-Additionally, if the stable flag is `false`, move all unstable projections on the given projectors to the history.
+Additionally, if the stable flag is `false`:
+- move all unstable projections on the given projectors to the history.
+- set the projector scroll to 0 for all given projectors.
 
 Now create a projection for each projector to project on. In our example two projections, one for projector 1 and one for projector 2, must be created. These projections are added to the corresponding `projector/current_element_ids`.
 
