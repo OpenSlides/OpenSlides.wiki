@@ -2,7 +2,7 @@
 ```
 {
 // Required
-    meeting_id: Id;
+    id: Id;
 
 // Optional
     title: string;
