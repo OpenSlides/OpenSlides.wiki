@@ -15,7 +15,7 @@ The `pollmethod` determines the way users can vote about options. Currently, the
 ## Creating a poll (`poll.create`)
 When creating a poll, the `type` and `pollmethod` are required and at least one option has to be provided. Next to creating the poll, each option is created. The `option/weight` is set accordingly to the order given in the payload.
 
-An option must have one of `text` or `content_object_id` given. If `text` is given, the user can give own pieces of text to vote about (Some kind of free-hand quick polls), or it is voted about objects in OpenSlides such as users. After creating a poll, options cannot be added, removed or updated (Note: updating is only allowed for analog polls, see the analog poll section).
+An option must have one of `text` or `content_object_id` given. If `text` is given, the user can give own pieces of text to vote about (Some kind of free-hand quick polls), or it is voted about objects in OpenSlides such as users. After creating a poll, options cannot be added, removed or updated (Note: updating is only allowed for analog polls, see the analog poll section). The options must be unique in the way that each non-empty `text` is unique and each non-empty `content_object_id` is unique.
 
 The _global option_ is also created: This is an additional option object, which is linked to the poll with `poll/global_option_id` (it is not linked in `poll/option_ids`). This option neither has a text nor a content object. The weight can be set to 1.
 
