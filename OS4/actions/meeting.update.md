@@ -113,7 +113,7 @@
     assignment_poll_sort_poll_result_by_votes: boolean;
     assignment_poll_default_type: string;
     assignment_poll_default_method: string;
-    assignment_poll_default_100_percent_base:;
+    assignment_poll_default_100_percent_base: string;
     assignment_poll_default_majority_method: string;
     assignment_poll_default_group_ids: Id;
 
