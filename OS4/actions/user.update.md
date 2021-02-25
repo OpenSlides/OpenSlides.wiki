@@ -1,10 +1,10 @@
 ## Payload
 ```
 {
-// Required:
+// Required
     id: Id;
 
-// Optional:
+// Optional
 // Group A
     username: string;
     title: string;

@@ -96,3 +96,12 @@
 - [projector.add_to_preview](projection#projectoradd_to_preview)
 - [projector.project_preview](projection#projectorproject_preview)
 - [projector.sort_preview](projection#projectorsort_preview)
+
+## Projector content objects
+
+- [[projector_countdown.create]]
+- [[projector_countdown.delete]]
+- [[projector_countdown.update]]
+- [[projector_message.create]]
+- [[projector_message.delete]]
+- [[projector_message.update]]

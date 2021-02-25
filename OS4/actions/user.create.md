@@ -1,10 +1,10 @@
 ## Payload
 ```
 {
-// Required:
+// Required
     username: string;
 
-// Optional:
+// Optional
     title: string;
     first_name: string;
     last_name: string;

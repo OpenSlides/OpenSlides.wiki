@@ -1,10 +1,10 @@
 ## Payload
 ```
 {
-// Required:
+// Required
     id: number;
 
-// Optional:
+// Optional
     title: string;
     internal: boolean;
     motion_ids: Id[];

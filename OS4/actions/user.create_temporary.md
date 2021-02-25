@@ -1,11 +1,11 @@
 ## Payload
 ```
 {
-// Required:
+// Required
     meeting_id: Id
     username: string;
 
-// Optional:
+// Optional
     title: string;
     first_name: string;
     last_name: string;
