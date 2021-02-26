@@ -40,7 +40,7 @@ Updating a poll is always possible in the _Created_ state. This includes all fie
 For analog polls, six fields `votes*` and `amount_global_*` can also be given (see the section about analog polls).
 
 ## Global votes
-It is possible to give global votes, so a user must not vote for one or more options. If these global votes should be enabled can be set in `global_yes`, `global_no` and `global_abstain`. If such a global vote is given, the value is saved to the _global option_ (`poll/global_option_id`).
+It is possible to give global votes, so a user must not vote for one or more options. Enabling each global vote is done with `global_yes`, `global_no` and `global_abstain`. If such a global vote is given, the value is saved to the _global option_ (`poll/global_option_id`).
 
 ## Electronic voting
 The main flow of states and the way the models are organized is mainly focused on electronic votes. This type of votes fits well in the modellation, but analog votes (see below) do have many specialities.
