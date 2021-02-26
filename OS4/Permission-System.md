@@ -15,6 +15,8 @@ These are hierarchical: `superuser` includes `can_manage_organisation` which inc
 
 A user with `can_manage_organisation` is indirectly a committee manager for every committee.
 
+A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *entering* (maybe a new terminology is needed here) committees and meetings.
+
 Most actions rely on this field and user associations. E.g. can a user update a subset of fields of committee, if he is a committee manager (relation `committee/manager_ids`) and more fields, if he has `can_manage_organisation`. Since this is highly specific, it has to be documented for each action.
 
 ### In a meeting

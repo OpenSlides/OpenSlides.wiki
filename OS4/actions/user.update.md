@@ -50,8 +50,6 @@ The request user needs the organization management level `can_manage_users` to u
 
 Group B and C:
 
-If the request user has the organization management level `can_manage_users`, he can update these fields. Else:
-
 All fields are meeting specific (via template replacements). For each meeting is decided: It is allowed, if the request user has `user.can_manage` in the meeting.
 
 Group C:
