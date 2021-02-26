@@ -87,7 +87,7 @@
     motion_poll_default_type: string;
     motion_poll_default_100_percent_base: string;
     motion_poll_default_majority_method: string;
-    motion_poll_default_group_ids: Id;
+    motion_poll_default_group_ids: Id[];
 
     users_sort_by: string;
     users_enable_presence_view: boolean;
@@ -115,7 +115,7 @@
     assignment_poll_default_method: string;
     assignment_poll_default_100_percent_base: string;
     assignment_poll_default_majority_method: string;
-    assignment_poll_default_group_ids: Id;
+    assignment_poll_default_group_ids: Id[];
 
     poll_ballot_paper_selection: string;
     poll_ballot_paper_number: number;
@@ -124,7 +124,7 @@
     poll_default_method: string;
     poll_default_100_percent_base: string;
     poll_default_majority_method: string;
-    poll_default_group_ids: Id;
+    poll_default_group_ids: Id[];
 
 // Group B
     present_user_ids: user/is_present_in_meeting_ids;
