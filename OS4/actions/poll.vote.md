@@ -1,0 +1,33 @@
+## Payload
+```
+{
+    id: Id;
+    user_id: id;
+
+// pollmethod in (Y, N)
+    value: {<option_id>: <amount>} | 'Y' | 'N' | 'A';
+
+// pollmethod not in (Y, N)
+    value: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
+}
+```
+
+## Action
+This action is not allowed for analog polls, use <code>[[option.update]]</code> to manipulate vote data per option.
+
+ - Exactly one of the four options must be given (the object or `Y`/`N`/`A`)
+ - 'Y' is only valid if `poll/global_yes` is true
+ - 'N' is only valid if `poll/global_no` is true
+ - 'A' is only valid if `poll/global_abstain` is true
+
+Notes for pollmethod in (Y, N):
+ - amounts must be integer numbers >= 0.
+ - ids must be integers of valid option ids for this poll, but not the global option
+ - amounts must be 0 or 1
+ - The sum of all amounts must be >= `poll/min_votes_amount` and <= `poll/max_votes_amount`
+
+For more details, see [[voting#cast-a-ballot]]
+
+## Permissions
+
+See [[voting#user-in-vote-objects]] especially for the definition of _entitled users_ and the vote delegation feature.

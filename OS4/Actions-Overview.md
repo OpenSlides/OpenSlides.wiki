@@ -87,6 +87,15 @@
 ## Voting
 
 - [[option.update]]
+- [[poll.create]]
+- [[poll.delete]]
+- [[poll.update]]
+- [[poll.start]]
+- [[poll.stop]]
+- [[poll.publish]]
+- [[poll.reset]]
+- [[poll.anonymize]]
+- [[poll.vote]]
 
 ## Projector and Projection
 - [projector.create](projection#projectorcreate)

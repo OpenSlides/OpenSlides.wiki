@@ -12,7 +12,9 @@ The `pollmethod` determines the way users can vote about options. Currently, the
 - `YN`: Yes- and No-votes can be given per option
 - `YNA`: Yes- No- and Abstain-votes can be given per option
 
-## Creating a poll (`poll.create`)
+## Creating a poll
+See <code>[[poll.create]]</code>.
+
 When creating a poll, the `type` and `pollmethod` are required and at least one option has to be provided. Next to creating the poll, each option is created. The `option/weight` is set accordingly to the order given in the payload.
 
 An option must have one of `text` or `content_object_id` given. If `text` is given, the user can give own pieces of text to vote about (Some kind of free-hand quick polls), or it is voted about objects in OpenSlides such as users. After creating a poll, options cannot be added, removed or updated (Note: updating is only allowed for analog polls, see the analog poll section). The options must be unique in the way that each non-empty `text` is unique and each non-empty `content_object_id` is unique.
@@ -58,12 +60,14 @@ The meeting model contains fields for defaults:
 - `poll_default_group_ids`
 The backend **does not** respect these defaults, they are only for the client. Also, if the content object if from `motion` or `assignment`, there are special defaults for them. Every setting for `poll_` is also available with the prefixes `motion_poll_` and `assignment_poll_`. These settings are also only relevant for the client.
 
-### Cast a ballot (`poll.vote`)
-Entitled users (see below for an explainations about users) can only vote if the poll's state is _Started_. They can vote once and the vote cannot be changed. If it was successful, the request user is saved into `poll/voted_ids`, so it can be checked if a user has already voted.
+### Cast a ballot
+See <code>[[poll.vote]]</code>.
+
+Entitled users (see below for an explainations about users) can only vote if the poll's state is _started_. They can vote once and the vote cannot be changed. If it was successful, the request user is saved into `poll/voted_ids`, so it can be checked if a user has already voted.
 
 A vote object can hold `weight` and `value`. `weight` saves the "amount of votes" from the `vote/user_id` (potentially empty for pseudoanonymous polls) for the one `value`. It can be `Y`, `N`, `A`. E.g. for the `Y` pollmethod, while processing one vote from one user, one vote object with value `Y` for each option with weight > 0 is created. No vote objects with values `N` or `A` are created (except for the global option). For the pollmethod `YNA` up to three vote objects, one for each value, can be created per option and per user.
 
-The payload for [poll.vote](https://github.com/OpenSlides/openslides-backend-coordination/issues/131) describes the possibilities on how to vote:
+The payload for <code>[[poll.vote]]</code> describes the possibilities on how to vote:
 
 ```
 {
@@ -77,6 +81,7 @@ The payload for [poll.vote](https://github.com/OpenSlides/openslides-backend-coo
     value: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
 }
 ```
+
 In general, exactly one of the four possibilities for `value` must be given and the last three ones are for global votes. If one is given and the corresponding `global_*` is false, this will raise an error. If an option is omitted, no votes are created for the option. At least one option with one vote has to be present. This is enforced through `min_votes_amount` since it must always be >= 1.
 
 For the pollmethod `Y` and `N` the amount of votes is provided by the client and must be an integer >= 0. The value can only be 0 or 1.
@@ -88,7 +93,7 @@ In both cases, the sum of all votes must be >= `min_votes_amount` and <= `max_vo
 If the vote is valid, vote objects are created, one for each given option with the `value` (`Y`, `N`, `A`) and `weight` (the amount of votes). If a global vote was cast, instead a vote object is created for the global option of the poll.
 
 ## User in vote objects
-The key `user_id` in the vote payload allowes the request user to vote for other users. This is the feature _vote delegation_. If the user id is omitted, the request user votes for himself. So there are two users, which may be equal:
+The key `user_id` in the vote payload allows the request user to vote for other users. This is the feature _vote delegation_. If the user id is omitted, the request user votes for himself. So there are two users, which may be equal:
 1) The _request user_, which votes about the _vote user_
 2) The user given by `user_id` (or the request user itself) is the _vote user_. This is the user for which the votes are created.
 
@@ -128,7 +133,7 @@ _Undocumented_ is the default value for all fields in an analog poll. So, every 
 
 The state is directly set to _finished_. If the flag `publish_immediately` is set to true in the payload, the state is set to _published_.
 
-One can update the results in the poll with `poll.update` and the `yes`, `no` and `abstain` for each option with [[option.update]]. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
+One can update the results in the poll with <code>[[poll.update]]</code> and the `yes`, `no` and `abstain` for each option with <code>[[option.update]]</code>. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
 
 ## 100%-Base, majority
 Both fields `poll/onehundred_percent_base` and `majority_method` store the way of presenting voting results in the client. The 100%-Base specifies what should be the base number fo votes to calculate percentages on. The majority method sets the percentage to reach, so that a winner can be declared. The majority method can be `simple`, `two_thirds`, `three_quarters` or `disabled`. It can be set by the client without any other validation. The calculation of percentages and majorities are also done by the client.
