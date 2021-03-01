@@ -54,6 +54,15 @@
 - [[motion_submitter.delete]]
 - [[motion_submitter.sort]]
 
+## Motion workflows and states
+
+- [[motion_workflow.create]]
+- [[motion_workflow.delete]]
+- [[motion_workflow.update]]
+- [[motion_state.create]]
+- [[motion_state.delete]]
+- [[motion_state.update]]
+
 ## Personal notes
 
 - [[personal_note.create]]

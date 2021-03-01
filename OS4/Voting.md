@@ -1,5 +1,3 @@
-# Voting
-
 The general voting structure consists of three models: _poll_, _option_ and _vote_. A poll can have many options (relation `poll/option_ids`) as well as an option can have many `votes` (relation `option/vote_ids`). It is voted about the options of a poll and every vote (the representation strongly depends on the `type`, see below) is saved into a vote object related to the option.
 
 A poll can have a `content_object_id` referring to the object that is voted about. This may be an assignment or a motion, but the relation can also be empty. This would be a standalone poll.
