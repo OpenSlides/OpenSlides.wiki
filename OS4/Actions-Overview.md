@@ -40,6 +40,13 @@
 - [[motion.create]]
 - [[motion.delete]]
 - [[motion.update]]
+- [[motion.sort]]
+- [[motion.follow_recommendation]]
+- [[motion.set_recommendation]]
+- [[motion.reset_recommendation]]
+- [[motion.set_support_self]]
+- [[motion.set_state]]
+- [[motion.reset_state]]
 
 ## Motion related objects
 
@@ -52,6 +59,9 @@
 - [[motion_category.sort_motions_in_category]]
 - [[motion_category.sort]]
 - [[motion_category.update]]
+- [[motion_change_recommendation.create]]
+- [[motion_change_recommendation.delete]]
+- [[motion_change_recommendation.update]]
 - [[motion_statute_paragraph.create]]
 - [[motion_statute_paragraph.delete]]
 - [[motion_statute_paragraph.sort]]
