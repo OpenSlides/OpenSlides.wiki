@@ -128,7 +128,7 @@ _Undocumented_ is the default value for all fields in an analog poll. So, every 
 
 The state is directly set to _finished_. If the flag `publish_immediately` is set to true in the payload, the state is set to _published_.
 
-One can update the results in the poll with `poll.update` and the `yes`, `no` and `abstain` for each option with `[[option.update]]`. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
+One can update the results in the poll with `poll.update` and the `yes`, `no` and `abstain` for each option with [[option.update]]. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
 
 ## 100%-Base, majority
 Both fields `poll/onehundred_percent_base` and `majority_method` store the way of presenting voting results in the client. The 100%-Base specifies what should be the base number fo votes to calculate percentages on. The majority method sets the percentage to reach, so that a winner can be declared. The majority method can be `simple`, `two_thirds`, `three_quarters` or `disabled`. It can be set by the client without any other validation. The calculation of percentages and majorities are also done by the client.
