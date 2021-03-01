@@ -13,7 +13,7 @@ The `pollmethod` determines the way users can vote about options. Currently, the
 - `YNA`: Yes- No- and Abstain-votes can be given per option
 
 ## Creating a poll
-See <code>[[poll.create]]</code>.
+See [[poll.create]].
 
 When creating a poll, the `type` and `pollmethod` are required and at least one option has to be provided. Next to creating the poll, each option is created. The `option/weight` is set accordingly to the order given in the payload.
 
@@ -61,13 +61,13 @@ The meeting model contains fields for defaults:
 The backend **does not** respect these defaults, they are only for the client. Also, if the content object if from `motion` or `assignment`, there are special defaults for them. Every setting for `poll_` is also available with the prefixes `motion_poll_` and `assignment_poll_`. These settings are also only relevant for the client.
 
 ### Cast a ballot
-See <code>[[poll.vote]]</code>.
+See [[poll.vote]].
 
 Entitled users (see below for an explainations about users) can only vote if the poll's state is _started_. They can vote once and the vote cannot be changed. If it was successful, the request user is saved into `poll/voted_ids`, so it can be checked if a user has already voted.
 
 A vote object can hold `weight` and `value`. `weight` saves the "amount of votes" from the `vote/user_id` (potentially empty for pseudoanonymous polls) for the one `value`. It can be `Y`, `N`, `A`. E.g. for the `Y` pollmethod, while processing one vote from one user, one vote object with value `Y` for each option with weight > 0 is created. No vote objects with values `N` or `A` are created (except for the global option). For the pollmethod `YNA` up to three vote objects, one for each value, can be created per option and per user.
 
-The payload for <code>[[poll.vote]]</code> describes the possibilities on how to vote:
+The payload for [[poll.vote]] describes the possibilities on how to vote:
 
 ```
 {
@@ -133,7 +133,7 @@ _Undocumented_ is the default value for all fields in an analog poll. So, every 
 
 The state is directly set to _finished_. If the flag `publish_immediately` is set to true in the payload, the state is set to _published_.
 
-One can update the results in the poll with <code>[[poll.update]]</code> and the `yes`, `no` and `abstain` for each option with <code>[[option.update]]</code>. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`s.
+One can update the results in the poll with [[poll.update]] and the `yes`, `no` and `abstain` for each option with [[option.update]]. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`.
 
 ## 100%-Base, majority
 Both fields `poll/onehundred_percent_base` and `majority_method` store the way of presenting voting results in the client. The 100%-Base specifies what should be the base number fo votes to calculate percentages on. The majority method sets the percentage to reach, so that a winner can be declared. The majority method can be `simple`, `two_thirds`, `three_quarters` or `disabled`. It can be set by the client without any other validation. The calculation of percentages and majorities are also done by the client.
