@@ -14,36 +14,11 @@ The relations `lead_motion_id` and `statute_paragraph_id` define the type of a m
 - `statute_paragraph_id` is set. This motion is a _statute amendment_. The text describes changes to the statute paragraph.
 - Both set: This is not possible at the moment.
 
-It is allowed to create amendments of amendments and statute amendmends if `meeting/motions_amendments_of_amendments` is true.
+It is allowed to create amendments of amendments and statute amendments if `meeting/motions_amendments_of_amendments` is true.
 
 When creating an amendment either `text` or `amendment_paragraph_$` has to be given. This is determinated by `meeting/motions_amendments_text_mode`, but only for the client. The backend must accept both formats, regardless of `meeting/motions_amendments_text_mode`.
 
 The text mode describes the way an amendment amends the text of the lead motion. If the field `text` is set, it is an alternate text, e.g. with some changes. If `amendment_paragraph_$` is set, the given paragraphs (the replacement is the paragraph number) are amended. All other paragraphs are still original. The complete diff and line-number algorithms are done in the client. The backend does not have to care about text diffing and text relations between motions.
-
-TODO: Absatz über berechtigungen
-
-## Creating a motion (`motion.create`)
-The type of the motion and some settings in the meeting determine what is required on creation: https://github.com/OpenSlides/openslides-backend-coordination/issues/24#issuecomment-718767094
-TODO: number
-The reason is required if `meeting/motions_reason_required` is true.
-
-During creation a `workflow_id` can be given. It is not possible to explicitly set the state or recommendation on creation. The motion's state is set to the first state of the workflow (relation `workflow/first_state_id`). The recommendation is set to `null`.
-
-If the `workflow_id` is not given, the state is set to the first state of the workflow `meeting/motions_default_workflow_id`, `meeting/motions_default_amendment_workflow_id` or `meeting/motions_default_statute_amendment_workflow_id`, depending on the type of the motion.
-
-Submitters are given as a list of user ids. For each user id, a submitter object must be created. If no submitters are given, the request user is used as the only submitter.
-TODO: reihenfolge
-The `sequence_number` must be set. TODO: unique withing deleted
-
-The `created` timestamp and `last_modified` timestamp must be set.
-
-## Updating a motion (`motion.update` and `motion.update_metadata`)
-
-If the `workflow_id` is given and it is different from the motion's current workflow (implicit by state, see below), the state of the motion is reset to the first state of the workflow.
-
-The field `last_modified` must be updated.
-
-Updating is split into two actions. The `motion.update` action changes all text related fields such as `title`, `text` etc. All metadata related fields such as `category_id`, `state_extension` and `workflow_id` are changed in `motion.update_metadata`.
 
 ## Sorting and organising motions
 Motions are organized within many structures. First, motions are sorted in a tree, named _calllist_. The tree is given via the field `motion/sort_weight` and relation `motion/sort_parent_id`. This sorting is only changed by the user (`motion.sort`).

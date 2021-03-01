@@ -37,6 +37,12 @@
 
 ## Motions
 
+- [[motion.create]]
+- [[motion.delete]]
+- [[motion.update]]
+
+## Motion related objects
+
 - [[motion_block.create]]
 - [[motion_block.delete]]
 - [[motion_block.update]]
