@@ -31,9 +31,9 @@ TODO: merge to non temporary
 A user can be a member or manager of a committee (two relations: `committee/member_ids` and `committee/manager_ids`). If he is in at least one relation, he can see the committee. Note that temporary users cannot be in these relations.
 
 ### User association to meetings
-A user is be associated to a meeting, if he is in at least one group of the meeting.
+A user is be associated to a meeting, if he is in at least one group of the meeting, or the meeting is in `user/guest_meeting_ids`.
 
-Even for temporary users (`meeting/temporary_user_ids`) and guest users (`meeting/guest_user_ids`) one group is required. The action service has to ensure, that these users are put into the `meeting/default_group_id`, if the client unsets all groups.
+For temporary users (`meeting/temporary_user_ids`) one group is required. The action service has to ensure, that these users are put into the `meeting/default_group_id`, if the client unsets all groups.
 
 All the user ids are collected in `meeting/user_ids` to quickly check if a user is associated with a meeting.
 
