@@ -84,6 +84,10 @@
 - [[user.set_password_self]]
 - [[user.update_self]]
 
+## Voting
+
+- [[option.update]]
+
 ## Projector and Projection
 - [projector.create](projection#projectorcreate)
 - [projector.update](projection#projectorupdate)
