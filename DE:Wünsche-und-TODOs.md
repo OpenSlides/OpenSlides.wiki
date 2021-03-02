@@ -9,7 +9,6 @@
 - Sprache in local Store speichern
 - Zeilennummern von Anträgen im Amendment Create Wizzard.
 - Tab schließen verhindern wenn in Jitsi Konferenz
-- chat in OpenSlides ( über Jitsi (?) )
 - TN-CSV-Import optimieren: zusätzliche Felder (z.B. neue Gruppe) zum vorhandenen Nutzer _ergänzen_
 - ÄÖÜ in Settings Input Feldern sind nicht zu erkennen (CSS)
 - Übersicht über Jitsi-(Workshop)Räume, z.B. anzahl der TN pro Raum (wie bei https://yotribe.io/)
