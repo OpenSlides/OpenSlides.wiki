@@ -6,16 +6,14 @@
 - [[resource.delete]]
 - [[resource.upload]]
 
-## Meetings
+## Agenda item
 
-- [[meeting.create_from_template]]
-- [[meeting.create]]
-- [[meeting.delete]]
-- [[meeting.set_font]]
-- [[meeting.set_logo]]
-- [[meeting.update]]
-- [[meeting.unset_font]]
-- [[meeting.unset_logo]]
+- [[agenda_item.assign]]
+- [[agenda_item.create]]
+- [[agenda_item.delete]]
+- [[agenda_item.number]]
+- [[agenda_item.sort]]
+- [[agenda_item.update]]
 
 ## Assignments
 
@@ -44,6 +42,17 @@
 - [[mediafile.move]]
 - [[mediafile.update]]
 - [[mediafile.upload]]
+
+## Meetings
+
+- [[meeting.create_from_template]]
+- [[meeting.create]]
+- [[meeting.delete]]
+- [[meeting.set_font]]
+- [[meeting.set_logo]]
+- [[meeting.update]]
+- [[meeting.unset_font]]
+- [[meeting.unset_logo]]
 
 ## Motions
 
