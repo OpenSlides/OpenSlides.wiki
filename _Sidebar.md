@@ -9,7 +9,6 @@
 * [[Coding-Guidelines]]
 * [[De:Eigenen-Code-beitragen]]
 * [[De:Repository-Struktur]]
-* [[De:Wünsche-und-TODOs]]
 * [[Make-Release]]
 * [[HTML-Coding-Guidelines]]
 * [[Typescript-Coding-Guidelines]]
