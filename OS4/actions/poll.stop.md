@@ -4,11 +4,9 @@
 ```
 
 ## Action
-
 Sets the state to *finished*. Only allowed for polls in the *started* state.
 
 ## Permissions
-
 The request user needs:
 - `motion.can_manage_polls` if the poll's content object is a motion
 - `assignment.can_manage` if the poll's content object is an assignment

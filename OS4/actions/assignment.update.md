@@ -18,9 +18,7 @@
 ```
 
 ## Action
-
-Updates an assignment
+Updates an assignment.
 
 ## Permissions
-
 The user needs `assignment.can_manage`.

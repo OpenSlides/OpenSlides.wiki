@@ -12,9 +12,7 @@
 ```
 
 ## Action
-
 Updates the motion block.
 
 ## Permissions
-
 The request user needs `motion.can_manage`.

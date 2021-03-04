@@ -4,7 +4,6 @@
 ```
 
 ## Action
-
 Deletes the all speaker objects associated to the meeting.
 
 ## Permissions

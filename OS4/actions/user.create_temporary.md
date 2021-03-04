@@ -28,7 +28,6 @@
 ```
 
 ## Action
-
 Creates a temporary user for the given meeting. The `user/meeting_id` must be set. Some notes:
 - `is_present_in_meeting_ids` can only contain the given `meeting_id`
 - `group_ids` will be written to `group_$<meeting_id>_ids`
@@ -37,5 +36,4 @@ Creates a temporary user for the given meeting. The `user/meeting_id` must be se
 - `number`, `structure_level`, `vote_weight`, `about_me` and `comment` will be written in the template fields, not the `default_`-fields.
 
 ## Permissions
-
 The request user needs `user.can_manage`.

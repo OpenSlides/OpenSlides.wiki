@@ -40,5 +40,4 @@ The field `number` is potentially updated from the motion. This procedure diverg
   * Note: The complete calculation is restricted to motions and other objects from the same meeting.
 
 ## Permissions
-
 The request user needs to have `motion.can_manage_metadata`. Or he must be the submitter of the motion and the motion's state must have `allow_submitter_edit` set to true.

@@ -4,9 +4,7 @@
 ```
 
 ## Action
-
-Deletes an assignment
+Deletes an assignment.
 
 ## Permissions
-
 The user needs `assignment.can_manage`.

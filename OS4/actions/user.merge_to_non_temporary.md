@@ -23,7 +23,6 @@
 ```
 
 ## Action
-
 The action is some kind of [[user.create]]: It creates a new non-temporary user and puts him in the place of all temporary ones and finally, all temporary ones are deleted.
 
 All users in `user_ids` must be temporary. Create a new user with the information given in the request. Handling of other fields:
@@ -65,5 +64,4 @@ All reverse relations to the given temporary users must be changed to the new id
 Finally, delete all given temporary users.
 
 ## Permissions
-
 The request user needs the organization management level `can_manage_users`.

@@ -4,7 +4,6 @@
 ```
 
 ## Action
-
 Deletes the meeting.
 
 ## Permissions

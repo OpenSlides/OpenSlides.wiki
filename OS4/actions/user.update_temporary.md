@@ -28,11 +28,9 @@
 ```
 
 ## Action
-
 If the user is not temporary an error must be raised.
 
 Updates a temporary user for the given meeting. The same notes as for [[user.create_temporary]] are valid here, too.
 
 ## Permissions
-
 The request user needs `user.can_manage`.

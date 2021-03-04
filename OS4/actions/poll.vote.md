@@ -29,5 +29,4 @@ Notes for pollmethod in (Y, N):
 For more details, see [[voting#cast-a-ballot]]
 
 ## Permissions
-
 See [[voting#user-in-vote-objects]] especially for the definition of _entitled users_ and the vote delegation feature.

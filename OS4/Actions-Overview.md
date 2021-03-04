@@ -1,8 +1,10 @@
-## Committees
+## Organissation and committees
 
 - [[committee.create]]
 - [[committee.delete]]
 - [[committee.update]]
+- [[resource.delete]]
+- [[resource.upload]]
 
 ## Meetings
 
@@ -35,6 +37,14 @@
 
 - [[meeting.delete_all_speakers_of_all_lists]]
 
+## Mediafiles
+
+- [[mediafile.create_directory]]
+- [[mediafile.delete]]
+- [[mediafile.move]]
+- [[mediafile.update]]
+- [[mediafile.upload]]
+
 ## Motions
 
 - [[motion.create]]
@@ -62,6 +72,13 @@
 - [[motion_change_recommendation.create]]
 - [[motion_change_recommendation.delete]]
 - [[motion_change_recommendation.update]]
+- [[motion_comment.create]]
+- [[motion_comment.delete]]
+- [[motion_comment.update]]
+- [[motion_comment_section.create]]
+- [[motion_comment_section.delete]]
+- [[motion_comment_section.sort]]
+- [[motion_comment_section.update]]
 - [[motion_statute_paragraph.create]]
 - [[motion_statute_paragraph.delete]]
 - [[motion_statute_paragraph.sort]]
@@ -84,6 +101,18 @@
 - [[personal_note.create]]
 - [[personal_note.delete]]
 - [[personal_note.update]]
+
+## Tags
+
+- [[tag.create]]
+- [[tag.delete]]
+- [[tag.update]]
+
+## Topics
+
+- [[topic.create]]
+- [[topic.delete]]
+- [[topic.update]]
 
 ## Temporary users
 

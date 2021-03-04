@@ -35,13 +35,11 @@
 ```
 
 ## Action
-
 For analog polls: If the state is created and at least one vote value is given (`votes*` and `amount_global_*` fields), the state must be set to finished. if additionally `publish_immediately` is given, the state must be set to published.
 
 For electronic polls some fields can only be updated, if the state is *created*.
 
 ## Permissions
-
 The request user needs:
 - `motion.can_manage_polls` if the poll's content object is a motion
 - `assignment.can_manage` if the poll's content object is an assignment

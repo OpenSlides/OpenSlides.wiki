@@ -39,7 +39,6 @@
 ```
 
 ## Action
-
 Creates a new motion.
 
 First, the type of the motion is identified by the values of `lead_motion_id`, `statute_paragraph_id`:
@@ -128,7 +127,6 @@ This is the procedure to determine what to set for the field `number`:
 Repeat an autonumbering task from above, but set the states `set_number=false`. The motions should not get a number and have a blank one, if it was not provided in the payload.
 
 ## Permissions
-
 The request user needs:
 - `motion.can_create_amendments` if `lead_motion_id` is given
 - `motion.can_create` else

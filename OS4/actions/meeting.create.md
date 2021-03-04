@@ -22,7 +22,6 @@
 ```
 
 ## Action
-
 When creating a meeting the following objects have to be created, too:
 - Groups: `Default`, `Admin`, `Delegates`, `Staff`, `Committees`. The first one is set as `meeting/default_group_id`, the second one as `meeting/admin_group_id`. The permissions can be found in the [initial-data.json](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docker/initial-data.json#L289)).
 - Projector: One projector named `"Default projector"` must be created and set as `meeting/reference_projector_id`.

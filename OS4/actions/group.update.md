@@ -10,9 +10,7 @@
 ```
 
 ## Action
-
 Updates the group.
 
 ## Permissions
-
 The user needs `user.can_manage`.

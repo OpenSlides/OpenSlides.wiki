@@ -20,9 +20,7 @@
 ```
 
 ## Action
-
 Creates a new state for a workflow.
 
 ## Permissions
-
 The request user needs `motion.can_manage`.

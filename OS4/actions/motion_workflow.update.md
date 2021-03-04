@@ -11,9 +11,7 @@
 ```
 
 ## Action
-
 Updates the motion workflow. The `first_state_id` must be a state of this workflow.
 
 ## Permissions
-
 The request user needs `motion.can_manage`.

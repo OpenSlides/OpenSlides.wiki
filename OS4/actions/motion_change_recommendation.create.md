@@ -16,7 +16,6 @@
 ```
 
 ## Action
-
 Creates a new motion change recommendation. The `creation_time` must be set to the current time. `line_to` must be >= `line_from`. It must be checked, that there are no other change recommendation for the motions, that collide with the change recommendation to create.
 
 Two change recommendations are *disjunct*, if the intervals given by `line_from` and `line_to` are not overlapping. Given two change recommendations `a` and `b`: They are disjunct, if one of these conditions is true:

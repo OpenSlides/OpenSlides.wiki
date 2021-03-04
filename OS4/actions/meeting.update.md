@@ -146,7 +146,6 @@
 ```
 
 ## Action
-
 Updates the meeting.
 
 ## Permissions

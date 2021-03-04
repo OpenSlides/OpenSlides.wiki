@@ -17,9 +17,7 @@
 ```
 
 ## Action
-
-Creates an assignment
+Creates an assignment.
 
 ## Permissions
-
 The user needs `assignment.can_manage`.

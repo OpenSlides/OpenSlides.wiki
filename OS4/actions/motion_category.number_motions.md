@@ -4,7 +4,6 @@
 ```
 
 ## Actions
-
 `motion_category.number_motions` is called with the id of the _main category_ to number all motions. Categories itself build a tree with the `motion_category/parent_id`/`motion_category/children_ids` and `motion_category/weight` fields. We are going to number all motions in all *affected categories*. The set of affected categories includes the main category and all categories in the tree of categories below it. These motions are called _affected motions_, since they all will be renamed. All affected motions are numbered in the order of `motion/category_weight`.
 
 First a precheck regarding *amendments* (A motion, which has a lead motion; relation `motion/lead_motion_id`). For each affected motion is checked, if it is an amendment and if so, that the lead motion is also an affected motion. If this is not true for each affected motion, an error must be returned. [This is the original error message](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/motions/numbering.py#L168).
@@ -29,7 +28,6 @@ Check new numbers: if there is a non-affected motion in the meeting which has on
 At last, set all new numbers.
 
 ### One rather complete example
-
 Category tree (Syntax: `(<prefix>) <Name> <ID>`, empty parenthesis, if the category does not have a prefix):
 ```
 (A) Allgemein 1
@@ -119,5 +117,4 @@ The error should be something like `Amendment "3" cannot be numbered, because it
 Should fail with an error like: `Numbering aborted because the motion identifier "B 002" already exists in category A - Allgemein.`
 
 ## Permissions
-
 The request user needs `motion.can_manage`.

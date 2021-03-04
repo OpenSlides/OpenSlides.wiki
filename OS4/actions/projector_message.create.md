@@ -8,9 +8,7 @@
 ```
 
 ## Action
-
 Creates a new projector message.
 
 ## Permissions
-
 The request user needs `projector.can_manage`.

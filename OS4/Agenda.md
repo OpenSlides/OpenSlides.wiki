@@ -24,4 +24,6 @@ Regarding `agenda_create`: This field indicates, if the agenda item should be cr
 - `default_yes`: set `agenda_create` to true, if it was undefined/null
 - `default_no`: force set `agenda_create` to false, if it was undefined/null
 
+For topics the field `agenda_create` has no effect: An agenda item is always created for topics.
+
 All other fields are used for the created agenda item directly.

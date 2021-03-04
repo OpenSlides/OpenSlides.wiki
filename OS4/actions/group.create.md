@@ -11,9 +11,7 @@
 ```
 
 ## Action
-
 Creates a new group.
 
 ## Permissions
-
 The user needs `user.can_manage`.

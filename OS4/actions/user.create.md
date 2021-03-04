@@ -34,11 +34,9 @@
 ```
 
 ## Action
-
 Creates a user. The `user/meeting_id` must be set to `null`. The field `organisation_management_level` can only be set as high as the request users `organisation_management_level` and defaults to `null`.
 
 The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`. The lists `committee_as_member_ids` and `committee_as_manager_ids` must be disjoint.
 
 ## Permissions
-
 The request user needs the organization management level `can_manage_users` to create a user with fields of group A.

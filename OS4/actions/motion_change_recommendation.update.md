@@ -14,9 +14,7 @@
 ```
 
 ## Action
-
 Updates the given change recommendation.
 
 ## Permissions
-
 The request user needs `motion.can_manage`.
