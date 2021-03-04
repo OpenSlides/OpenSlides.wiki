@@ -10,7 +10,7 @@ Before editing in this wiki see the [[How To]]!
       1. [[State and Workflow]]
    1. [[Assignments]]
    1. [[Voting]]
-   1. [[Projection]]
+   1. [[Projector System]]
    1. [[Permission System]]
    1. [[Organisation level]]
 1. [[Actions|Actions-Overview]]
