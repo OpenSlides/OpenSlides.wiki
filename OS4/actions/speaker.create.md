@@ -1,0 +1,34 @@
+## Payload
+```
+{
+// Required
+    list_of_speakers_id: Id;
+    user_id: Id;
+
+// Optional
+    marked: boolean;
+    point_of_order: boolean;
+}
+```
+
+## Action
+Two types of operation:
+- *adding oneself* (`user_id` is the request user id):
+
+  If it is:
+  - not a point of order and
+  - the list of speakers is closed and
+  - the request user has not `list_of_speakers.can_mange`
+  The request must be rejected due to a closed list.
+- *adding another user* (`user_id` is *not* the request user id)
+
+There are many things to watch out for:
+- Point of order speakers are only allowed, if `meeting/list_of_speakers_enable_point_of_order_speakers` is true.
+- If `meeting/list_of_speakers_present_users_only` is true, the user must be present (`user/present_in_meeting_ids`).
+- The `weight` must be calculated as described in [[List-of-speakers#point-of-order]] with an eye to detail regarding point of order speakers.
+- The given user must not be already waiting. It is allowed to have the user once as a normal speaker and once as a point of order speaker, but not two speakers of the same type.
+- The user must belong to the meeting.
+
+## Permissions
+- adding oneself: The request user needs `list_of_speakers.can_be_speaker`.
+- adding another user: The request user needs `list_of_speakers.can_manage`.

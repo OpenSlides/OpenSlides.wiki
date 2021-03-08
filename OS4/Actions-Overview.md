@@ -114,6 +114,12 @@
 - [[personal_note.delete]]
 - [[personal_note.update]]
 
+## Speaker
+
+- [[speaker.create]]
+- [[speaker.delete]]
+- [[speaker.update]]
+
 ## Tags
 
 - [[tag.create]]
