@@ -6,7 +6,6 @@
 
 // Optional, only if state == created
     pollmethod: string;
-    type: string;
     min_votes_amount: number;
     max_votes_amount: number;
     allow_multiple_votes_per_candidate: boolean;
@@ -27,15 +26,12 @@
     votesvalid?: number;
     votesinvalid?: number;
     votescast?: number;
-    amount_global_yes?: number;
-    amount_global_no?: number;
-    amount_global_abstain?: number;
     publish_immediately: boolean;
 }
 ```
 
 ## Action
-For analog polls: If the state is created and at least one vote value is given (`votes*` and `amount_global_*` fields), the state must be set to finished. if additionally `publish_immediately` is given, the state must be set to published.
+For analog polls: If the state is created and at least one vote value is given (`votesvalid`/`votesinvalid`/`votescast`), the state must be set to finished. if additionally `publish_immediately` is given, the state must be set to published.
 
 For electronic polls some fields can only be updated, if the state is *created*.
 
