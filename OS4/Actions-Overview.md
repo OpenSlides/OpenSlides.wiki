@@ -11,7 +11,7 @@
 - [[agenda_item.assign]]
 - [[agenda_item.create]]
 - [[agenda_item.delete]]
-- [[agenda_item.number]]
+- [[agenda_item.numbering]]
 - [[agenda_item.sort]]
 - [[agenda_item.update]]
 
@@ -33,7 +33,9 @@
 
 ## List of speakers (LOS)
 
-- [[meeting.delete_all_speakers_of_all_lists]]
+- [[list_of_speakers.delete_all_speakers]]
+- [[list_of_speakers.re_add_last]]
+- [[list_of_speakers.update]]
 
 ## Mediafiles
 
@@ -48,6 +50,7 @@
 - [[meeting.create_from_template]]
 - [[meeting.create]]
 - [[meeting.delete]]
+- [[meeting.delete_all_speakers_of_all_lists]]
 - [[meeting.set_font]]
 - [[meeting.set_logo]]
 - [[meeting.update]]
