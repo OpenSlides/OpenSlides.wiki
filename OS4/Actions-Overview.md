@@ -118,6 +118,9 @@
 
 - [[speaker.create]]
 - [[speaker.delete]]
+- [[speaker.end_speech]]
+- [[speaker.speak]]
+- [[speaker.sort]]
 - [[speaker.update]]
 
 ## Tags
