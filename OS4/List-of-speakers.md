@@ -7,6 +7,8 @@ A list of speakers contains all speakers with `list_of_speakers/speaker_ids`. Th
 
 A list of speakers is not a stand-alone model. It always has a `list_of_speakers/content_object` and is auto created and deleted: If a valid content object (see [valid collections](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L1084)) is created or deleted, the corresponding list of speakers is also created or deleted.
 
+On creation, the value of `meeting/list_of_speakers_initially_closed` is used for `list_of_speakers/closed`.
+
 ## Point of order
 A speaker has a flag `point_of_order`, if it is a _point of order speaker_ (POOS). When creating a speaker, this flag can be given. It is only valid for self-additions, e.g. the user given in `user_id` (TODO: See the action payload) must be the request user. If this is not the case, an error will be returned.
 
