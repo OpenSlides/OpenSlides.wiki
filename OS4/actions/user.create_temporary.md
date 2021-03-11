@@ -34,6 +34,7 @@ Creates a temporary user for the given meeting. The `user/meeting_id` must be se
 - if no `group_ids` are given, the `meeting/default_group_id` will be used.
 - `vote_delegations_from_ids` will be written into `vote_delegations_$<meeting_id>_from_ids`
 - `number`, `structure_level`, `vote_weight`, `about_me` and `comment` will be written in the template fields, not the `default_`-fields.
+- `username` must be unique within all users (regardless of temporary/non-temporary).
 
 ## Permissions
 The request user needs `user.can_manage`.
