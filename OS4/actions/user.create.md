@@ -40,5 +40,7 @@ The meetings in `group_$_ids` must all belong to committees given in `committee_
 
 The `username` must be unique within all users (regardless of temporary/non-temporary).
 
+If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`.
+
 ## Permissions
 The request user needs the organization management level `can_manage_users` to create a user with fields of group A.
