@@ -79,44 +79,79 @@ TODO: This is not complete. All slides can be adopted form the [os3-autoupdate-s
 
 In some slides users must be shown. It is always a string representation of the user which the projector directly shows: On how to create this user string based on user data see https://github.com/OpenSlides/openslides3-autoupdate-service/blob/master/internal/apps/user/projector.go#L43
 
-### `agenda_item`
-
 ### `agenda_item_list`
+The slide contains a list of agenda items of the meeting.
+```
+{
+    items: <agenda items as a flat tree>
+}
+```
+The agenda (tree) is represented as a list (flat tree) of agenda items. An agenda item is represented by
+```
+{
+    title_information: <get_title_information(agenda_item/content_object_id)>,
+    depth: depth
+}
+```
+The depth is the depth in the tree. root items have a depth of 0.
+
+Not all agenda items are included in the flat tree:
+- If an agenda item is hidden (`agenda_item/is_hidden`) it is excluded.
+- If `only_main_items` is given in the projection options and is `true`, only agenda items without a parent (depth 0) are included in the flat tree.
+- If `meeting/agenda_show_internal_items_on_projector` is false, internal agenda items (`agenda_item/is_internal`) are excluded.
 
 ### `assignment`
+```
+{
+    title: <assignment/title>,
+    phase: <assignment/phase>,
+    open_posts: <assignment/open_posts>,
+    description: <assignment/description>,
+    number_poll_candidates: <assignment/number_poll_candidates>
+    candidates: candidates;
+}
+```
+`candidates` is a list of user representations. The assignment candidates (`assignment/candidate_ids`) are sorted by `assignment_candidate/weight`). For each candidate `get_user_representation(assignment_candidate/user_id)` is called.
 
 ### `current_list_of_speakers`
-First, the current list of speakers must be found. Get the *reference projector* of the meeting (follow `projector/meetind_id`->`meeting/reference_projector_id`). Iterate over all `current_projection_ids` of the reference projector. If a `projection/content_object_id` has a `list_of_speakers_id` field with a valid id this one is the current list of speakers. The search is aborted on the first hit.
+First, the current list of speakers must be found. Get the *reference projector* of the meeting (follow `projector/meeting_id`→`meeting/reference_projector_id`). Iterate over all `current_projection_ids` of the reference projector. If a `projection/content_object_id` has a `list_of_speakers_id` field with a valid id this one is the current list of speakers. The search is aborted on the first hit.
 
-If no current list of speakers exists, return `{}`. Else use the same code as for the `list_of_speakers` slide.
+If no current list of speakers exists, return `{}`. Else use the same code as for the `list_of_speakers` slide to render the slide data for the current list of speakers.
 
 ### `current_speaker_chyron`
 ```
 {
     background_color: <the value of projector/chyron_background_color>,
     font_color: <the value of projector/chyron_font_color>,
-    current_speaker: <the user string of the current speaker>, 
+    current_speaker: <user_id ? get_user_representation(user_id) : ''>, 
 }
 ```
-To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (`begin_time!=null` and `end_time==null`) and use it's string representation. If there is no current list of speaker or not current speaker, leave the `current_speaker` field empty or omit it.
+To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the field `current_speaker`. If there is no current list of speaker or not current speaker, leave the `current_speaker` field empty or omit it.
 
 ### `list_of_speakers`:
+Given a list of speakers id this data must be rendered:
 ```
 {
-    title: <the title of the content object>,
-    waiting: speakers_waiting,
-    current: current_speaker,
-    finished: speakers_finished,
+    waiting: waiting,
+    current: current,
+    finished: finished,
     closed: <list_of_speakers/closed>,
-    content_object_collection: <collection of content_object_id>,
-    title_information: title_information,
+    title_information: <get_title_information(list_of_speakers/content_object_id)>,
 }
 ```
-For most parts see https://github.com/OpenSlides/openslides3-autoupdate-service/blob/master/internal/apps/agenda/projector.go#L203
 
-The `title_information` is a bit different as in OS3: Ift is not present is the model data and datastore. It must be created by the projector service:
+`waiting` and `finished` hold an array of _speakers_ as well as `current` contains an optional _speaker_ (else `null`). A _speaker_ (given by the id) is formatted in this way:
+```
+{
+    user: <get_user_representation(speaker/user_id)>,
+    marked: <speaker/marked>,
+    point_of_order: <speaker/point_of_order>,
+    weight: <speaker/weight>,
+    end_time: <speaker/end_time>,
+}
+```
 
-A function is needed taking a Fqid. For each collection that can be a content object of a list of speakers ([valid content objects](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L1079)) the function must calculate the _title information_ of this object.
+All speakers of the list of speakers are categorized into `waiting`, `current` and `finished` as described in [[List of speakers]]. The waiting speakers are sorted by their `weight` and the finished speakers by `end_time`. The amount of speaker in `waiting` must be limited to `meeting/list_of_speakers_amount_next_on_projector`, if `meeting/list_of_speakers_amount_next_on_projector` is >= 0 (-1 disables the limiting). The amount of `finished` must be limited to `meeting/list_of_speakers_amount_last_on_projector`, if `meeting/list_of_speakers_amount_last_on_projector` is >= 0 (-1 disables the limiting).
 
 ### `mediafile`
 
@@ -138,3 +173,50 @@ A function is needed taking a Fqid. For each collection that can be a content ob
     user: <the user string>
 }
 ```
+
+## Special function
+
+### `get_user_representation(id)`
+
+### `get_title_information(fqid)`
+The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
+
+The object always contains the key `collection` which must be set to the collection of the parameter `fqid`.
+
+These collections provide this base object as title information (the `collection` needs to be merged into it later):
+- `topic`:
+    ```
+    {
+        title: <topic/title>,
+        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+    }
+    ```
+- `assignment`:
+    ```
+    {
+        title: <assignment/title>,
+        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+    }
+    ```
+- `motion`:
+    ```
+    {
+        title: <motion/title>,
+        number: <motion/number>,
+        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+    }
+    ```
+- `motion_block`:
+    ```
+    {
+        title: <motion_block/title>,
+        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+    }
+    ```
+- `mediafile`:
+    ```
+    {
+        title: <mediafile/title>
+    }
+    ```
+More collections might be added, if needed. Note: if a title information object from an unknown collection is requested, raise an error, so it gets noticed.
