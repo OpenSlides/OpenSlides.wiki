@@ -99,7 +99,7 @@ Payload:
 
 As an example, we are going to project `motion/1` on projector 1 and 2 (unstable and no type). First it is checked, that the content object (the motion) can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
 
-If the stable flag is `false`, check **all other projectors except the given ones** of this meeting, if there is a current equal projection (here: `content_object_id="motion/1"`, `stable=False` and `type=None`). Unset all these `projector/current_projection_ids` relations and append these projections to the history of the corresponding projector.
+Next, check all projectors of this meeting, if there is are current equal projections (here: `content_object_id="motion/1"`, `stable=False` and `type=None`). Unset all these `projector/current_projection_ids` relations and append only the projections with `stable=False` to the history of the corresponding projector.
 
 Additionally, if the stable flag is `false`:
 - move all unstable projections on the given projectors to the history.
@@ -108,6 +108,16 @@ Additionally, if the stable flag is `false`:
 Now create a projection for each projector to project on. In our example two projections, one for projector 1 and one for projector 2, must be created. These projections are added to the corresponding `projector/current_element_ids`.
 
 Note that the `ids` in the payload can be an empty array. This is intentional and used to unproject a certain content object.
+
+## Toggle stable projections (`projector.toggle_stable`)
+Payload:
+
+    ids: Id[]; // you can toggle on multiple projectors
+    content_object_id: Fqid;
+    options?: JSON;
+    type?: string;
+
+For each projector: If there is a current equal projection (`content_object_id` and `type` given in the payload, `stable` is `True`), remove it. It will not be put into the history of the projector. If there is no such projection, create a new current projection.
 
 ## Unproject without history (`projection.delete`)
 Payload
