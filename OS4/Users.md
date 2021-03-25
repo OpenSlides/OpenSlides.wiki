@@ -7,15 +7,17 @@ So a user is either a temporary or a normal user.
 
 Temporary users are completely restricted to the one meeting: They only can access this meeting (not the committee or other meetings) and participate in it. They cannot have an organization level set. There are extra actions to handle temporary users due to other permission requirements and special logic for temporary users.
 
-Temporary users must always have their `user/group_$_ids` set. It must not be empty (See user association to meeting below) and can be set to the `meeting/default_group_id`, if the client unsets all groups.
+Temporary users must always have their `user/group_$_ids` set. It must not be empty (See [user association to meetings](users#user-association-to-meetings) below) and can be set to the `meeting/default_group_id`, if the client unsets all groups.
 
 ### Guest users
-In the context of a meeting, a user can be a _guest_ of the meeting, when the user is in the relation `meeting/guest_ids`. The user is not in any group (see TODO) and has the permissions of the meeting's default group.
+In the context of a meeting, a user can be a _guest_ of the meeting, when the user is in the relation `meeting/guest_ids`. The user is not in any group and has the permissions of the meeting's default group.
+
+Note: It is allowed that a user can also have groups assigned, this does not change anything regarding the association to the meeting. For permissions, if there are groups assigned, these groups must be used to determinate the user's permissions.
 
 Temporary users cannot be guests in other meetings.
 
 ## User association to committees
-A non-temporary user can be a member or manager of a committee (two relations: `committee/member_ids` and `committee/manager_ids`). If he is in at least one relation, he can see the committee.
+A non-temporary user can be a member or manager of a committee (relations: `committee/member_ids` and `committee/manager_ids`). If he is in at least one relation, he can see the committee. It is allowed to be in both relations - if so, the user is a manager.
 
 ## User association to meetings
 A user is associated to a meeting, if he is in at least one group of the meeting, or the meeting is in `user/guest_meeting_ids` (or the user is in `meeting/guest_ids`).
