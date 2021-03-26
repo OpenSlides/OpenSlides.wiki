@@ -92,6 +92,7 @@ Two projections are called *equal* if their `content_object_id`, `stable` and `t
 Payload:
 
     ids: Id[]; // you can project on multiple projectors
+    meeting_id: Id; // required, in particular to distinguish between meetings for user as content_object
     content_object_id: Fqid;
     options?: JSON;
     stable?: boolean;
