@@ -75,9 +75,11 @@ The "special slides" marked with `(*)` belong to the collection `meeting`. The `
 
 ## Slidedata
 
-TODO: This is not complete. All slides can be adopted form the [os3-autoupdate-service](https://github.com/OpenSlides/openslides3-autoupdate-service) and just modified to accept the new fields.
+TODO: This is not complete. Polls are missing:
+- https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/motion/projector.go#L249
+- https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/assignment/projector.go#L68
 
-In some slides users must be shown. It is always a string representation of the user which the projector directly shows: On how to create this user string based on user data see https://github.com/OpenSlides/openslides3-autoupdate-service/blob/master/internal/apps/user/projector.go#L43
+See [[Projector-System#special-function]] for some functions shared withing multiple slides to render data.
 
 ### `agenda_item_list`
 The slide contains a list of agenda items of the meeting.
@@ -89,7 +91,7 @@ The slide contains a list of agenda items of the meeting.
 The agenda (tree) is represented as a list (flat tree) of agenda items. An agenda item is represented by
 ```
 {
-    title_information: <get_title_information(agenda_item/content_object_id)>,
+    title_information: get_title_information(<agenda_item/content_object_id>),
     depth: depth
 }
 ```
@@ -107,11 +109,11 @@ Not all agenda items are included in the flat tree:
     phase: <assignment/phase>,
     open_posts: <assignment/open_posts>,
     description: <assignment/description>,
-    number_poll_candidates: <assignment/number_poll_candidates>
-    candidates: candidates;
+    number_poll_candidates: <assignment/number_poll_candidates>,
+    candidates
 }
 ```
-`candidates` is a list of user representations. The assignment candidates (`assignment/candidate_ids`) are sorted by `assignment_candidate/weight`). For each candidate `get_user_representation(assignment_candidate/user_id)` is called.
+`candidates` is a list of user representations. The assignment candidates (`assignment/candidate_ids`) are sorted by `assignment_candidate/weight`). For each candidate `get_user_representation(<assignment_candidate/user_id>, <projection/meeting_id>)` is called.
 
 ### `current_list_of_speakers`
 First, the current list of speakers must be found. Get the *reference projector* of the meeting (follow `projector/meeting_id`→`meeting/reference_projector_id`). Iterate over all `current_projection_ids` of the reference projector. If a `projection/content_object_id` has a `list_of_speakers_id` field with a valid id this one is the current list of speakers. The search is aborted on the first hit.
@@ -123,60 +125,189 @@ If no current list of speakers exists, return `{}`. Else use the same code as fo
 {
     background_color: <the value of projector/chyron_background_color>,
     font_color: <the value of projector/chyron_font_color>,
-    current_speaker: <user_id ? get_user_representation(user_id) : ''>, 
+    current_speaker: <user_id ? get_user_representation(<user_id>, <projection/meeting_id>) : ''>
 }
 ```
 To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the field `current_speaker`. If there is no current list of speaker or not current speaker, leave the `current_speaker` field empty or omit it.
 
-### `list_of_speakers`:
+### `list_of_speakers`
 Given a list of speakers id this data must be rendered:
 ```
 {
-    waiting: waiting,
-    current: current,
-    finished: finished,
+    waiting,
+    current,
+    finished,
     closed: <list_of_speakers/closed>,
-    title_information: <get_title_information(list_of_speakers/content_object_id)>,
+    title_information: get_title_information(<list_of_speakers/content_object_id>)
 }
 ```
 
 `waiting` and `finished` hold an array of _speakers_ as well as `current` contains an optional _speaker_ (else `null`). A _speaker_ (given by the id) is formatted in this way:
 ```
 {
-    user: <get_user_representation(speaker/user_id)>,
+    user: get_user_representation(<speaker/user_id>, <projection/meeting_id>),
     marked: <speaker/marked>,
     point_of_order: <speaker/point_of_order>,
     weight: <speaker/weight>,
-    end_time: <speaker/end_time>,
+    end_time: <speaker/end_time>
 }
 ```
 
 All speakers of the list of speakers are categorized into `waiting`, `current` and `finished` as described in [[List of speakers]]. The waiting speakers are sorted by their `weight` and the finished speakers by `end_time`. The amount of speaker in `waiting` must be limited to `meeting/list_of_speakers_amount_next_on_projector`, if `meeting/list_of_speakers_amount_next_on_projector` is >= 0 (-1 disables the limiting). The amount of `finished` must be limited to `meeting/list_of_speakers_amount_last_on_projector`, if `meeting/list_of_speakers_amount_last_on_projector` is >= 0 (-1 disables the limiting).
 
 ### `mediafile`
+```
+{
+    id: <mediafile/id>,
+    mimetype: <mediafile/mimetype>
+}
+```
 
 ### `motion`
+```
+{
+    title: <motion/title>,
+    number: <motion/number>,
+    amendment_paragraphs,
+    base_statute,
+    lead_motion,
+    change_recommendations,
+    amendments,
+    submitters,
+    show_sidebox: <motion/meeting_id -> meeting/motions_enable_sidebox_on_projector>,
+    line_length: <motion/meeting_id -> meeting/motions_line_length>,
+    preamble: <motion/meeting_id -> meeting/motions_preamble>,
+    line_numbering: <motion/meeting_id -> meeting/motions_default_line_numbering>,
+    show_referring_motions
+}
+```
+- `amendment_paragraphs`: A mapping of template replacement to template value (e.g.`{"2": "A text", "5": "Another text"}`)
+- `base_statute`: If `motion/statute_paragraph_id` is set, set this field to
+  ```
+  {
+      title: <motion_statute_paragraph/title>,
+      text: <motion_statute_paragraph/text>
+  }
+  ```
+  This field must not be given if there is not statute paragraph.
+- `lead_motion`:`motion/lead_motion_id` is set, set this field to
+  ```
+  {
+      title: <motion/title>,
+      number: <motion/number>,
+      text: <motion/text>
+  }
+  of the lead motion. If there is not lead motion, this field must not be given.
+- `change_recommendations`: Map all *internal* (`motion_change_recommendation/internal != true`) change recommendations of `motion/change_recommendation_ids` to
+  ```
+  {
+      rejected: <motion_change_recommendation/rejected>,
+      type: <motion_change_recommendation/type>,
+      other_description: <motion_change_recommendation/other_description>,
+      line_from: <motion_change_recommendation/line_from>,
+      line_to: <motion_change_recommendation/line_to>,
+      text: <motion_change_recommendation/text>,
+      creation_time: <motion_change_recommendation/creation_time>
+  }
+  ```
+- `amendments`: Map each amendment id in `motion/amendment_ids` to
+  ```
+  {
+      id: <motion/id>,
+      title: <motion/title>,
+      number: <motion/number>,
+      amendment_paragraphs,
+      merge_amendment_into_final,
+      merge_amendment_into_diff
+  }
+  ```
+  with these fields:
+  * `amendment_paragraphs`: Same as for the main motion: A mapping of template replacement to template value.
+  * `merge_amendment_into_final`: `"do_merge"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_merge"`, else `"undefined"`.
+  * `merge_amendment_into_diff`: The first match wins:
+    - `"undefined"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_not_merge"`.
+    - `"do_merge"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
+    - `"do_merge"`, if the `motion/recommendation_id` is set and `motion/recommendation_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
+    - `"undefined"`.
+- `submitters`: Map `motion/submitter_ids` to submitter objects (`user_id` and `weight?` is required) and sort them by `motion_submitter/weight`. Map each submitter to `get_user_representation(<motion_submitter/user_id>, <projection/meeting_id>)`.
+- `show_referring_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to `get_title_information(motion/<id>)`.
 
 ### `motion_block`
+```
+{
+    title: <motion_block/title>,
+    motions,
+    referenced
+}
+```
+
+`motions` is an array of motion representations. `referenced` maps fqids to the title information. For each `motion_block/motion_ids` create an entry in `motions`:
+
+```
+{
+    title: <motion/title>,
+    number: <motion/number>,
+    agenda_item_number: <motion/agenda_item_id -> agenda_item/item_number>,
+    recommendation,
+    recommendation_extension
+}
+```
+If the motion has a recommendation (`motion/recommendation_id` is set):
+- Fill `recommendation` with
+  ```
+  {
+      recommendation_label: <motion_state/recommendation_label>,
+      css_class: <motion_state/css_class>
+  }
+  ```
+- If `motion_state/show_recommendation_extension_field` is true, set `recommendation_extension` to `motion/recommendation_extension`.
+- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `get_title_information(<fqid>)`.
 
 ### `poll`
 
+TODO
+
 ### `projector_countdown`
+```
+{
+    description: <projector_countdown/description>,
+    running: <projector_countdown/running>,
+    countdown_time: <projector_countdown/countdown_time>,
+    warning_time: <projector_countdown/meeting_id -> meeting/projector_countdown_warning_time>
+}
+```
 
 ### `projector_message`
+```
+{
+    message: <projector_countdown/message>
+}
+```
 
 ### `topic`
+```
+{
+    title: <topic/title>,
+    text: <topic/text>,
+    agenda_item_number: <topic/agenda_item_id -> agenda_item/item_number>
+}
+```
 
 ### `user`
 ```
 {
-    user: <the user string>
+    user: get_user_representation(<id of projection/content_object_id>, <projection/meeting_id>)
 }
 ```
 
-## Special function
+## Special functions
 
-### `get_user_representation(id)`
+### `get_user_representation(user_id, meeting_id)`
+Given a user by its id, a string representing the user is returned. If the user has not one of `user/title`, `user/first_name` or `user/last_name` set, return `user/username`.
+
+Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` is set, use this one. Else use `user/default_structure_level`.
+
+Else, join all non-empty parts of `user/title`, `user/first_name`, `user/last_name` and `structure_level` in this order with a space (`" "`) to the final string.
 
 ### `get_title_information(fqid)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
@@ -219,4 +350,4 @@ These collections provide this base object as title information (the `collection
         title: <mediafile/title>
     }
     ```
-More collections might be added, if needed. Note: if a title information object from an unknown collection is requested, raise an error, so it gets noticed.
+More collections might be added, if needed. Note: If a title information object from an unknown collection is requested, raise an error, so it gets noticed.
