@@ -75,9 +75,10 @@ The "special slides" marked with `(*)` belong to the collection `meeting`. The `
 
 ## Slidedata
 
-TODO: This is not complete. Polls are missing:
-- https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/motion/projector.go#L249
-- https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/assignment/projector.go#L68
+TODOs:
+- motion slide is only halfway done.
+- motion poll: https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/motion/projector.go#L249
+- assignment poll: https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/assignment/projector.go#L68
 
 See [[Projector-System#special-functions]] for some functions shared withing multiple slides to render data.
 
@@ -164,6 +165,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
 ```
 
 ### `motion`
+TODO: There are many fields missing
 ```
 {
     title: <motion/title>,
