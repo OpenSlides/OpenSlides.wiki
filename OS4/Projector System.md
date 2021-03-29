@@ -79,7 +79,7 @@ TODO: This is not complete. Polls are missing:
 - https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/motion/projector.go#L249
 - https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/assignment/projector.go#L68
 
-See [[Projector-System#special-function]] for some functions shared withing multiple slides to render data.
+See [[Projector-System#special-functions]] for some functions shared withing multiple slides to render data.
 
 ### `agenda_item_list`
 The slide contains a list of agenda items of the meeting.
