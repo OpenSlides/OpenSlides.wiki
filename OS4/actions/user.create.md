@@ -30,6 +30,8 @@
     is_present_in_meeting_ids: Id[];
     group_$_ids: Id[];
     guest_meeting_ids: Id[];
+    vote_delegated_$_to_id: Id;
+    vote_delegations_$_from_ids: Id[];
 }
 ```
 
