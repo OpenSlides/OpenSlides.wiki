@@ -30,6 +30,8 @@
     vote_weight_$: decimal;
     about_me_$: HTML;
     comment_$: HTML;
+    vote_delegated_$_to_id: TemplateRelationField; **Shouldn't there be a special right for delegation of own vote to other person?**
+    vote_delegations_$_from_ids: TemplateRelationListField; 
 
 // Group C
     group_$_ids: Id[];
