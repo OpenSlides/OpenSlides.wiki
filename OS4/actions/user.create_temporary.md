@@ -23,7 +23,8 @@
 
     is_present_in_meeting_ids: Id[];
     group_ids: Id[];
-    vote_delegations_from_ids: Id[];
+    vote_delegated_$_to_id: Id;
+    vote_delegations_$_from_ids: Id[];
 }
 ```
 
