@@ -107,6 +107,8 @@ For pseudoanonymous polls, both references are **not** saved into the created vo
 
 You can pseudoanonymize named polls (`poll.pseudoanonymize`), which removes both references in every vote object related to the poll.
 
+Each vote object is assigned a `user_token` upon creation. This should be the same for all vote objects with the saem vote user and the same underlying poll and different in all other cases. This serves the purpose of displaying the whole ballot for pseudoanonymous polls, where multiple votes for different options by the same user could not be associated otherwise.
+
 ### Vote weight
 If `meeting/users_enable_vote_weight` is true, the _vote weight_ system is active. Each user has a field `vote_weight` with their personal weights. If a weight is not given, 1 is implied. When creating vote objects, the actual `weight` of the vote object is multiplied with the `vote_weight` of the user.
 
@@ -118,7 +120,9 @@ The amounts of global votes can be obtained by `yes`, `no` and `abstain` of the 
 Additionally there are three other fields:
 - `votescast`: This is the amount of users voted, so it is the length of `poll/voted_ids`.
 - `votesvalid`: If vote weight is disabled it is the same as `votescast`. Else, vote weight is considered when counting all users. It is the sum of all vote weights of all voted users.
-- `votesinvalid`: Always zero. There are no invalid votes when using electronic voting
+- `votesinvalid`: Always zero. There are no invalid votes when using electronic voting.
+
+These fields are set at the stopping of the poll (see [poll.stop](https://github.com/OpenSlides/OpenSlides/wiki/poll.stop)). `votescast` is the exception, since it is needed for the progress bar during voting, so while the poll is running it reflects the current length of `voted_ids`.
 
 ## Analog polls
 This type is a bit special since there is no actual voting in OpenSlides. Poll results can be directly given when creating a poll. To do so, the six fields `votes*` and `amount_global_*` can directly be given. `votes*` fields are saved into the DB and global vote amounts are saved within the global option. Each global option is only accepted if the corresponding `global*` is true. Also `yes`, `no` and `abstain` can be given for each option. The values are directly saved as vote ojects, so for each option vote objects may be created.
@@ -136,10 +140,10 @@ One can update the results in the poll with [[poll.update]] and the `yes`, `no` 
 ## 100%-Base, majority
 Both fields `poll/onehundred_percent_base` and `majority_method` store the way of presenting voting results in the client. The 100%-Base specifies what should be the base number fo votes to calculate percentages on. The majority method sets the percentage to reach, so that a winner can be declared. The majority method can be `simple`, `two_thirds`, `three_quarters` or `disabled`. It can be set by the client without any other validation. The calculation of percentages and majorities are also done by the client.
 
-The 100%-Base can be `Y`, `N`, `YN`, `YNA`, `valid`, `cast` or `disabled`. There are some restrictions:
+The 100%-Base can be `Y`, `N`, `YN`, `YNA`, `valid`, `cast`, `entitled` or `disabled`. There are some restrictions:
 
 - If the pollmethod is `Y`, the bases `N`, `YN` and `YNA` are forbidden.
 - If the pollmethod is `N`, the bases `Y`, `YN` and `YNA` are forbidden.
 - If the pollmethod is `YN`, the base `YNA` is forbidden.
 
-The bases `valid`, `cast` and `disabled` can always be set.
+The bases `valid`, `cast`, `entitled` and `disabled` can always be set.
