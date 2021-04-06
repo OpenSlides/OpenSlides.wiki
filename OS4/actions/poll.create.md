@@ -58,7 +58,7 @@ If an analog poll with votes is given, the state is set to `finished` if at leas
 
 The options must be unique in the way that each non-empty `text` and non-empty `content_object_id` can only exists once. The `option/weight` has to be set in the order the options are given in the payload. A global option has to be created.
 
-If the `pollmethod` is `pseudoanonymous`, `is_pseudoanonymized` has to be set to `true`.
+If the `type` is `pseudoanonymous`, `is_pseudoanonymized` has to be set to `true`.
 
 ## Permissions
 The request user needs:
