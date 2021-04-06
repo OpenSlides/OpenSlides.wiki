@@ -118,7 +118,7 @@ The results are summarized per option and globally in the poll. The fields `yes`
 The amounts of global votes can be obtained by `yes`, `no` and `abstain` of the global option.
 
 Additionally there are three other fields:
-- `votescast`: This is the amount of users voted, so it is the length of `poll/voted_ids`.
+- `votescast`: This is the amount of users voted, so it is the length of `poll/voted_ids` (assuming no users were deleted).
 - `votesvalid`: If vote weight is disabled it is the same as `votescast`. Else, vote weight is considered when counting all users. It is the sum of all vote weights of all voted users.
 - `votesinvalid`: Always zero. There are no invalid votes when using electronic voting.
 
