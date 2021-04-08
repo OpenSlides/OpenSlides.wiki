@@ -23,7 +23,7 @@
 
     is_present_in_meeting_ids: Id[];
     group_ids: Id[];
-    vote_delegated_$_to_id: Id; **Shouldn't there be a special right for delegation of own vote to other person?**
+    vote_delegated_$_to_id: Id;
     vote_delegations_$_from_ids: Ids; 
 }
 ```
