@@ -1,11 +1,11 @@
-The user model generally does not belong to a meeting (in contrast to OS3). _Normal_ users are organization-wide and managed within a centralized management view. There are two specialized types of users:
+The user model generally does not belong to a meeting (in contrast to OS3). _Normal_ users are organisation-wide and managed within a centralized management view. There are two specialized types of users:
 
 ### Temporary users
 A _temporary_ user (in contrast to a normal user) explicitly belongs to a meeting. A temporary user has the `user/meeting_id` set. normal users do not have this relation set.
 
 So a user is either a temporary or a normal user.
 
-Temporary users are completely restricted to the one meeting: They only can access this meeting (not the committee or other meetings) and participate in it. They cannot have an organization level set. There are extra actions to handle temporary users due to other permission requirements and special logic for temporary users.
+Temporary users are completely restricted to the one meeting: They only can access this meeting (not the committee or other meetings) and participate in it. They cannot have an organisation level set. There are extra actions to handle temporary users due to other permission requirements and special logic for temporary users.
 
 Temporary users must always have their `user/group_$_ids` set. It must not be empty (See [user association to meetings](users#user-association-to-meetings) below) and can be set to the `meeting/default_group_id`, if the client unsets all groups.
 

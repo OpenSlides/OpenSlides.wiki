@@ -18,6 +18,7 @@
     url_name: string;
     enable_anonymous: boolean;
     guest_ids: Id[];
+    organisation_tag_ids: Id[];
 }
 ```
 

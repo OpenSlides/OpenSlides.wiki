@@ -5,11 +5,11 @@
 - There is one organisation (currently only one default organisation is supported)
 - An organisation has many committees
 - A committee has many meetings
-- Recources are organization wide "mediafiles".
+- Recources are organisation wide "mediafiles".
 
 ### Motion forwarding structure
 
-This is a directed graph-like structure between committees. Motions of meetings of a committee can be forwarded to other committees. The committee-committee relation is given by `committee/forward_to_committee_ids` (reverse relation: `committee/receive_forwardings_from_committee_ids`). This relation can be managed by users with an organization management level of `can_manage_organisation` or higher.
+This is a directed graph-like structure between committees. Motions of meetings of a committee can be forwarded to other committees. The committee-committee relation is given by `committee/forward_to_committee_ids` (reverse relation: `committee/receive_forwardings_from_committee_ids`). This relation can be managed by users with an organisation management level of `can_manage_organisation` or higher.
 
 To forward a motion, the user who is forwarding the motion can choose all meetings from the forward-committees where he is associated with and has the right to create a motion.
 

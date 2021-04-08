@@ -108,6 +108,13 @@
 - [[motion_state.delete]]
 - [[motion_state.update]]
 
+
+## Organisation Tags
+
+- [[organisation_tag.create]]
+- [[organisation_tag.delete]]
+- [[organisation_tag.update]]
+
 ## Personal notes
 
 - [[personal_note.create]]

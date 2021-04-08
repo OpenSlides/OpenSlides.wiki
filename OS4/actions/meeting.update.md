@@ -142,6 +142,9 @@
     jitsi_room_password: string;
     url_name: string;
     enable_anonymous: boolean;
+
+// Group F
+    organisation_tag_ids: Id[];
 }
 ```
 
@@ -154,3 +157,4 @@ Updates the meeting.
 - Managers of the committee can modify group C
 - Users with `projector.can_manage` can modify group D
 - Admins of the meeting can modify group E
+- Managers of the committee or users with a organisation management level of `can_manage_organisation` can modify group F

@@ -46,7 +46,7 @@ The meetings in `group_$_ids` must all belong to committees given in `committee_
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. TODO: there must be another action.
 
 ## Permissions
-The request user needs the organization management level `can_manage_users` to update fields of group A.
+The request user needs the organisation management level `can_manage_users` to update fields of group A.
 
 Group B and C:
 

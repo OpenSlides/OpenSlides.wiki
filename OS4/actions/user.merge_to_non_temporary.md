@@ -64,4 +64,4 @@ All reverse relations to the given temporary users must be changed to the new id
 Finally, delete all given temporary users.
 
 ## Permissions
-The request user needs the organization management level `can_manage_users`.
+The request user needs the organisation management level `can_manage_users`.

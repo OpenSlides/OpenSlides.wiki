@@ -29,7 +29,7 @@
    1. [[Voting]]
 1. [[Actions|Actions-Overview]]
 1. [[Buildsystem]]
-1. [[Development organization]]
+1. [[Development organisation]]
 1. Services
    1. [[Auth Service]]
    1. [[Action Service]]

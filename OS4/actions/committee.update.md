@@ -15,6 +15,9 @@
     member_ids: Id[];
     manager_ids: Id[];
     forward_to_committee_ids: Id[];
+
+// Group C
+    organisation_tag_ids: Id[];
 }
 ```
 
@@ -22,4 +25,6 @@
 Updates the committee.
 
 ## Permissions
-The user must be manager of the committee to modify fields in group A. Else, the user needs to have the organization management level `can_manage_organisation` to modify fields in group A and group B.
+- Group A: The user must be manager of the committee
+- Group B: The user needs the organisation management level `can_manage_organisation`
+- Group C: The user must be manager of the committee or the user needs the organisation management level `can_manage_organisation`
