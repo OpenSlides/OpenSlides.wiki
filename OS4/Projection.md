@@ -59,6 +59,9 @@ Payload
     show_logo: boolean
     show_clock: boolean
 
+    // Additional optional fields
+    used_as_default_$_in_meeting_id
+
 All color strings must match `^#[0-9a-f]{6}$`
 
 ### `projector.delete`
