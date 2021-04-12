@@ -60,6 +60,7 @@
 ## Motions
 
 - [[motion.create]]
+- [[motion.create_forwarded]]
 - [[motion.delete]]
 - [[motion.update]]
 - [[motion.sort]]
