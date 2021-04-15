@@ -120,11 +120,12 @@ Note that the `ids` in the payload can be an empty array. This is intentional an
 Payload:
 
     ids: Id[]; // you can toggle on multiple projectors
+    meeting_id: Id;
     content_object_id: Fqid;
     options?: JSON;
     type?: string;
 
-For each projector: If there is a current equal projection (`content_object_id` and `type` given in the payload, `stable` is `True`), remove it. It will not be put into the history of the projector. If there is no such projection, create a new current projection.
+All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector: If there is a current equal projection (`content_object_id` and `type` given in the payload, `stable` is `True`), remove it. It will not be put into the history of the projector. If there is no such projection, create a new current projection.
 
 ## Unproject without history (`projection.delete`)
 Payload
