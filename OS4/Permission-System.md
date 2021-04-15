@@ -1,17 +1,18 @@
 ## Overview
-This is a top-down view on the permission system. It is mainly split into two parts: Permissions in the [[Organisation level]] and inside a meeting. In the organisation level only the field `user/organisation_management_level` ([models.yml](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L112)) is evaluated and there is no anonymous user. So this level is only accessible by registered and logged in users. Access is mostly determinated by assignment, so a user can only see committees where he is a member. The `organisation_management_level` is going to be `null` for most users. Just a handful of users will have a management level assigned.
-
-Inside a meeting it must always be ensured, that the user can access the meeting (see [[Users#user-association-to-meetings]]). Inside the meeting permissions are controlled with groups. Each group has a list of _permission strings_. There are also two special groups: the default- and the admin-group.
+This is a top-down view on the permission system. It is mainly split into three parts:
+1. Permissions in the [[Organisation level]]. In the organisation level only the field `user/organisation_management_level` ([models.yml](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L112)) is evaluated and there is no anonymous user. So this level is only accessible by registered and logged in users. Access is mostly determinated by assignment, so a user can only see committees where he is a member. The `organisation_management_level` is going to be `null` for most users. Just a handful of users will have a management level assigned.
+2. Committee permission in User.committee_as_manager_ids/Committee.manager_ids. Users with the OrganisationLevel SUPERADMIN are automatically member and manager of each committee.
+3. Permissions inside a meeting: Inside a meeting it must always be ensured, that the user can access the meeting (see [[Users#user-association-to-meetings]]). Inside the meeting permissions are controlled with groups. Each group has a list of _permission strings_. There are also two special groups: the default- and the admin-group.
 
 ### Organisation level
 The field `user/organisation_management_level` can hold one of the following three values:
-- `superuser`
+- `superadmin`
 - `can_manage_organisation`
 - `can_manage_users`
 
-These are hierarchical: `superuser` includes `can_manage_organisation` which includes `can_manage_users`.
+These are hierarchical: `superadmin` includes `can_manage_organisation` which includes `can_manage_users`.
 
-A user with `superuser` can do everything: He is allowed to see non-personal models (e.g. not personal notes or password hashes of other users), but can enter every committee and meeting and is transitively manager of each committee and admin of each meeting.
+A user with `superadmin` can do everything: He is allowed to see non-personal models (e.g. not personal notes or password hashes of other users), but can enter every committee and meeting and is transitively manager of each committee and admin of each meeting.
 
 A user with `can_manage_organisation` is indirectly a committee manager for every committee. The user can create, edit and delete committees and administrating resources and the motion forwarding structure.
 
