@@ -75,10 +75,9 @@ The "special slides" marked with `(*)` belong to the collection `meeting`. The `
 
 ## Slidedata
 
-TODOs:
-- motion slide is only halfway done.
-- motion poll: https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/motion/projector.go#L249
-- assignment poll: https://github.com/OpenSlides/openslides3-autoupdate-service/blob/b3d521c2a9f052efde880c2026ed92fd79360d44/internal/apps/assignment/projector.go#L68
+Given a projection, *slidedata* can be rendered for the projection. Depending on the `content_object_id` and `type`, see above, the fitting slide for the projection is determined. How to render each slide is described below.
+
+Each slide-renderer has the underlying projection available as the input. In most cases only the content object id is needed. Sometimes (like the motion slide) the `projection/option` is needed, too.
 
 See [[Projector-System#special-functions]] for some functions shared withing multiple slides to render data.
 
@@ -92,7 +91,7 @@ The slide contains a list of agenda items of the meeting.
 The agenda (tree) is represented as a list (flat tree) of agenda items. An agenda item is represented by
 ```
 {
-    title_information: get_title_information(<agenda_item/content_object_id>),
+    title_information: get_title_information(<agenda_item/content_object_id>, <agenda_item/meeting_id>),
     depth: depth
 }
 ```
@@ -139,7 +138,7 @@ Given a list of speakers id this data must be rendered:
     current,
     finished,
     closed: <list_of_speakers/closed>,
-    title_information: get_title_information(<list_of_speakers/content_object_id>)
+    title_information: get_title_information(<list_of_speakers/content_object_id>, <list_of_speakers/meeting_id>)
 }
 ```
 
@@ -165,33 +164,34 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
 ```
 
 ### `motion`
-TODO: There are many fields missing
 ```
 {
     title: <motion/title>,
     number: <motion/number>,
+    text,
+    reason,
+    modified_final_version,
+    submitters,
     amendment_paragraphs,
-    base_statute,
     lead_motion,
+    base_statute,
     change_recommendations,
     amendments,
-    submitters,
+    recommendation_referencing_motions,
+    recommendation_label,
+    recommendation_extension,
+    recommendation_referenced_motions,
+    recommender,
     show_sidebox: <motion/meeting_id -> meeting/motions_enable_sidebox_on_projector>,
     line_length: <motion/meeting_id -> meeting/motions_line_length>,
     preamble: <motion/meeting_id -> meeting/motions_preamble>,
     line_numbering: <motion/meeting_id -> meeting/motions_default_line_numbering>,
-    show_referring_motions
 }
 ```
+- `text`: Set to `motion/text` if `meeting/motions_enable_text_on_projector` is true. Otherwise the key is omitted.
+- `reason`: Set to `motion/reason` if `meeting/motions_enable_reason_on_projector` is true. Otherwise the key is omitted.
+- `modified_final_version`: Set to `motion/modified_final_version` if the `mode` key in `projection/options` is `"final"`. Note that the key is not required to exist. Otherwise the key is omitted.
 - `amendment_paragraphs`: A mapping of template replacement to template value (e.g.`{"2": "A text", "5": "Another text"}`)
-- `base_statute`: If `motion/statute_paragraph_id` is set, set this field to
-  ```
-  {
-      title: <motion_statute_paragraph/title>,
-      text: <motion_statute_paragraph/text>
-  }
-  ```
-  This field must not be given if there is not statute paragraph.
 - `lead_motion`:`motion/lead_motion_id` is set, set this field to
   ```
   {
@@ -200,7 +200,15 @@ TODO: There are many fields missing
       text: <motion/text>
   }
   of the lead motion. If there is not lead motion, this field must not be given.
-- `change_recommendations`: Map all *internal* (`motion_change_recommendation/internal != true`) change recommendations of `motion/change_recommendation_ids` to
+- `base_statute`: If `motion/statute_paragraph_id` is set, set this field to
+  ```
+  {
+      title: <motion_statute_paragraph/title>,
+      text: <motion_statute_paragraph/text>
+  }
+  ```
+  This field must not be given if there is not statute paragraph.
+- `change_recommendations`: Map all *non-internal* (`motion_change_recommendation/internal != true`) change recommendations of `motion/change_recommendation_ids` to
   ```
   {
       rejected: <motion_change_recommendation/rejected>,
@@ -232,7 +240,11 @@ TODO: There are many fields missing
     - `"do_merge"`, if the `motion/recommendation_id` is set and `motion/recommendation_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
     - `"undefined"`.
 - `submitters`: Map `motion/submitter_ids` to submitter objects (`user_id` and `weight?` is required) and sort them by `motion_submitter/weight`. Map each submitter to `get_user_representation(<motion_submitter/user_id>, <projection/meeting_id>)`.
-- `show_referring_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to `get_title_information(motion/<id>)`.
+- `recommendation_referencing_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to a list of `get_title_information(motion/<id>, <motion/meeting_id>)`.
+- `recommendation_label`: If the motion has a recommendation (`motion/recommendation_id`) and `meeting/motions_enable_recommendation_on_projector` is true, the value is set to the recommendation's `state/recommendation_label`.
+- `recommendation_extension`: If there is a value for `recommendation_label` (see above) and the recommendation has `state/show_recommendation_extension_field` set to true, set `recommendation_extension` to `motion/recommendation_extension`.
+- `recommendation_referenced_motions`: If there is a value for `recommendation_extension` (see above), create an object `{<fqid>: get_title_information(<fqid>, <motion/meeting_id>)}`. There is a key-value-pair for each fqid in `motion_state/recommendation_extension_reference_ids`.
+- `recommender`: If there is no value for `recommendation_label` omit this key. Else, if `motion/statute_paragraph_id` is set, set `recommender` to `meeting/motions_statute_recommendations_by`, otherwise set it to `meeting/motions_recommendations_by`.
 
 ### `motion_block`
 ```
@@ -262,12 +274,54 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
       css_class: <motion_state/css_class>
   }
   ```
-- If `motion_state/show_recommendation_extension_field` is true, set `recommendation_extension` to `motion/recommendation_extension`.
-- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `get_title_information(<fqid>)`.
+- If `motion_state/show_recommendation_extension_field` is true, set `recommendation_extension` to `motion/recommendation_extension`. Otherwise omit the key.
+- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `get_title_information(<fqid>, <motion/meeting_id>)`.
 
 ### `poll`
+```
+{
+    content_object_id: <poll/content_object_id>,
+    title_information: get_title_information(<poll/content_object_id>, <poll/meeting_id>),
+    title: <poll/title>,
+    description: <poll/description>,
+    type: <poll/type>,
+    state: <poll/state>,
+    global_yes: <poll/global_yes>,
+    glboal_no: <poll/global_no>,
+    global_abstain: <poll/global_abstain>,
+    options,
 
-TODO
+// These keys are only available, if poll/state == "published"
+    is_pseudoanonymized: <poll/is_pseudoanonymized>,
+    pollmethod: <poll/pollmethod>,
+    onehundred_percent_base: <poll/onehundred_percent_base>,
+    majority_method: <poll/majority_method>,
+    votesvalid: <poll/votesvalid>,
+    votesinvalid: <poll/votesinvalid>,
+    votescast: <poll/votescast>,
+    global_option
+}
+```
+- `options` is a list of option representations. Sort all options from `poll/option_ids` by `option/weight` and format each option as
+   ```
+   {
+       text: <option/text>,
+       content_object: get_title_information(<option/content_object_id>, <option/meeting_id>),
+       yes: <option/yes>,
+       no: <option/no>,
+       abstain: <option/abstain>
+   }
+   ```
+   `yes`, `no` and `abstain` are only available, if the `poll/state` is `"published"`, otherwise the keys are omitted.
+- `global_option`: Use `poll/global_option_id` to fill this object:
+  ```
+  {
+      yes: <option/yes>,
+      no: <option/no>,
+      abstain: <option/abstain>,
+  }
+  ```
+  The key `yes`/`no`/`abstain` are only present if the corresponding `poll/global_yes`/`poll/global_no`/`poll/global_abstain` is true. Note: if everyone is false, it is just an empty object.
 
 ### `projector_countdown`
 ```
@@ -311,7 +365,7 @@ Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` i
 
 Else, join all non-empty parts of `user/title`, `user/first_name`, `user/last_name` and `structure_level` in this order with a space (`" "`) to the final string.
 
-### `get_title_information(fqid)`
+### `get_title_information(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
 
 The object always contains the key `collection` which must be set to the collection of the parameter `fqid`.
@@ -352,4 +406,12 @@ These collections provide this base object as title information (the `collection
         title: <mediafile/title>
     }
     ```
+- `user`:
+    ```
+    {
+        username: get_user_representation(<user/id>, meeting_id)
+    }
+    ```
+    It is assumed, that the client just uses the "username", if no other attributes are provided.
+
 More collections might be added, if needed. Note: If a title information object from an unknown collection is requested, raise an error, so it gets noticed.
