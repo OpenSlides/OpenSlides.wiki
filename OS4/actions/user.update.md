@@ -56,4 +56,4 @@ All fields are meeting specific (via template replacements). For each meeting is
 
 Group C:
 
-This field is also updatable by committee managers(User.committee_as_manager_ids) of each meeting.
+This field is also updatable by committee managers of each meeting.
