@@ -39,9 +39,11 @@
 ```
 
 ## Action
-Updates a user. If the user is temporary an error must be raised. The field `organisation_management_level` can only be set as high as the request users `organisation_management_level`.
-
-The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`. The lists `user/committee_as_member_ids` and `user/committee_as_manager_ids` must be disjoint after the update.
+Updates a user. 
+* If the user is temporary an error must be raised. 
+* The field `organisation_management_level` can only be set as high as the request users `organisation_management_level`.
+* The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`.
+* The user can be either member of a committee (`user/committee_as_member_ids`) or manager (`user/committee_as_manager_ids`), `manager` includes `member`.
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. TODO: there must be another action.
 
@@ -54,4 +56,4 @@ All fields are meeting specific (via template replacements). For each meeting is
 
 Group C:
 
-This field is also updatable by committee managers of each meeting.
+This field is also updatable by committee managers(User.committee_as_manager_ids) of each meeting.
