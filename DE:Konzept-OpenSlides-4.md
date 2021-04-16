@@ -519,7 +519,7 @@ Routing im Client:
 - Datastore Reader 9010
 - Datastore Writer 9011
 - Autoupdate 9012
-- Restricter 9013
+- Vote 9013
 - Projector 9014
 - [WSProxy](https://github.com/openslides/openslides-wsproxy) 9015
 
