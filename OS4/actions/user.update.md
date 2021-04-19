@@ -42,8 +42,9 @@
 Updates a user. 
 * If the user is temporary an error must be raised. 
 * The field `organisation_management_level` can only be set as high as the request users `organisation_management_level`.
-* The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`.
-* The user can be either member of a committee (`user/committee_as_member_ids`) or manager (`user/committee_as_manager_ids`), `manager` includes `member`.
+* ~~The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`.~~ Since 19.4.21 not necessary anymore.
+* ~~The user can be either member of a committee (`user/committee_as_member_ids`) or manager (`user/committee_as_manager_ids`), `manager` includes `member`.~~ Subject to be unified in 1 field since 19.4.21
+* The `username` must be unique within all users (regardless of temporary/non-temporary).
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. TODO: there must be another action.
 
