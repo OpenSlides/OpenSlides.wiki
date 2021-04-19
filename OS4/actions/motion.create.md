@@ -31,7 +31,7 @@
 // Non-model fields for customizing the agenda item creation, optional
     agenda_create: boolean;
     agenda_type: number;
-    agenda_parent_id: number;
+    agenda_parent_id: number;https://github.com/OpenSlides/OpenSlides/wiki/DE%3AKonzept-OpenSlides-4#19-einheitliche-namensgebung
     agenda_comment: string;
     agenda_duration: number;
     agenda_weight: number;
@@ -132,6 +132,7 @@ The request user needs:
 - `motion.can_create` else
 
 If the request user does not have `motion.can_manage`, the fields in the payload are restricted with a whitelist. These fields are contained:
+- `meeting_id`
 - `title`
 - `text`
 - `reason`
