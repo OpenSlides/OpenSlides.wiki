@@ -2,7 +2,7 @@ Service for OpenSlides which handles the authentication of users. After a succes
 
 With this Ticket all routes, that are prefixed with a `secure`, are available.
 
-The combination of cookie and token protects against XSS- and CSRF-attacks. Such cookies is issued with the property `httpOnly`. To understand why and read further things, the document [Implement an auth-service](res/Ausarbeitung_Endfassung.pdf) can be read.
+The combination of cookie and token protects against XSS- and CSRF-attacks. Such cookies is issued with the property `httpOnly`. To understand why and read further things, the document [Implement an auth-service](github.com/OpenSlides/openslides-auth-service/res/Ausarbeitung_Endfassung.pdf) can be read.
 
 ## API
 
