@@ -1,5 +1,3 @@
-# OpenSlides authentication service
-
 Service for OpenSlides which handles the authentication of users. After a successfully authentication an access_token (passed as header `authentication`) and a cookie (with name `refreshId`) is issued (in the following called `Ticket`).
 
 With this Ticket all routes, that are prefixed with a `secure`, are available.
