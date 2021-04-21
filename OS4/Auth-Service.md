@@ -1,12 +1,3 @@
-TODO:
-- Collect all existing resources here
-- (short) explaination of the interface (May exists somewhere and has to be moved here)
-
-Other:
-- List of notes
-    - Do not call "whoami" in the server. This would be a door for CSRF-attacks, since we use tokens over sessions. An attacker makes a request to a server (only with a refreshId-cookie). Then the server will make a call to the auth-server to get a new token.
-    - Use tokens over sessions.
-
 # OpenSlides authentication service
 
 Service for OpenSlides which handles the authentication of users. After a successfully authentication an access_token (passed as header `authentication`) and a cookie (with name `refreshId`) is issued (in the following called `Ticket`).
@@ -245,6 +236,8 @@ def is_equals(to_hash: str, to_compare: str) -> bool:
     This method hashes a given string by the algorithm sha512 and 
     compares the result with the given to_compare.
     ```
-
-
 ```
+
+## Notes
+
+Do not call `who-am-i` in an other place than as client. This would be a door for CSRF-attacks, since we use tokens over sessions. An attacker makes a request to a server (only with a refreshId-cookie). Then the server will make a call to the auth-server to get a new token.
