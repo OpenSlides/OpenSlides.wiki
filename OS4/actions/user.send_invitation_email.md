@@ -21,6 +21,8 @@ Send an email to the user with
 
 [This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
 
+If the email could be send successfully respond with `{"send": true}` otherwise with `{"send": false}`.
+
 ### Subject
 Use `meeting/users_email_subject`. The string can have placeholders like `{username}` in it. Provide
 - `event_name` as `meeting/name` and
