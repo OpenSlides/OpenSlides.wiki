@@ -159,6 +159,7 @@
 - [[user.update]]
 - [[user.generate_new_password]]
 - [[user.reset_password_to_default]]
+- [[user.send_invitation_email]]
 - [[user.set_password]]
 - [[user.merge_to_non_temporary]]
 
