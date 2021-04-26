@@ -24,7 +24,6 @@
     reason: HTML; // is required, if special settings are set
 
 // Optional special fields, see notes below
-    origin_id: Id;
     workflow_id: Id;
     submitter_ids: Id[];
 
