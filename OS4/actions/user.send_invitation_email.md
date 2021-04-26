@@ -10,7 +10,7 @@
 ## Action
 It must be checked, that the user belongs to the meeting. If not, raise an error. Also the user must have `user/email` set. If it is empty or invalid respond with `{"no_email": true}`.
 
-Check the `meeting/users_email_sender`: If one of the characters `[`, `]` or `\` is in the string, raise an error (See (here)[https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L275])
+Check the `meeting/users_email_sender`: If one of the characters `[`, `]` or `\` is in the string, raise an error (See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L275))
 
 Send an email to the user with
 - The `to` header set to the users email address
@@ -19,13 +19,13 @@ Send an email to the user with
 - The `replyto` header: `meeting/users_email_replyto` it it is not empty
 - `subject` and `body`: see below.
 
-(This is the OS3 code)[https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236]. (And this one)[https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520]. Please have a look at it due to excessive error handling.
+[This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
 
 ### Subject
 Use `meeting/users_email_subject`. The string can have placeholders like `{username}` in it. Provide
 - `event_name` as `meeting/name` and
 - `username` as `user/username`
-to be replaced in the template (see (here)[https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L266])
+to be replaced in the template (see [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L266))
 
 ### Body
 It does an equal string formatting  as for the subject. Use `meeting/users_email_body` and provide
@@ -35,7 +35,7 @@ It does an equal string formatting  as for the subject. Use `meeting/users_email
 - `username` as `user/username` 
 - `password` as `user/default_password`
 
-see (here)[https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L252]
+See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L252).
 
 ## Permissions
 The request user needs `user.can_manage` in the meeting.
