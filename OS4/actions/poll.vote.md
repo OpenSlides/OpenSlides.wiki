@@ -19,10 +19,10 @@ This action is not allowed for analog polls, use [[option.update]] to manipulate
  - 'Y' is only valid if `poll/global_yes` is true
  - 'N' is only valid if `poll/global_no` is true
  - 'A' is only valid if `poll/global_abstain` is true
+ - `<option_id>` must be integers of valid option ids for this poll, but not the global option
 
 Notes for pollmethod in (Y, N):
  - amounts must be integer numbers >= 0.
- - ids must be integers of valid option ids for this poll, but not the global option
  - amounts must be 0 or 1
  - The sum of all amounts must be >= `poll/min_votes_amount` and <= `poll/max_votes_amount`
 
