@@ -1,10 +1,10 @@
 ## Overview
 This is a top-down view on the permission system. It is mainly split into three parts:
-1. Permissions in the [[Organisation level]]. In the organisation level only the field `user/organisation_management_level` ([models.yml](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L112)) is evaluated and there is no anonymous user. So this level is only accessible by registered and logged in users. Access is mostly determinated by assignment, so a user can only see committees where he is a member. The `organisation_management_level` is going to be `null` for most users. Just a handful of users will have a management level assigned.
-2. Committee permission in `user/committee_as_manager_ids`/`committee/manager_ids`. Users with the organisation management level `superadmin` are automatically member and manager of each committee.
+1. Permissions in the [[Organisation level]]. In the organisation management level only the field `user/organisation_management_level` ([models.yml](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L112)) is evaluated and there is no anonymous user. So this level is only accessible by registered and logged in users. Access is mostly determinated by assignment to objects, so a user can only see committees where he is a member. The `organisation_management_level` is going to be `null` for most users. Just a handful of users will have a management level assigned.
+2. Committee management level (CML) in `user/committee_$_management_level`. It is also hierarchically and most users won't have an entry for a committee. Users with the OML `superadmin` have automatically all committee management levels.
 3. Permissions inside a meeting: Inside a meeting it must always be ensured, that the user can access the meeting (see [[Users#user-association-to-meetings]]). Inside the meeting permissions are controlled with groups. Each group has a list of _permission strings_. There are also two special groups: the default- and the admin-group.
 
-### Organisation level
+### Organisation management level (OML)
 The field `user/organisation_management_level` can hold one of the following three values:
 - `superadmin`
 - `can_manage_organisation`
@@ -16,17 +16,17 @@ A user with `superadmin` can do everything: He is allowed to see non-personal mo
 
 A user with `can_manage_organisation` is indirectly a committee manager for every committee. The user can create, edit and delete committees and administrating resources and the motion forwarding structure.
 
-A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including upgrading temporary users to normal users, setting users to active or not (`is_active`) and modify basic fields. The user can assign users to committees as members or managers as well as users to meetings as guests. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for merging non temporary users and assigning guests.
+A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including merging users together, setting users to active or not (`is_active`) and modify basic fields. The user can assign users to committees as members or managers as well as users to meetings as guests. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for assigning guests.
 
-### Committees
-Users associated to committees are either members or managers. Members can see and access the associated meetings and basic properties of the committee.
+### Committee management level (CML)
+Users associated to committees can have a CML. Basic members, users without a CML in a specific committee, can see and access the associated meetings and basic properties of the committee.
 
-Managers can do everything a member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
+Users with the CML `can_manage` can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
 
 Managers do not have implicit admin permissions due to the fact they are managers. They can be admins, but the committee-manager is not transitive into the meeting.
 
 ### In a meeting
-A user must be associated to the meeting to access it. Users with `organisation_management_level` being `superadmin` can always access the meeting and have all permissions.
+A user must be associated to the meeting to access it. Users with the OML `superadmin` can always access the meeting and have all permissions.
 
 If the user is in the admin group (`meeting/admin_group_id`), he has all permissions.
 

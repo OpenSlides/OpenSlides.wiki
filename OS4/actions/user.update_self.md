@@ -9,7 +9,7 @@
 ```
 
 ## Action
-Updates the request user. If the request user is temporary, only the associated meeting is allowed to be in `about_me_$`.
+Updates the request user. For `about_me_$` the user can only update the values for meetings the user is assigned to.
 
 ## Permissions
 The user must not be the anonymous.

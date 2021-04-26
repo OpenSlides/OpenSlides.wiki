@@ -1,14 +1,12 @@
 ## Payload
 ```
 {
-// Required
-    username: string;
-
 // Optional
 // Group A
     title: string;
     first_name: string;
     last_name: string;
+    username: string;
     is_active: boolean;
     is_physical_person: boolean;
     default_password: string;
@@ -17,11 +15,6 @@
     default_number: string;
     default_structure_level: string;
     default_vote_weight: decimal(6);
-    organisation_management_level: string;
-
-    committee_as_member_ids: Id[];
-    committee_as_manager_ids: Id[];
-    guest_meeting_ids: Id[];
 
 // Group B
     number_$: string;
@@ -36,25 +29,59 @@
 
 // Group C
     group_$_ids: Id[];
+
+// Group D
+    committee_ids: Id[];
+    committee_$_management_level: string;
+
+// Group E
+    organisation_management_level: string;
 }
 ```
 
 ## Action
 Creates a user. 
-* The `user/meeting_id` must be set to `null`. 
 * The field `organisation_management_level` can only be set as high as the request users `organisation_management_level` and defaults to `null`.
-* ~~The meetings in `group_$_ids` must all belong to committees given in `committee_as_member_ids` and `committee_as_manager_ids`.~~ Since 19.4.21 not necessary anymore.
-* ~~The user can be either member of a committee (`user/committee_as_member_ids`) or manager (`user/committee_as_manager_ids`), `manager` includes `member`.~~ Subject to be unified in 1 field since 19.4.21
-* The `username` must be unique within all users (regardless of temporary/non-temporary).
-* If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password. 
+* If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
+* If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username] below).
+
+The user can be created if any of the following is true:
+- The user has OML `can_manage_users`.
+- `group_$_ids` is not empty. So there must be at least one group assigned.
+- `committee_ids` is not empty.
+
+The checks above in combination with the permission checks below assert, that the request user is allowed to create the user.
+
+### Generate a username
+If no username is given, it is generated from `title`, `first_name` and `last_name`. Join all non-empty values from the three fields in the given order. If the resulting string is empty (e.g. nothing was provided), raise an error, that any of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)).
+
+Check, if the generated username is unique. If not do the following in a loop:
+
+Append a number starting at 1 to the username (append with a space). Check if the username is unique. If not increase the number. Do this until a free username is found.
 
 ## Permissions
-The request user needs the organisation management level can_manage_users to create fields of group A.
+Group A:
 
-Group B and C:
+No special permissions
 
-All fields are meeting specific (via template replacements). For each meeting is decided: It is allowed, if the request user has user.can_manage in the meeting.
+Group B:
+
+The request user needs `user.can_manage` in each referenced meeting.
 
 Group C:
 
-This field is also updatable by committee managers of each meeting.
+The request user must satisfy at least one of:
+- the OML `can_manage_users`
+- For each meeting:
+  * `user.can_manage` for the meeting, OR
+  * The CML `can_manage` for the committee of the meeting
+
+Group D:
+
+The request user must satisfy at least one of:
+- the OML `can_manage_users`
+- the CML `can_manage` for each referenced committee
+
+Group E:
+
+The request user needs the OML `can_manage_users`.

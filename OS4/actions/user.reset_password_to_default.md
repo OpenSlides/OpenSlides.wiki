@@ -4,7 +4,7 @@
 ```
 
 ## Action
-If the user is a temporary user an error must be raised. The password is set to the default password.
+The password is set to the default password.
 
 ## Permissions
-The request user needs the organisation management level `can_manage_users`.
+See [[users#Permissions-for-altering-a-user]].

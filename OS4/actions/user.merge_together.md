@@ -23,6 +23,8 @@
 ```
 
 ## Action
+TODO: Since there are no temporary users anymore, this has to be redone!
+
 The action is some kind of [[user.create]]: It creates a new non-temporary user and puts him in the place of all temporary ones and finally, all temporary ones are deleted.
 
 All users in `user_ids` must be temporary. Create a new user with the information given in the request. Handling of other fields:

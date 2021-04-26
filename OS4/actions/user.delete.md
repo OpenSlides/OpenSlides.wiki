@@ -4,7 +4,7 @@
 ```
 
 ## Action
-Deletes a user. If the user is temporary an error must be raised.
+Deletes a user.
 
 ## Permissions
-The request user needs the organisation management level `can_manage_users`.
+See [[users#Permissions-for-altering-a-user]].

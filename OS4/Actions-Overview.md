@@ -143,29 +143,17 @@
 - [[topic.delete]]
 - [[topic.update]]
 
-## Temporary users
-
-- [[user.create_temporary]]
-- [[user.delete_temporary]]
-- [[user.update_temporary]]
-- [[user.generate_new_password_temporary]]
-- [[user.reset_password_to_default_temporary]]
-- [[user.set_password_temporary]]
-
 ## Users
 
 - [[user.create]]
 - [[user.delete]]
-- [[user.update]]
 - [[user.generate_new_password]]
+- [[user.merge_together]]
 - [[user.reset_password_to_default]]
 - [[user.send_invitation_email]]
 - [[user.set_password]]
-- [[user.merge_to_non_temporary]]
-
-## Operator requests
-
 - [[user.set_password_self]]
+- [[user.update]]
 - [[user.update_self]]
 
 ## Voting
