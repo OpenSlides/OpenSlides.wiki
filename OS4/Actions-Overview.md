@@ -1,4 +1,4 @@
-## Organissation and committees
+## Organization and committees
 
 - [[committee.create]]
 - [[committee.delete]]
