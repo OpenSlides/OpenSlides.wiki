@@ -4,6 +4,7 @@
 // Required
     name: string;
     color: string;
+    organisation_id: Id;
 }
 ```
 
