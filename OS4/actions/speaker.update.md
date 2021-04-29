@@ -16,9 +16,9 @@ Updates the given speaker. This table shows the conditions needed to change `spe
 | From         | To           | Permissions/allowed?  |
 | ------------ | ------------ | --------------------- |
 | X            | X            | (no change) allowed   |
-| X            | contribution | `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true) |
+| X            | contribution | `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true |
 | X            | pro/contra   | `meeting/list_of_speakers_enable_pro_contra_speech` is true |
-| contribution | None         | `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true) |
+| contribution | None         | `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true |
 | pro/contra   | None         | `meeting/list_of_speakers_enable_pro_contra_speech` is true |
 
 ## Permissions
