@@ -140,4 +140,4 @@ If the request user does not have `motion.can_manage`, the fields in the payload
 - `statute_paragraph_id`
 - `workflow_id`
 
-If `lead_motion_id` is given, the whitelist is extended with the field `motion_block_id`. The values of `category_id` and `motion_block_id` are set to the values from the lead motion.
+If `lead_motion_id` is given, the whitelist is extended with the field `block_id`. The values of `category_id` and `block_id` are set to the values from the lead motion.
