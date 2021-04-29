@@ -18,7 +18,9 @@
 
 // Special logic given by the type of the motion
     text: HTML;
-    amendment_paragraph_$<paragraph_number>: HTML;
+    amendment_paragraph_$: {
+        [paragraph_number: number]: HTML;
+    };
     lead_motion_id: Id;
     statute_paragraph_id: Id;
     reason: HTML; // is required, if special settings are set
@@ -30,7 +32,7 @@
 // Non-model fields for customizing the agenda item creation, optional
     agenda_create: boolean;
     agenda_type: number;
-    agenda_parent_id: number;https://github.com/OpenSlides/OpenSlides/wiki/DE%3AKonzept-OpenSlides-4#19-einheitliche-namensgebung
+    agenda_parent_id: number;
     agenda_comment: string;
     agenda_duration: number;
     agenda_weight: number;
