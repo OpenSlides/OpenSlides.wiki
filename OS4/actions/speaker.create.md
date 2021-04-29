@@ -8,6 +8,7 @@
 // Optional
     marked: boolean;
     point_of_order: boolean;
+    note: string;
 }
 ```
 
@@ -24,6 +25,7 @@ Two types of operation:
 
 There are many things to watch out for:
 - Point of order speakers are only allowed, if `meeting/list_of_speakers_enable_point_of_order_speakers` is true.
+- `note` is only allowed, if it `point_of_order` is true.
 - If `meeting/list_of_speakers_present_users_only` is true, the user must be present (`user/present_in_meeting_ids`).
 - The `weight` must be calculated as described in [[List-of-speakers#point-of-order]] with an eye to detail regarding point of order speakers.
 - The given user must not be already waiting. It is allowed to have the user once as a normal speaker and once as a point of order speaker, but not two speakers of the same type.

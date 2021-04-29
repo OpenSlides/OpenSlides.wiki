@@ -6,49 +6,9 @@ The projector system is split into two parts:
 
 ## Projector service
 
-From a top view, the client requests data for some projectors. The projector services uses the same streaming-response technology as the autoupdate services and provides the Client with initial data for all requested projectors and also updates for each projector, if the projected content changes (The actual content or the thing which is projected).
-
-The clients sends a request to `/system/projector/projectors` with the query `ids` and a list of projector ids (example: `/system/projector/projectors?ids=2` or `/system/projector/projectors?ids=1,4,12`).
-
-> *Optional*: The projector service can check, if all projectors belong to the same meeting and return an error if not. This may be helpful for internal optimizations.
-
-If the status is not 200 (wrong ids, ...) an error response analog to the autoupdate service is expected: An object with the key `error` (e.g. `{"error": "some message"}`).
-
-The format the client expects is given by the `Projectors` interface:
-```
-Interface ProjectionData {
-    data: object;
-
-    content_object_id: Fqid;
-    stable: boolean;
-    type?: string;
-    options?: object;
-}
-
-Interface ProjectionError {
-    error: string;
-
-    content_object_id?: Fqid;
-    stable?: boolean;
-    type?: string;
-    options?: object;
-}
-
-Interface Projectors {
-    [projector_id: number]: {
-        [projection_id: number]: ProjectionData|ProjectionError|null;
-    }
-}
-```
-For each projector and each current projection (`projector/current_projection_ids`) a `ProjectionData` object is created. The fields `id`, `content_object_id`, `stable`, `type` and `options` are copied from the projection into the object. If everything is well `data` contains an JOSN-Object with the slide data.
-
-On errors the key `error` can contain a message. The `id` is still required, but other fields are not (e.g. maybe the field `content_object_id` is invalid).
-
-The double-object format for the client is chosen to send partial updates for each projector:
-- If a projector has to current projections and one is changed, only this one can be send to the client
-- If a current projection gets removed (something was unprojected), `null` must be send to inform the client about the removal of the slide
-- On initial connection all current projections has to be included.
-- Newly added current projections can simply be send to the client.
+TODO:
+- describe calculated field "projection/content"
+- how is it integrated in the autoupdate service and query format
 
 ## Projections
 For each projection a slide must be rendered. Which slide to render depends on the `content_object_id` and `type` of the projection.
