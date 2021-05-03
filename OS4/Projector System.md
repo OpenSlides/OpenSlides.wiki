@@ -319,11 +319,17 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 ## Special functions
 
 ### `get_user_representation(user_id, meeting_id)`
-Given a user by its id, a string representing the user is returned. If the user has not one of `user/title`, `user/first_name` or `user/last_name` set, return `user/username`.
+Build a string `user_representation`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `user_representation` to `user/username`.
+
+If `user/title` is not empty, prepend it to `user_representation` with a space.
 
 Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` is set, use this one. Else use `user/default_structure_level`.
 
-Else, join all non-empty parts of `user/title`, `user/first_name`, `user/last_name` and `structure_level` in this order with a space (`" "`) to the final string.
+If the `structure_level` is not empty, append `" (<structure_level>)` to `user_representation`.
+
+Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`.
+
+For the first part (until the structure level), see the (client implementation)[https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355]. 
 
 ### `get_title_information(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
