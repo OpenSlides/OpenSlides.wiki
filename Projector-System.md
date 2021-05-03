@@ -329,7 +329,7 @@ If the `structure_level` is not empty, append `" (<structure_level>)` to `user_r
 
 Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`.
 
-For the first part (until the structure level), see the (client implementation)[https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355]. 
+For the first part (until the structure level), see the [client implementation](https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355).
 
 ### `get_title_information(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
