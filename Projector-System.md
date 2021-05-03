@@ -323,13 +323,9 @@ Build a string `user_representation`. As a basis, use `user/first_name` and `use
 
 If `user/title` is not empty, prepend it to `user_representation` with a space.
 
-Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` is set, use this one. Else use `user/default_structure_level`.
+Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` is set, use this one. Else use `user/default_structure_level`. If the `structure_level` is not empty, append `" (<structure_level>)"` to `user_representation`.
 
-If the `structure_level` is not empty, append `" (<structure_level>)` to `user_representation`.
-
-Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`.
-
-For the first part (until the structure level), see the [client implementation](https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355).
+Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`. For the first part (until the structure level), see the [client implementation](https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355).
 
 ### `get_title_information(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
