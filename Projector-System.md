@@ -318,7 +318,8 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 
 ## Special functions
 
-### `get_user_representation(user_id, meeting_id)`
+### `getUserRepresentation(ctx context.Context, ds projector.Datastore, p7on *projector.Projection) (encoded []byte, keys []string, err error)`
+projector.Projection is a structure with the necessary projection-fields.
 Build a string `user_representation`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `user_representation` to `user/username`.
 
 If `user/title` is not empty, prepend it to `user_representation` with a space.
