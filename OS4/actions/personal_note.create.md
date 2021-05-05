@@ -15,3 +15,5 @@ The `personal_note/meeting_id` is set to the meeting id of the content object. T
 
 # Permissions
 The user must be associated to the meeting and must not be the anonymous user.
+
+**Ludwig:** It is not clear, what that means: When is a user associated to a meeting?
