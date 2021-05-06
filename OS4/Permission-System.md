@@ -19,7 +19,11 @@ A user with `can_manage_organisation` is indirectly a committee manager for ever
 A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including merging users together, setting users to active or not (`is_active`) and modify basic fields. The user can assign users to committees as members or managers as well as users to meetings as guests. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for assigning guests.
 
 ### Committee management level (CML)
-Users associated to committees can have a CML. Basic members, users without a CML in a specific committee, can see and access the associated meetings and basic properties of the committee.
+
+The CML for each user and committee is given by the field `user/committee_$_management_level`. The replacement of the template field is the committee id. If there is no entry for a committee, the user does not have special rights in the committee (The "default" CML). Currentl, the field can only have this value:
+- `can_manage`
+
+Basic committee members, users without a CML in a specific committee, can see and access the associated meetings and basic properties of the committee.
 
 Users with the CML `can_manage` can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
 
