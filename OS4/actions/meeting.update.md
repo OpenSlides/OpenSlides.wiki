@@ -134,20 +134,17 @@
     present_user_ids: user/is_present_in_meeting_ids;
 
 // Group C
-    guest_ids: user/guest_meeting_ids;
-
-// Group D
     reference_projector_id: Id;
     default_projector_$_id: Id;
 
-// Group E
+// Group D
     jitsi_domain: string;
     jitsi_room_name: string;
     jitsi_room_password: string;
     url_name: string;
     enable_anonymous: boolean;
 
-// Group F
+// Group E
     organisation_tag_ids: Id[];
 }
 ```
@@ -158,7 +155,6 @@ Updates the meeting.
 ## Permissions
 - Users with `meeting.can_manage_settings` can modify group A
 - Users with `user.can_manage` can modify group B
-- Managers of the committee can modify group C
-- Users with `projector.can_manage` can modify group D
-- Admins of the meeting can modify group E
-- Managers of the committee or users with a organisation management level of `can_manage_organisation` can modify group F
+- Users with `projector.can_manage` can modify group C
+- Admins of the meeting can modify group D
+- Users with CML `can_manage` or users with a OML of `can_manage_organisation` can modify group E

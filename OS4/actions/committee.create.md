@@ -7,8 +7,7 @@
 
 // Optional
     description: HTML;
-    member_ids: Id[];
-    manager_ids: Id[];
+    user_ids: Id[];
     organisation_tag_ids: Id[];
 }
 ```

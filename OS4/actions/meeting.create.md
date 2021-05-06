@@ -17,7 +17,6 @@
     end_time: datetime;
     url_name: string;
     enable_anonymous: boolean;
-    guest_ids: Id[];
     organisation_tag_ids: Id[];
 }
 ```
@@ -30,8 +29,6 @@ When creating a meeting the following objects have to be created, too:
 - Motion workflow and states: Create one workflow `"simple workflow"` which is set as `meeting/motions_default_workflow_id`, `meeting/motions_default_amendment_workflow_id` and `meeting/motions_default_statute_amendment_workflow_id`. Create four states (analog as in the [initial-data.json](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docker/initial-data.json#L443)).
 - The request user is assigned to the admin group.
 - Two countdowns are created and set as `meeting/list_of_speakers_countdown` (name: "List of speakers countdown") and `meeting/voting_countdown` (name: "Voting countdown").
-
-The guest ids  can only be taken from `committee/member_ids` and `committee/manager_ids` from the given committee.
 
 ## Permissions
 The user must be the committee manager of the given committee.

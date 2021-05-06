@@ -34,8 +34,7 @@ All users in `user_ids` must be temporary. Create a new user with the informatio
 - `vote_weight_$`: Merge.
 - `about_me_$`: Merge.
 - `comment_$`: Merge.
-- `committee_as_member_ids`: The union of committees from all meetings of the old temporary users.
-- `committee_as_manager_ids`: Set to `[]`.
+- `committee_ids`: The union of committees from all meetings of the old temporary users.
 - `is_present_in_meeting_ids`: Merge.
 - `organisation_management_level`: Set to `null`.
 - `guest_meeting_ids`: Set to `[]`.
