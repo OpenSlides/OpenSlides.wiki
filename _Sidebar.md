@@ -34,6 +34,7 @@
    1. [[Auth Service]]
    1. [[Action Service]]
    1. [[Presenter Service]]
+   1. [[Search Service]]
 1. Technical details
    1. [[Backend-Repository]]
    1. [[Models]]
