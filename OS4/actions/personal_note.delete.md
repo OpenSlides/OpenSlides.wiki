@@ -4,7 +4,7 @@
 ```
 
 ## Action
-Deletes the personal note. The `user_id` of the personal note must be the request user id.
+Deletes the personal note.
 
 # Permissions
-The user must be associated to the meeting and must not be the anonymous user.
+The `user_id` of the personal note must be the request user id and the user must be associated to the meeting.
