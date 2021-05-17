@@ -324,7 +324,7 @@ Build a string `short_name`. As a basis, use `user/first_name` and `user/last_na
 
 If `user/title` is not empty, prepend it to `short_name` with a space. Return `short_name`.
 
-## `get_user_structure_level(user_id, meeting_id)`
+### `get_user_structure_level(user_id, meeting_id)`
 If `user/structure_level_$<meeting_id>` is set, return this structure level. Else, return `user/default_structure_level` or an empty string, if it not set.
 
 
