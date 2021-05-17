@@ -318,8 +318,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 
 ## Special functions
 
-### `getUserRepresentation(ctx context.Context, ds projector.Datastore, p7on *projector.Projection) (encoded []byte, keys []string, err error)`
-projector.Projection is a structure with the necessary projection-fields.
+### `get_user_representation(user_id, meeting_id)`
 Build a string `user_representation`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `user_representation` to `user/username`.
 
 If `user/title` is not empty, prepend it to `user_representation` with a space.
@@ -378,3 +377,16 @@ These collections provide this base object as title information (the `collection
     It is assumed, that the client just uses the "username", if no other attributes are provided.
 
 More collections might be added, if needed. Note: If a title information object from an unknown collection is requested, raise an error, so it gets noticed.
+
+## Errors
+If there are slide-related errors like:
+- invalid slide
+- invalid options in projection
+- errors during the calculation of slide data
+
+the error must be presented as the slide data in as this object:
+```
+{
+    error: "<the error string>"
+}
+```
