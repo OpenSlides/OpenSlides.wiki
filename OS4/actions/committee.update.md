@@ -25,6 +25,6 @@
 Updates the committee.
 
 ## Permissions
-- Group A: The user must be manager of the committee
+- Group A: The user needs the CML `can_manage`
 - Group B: The user needs the OML `can_manage_organisation`
 - Group C: The user needs the CML `can_manage` or the OML `can_manage_organisation`
