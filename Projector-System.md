@@ -85,10 +85,11 @@ If no current list of speakers exists, return `{}`. Else use the same code as fo
 {
     background_color: <the value of projector/chyron_background_color>,
     font_color: <the value of projector/chyron_font_color>,
-    current_speaker: <user_id ? get_user_representation(<user_id>, <projection/meeting_id>) : ''>
+    current_speaker_name: <user_id ? get_user_short_name(<user_id>, <projection/meeting_id>) : ''>
+    current_speaker_level: <user_id ? get_user_structure_level(<user_id>, <projection/meeting_id>) : ''>
 }
 ```
-To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the field `current_speaker`. If there is no current list of speaker or not current speaker, leave the `current_speaker` field empty or omit it.
+To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the fields `current_speaker_name` and `current_speaker_level`. If there is no current list of speaker or no current speaker, leave the fields empty or omit it.
 
 ### `list_of_speakers`
 Given a list of speakers id this data must be rendered:
