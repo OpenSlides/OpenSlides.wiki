@@ -85,11 +85,11 @@ If no current list of speakers exists, return `{}`. Else use the same code as fo
 {
     background_color: <the value of projector/chyron_background_color>,
     font_color: <the value of projector/chyron_font_color>,
-    current_speaker_name: <user_id ? get_user_short_name(<user_id>, <projection/meeting_id>) : ''>
+    current_speaker_name: <user_id ? get_user_short_name(<user_id>) : ''>
     current_speaker_level: <user_id ? get_user_structure_level(<user_id>, <projection/meeting_id>) : ''>
 }
 ```
-To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the fields `current_speaker_name` and `current_speaker_level`. If there is no current list of speaker or no current speaker, leave the fields empty or omit it.
+To get the current list of speaker, see `current_list_of_speakers`. From this list get the current speaker (see [[List of speakers]]). The `user_id` of the current speaker is used to render the fields `current_speaker_name` and `current_speaker_level`. If there is no current list of speaker or no current speaker, leave the fields empty or omit them.
 
 ### `list_of_speakers`
 Given a list of speakers id this data must be rendered:
@@ -319,14 +319,22 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 
 ## Special functions
 
+### `get_user_short_name(user_id)`
+Build a string `short_name`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `short_name` to `user/username`.
+
+If `user/title` is not empty, prepend it to `short_name` with a space. Return `short_name`.
+
+## `get_user_structure_level(user_id, meeting_id)`
+If `user/structure_level_$<meeting_id>` is set, return this structure level. Else, return `user/default_structure_level` or an empty string, if it not set.
+
+
 ### `get_user_representation(user_id, meeting_id)`
-Build a string `user_representation`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `user_representation` to `user/username`.
+Get the `sort_name` and `structure_level` by calling `get_user_short_name` and `get_user_structure_level`. The string `user_representation` will be the final result. Set it to the `short_name` first.
 
-If `user/title` is not empty, prepend it to `user_representation` with a space.
+If `structure_level` is not empty, append `" (<structure_level>)"` to `user_representation`.
 
-Get the `structure_level` of the user: If `user/structure_level_$<meeting_id>` is set, use this one. Else use `user/default_structure_level`. If the `structure_level` is not empty, append `" (<structure_level>)"` to `user_representation`.
+Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`.
 
-Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`. For the first part (until the structure level), see the [client implementation](https://github.com/OpenSlides/openslides-client/blob/master/client/src/app/core/repositories/users/user-repository.service.ts#L355).
 
 ### `get_title_information(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
