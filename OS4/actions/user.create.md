@@ -53,7 +53,7 @@ The user can be created if any of the following is true:
 The checks above in combination with the permission checks below assert, that the request user is allowed to create the user.
 
 ### Generate a username
-If no username is given, it is generated from `title`, `first_name` and `last_name`. Join all non-empty values from the three fields in the given order. If the resulting string is empty (e.g. nothing was provided), raise an error, that any of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)).
+If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from the three fields in the given order. If the resulting string is empty (e.g. nothing was provided), raise an error, that any of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)).
 
 Check, if the generated username is unique. If not do the following in a loop:
 
