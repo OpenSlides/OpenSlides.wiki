@@ -13,6 +13,7 @@
     is_active: boolean;
     is_physical_person: boolean;
     default_password: string;
+    can_change_own_password: boolean;
     gender: string;
     email: string;
     default_number: string;
