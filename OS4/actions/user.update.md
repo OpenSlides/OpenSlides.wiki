@@ -49,11 +49,9 @@ Updates a user.
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. TODO: there must be another action.
 
 ## Permissions
-For a basic check see [[users#Permissions-for-altering-a-user]].
-
 Group A:
 
-No special permissions
+See [[users#Permissions-for-altering-a-user]].
 
 Group B:
 

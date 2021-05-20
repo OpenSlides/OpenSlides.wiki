@@ -60,6 +60,8 @@ Check, if the generated username is unique. If not do the following in a loop:
 Append a number starting at 1 to the username (append with a space). Check if the username is unique. If not increase the number. Do this until a free username is found.
 
 ## Permissions
+The request user needs the basic permissions, see [[users#Permissions-for-altering-a-user]].
+
 Group A:
 
 No special permissions
