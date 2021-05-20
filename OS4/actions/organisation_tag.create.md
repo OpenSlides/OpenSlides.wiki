@@ -9,7 +9,7 @@
 ```
 
 ## Action
-Creates a new organization tag.
+Creates a new organisation tag.
 
 ## Permissions
 The request user needs the organisation management level `can_manage_organisation`.

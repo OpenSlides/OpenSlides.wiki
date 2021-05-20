@@ -1,10 +1,11 @@
-## Organization and committees
+## Organisation and committees
 
 - [[committee.create]]
 - [[committee.delete]]
 - [[committee.update]]
 - [[resource.delete]]
 - [[resource.upload]]
+- [[organisation.update]]
 
 ## Agenda item
 

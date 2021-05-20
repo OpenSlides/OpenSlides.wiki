@@ -39,6 +39,9 @@
 
 // Group E
     organisation_management_level: string;
+
+// Group F
+    is_demo_user: boolean;
 }
 ```
 
@@ -76,3 +79,7 @@ The request user must satisfy at least one of:
 Group E:
 
 The request user needs the OML `can_manage_users`.
+
+Group F:
+
+The request user needs the OML `superadmin`.

@@ -138,14 +138,16 @@
     default_projector_$_id: Id;
 
 // Group D
-    jitsi_domain: string;
-    jitsi_room_name: string;
-    jitsi_room_password: string;
     url_name: string;
     enable_anonymous: boolean;
 
 // Group E
     organisation_tag_ids: Id[];
+
+// Group F
+    jitsi_domain: string;
+    jitsi_room_name: string;
+    jitsi_room_password: string;
 }
 ```
 
@@ -158,3 +160,4 @@ Updates the meeting.
 - Users with `projector.can_manage` can modify group C
 - Admins of the meeting can modify group D
 - Users with CML `can_manage` or users with a OML of `can_manage_organisation` can modify group E
+- Only users with OML `superadmin` can modify group F
