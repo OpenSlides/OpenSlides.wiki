@@ -40,4 +40,4 @@ It does an equal string formatting  as for the subject. Use `meeting/users_email
 See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L252).
 
 ## Permissions
-The request user needs `user.can_manage` in the meeting.
+TODO
