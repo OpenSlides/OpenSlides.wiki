@@ -176,7 +176,7 @@
 - [projector.delete](projection#projectordelete)
 - [projector.control_view](projection#projectorcontrol_view)
 - [projector.project](projection#project-something-projectorproject)
-- [projector.toggle_stable](projection#toggle-stable-projections-projectortoggle_stable)
+- [projector.toggle](projection#toggle-projections-projectortoggle)
 - [projection.delete](projection#unproject-without-historyprojectiondelete)
 - [projector.next](projection#projectornext)
 - [projector.previous](projection#projectorprevious)
