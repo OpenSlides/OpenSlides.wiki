@@ -17,4 +17,4 @@ One of the following has to be true:
 * The request user has the OML `can_manage_users`
 * The request user has the CML `can_manage` in the given meeting's committee
 * The request user has `user.can_manage` in the given meeting
-* Only if the `user_id` is equal to the request user id: The setting `users_allow_self_set_present` is set to `True` in the given meeting
+* The `user_id` is equal to the request user id and the setting `users_allow_self_set_present` is set to `True` in the given meeting
