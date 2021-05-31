@@ -116,16 +116,19 @@ Now create a projection for each projector to project on. In our example two pro
 
 Note that the `ids` in the payload can be an empty array. This is intentional and used to unproject a certain content object.
 
-## Toggle stable projections (`projector.toggle_stable`)
+## Toggle projections (`projector.toggle`)
 Payload:
 
     ids: Id[]; // you can toggle on multiple projectors
     meeting_id: Id;
     content_object_id: Fqid;
     options?: JSON;
+    stable?: boolean;
     type?: string;
 
-All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector: If there is a current equal projection (`content_object_id` and `type` given in the payload, `stable` is `True`), remove it. It will not be put into the history of the projector. If there is no such projection, create a new current projection.
+In contrast to `projector.project` this action does not affect all projectors of the meeting but only the given ones. This is used to control a slide on a single projector without modifying other projectors.
+
+All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector: If there is a current equal projection, remove it. If it was not stable, put it into the history. If there is no such projection, create a new current projection.
 
 ## Unproject without history (`projection.delete`)
 Payload
