@@ -154,6 +154,7 @@
 - [[user.send_invitation_email]]
 - [[user.set_password]]
 - [[user.set_password_self]]
+- [[user.set_present]]
 - [[user.update]]
 - [[user.update_self]]
 

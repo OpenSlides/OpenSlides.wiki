@@ -50,7 +50,7 @@ Updates a user.
 * The field `organisation_management_level` can only be set as high as the request users `organisation_management_level`.
 * The `username` must be unique within all users.
 
-Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. TODO: there must be another action.
+Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
 
 ## Permissions
 Group A:
