@@ -27,8 +27,8 @@
     about_me_$: HTML;
     comment_$: HTML;
 
-    vote_delegated_$_to_id: TemplateRelationField;
-    vote_delegations_$_from_ids: TemplateRelationListField; 
+    vote_delegated_$_to_id: Id;
+    vote_delegations_$_from_ids: Id[]; 
 
 // Group C
     group_$_ids: Id[];
