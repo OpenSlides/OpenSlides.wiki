@@ -9,14 +9,11 @@
     set_as_template: boolean;
 
 // Optional
-    welcome_title: string;
-    welcome_text: HTML;
     description: string;
     location: string;
     start_time: datetime;
     end_time: datetime;
     url_name: string;
-    enable_anonymous: boolean;
     organization_tag_ids: Id[];
     user_ids: Id[];
 }
