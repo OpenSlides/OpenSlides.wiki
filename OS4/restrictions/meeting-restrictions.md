@@ -9,7 +9,6 @@
   welcome_title
   welcome_text
 
-  # General
   description
   location
   start_time
