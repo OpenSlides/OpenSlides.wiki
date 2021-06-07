@@ -4,12 +4,12 @@
 // Required
     committee_id: committee/meeting_ids;
     name: string;
-    welcome_title: string;
 
 // Optional, modified the template_for_committee_id relation
     set_as_template: boolean;
 
 // Optional
+    welcome_title: string;
     welcome_text: HTML;
     description: string;
     location: string;
