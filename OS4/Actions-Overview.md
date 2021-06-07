@@ -25,6 +25,13 @@
 - [[assignment_candidate.delete]]
 - [[assignment_candidate.sort]]
 
+## Chat groups
+
+- [[chat_group.create]]
+- [[chat_group.delete]]
+- [[chat_group.sort]]
+- [[chat_group.update]]
+
 ## Groups
 
 - [[group.create]]
