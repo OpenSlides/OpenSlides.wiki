@@ -31,7 +31,7 @@ When creating a meeting the following objects have to be created, too:
 - The request user is assigned to the admin group.
 - Two countdowns are created and set as `meeting/list_of_speakers_countdown` (name: "List of speakers countdown") and `meeting/voting_countdown` (name: "Voting countdown").
 
-If `user_ids`  are given, it must be checked, that it is a subset of `committee/user_ids` and the request user is excluded. Each user is added to the meeting by being added to the default group. In every case, the request user is added to the admin group.
+If `user_ids`  are given, it must be checked, that it is a subset of `committee/user_ids`. Each user is added to the meeting by being added to the default group. Additionally, the request user is added to the admin group.
 
 ## Permissions
 The user must be the committee manager of the given committee.
