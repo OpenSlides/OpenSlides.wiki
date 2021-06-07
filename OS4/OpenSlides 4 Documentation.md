@@ -17,6 +17,7 @@ Before editing in this wiki see the [[How To]]!
    1. [[Voting]]
    1. [[Chat]]
 1. [[Actions|Actions-Overview]]
+1. [[Restrictions|Restrictions-Overview]]
 1. [[Buildsystem]]
 1. [[Development organization]]
 1. Services
