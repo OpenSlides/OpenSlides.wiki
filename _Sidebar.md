@@ -27,6 +27,7 @@
    1. [[Permission System]]
    1. [[Users]]
    1. [[Voting]]
+   1. [[Chat]]
 1. [[Actions|Actions-Overview]]
 1. [[Buildsystem]]
 1. [[Development organization]]

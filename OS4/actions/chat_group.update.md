@@ -12,7 +12,7 @@
 ```
 
 ## Action
-Updates the chat group.
+Updates the chat group. Only enabled, if `meeting/enable_chat` is true.
 
 ## Permissions
 The request user needs `chat.can_manage`.
