@@ -11,7 +11,7 @@
 ```
 
 ## Action
-Updates the organisation tag.
+Updates the organization tag.
 
 ## Permissions
-The request user needs the organisation management level `can_manage_organisation`.
+The request user needs the organization management level `can_manage_organization`.

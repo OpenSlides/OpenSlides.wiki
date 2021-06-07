@@ -3,7 +3,7 @@ The user model generally does not belong to a meeting (in contrast to OS3). A us
 ## User scopes
 - _Meeting_: The user is assigned to exactly one meeting and no committee.
 - _Committee_: The user is assigned to exactly one committee and all assigned meetings belong to this committee.
-- _Organisation_: None of the above: The user is in multiple meetings or committees.
+- _organization_: None of the above: The user is in multiple meetings or committees.
 
 ## User association to committees
 A user is assigned to a committee with the `committee/user_ids` relation. The permissions are done with `user/committee_$_management_level`.
@@ -13,7 +13,7 @@ A user is associated to a meeting, if he is in at least one group of the meeting
 
 ## Permissions for altering a user
 Whether the request user is allowed to execute the action depends on the scope of the updated user:
-- _Organisation_:
+- _organization_:
   The request user needs the OML `can_manage_users`
 - _Committee_:
   The request user needs at least one of:

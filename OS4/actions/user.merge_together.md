@@ -36,7 +36,7 @@ All users in `user_ids` must be temporary. Create a new user with the informatio
 - `comment_$`: Merge.
 - `committee_ids`: The union of committees from all meetings of the old temporary users.
 - `is_present_in_meeting_ids`: Merge.
-- `organisation_management_level`: Set to `null`.
+- `organization_management_level`: Set to `null`.
 - `guest_meeting_ids`: Set to `[]`.
 
 All other relations are merged:
@@ -65,4 +65,4 @@ All reverse relations to the given temporary users must be changed to the new id
 Finally, delete all given temporary users.
 
 ## Permissions
-The request user needs the organisation management level `can_manage_users`.
+The request user needs the organization management level `can_manage_users`.

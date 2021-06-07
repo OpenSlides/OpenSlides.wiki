@@ -22,8 +22,8 @@
 ```
 
 ## Action
-Updates the organisation.
+Updates the organization.
 
 ## Permissions
-- Users with OML of `can_manage_organisation` can modify group A
+- Users with OML of `can_manage_organization` can modify group A
 - Users with OML of `superadmin` can modify group B

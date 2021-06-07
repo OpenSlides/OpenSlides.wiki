@@ -41,8 +41,8 @@
   * [23) Migrationen](#23-migrationen)
   * [24) Inter-Service-Kommunikation](#24-inter-service-kommunikation)
 - [III) Modellierungen](#iii-modellierungen)
-  * [Organisation, Gremien, Veranstaltungen](#organisation-gremien-veranstaltungen)
-  * [Berechtigungen in der Organisationsstruktur](#berechtigungen-in-der-organisationsstruktur)
+  * [Organization, Gremien, Veranstaltungen](#organization-gremien-veranstaltungen)
+  * [Berechtigungen in der organizationsstruktur](#berechtigungen-in-der-organizationsstruktur)
   * [Weiterleitungen](#weiterleitungen)
   * [Nutzerverwaltung](#nutzerverwaltung)
   * [URLs](#urls)
@@ -93,7 +93,7 @@ Veranstaltungen lassen sich klonen. Damit kann man diese Szenarien umsetzen: Ein
 ## 2) Nutzerverwaltung
 Zunächst werden nur lokale Nutzer verwaltet, d.h. es ist keine externe Authentifizierung vorgesehen.
 
-Gruppen und Berechtigungen sind für jede Veranstaltung einzeln einstellbar. Auf der Organisationsebene gibt es wenige Berechtigungen, die in Rollen zusammengefasst werden. Es muss Nutzer auf Organisationsebene geben, die alle Nutzer verwalten dürfen und zu Gremien zuordnen können. Diese Mitglieder eines Gremiums können innerhalb des Gremiums Verwalter sein. Innerhalb eines Gremiums können nur die Verwalter alle Mitglieder sehen und Veranstaltungen zuweisen. Innerhalb der Veranstaltung kann durch `can_see_names` die Sichtbarkeit von Teilnehmenden in der Veranstaltung geregelt werden.
+Gruppen und Berechtigungen sind für jede Veranstaltung einzeln einstellbar. Auf der organizationsebene gibt es wenige Berechtigungen, die in Rollen zusammengefasst werden. Es muss Nutzer auf organizationsebene geben, die alle Nutzer verwalten dürfen und zu Gremien zuordnen können. Diese Mitglieder eines Gremiums können innerhalb des Gremiums Verwalter sein. Innerhalb eines Gremiums können nur die Verwalter alle Mitglieder sehen und Veranstaltungen zuweisen. Innerhalb der Veranstaltung kann durch `can_see_names` die Sichtbarkeit von Teilnehmenden in der Veranstaltung geregelt werden.
 
 ## 3) Persönliche Benachrichtigungen
 (Anmerkung: Optional) Nutzer sollen Benachrichtigungen pro Objekte einstellen können. Von einem Nutzern erstellte oder modifizierte Objekte sind automatisch abonniert solange sie nicht explizit deabonniert werden. Ein Nutzer erhält Benachrichtigungen zu jedem abonnierten Objekt bezogen auf die aktive Veranstaltung: Innerhalb einer Veranstaltung werden nur Benachrichtigungen der entsprechenden Veranstaltung angezeigt. Der Client erhält ein Benachrichtigungs-Center mit einer Übersicht über alle Benachrichtigungen pro Veranstaltung. Dabei gibt es zwei Möglichkeiten:
@@ -115,7 +115,7 @@ Zurzeit befindet sich eine Zwei-Faktor-Authentifizierung in Planung. Ein Konzept
 
 # II) Architektur
 
-Hier geht es hauptsächlich um die Organisation des Servers: Welche Komponenten gibt es, wie sind einige davon aufgebaut/strukturiert und wie kommunizieren diese Komponenten miteinander. Zudem wird die Datenbanktechnologie festgelegt und Richtlinien/Beschränkungen für die Repräsentation von Modellen gegeben.
+Hier geht es hauptsächlich um die Organization des Servers: Welche Komponenten gibt es, wie sind einige davon aufgebaut/strukturiert und wie kommunizieren diese Komponenten miteinander. Zudem wird die Datenbanktechnologie festgelegt und Richtlinien/Beschränkungen für die Repräsentation von Modellen gegeben.
 
 ## Motivation
 
@@ -139,7 +139,7 @@ Die groben Lösungen sind hier angegeben:
 4) Alle Modelle bekommen ein deleted-Flag. Entgültige Löschung durch Admins möglich.
 5) Aktionen und Domain-Logik
 6) Explizite Routen, um Daten abzufragen
-7) Service-Orientiertes, orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices) und Code-Organisation
+7) Service-Orientiertes, orchestriertes Design (kein Monolith, aber nicht zwangsläufig Microservices) und Code-Organization
 8) Docker
 9) JSON-Serialisierung einer Veranstaltung.
 
@@ -290,7 +290,7 @@ Veranstaltungen können exportiert werden indem alle Modelle (inkl. der Veransta
 ## 10) Mediafiles
 Die Mediafiles werden analog zu OS3 in Postgresql gespeichert. Damit ein Mediafile sofort abrufbar ist, wird es (optimistisch) in Postgresql gespeichert bevor es im Eventstore angelegt wird. Scheitert das Erstellen im Eventstore, wird die Datei wieder gelöscht.
 
-Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<assembly_id>/<requested-path-to-mediafile>` wird das angefragte Mediafile ausgeliefert, falls es existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell-Requests entgegennehmen. Damit die Mediafiles zu jedem Zeitpunkt der Historie valide sind, dürfen die Mediafiles nicht gelöscht werden. Für allgemeine Mediafiles (z.B. Logo der Organisation) ist `assembly_id` 0. 
+Ein Mediafile-Service kümmert sich um die Auslieferung der Mediafiles: Über eine einzige Route `/media/<assembly_id>/<requested-path-to-mediafile>` wird das angefragte Mediafile ausgeliefert, falls es existiert und Zugriff gewährt ist. Dieser Service sammelt die benötigten Daten (Nutzer authentisieren, Pfad zur Mediafile, die Datei selbst, ist sie ein Logo/Schriftart/projiziert, Berechtigungen?), cached diese pro Mediafile und hört auf Events, die eines dieser Attribute ändern. Die Struktur ist soweit ähnlich zu der in OS3, jedoch kann der Service Erstell-Requests entgegennehmen. Damit die Mediafiles zu jedem Zeitpunkt der Historie valide sind, dürfen die Mediafiles nicht gelöscht werden. Für allgemeine Mediafiles (z.B. Logo der Organization) ist `assembly_id` 0. 
 
 ## 11) Volltextsuche
 Da der Client nicht mehr alle Daten hat, muss eine serverseitige Volltextsuche implementiert werden.
@@ -373,14 +373,14 @@ Eine konsistente Benennung aller Konzepte und deren Eigenschaften ist ein wichti
 - _event_: Bezieht sich auf Events, nicht auf Veranstaltungen
 - _meeting_: Eine Veranstaltung. Um Verwirrung zu vermeiden wird nicht "Event" genutzt.
 - _committee_: Ein Gremium. Weiterhin gibt es _is_committee_ als Flag pro User.
-- _organisation_: Die Organisation der OS4-Instanz.
+- _organization_: Die Organization der OS4-Instanz.
 - _action_: Eine definierte Aktion in der Domain-Logik. Eine schreib-View.
 - _presenter_: Eine lese-View.
 - _configuration_ (config): Servereinstellungen (OS3: settings.py)
-- _settings_: Einstellungen im Client auf Organisations-, Gremien- und Veranstaltungsebene. Betreffen alle Nutzer.
+- _settings_: Einstellungen im Client auf organizations-, Gremien- und Veranstaltungsebene. Betreffen alle Nutzer.
 - _preferences_: Nutzerspezifische Präferenzen (Einstellungen). Noch nicht vorgesehen, aber der Begriff ist reserviert. z.B. Speichern der persönlichen Filtereinstellungen, oder Dark-Mode.
 - _group_: Rechtegruppe auf Veranstaltnugsebene
-- _role_: Rechtegruppe (oder auch Rechterolle) auf Organisationebene
+- _role_: Rechtegruppe (oder auch Rechterolle) auf organizationebene
 - _collection_: Modelltyp, z.B: `motion`, `item`. Elaubte Namen: `[a-z]+ | [a-z][a-z_]*[a-z]`. Also: Kein Unterstrich am Anfang oder Ende.
 - _id_: Eine numerische ID eines Modells. Erlaubte IDs: `[1-9][0-9]*`
 - _field_: Ein Feld eines Modells, z.B. `username` in der `user` collection. Erlaubte Namen: `[a-z][a-z0-9_]*$?[a-z0-9_]*`
@@ -432,34 +432,34 @@ Etwas Generelles vorweg: Einige Services müssen einen HTTP-Server implementiere
 
 # III) Modellierungen
 
-## Organisation, Gremien, Veranstaltungen
+## Organization, Gremien, Veranstaltungen
 
 [ER-Diagramm](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=modellierung.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FOpenSlides%2FOpenSlides%2Fopenslides4-dev%2Fdocs%2Fmodellierung.drawio)
 
 [Schaubild](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Untitled%20Diagram.drawio#R5Vhdb5swFP01PFYCDCR5TNoum7Ssk6qtH29ucMETYGpMk%2FTX7xpMAthRUy1kkfqS2Mfm2j7n3usLFrpM13OO83jBQpJYrh2uLXRlua7jOWP4k8imRkaOVwMRp6GatANu6RtRoK3Qkoak6EwUjCWC5l1wybKMLEUHw5yzVXfaM0u6q%2BY4Ihpwu8SJjt7RUMQKDXxvN%2FCV0ChWS7sIBfVIipvZ6ihFjEO2akHo2kKXnDFRt9L1JUkkew0x9XNf9oxud8ZJJg554E%2B54C8P3t3jt0X68KsokySeXygrrzgp1YnVZsWmoYCzMguJNGJbaLaKqSC3OV7K0RWIDlgs0gR6DjT1TTUrEC7IugWpTc4JS4ngG5iiRt2RImzTOJHqr3YCjAKFxS3uUfMgVqJHW9s7WqChmPkAS66BpSCBZWdP0IhEdfAaeGZw8DZ%2FwUvJmoGLonLwKUxwgny9G2ys3PAIZ7TAgrKssQg7ro12FwK4tXhPM6BadIXBCY0yaC9BGMIBkIJQcPSpGkhpGMrHZ5zALvFTZUoqnjOaiYpRf2b5V3I5MFcKVh%2FmaLKP%2Fa7sji77FmvL7g6lOtqr%2Br%2BJrPnOj1K8Ef5KVjgRZRaZFd7jDP87WCe9YA0MweoaVBsPpZp3hhmtR5J7KEkuGool%2F1QZbc5JSsv0syWzSTeZbe%2B0luKTU%2Bay4CNR4ZwkKoLePe%2BOfI0jhAwkbW%2BBo7M0eZ8lsAK1J3mfIenmqp6FmvcojCG3yxiyda9yPRNjg%2FlVI0WLst%2BEy4sM4vKsuOvlYGTIwY5t4M4bjDq99l5QESWUhAbuTp0EB5DAs3sSuLoE41MmRUev6%2B8IOCZP5G8ml5Q%2F1RVWde8tF1ayH%2Bq%2FR00keMXLZbMQRHp0TjiFnUpxKujnrv9uBNA1aV6HB5LD78nhIV0OdNqI2F9xH7kqgRyFs0Jo9fZnqE2CfjU6MWRCYzU6mO56zT63LpE19SBqzuoWGXsHcGeqWYaLGb2yEyTNGa8J5MCfXb9fnjWRyPCRZzAib0rbJ9gLrmi4uHkWM%2Fr9%2FsXwJWyasWyTsrI4NnMaTQYyDw7fIZmD7u77ZDXW%2BsyLrv8C)
 
-Die Organisation stellt die höchste Verwaltungsstruktur dar. Innerhalb dieser gibt es mehrere Gremien und in diesen Veranstaltungen.
+Die Organization stellt die höchste Verwaltungsstruktur dar. Innerhalb dieser gibt es mehrere Gremien und in diesen Veranstaltungen.
 
-## Berechtigungen in der Organisationsstruktur
+## Berechtigungen in der organizationsstruktur
 
-Rollen auf Organisationsebene sind analog zu Gruppen auf Veanstaltungsebene zu sehen. Jedoch kann ein Nutzer nur genau einer Rolle zugewiesen werden, da nur wenige Rollen erwartet werden. Folgende Rollenberechtigungen können einer Rolle zugewiesen werden:
+Rollen auf organizationsebene sind analog zu Gruppen auf Veanstaltungsebene zu sehen. Jedoch kann ein Nutzer nur genau einer Rolle zugewiesen werden, da nur wenige Rollen erwartet werden. Folgende Rollenberechtigungen können einer Rolle zugewiesen werden:
 
 * `can_manage_users`: Darf Nutzer erstellen, temporär zu fest, bearbeiten, löschen, sperren (aktiv setzen), Rollen verwalten, Nutzer Rollen zuweisen,Passworte managen (zurücksetzen (auf das Default), ändern, Passwortwiederherstellung einleiten).
 * `can_manage_committees`: Darf alle Gremien sehen, erstellen, löschen und die Weiterleitungsstruktur bearbeiten.
-* `can_manage_organisation`: Darf Einstellungen der Organisation ändern, z.B. Name, und die Ressourcen verwalten.
+* `can_manage_organization`: Darf Einstellungen der Organization ändern, z.B. Name, und die Ressourcen verwalten.
 * `is_superadmin` (Technisch: Nicht als Berechtigung gespeichert): Besitzt alle Rollenrechte und besitzt in allen Gremien und Veranstaltungen transitiv alle Rechte.
 
-Nutzer zu Gremien zuzuweisen und Nutzer als Verwalter im Gremium ernennen können nur Nutzer mit `can_manage_users` und `can_manage_organisation`. Es Gibt keine Abstufung Nutzer auf der Organisationebene sehen zu können.
+Nutzer zu Gremien zuzuweisen und Nutzer als Verwalter im Gremium ernennen können nur Nutzer mit `can_manage_users` und `can_manage_organization`. Es Gibt keine Abstufung Nutzer auf der organizationebene sehen zu können.
 
 In Gremien:
 - Mitglieder können Verwalter sein.
-- Superadmins auf Organisationsebene sind Verwalter.
+- Superadmins auf organizationsebene sind Verwalter.
 - Verwalter können Veranstaltungen verwalten: Erstellen, Löschen, Kopieren, Vorlage auswählen, Importieren, Exportieren, Eigenschaften der Veranstaltung ändern.
 - Mitglieder und Gäste sehen alle/ausgewählte Veranstaltungen.
 
 In Veranstaltungen:
 - Rechte auf Basis der Gruppenzuweisung des Gremiums.
-- Superadmins auf Organisationsebene haben alle Rechte.
+- Superadmins auf organizationsebene haben alle Rechte.
 - Gremienverwalter haben alle Rechte.
 - Es gibt eine Superadmingruppe.
 - Admins können Nutzer Gruppen zuweisen und Gruppenberechtigungen einstellen.
@@ -527,11 +527,11 @@ Routing im Client:
 Der Anonymous kann pro Veranstaltung ein- und ausgeschaltet werden. Das Gremien/Veranstaltungs-Dashboard ist für anonymous nicht sichtbar. Ein Nutzer muss die URL der Veranstaltung kennen, um diese zu öffnen. Der Anonymous wird als Nutzer mit Id 0 (analog zu OS3) behandelt, ist (implizit) in der Gäste-Gruppe und hat den Rollenlevel 0.
 
 ## OS3 Config-Variablen
-Da es nun Modelle für die Organisation, Gremien und Veranstaltungen gibt, können alle Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Es gibt kein eigenes Config-Modell mehr. Logos und Schriftarten werden als Ressourcen nun anders verwaltet.
+Da es nun Modelle für die Organization, Gremien und Veranstaltungen gibt, können alle Config-Variablen aus OS3, die diesen zugeordnet sind, als Modelleigenschaften behandelt werden. Es gibt kein eigenes Config-Modell mehr. Logos und Schriftarten werden als Ressourcen nun anders verwaltet.
 
 Aufteilung der OS3-Config-Werte:
-Für die Organisation (Aus Allgemein-configs):
-- Organisationsname
+Für die Organization (Aus Allgemein-configs):
+- organizationsname
 - Impressum
 - Datenschutz
 - Login-Text
@@ -560,6 +560,6 @@ Für jede Veranstaltung
 # IV) Client
 - Gremien-Dashboard
 - Ausgelagerte Nutzerverwaltung
-- Verwaltung des Dashboards/der Organisation (Logos, Schriftarten, ...)
+- Verwaltung des Dashboards/der Organization (Logos, Schriftarten, ...)
 - Umbau des Repository-Systems
 - erweiterte Fehlerbehandlung: Abgebrochene Requests, da Dienste nicht verfügbar sind, ...

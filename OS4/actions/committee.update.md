@@ -17,7 +17,7 @@
     receive_forwardings_from_committee_ids: Id[];
 
 // Group C
-    organisation_tag_ids: Id[];
+    organization_tag_ids: Id[];
 }
 ```
 
@@ -26,5 +26,5 @@ Updates the committee.
 
 ## Permissions
 - Group A: The user needs the CML `can_manage`
-- Group B: The user needs the OML `can_manage_organisation`
-- Group C: The user needs the CML `can_manage` or the OML `can_manage_organisation`
+- Group B: The user needs the OML `can_manage_organization`
+- Group C: The user needs the CML `can_manage` or the OML `can_manage_organization`

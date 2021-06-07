@@ -17,7 +17,7 @@
     end_time: datetime;
     url_name: string;
     enable_anonymous: boolean;
-    organisation_tag_ids: Id[];
+    organization_tag_ids: Id[];
     user_ids: Id[];
 }
 ```

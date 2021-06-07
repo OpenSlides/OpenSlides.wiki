@@ -38,7 +38,7 @@
     committee_$_management_level: string;
 
 // Group E
-    organisation_management_level: string;
+    organization_management_level: string;
 
 // Group F
     is_demo_user: boolean;
@@ -47,7 +47,7 @@
 
 ## Action
 Updates a user.
-* The field `organisation_management_level` can only be set as high as the request users `organisation_management_level`.
+* The field `organization_management_level` can only be set as high as the request users `organization_management_level`.
 * The `username` must be unique within all users.
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].

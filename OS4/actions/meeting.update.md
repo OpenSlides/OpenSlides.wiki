@@ -142,7 +142,7 @@
     enable_anonymous: boolean;
 
 // Group E
-    organisation_tag_ids: Id[];
+    organization_tag_ids: Id[];
 
 // Group F
     jitsi_domain: string;
@@ -159,5 +159,5 @@ Updates the meeting.
 - Users with `user.can_manage` can modify group B
 - Users with `projector.can_manage` can modify group C
 - Admins of the meeting can modify group D
-- Users with CML `can_manage` or users with a OML of `can_manage_organisation` can modify group E
+- Users with CML `can_manage` or users with a OML of `can_manage_organization` can modify group E
 - Only users with OML `superadmin` can modify group F

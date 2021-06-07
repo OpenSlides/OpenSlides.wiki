@@ -1,11 +1,11 @@
-## Organisation and committees
+## Organization and committees
 
 - [[committee.create]]
 - [[committee.delete]]
 - [[committee.update]]
 - [[resource.delete]]
 - [[resource.upload]]
-- [[organisation.update]]
+- [[organization.update]]
 
 ## Agenda item
 
@@ -111,11 +111,11 @@
 - [[motion_state.update]]
 
 
-## Organisation Tags
+## Organization Tags
 
-- [[organisation_tag.create]]
-- [[organisation_tag.delete]]
-- [[organisation_tag.update]]
+- [[organization_tag.create]]
+- [[organization_tag.delete]]
+- [[organization_tag.update]]
 
 ## Personal notes
 
