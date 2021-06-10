@@ -24,7 +24,7 @@
     conference_open_video: boolean;
     conference_auto_connect_next_speakers: number;
 
-    projector_default_countdown_time: number;
+    projector_countdown_default_time: number;
     projector_countdown_warning_time: number;
 
     export_csv_encoding: string;
