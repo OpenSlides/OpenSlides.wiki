@@ -6,7 +6,7 @@
     user_id: Id;
 
 // Optional
-    marked: boolean;
+    speech_state: string;
     point_of_order: boolean;
     note: string;
 }
@@ -30,6 +30,8 @@ There are many things to watch out for:
 - The `weight` must be calculated as described in [[List-of-speakers#point-of-order]] with an eye to detail regarding point of order speakers.
 - The given user must not be already waiting. It is allowed to have the user once as a normal speaker and once as a point of order speaker, but not two speakers of the same type.
 - The user must belong to the meeting.
+- `speech_state` can only be set to `pro` or `contra` if `meeting/list_of_speakers_enable_pro_contra_speech` is true
+- `speech_state` can only be set to `contribution` if `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true
 
 ## Permissions
 - adding oneself: The request user needs `list_of_speakers.can_be_speaker`.
