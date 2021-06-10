@@ -148,6 +148,7 @@
     jitsi_domain: string;
     jitsi_room_name: string;
     jitsi_room_password: string;
+    enable_chat: boolean;
 }
 ```
 
