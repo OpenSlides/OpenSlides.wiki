@@ -24,3 +24,7 @@ Whether the request user is allowed to execute the action depends on the scope o
   * the OML `can_manage_users`
   * the CML `can_manage` in the meeting's committee
   * `user.can_manage` in the meeting
+
+## User delegations
+
+A user can delegegate his vote right to another user (`user/vote_delegated_$_to_id`) and a user can receive delegations (`user/vote_delegations_$_from_ids`). These relations are setup per meeting. It is not allowed to delegate to oneself and it is not allowed to receive delegations and delegate, too. So one relation has to be not set all the time.
