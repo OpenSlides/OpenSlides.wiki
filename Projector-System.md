@@ -346,14 +346,14 @@ These collections provide this base object as title information (the `collection
     ```
     {
         title: <topic/title>,
-        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+        agenda_item_number: <topic/agenda_item_id> -> <agenda_item/item_number>
     }
     ```
 - `assignment`:
     ```
     {
         title: <assignment/title>,
-        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+        agenda_item_number: <assignment/agenda_item_id> -> <agenda_item/item_number>
     }
     ```
 - `motion`:
@@ -368,7 +368,7 @@ These collections provide this base object as title information (the `collection
     ```
     {
         title: <motion_block/title>,
-        agenda_item_number: <motion/agenda_item_id> -> <agenda_item/item_number>
+        agenda_item_number: <motion_block/agenda_item_id> -> <agenda_item/item_number>
     }
     ```
 - `mediafile`:
