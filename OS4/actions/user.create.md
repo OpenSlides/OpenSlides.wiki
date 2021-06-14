@@ -46,10 +46,12 @@ Creates a user.
 * If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
 * If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [user.create#generate-a-username] below).
 
-The user can be created if any of the following is true:
-- The user has OML `can_manage_users`.
+The user can be created in any case. There are three cases to consider:
+- The user has at least the OML `can_manage_users`.
 - `group_$_ids` is not empty. So there must be at least one group assigned.
 - `committee_ids` is not empty.
+
+If none of the above cases apply to a new user, it will be assigned to the default OML (`OML.default`).
 
 The checks above in combination with the permission checks below assert, that the request user is allowed to create the user.
 
