@@ -9,7 +9,6 @@
     name: string;
     description: HTML;
     template_meeting_id: Id;
-    default_meeting_id: Id;
 
 // Group B
     user_ids: Id[];
