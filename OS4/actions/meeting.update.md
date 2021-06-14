@@ -140,6 +140,7 @@
 // Group D
     url_name: string;
     enable_anonymous: boolean;
+    custom_translations: JSON;
 
 // Group E
     organization_tag_ids: Id[];
