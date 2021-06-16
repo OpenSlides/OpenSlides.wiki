@@ -12,8 +12,7 @@
     privacy_policy: string;
     login_text: string;
     theme: string;
-    custom_translations: JSON;
-
+    
 // Group B
     enable_electronic_voting: boolean;
     reset_password_verbose_errors: boolean;
