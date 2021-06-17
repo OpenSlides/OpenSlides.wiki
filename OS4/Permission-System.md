@@ -1,7 +1,7 @@
 ## Overview
 This is a top-down view on the permission system. It is mainly split into three parts:
 1. Permissions in the [[Organization level]]. In the organization management level only the field `user/organization_management_level` ([models.yml](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L112)) is evaluated and there is no anonymous user. So this level is only accessible by registered and logged in users. Access is mostly determinated by assignment to objects, so a user can only see committees where he is a member. The `organization_management_level` is going to be `null` for most users. Just a handful of users will have a management level assigned.
-2. Committee management level (CML) in `user/committee_$_management_level`. It is also hierarchically and most users won't have an entry for a committee. Users with the OML `superadmin` have automatically all committee management levels.
+2. Committee management level (CML) in `user/committee_$_management_level`. It is also hierarchically and most users won't have an entry for a committee. Users with the OML at least `can_manage_organization` have automatically all committee management levels.
 3. Permissions inside a meeting: Inside a meeting it must always be ensured, that the user can access the meeting (see [[Users#user-association-to-meetings]]). Inside the meeting permissions are controlled with groups. Each group has a list of _permission strings_. There are also two special groups: the default- and the admin-group.
 
 ### Organization management level (OML)
