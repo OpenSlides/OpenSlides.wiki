@@ -58,7 +58,7 @@
 - [[meeting.create_from_template]]
 - [[meeting.create]]
 - [[meeting.delete]]
-- [[meeting.import_meeting]]
+- [[meeting.import]]
 - [[meeting.delete_all_speakers_of_all_lists]]
 - [[meeting.set_font]]
 - [[meeting.set_logo]]
