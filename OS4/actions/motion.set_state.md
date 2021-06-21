@@ -10,7 +10,7 @@
 The `state_id` must be a next or previous state as the current motions state.
 
 The field `number` is potentially updated from the motion. This procedure diverges slightly from the [[motion.create]] one, but is essentially equal. Diverging steps are marked with CHANGED/NEW. This is the procedure to determine what to set for the field `number`:
-  * If the motion already has a non-empty `number` or `meeting/motions_number_type` == `"manually"` or not `state.set_number`: Stop. We should not set the number automatically  (<-- CHANGED)
+  * If the motion already has a non-empty `number` or `meeting/motions_number_type` == `"manually"` or not `state.set_number`: Stop. We should not set the number automatically
   * A _prefix_ is created:
     * If the motion is an amendment (it has a lead motion), the prefix is:
       ```
