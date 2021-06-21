@@ -64,4 +64,4 @@ Template fields are fields where the field name itself is not fixed but structur
 - To distinguish between template fields and structured fields, one can:
     * check the length of the field name, or
     * check, if the field name contains `$_` or have `$` at the end.
-- This substring extract the replacement from a structured field: `([len(prefix):len(structuredField)-len(suffix)])`. Note that if this is a much needed operation, the length of prefix and suffix can be preprocessed.
+- This substring extract the replacement from a structured field: `[len(prefix)+1:len(structuredField)-len(suffix)]`. Note that if this is a much needed operation, the length of prefix and suffix can be preprocessed.
