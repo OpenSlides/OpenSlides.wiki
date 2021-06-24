@@ -19,10 +19,10 @@
   meeting_id
 
 // Group B
-  comment
+  duration
 
 // Group C
-  duration
+  comment
 ```
 
 ## Basic _see_ property:
@@ -35,6 +35,6 @@ The user can _see_ an agenda item if any of:
 
 Group A: The user can _see_ the agenda item
 
-Group B: Group A restrictions and the user has `agenda.can_manage`
+Group B: Group A restrictions and the user has `agenda.can_see_internal`
 
-Group C: Group A restrictions and the user has `agenda.can_see_internal`
+Group C: Group A restrictions and the user has `agenda.can_manage`

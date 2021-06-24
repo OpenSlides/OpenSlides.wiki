@@ -2,7 +2,7 @@
 
 ```
 // Group A
-  id: number
+  id
   title
 
 // Group B

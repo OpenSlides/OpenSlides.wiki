@@ -82,12 +82,11 @@
   admin_group_id
 ```
 
-
 ## Basic _see_ property:
-The user can _see_ a motion, if the user is in `meeting/user_ids` (Note: calculated field of all users assigned to any groups) or the user has the OML `superadmin`.
+The user can _see_ a meeting, if the user is in `meeting/user_ids` or the user has the CML `can_manage` of the meeting's committee or the user has the OML `superadmin`.
 
 ## Group restrictions
 
-Group A: Always.
+Group A: Always visible to everyone.
 
 Group B: The user can _see_ the meeting.
