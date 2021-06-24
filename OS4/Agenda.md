@@ -1,18 +1,22 @@
-Every `meeting` has one `agenda`. The agenda of a meeting contains agenda items, which contain `content_object`s. A content object is a relation from an agenda item to a corresponding view model (like `topic`, `motion` or `assignment`).
-The agenda items of an agenda are aligned by their keys `weight` and `level`. An agenda item with the lowest `weight` is at the top of the agenda. The `level` indicates, if an agenda item is on the root layer or it has a parent (then the agenda item's key `parent_id` is not equals to `null`).
+Every meeting has one _agenda_ which consists of `agenda_item` models. Each agenda item has a `content_object`, so it is a representation for the content object in the agenda. Content object collections can be `motion`, `assignment` and so on. Not every content object must have an agenda item, see TODO.
 
-TODO:
-- `agenda_item` and `topic` model
-- relation to content objects
-- deletion of agenda items vs. deletion of content objects
-    - deletion of agenda items with topics as content objects
-- auto-creation of agenda items
-- creating agenda items manually
-- agenda item tree, visibilities, calculated fields
+One special collection is `topic`. If someone wants to create a stand-alone agenda item, the collection `topic` is used. It is required, that every topic always has an agenda item, otherwise these objects wouldn't be accessible.
 
-## Additional fields during creation of agenda content objects
+The agenda items of an agenda are ordered in a tree-like way with the keys `parent_id` (reverse: `children_ids`) and `weight`. See TODO how the order is composed and how to sort those items. The calculated field `level` is also available, being 0 for the top layer, 1 for the first, and so on.
 
-During creation of agenda content object additional fields can be given to modify the behavior of the created agenda item:
+If an content object is deleted, the corresponsing `agenda_item` is deleted, too. The `parent_id` of children will be set to `null`, so they are moved into the root.
+
+Agenda items have a visibility stored in the field `type`:
+- `common`: Can by seen by users having `agenda_item.can_see`
+- `internal`: Can be seen by users having `agenda_item.can_see_internal`
+- `hidden`: Can be seen by users having `agenda_item.can_manage`
+
+The visibility of an agenda item propagates through the tree: E.g. if a parent has `type="internal"`, the child has this visibility, too, except if the child has `type="hidden"`, since it is more restrictive. It is calculated for every agenda item: `is_hidden`/`is_internal` is true, if one parent or the agenda item itself has the corresponding type.
+
+## Creation and deletion of agenda item models
+For topics, an agenda item is automatically created and deleted together with topics. There are no options to control this behavior.
+
+All other content objects are optionally in the agenda. When creating e.g. an assignment, it can be controlled, if an agenda item should be created. During the creation of an content object, additional fields can be given to modify the behavior of the created agenda item:
 - `agenda_create: boolean;`
 - `agenda_type: number;`
 - `agenda_parent_id: number;`
@@ -20,13 +24,13 @@ During creation of agenda content object additional fields can be given to modif
 - `agenda_duration: number;`
 - `agenda_weight: number;`
 
-Regarding `agenda_create`: This field indicates, if the agenda item should be created (true), should not be created (false) or use the default (undefined/null). Note: There is a setting (`meeting/agenda_item_creation`) which takes control over this field:
+Regarding `agenda_create`: This field indicates, if the agenda item should be created (`true`), should not be created (`false`) or use the default (`undefined`/`null`). There is a setting (`meeting/agenda_item_creation`) which takes precedence over this field:
 
 - `always`: force set `agenda_create` to true
 - `never`: force set `agenda_create` to false
 - `default_yes`: set `agenda_create` to true, if it was undefined/null
 - `default_no`: force set `agenda_create` to false, if it was undefined/null
 
-For topics the field `agenda_create` has no effect: An agenda item is always created for topics.
-
 All other fields are used for the created agenda item directly.
+
+The actions [[agenda_item.create]] and [[agenda_item.delete]] can be used to remove/add agenda_items to content objects. The user experience this as "removing X from the agenda"/"adding X to the agenda". Note that removing an agenda item for an topic, it will be deleted, too.
