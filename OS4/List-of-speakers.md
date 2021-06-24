@@ -1,11 +1,11 @@
-A list of speakers (LOS) can hold many *speakers*. A speaker is a model connecting a user with a list of speakers. Most times a "speaker" refers to the speaker object or the underlying user (depends on the context). E.g. when saying "The speaker needs some permission" the user is meant in contrast to "The speakers are ordered by weight" which refers to the `speaker/weight` field.
+A list of speakers (LOS) can hold many speakers. A _speaker_ is a model connecting a user with a list of speakers. Some times a "speaker" refers to the underlying user instead of the actual speaker model (depends on the context). E.g. when saying "The speaker needs some permission" the user is meant in contrast to "The speakers are ordered by weight" which refers to the `speaker/weight` field.
 
 A list of speakers contains all speakers with `list_of_speakers/speaker_ids`. These speakers are divided into three groups:
 - **waiting** speakers: All speakers with `begin_time` and `end_time` set to `null`. These speakers are sorted with `speaker/weight`.
 - **current** speaker: A speaker with `begin_time` set to a timestamp and `end_time` begin `null`. There can be at most one current speaker.
 - **finished** speakers: All speakers with a timestamp in `begin_time` and `end_time`. They are sorted by their end time.
 
-A list of speakers is not a stand-alone model. It always has a `list_of_speakers/content_object` and is auto created and deleted: If a valid content object (see [valid collections](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L1084)) is created or deleted, the corresponding list of speakers is also created or deleted.
+A list of speakers is not a stand-alone model. It always has a `list_of_speakers/content_object` and is auto created and deleted: If a valid content object (see [valid collections](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L1151)) is created or deleted, the corresponding list of speakers is also created or deleted.
 
 On creation, the value of `meeting/list_of_speakers_initially_closed` is used for `list_of_speakers/closed`.
 

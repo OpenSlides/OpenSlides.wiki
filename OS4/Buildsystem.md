@@ -1,4 +1,4 @@
-TODO:
+TODO (Gernot, Oskar, Norman):
 - Basic layout
 - Git intro in submodules
 - Requirements for each services

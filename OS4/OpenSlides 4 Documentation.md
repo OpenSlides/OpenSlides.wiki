@@ -1,8 +1,7 @@
 ### Table of contents
 
-Before editing in this wiki see the [[How To]]!
-
 1. [[DE:Konzept OpenSlides 4]]
+1. [[Architecture]]
 1. Introduction to functionality
    1. [[Agenda]]
    1. [[Assignments]]
@@ -10,7 +9,6 @@ Before editing in this wiki see the [[How To]]!
    1. [[List of speakers]]
    1. [[Mediafiles]]
    1. [[Motions]]
-      1. [[State and Workflow]]
    1. [[Organization level]]
    1. [[Projector System]]
    1. [[Permission System]]
@@ -24,7 +22,10 @@ Before editing in this wiki see the [[How To]]!
 1. Services
    1. [[Auth Service]]
    1. [[Action Service]]
+   1. [[Datastore Service]]
+   1. [[Media Service]]
    1. [[Presenter Service]]
+   1. [[Restricter Service]]
    1. [[Search Service]]
 1. Technical details
    1. [[Backend-Repository]]
