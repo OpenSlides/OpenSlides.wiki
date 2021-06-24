@@ -8,7 +8,7 @@ The `id` field of a model must be coupled to the basic see property. This allows
 - [[Meeting|meeting-restrictions]]
 - [[Motion|motion-restrictions]]
 - [[Organization|organization-restrictions]]
-- [[Organization tags|organization_tags-restrictions]]
+- [[Organization tags|organization_tag-restrictions]]
 - [[Personal note|personal_note-restrictions]]
 - [[Resource|resource-restrictions]]
 - [[Tag|tag-restrictions]]
