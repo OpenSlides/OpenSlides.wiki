@@ -20,6 +20,7 @@
    1. [[Assignments]]
    1. [[Countdowns]]
    1. [[List of speakers]]
+   1. [[Mediafiles]]
    1. [[Motions]]
       1. [[State and Workflow]]
    1. [[Organization level]]
