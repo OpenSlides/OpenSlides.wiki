@@ -84,7 +84,7 @@ B (10, 0)
 
 The advantage is the displaying in the client: Sorting all items by `weight` and displaying a flat list with each indentations linear to `level` results in the tree for the user. Some notes for the `weight` field:
 
-- sort action (actions which reorder the tree with a new order provided by the client) currently can only sort the whole tree (see (the tree sort mixin)[https://github.com/OpenSlides/openslides-backend/blob/master/openslides_backend/action/mixins/tree_sort_mixin.py])
+- sort action (actions which reorder the tree with a new order provided by the client) currently can only sort the whole tree (see [the tree sort mixin](https://github.com/OpenSlides/openslides-backend/blob/master/openslides_backend/action/mixins/tree_sort_mixin.py))
 - adding a new element as a child to a parent can be done by setting the `parent_id` accordingly and setting `weight=parent.weight+1`. This results in these elements being always the first child. This has the advantage, that the last child must not be searched during the creating to get the last child's weight. When adding multiple new elements, they get the same weight. This is ok since the client always additionally sorts by `id`, so the order is still defined. Note: if new elements should come last, one can reverse the weights having the highest item the highest weight and reverse the sorting in the client.
 
 When does this doesn't work:

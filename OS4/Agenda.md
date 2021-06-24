@@ -1,8 +1,8 @@
-Every meeting has one _agenda_ which consists of `agenda_item` models. Each agenda item has a `content_object`, so it is a representation for the content object in the agenda. Content object collections can be `motion`, `assignment` and so on. Not every content object must have an agenda item, see TODO.
+Every meeting has one _agenda_ which consists of `agenda_item` models. Each agenda item has a `content_object`, so it is a representation for the content object in the agenda. Content object collections can be `motion`, `assignment` and so on. Not every content object must have an agenda item, see [[Agenda#creation-and-deletion-of-agenda-item-models]].
 
 One special collection is `topic`. If someone wants to create a stand-alone agenda item, the collection `topic` is used. It is required, that every topic always has an agenda item, otherwise these objects wouldn't be accessible.
 
-The agenda items of an agenda are ordered in a tree-like way with the keys `parent_id` (reverse: `children_ids`) and `weight`. See TODO how the order is composed and how to sort those items. The calculated field `level` is also available, being 0 for the top layer, 1 for the first, and so on.
+The agenda items of an agenda are ordered in a tree-like way with the keys `parent_id` (reverse: `children_ids`) and `weight`. See [[Models#models-ordered-in-trees]] how the order is composed and how to sort those items. The calculated field `level` is also available, being 0 for the top layer, 1 for the first, and so on.
 
 If an content object is deleted, the corresponsing `agenda_item` is deleted, too. The `parent_id` of children will be set to `null`, so they are moved into the root.
 
