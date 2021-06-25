@@ -73,7 +73,7 @@ Not all agenda items are included in the flat tree:
     candidates
 }
 ```
-`candidates` is a list of user representations. The assignment candidates (`assignment/candidate_ids`) are sorted by `assignment_candidate/weight`). For each candidate `get_user_representation(<assignment_candidate/user_id>, <projection/meeting_id>)` is called.
+`candidates` is a list of user representations. The assignment candidates (`assignment/candidate_ids`) are sorted by `assignment_candidate/weight`). For each candidate get `UserRepresentation(<assignment_candidate/user_id>, <projection/meeting_id>)` is called.
 
 ### `current_list_of_speakers`
 First, the current list of speakers must be found. Get the *reference projector* of the meeting (follow `projector/meeting_id`→`meeting/reference_projector_id`). Iterate over all `current_projection_ids` of the reference projector. If a `projection/content_object_id` has a `list_of_speakers_id` field with a valid id this one is the current list of speakers. The search is aborted on the first hit.
@@ -106,7 +106,7 @@ Given a list of speakers id this data must be rendered:
 `waiting` and `finished` hold an array of _speakers_ as well as `current` contains an optional _speaker_ (else `null`). A _speaker_ (given by the id) is formatted in this way:
 ```
 {
-    user: get_user_representation(<speaker/user_id>, <projection/meeting_id>),
+    user: UserRepresentation(<speaker/user_id>, <projection/meeting_id>),
     marked: <speaker/marked>,
     point_of_order: <speaker/point_of_order>,
     weight: <speaker/weight>,
@@ -200,7 +200,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
     - `"do_merge"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
     - `"do_merge"`, if the `motion/recommendation_id` is set and `motion/recommendation_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
     - `"undefined"`.
-- `submitters`: Map `motion/submitter_ids` to submitter objects (`user_id` and `weight?` is required) and sort them by `motion_submitter/weight`. Map each submitter to `get_user_representation(<motion_submitter/user_id>, <projection/meeting_id>)`.
+- `submitters`: Map `motion/submitter_ids` to submitter objects (`user_id` and `weight?` is required) and sort them by `motion_submitter/weight`. Map each submitter to `UserRepresentation(<motion_submitter/user_id>, <projection/meeting_id>)`.
 - `recommendation_referencing_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to a list of `get_title_information(motion/<id>, <motion/meeting_id>)`.
 - `recommendation_label`: If the motion has a recommendation (`motion/recommendation_id`) and `meeting/motions_enable_recommendation_on_projector` is true, the value is set to the recommendation's `state/recommendation_label`.
 - `recommendation_extension`: If there is a value for `recommendation_label` (see above) and the recommendation has `state/show_recommendation_extension_field` set to true, set `recommendation_extension` to `motion/recommendation_extension`.
@@ -313,7 +313,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 ### `user`
 ```
 {
-    user: get_user_representation(<id of projection/content_object_id>, <projection/meeting_id>)
+    user: UserRepresentation(<id of projection/content_object_id>, <projection/meeting_id>)
 }
 ```
 
@@ -328,7 +328,7 @@ If `user/title` is not empty, prepend it to `short_name` with a space. Return `s
 If `user/structure_level_$<meeting_id>` is set, return this structure level. Else, return `user/default_structure_level` or an empty string, if it not set.
 
 
-### `get_user_representation(user_id, meeting_id)`
+### `UserRepresentation(user_id, meeting_id)`
 Get the `sort_name` and `structure_level` by calling `get_user_short_name` and `get_user_structure_level`. The string `user_representation` will be the final result. Set it to the `short_name` first.
 
 If `structure_level` is not empty, append `" (<structure_level>)"` to `user_representation`.
@@ -380,7 +380,7 @@ These collections provide this base object as title information (the `collection
 - `user`:
     ```
     {
-        username: get_user_representation(<user/id>, meeting_id)
+        username: UserRepresentation(<user/id>, meeting_id)
     }
     ```
     It is assumed, that the client just uses the "username", if no other attributes are provided.
