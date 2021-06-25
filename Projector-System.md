@@ -85,7 +85,7 @@ If no current list of speakers exists, return `{}`. Else use the same code as fo
 {
     background_color: <the value of projector/chyron_background_color>,
     font_color: <the value of projector/chyron_font_color>,
-    current_speaker_name: <user_id ? get_user_short_name(<user_id>) : ''>
+    current_speaker_name: <user_id ? UserShortName(<user_id>) : ''>
     current_speaker_level: <user_id ? get_user_structure_level(<user_id>, <projection/meeting_id>) : ''>
 }
 ```
@@ -319,7 +319,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
 
 ## Special functions
 
-### `get_user_short_name(user_id)`
+### `UserShortName(user_id)`
 Build a string `short_name`. As a basis, use `user/first_name` and `user/last_name` and concat them by a space if both are not empty. If just one is given use the given field. If both are empty, set `short_name` to `user/username`.
 
 If `user/title` is not empty, prepend it to `short_name` with a space. Return `short_name`.
@@ -329,7 +329,7 @@ If `user/structure_level_$<meeting_id>` is set, return this structure level. Els
 
 
 ### `UserRepresentation(user_id, meeting_id)`
-Get the `sort_name` and `structure_level` by calling `get_user_short_name` and `get_user_structure_level`. The string `user_representation` will be the final result. Set it to the `short_name` first.
+Get the `sort_name` and `structure_level` by calling `UserShortName` and `get_user_structure_level`. The string `user_representation` will be the final result. Set it to the `short_name` first.
 
 If `structure_level` is not empty, append `" (<structure_level>)"` to `user_representation`.
 
