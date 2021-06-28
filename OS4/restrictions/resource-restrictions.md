@@ -10,7 +10,7 @@
 ```
 
 ## Basic _see_ property:
-The user can _see_ always see a resource.
+The user can always see a resource.
 
 ## Group restrictions
 
