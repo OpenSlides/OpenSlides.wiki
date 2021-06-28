@@ -22,7 +22,7 @@
 ```
 
 ## Basic _see_ property:
-The user can always see an organization.
+The user can always _see_ an organization.
 
 ## Group restrictions
 

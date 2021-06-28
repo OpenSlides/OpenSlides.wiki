@@ -23,4 +23,4 @@ The user can _see_ a topic, if the user has `agenda.can_see`.
 
 Group A: Group B restrictions or the user can _see_ the list of speakers (`topic/list_of_speakers_id`) or agenda item (`topic/agenda_item_id`).
 
-Group B: The user can _see_ the topic
+Group B: The user can _see_ the topic.

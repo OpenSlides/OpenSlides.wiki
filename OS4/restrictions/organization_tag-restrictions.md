@@ -11,7 +11,7 @@
 ```
 
 ## Basic _see_ property:
-A logged in user can always see an organization tag.
+A logged in user can always _see_ an organization tag.
 
 ## Group restrictions
 
