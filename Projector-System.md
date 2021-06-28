@@ -51,7 +51,7 @@ The slide contains a list of agenda items of the meeting.
 The agenda (tree) is represented as a list (flat tree) of agenda items. An agenda item is represented by
 ```
 {
-    title_information: get_title_information(<agenda_item/content_object_id>, <agenda_item/meeting_id>),
+    title_information: GetTitleInformation(<agenda_item/content_object_id>, <agenda_item/meeting_id>),
     depth: depth
 }
 ```
@@ -99,7 +99,7 @@ Given a list of speakers id this data must be rendered:
     current,
     finished,
     closed: <list_of_speakers/closed>,
-    title_information: get_title_information(<list_of_speakers/content_object_id>, <list_of_speakers/meeting_id>)
+    title_information: GetTitleInformation(<list_of_speakers/content_object_id>, <list_of_speakers/meeting_id>)
 }
 ```
 
@@ -201,10 +201,10 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
     - `"do_merge"`, if the `motion/recommendation_id` is set and `motion/recommendation_id -> motion_state/merge_amendment_into_final` is `"do_merge"`.
     - `"undefined"`.
 - `submitters`: Map `motion/submitter_ids` to submitter objects (`user_id` and `weight?` is required) and sort them by `motion_submitter/weight`. Map each submitter to `UserRepresentation(<motion_submitter/user_id>, <projection/meeting_id>)`.
-- `recommendation_referencing_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to a list of `get_title_information(motion/<id>, <motion/meeting_id>)`.
+- `recommendation_referencing_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to a list of `GetTitleInformation(motion/<id>, <motion/meeting_id>)`.
 - `recommendation_label`: If the motion has a recommendation (`motion/recommendation_id`) and `meeting/motions_enable_recommendation_on_projector` is true, the value is set to the recommendation's `state/recommendation_label`.
 - `recommendation_extension`: If there is a value for `recommendation_label` (see above) and the recommendation has `state/show_recommendation_extension_field` set to true, set `recommendation_extension` to `motion/recommendation_extension`.
-- `recommendation_referenced_motions`: If there is a value for `recommendation_extension` (see above), create an object `{<fqid>: get_title_information(<fqid>, <motion/meeting_id>)}`. There is a key-value-pair for each fqid in `motion_state/recommendation_extension_reference_ids`.
+- `recommendation_referenced_motions`: If there is a value for `recommendation_extension` (see above), create an object `{<fqid>: GetTitleInformation(<fqid>, <motion/meeting_id>)}`. There is a key-value-pair for each fqid in `motion_state/recommendation_extension_reference_ids`.
 - `recommender`: If there is no value for `recommendation_label` omit this key. Else, if `motion/statute_paragraph_id` is set, set `recommender` to `meeting/motions_statute_recommendations_by`, otherwise set it to `meeting/motions_recommendations_by`.
 
 ### `motion_block`
@@ -236,13 +236,13 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
   }
   ```
 - If `motion_state/show_recommendation_extension_field` is true, set `recommendation_extension` to `motion/recommendation_extension`. Otherwise omit the key.
-- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `get_title_information(<fqid>, <motion/meeting_id>)`.
+- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `GetTitleInformation(<fqid>, <motion/meeting_id>)`.
 
 ### `poll`
 ```
 {
     content_object_id: <poll/content_object_id>,
-    title_information: get_title_information(<poll/content_object_id>, <poll/meeting_id>),
+    title_information: GetTitleInformation(<poll/content_object_id>, <poll/meeting_id>),
     title: <poll/title>,
     description: <poll/description>,
     type: <poll/type>,
@@ -267,7 +267,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
    ```
    {
        text: <option/text>,
-       content_object: get_title_information(<option/content_object_id>, <option/meeting_id>),
+       content_object: GetTitleInformation(<option/content_object_id>, <option/meeting_id>),
        yes: <option/yes>,
        no: <option/no>,
        abstain: <option/abstain>
@@ -336,7 +336,7 @@ If `structure_level` is not empty, append `" (<structure_level>)"` to `user_repr
 Remove surrounding whitespaces (`trim`/`strip` method in most languages) and return `user_representation`.
 
 
-### `get_title_information(fqid, meeting_id)`
+### `GetTitleInformation(fqid, meeting_id)`
 The goal is to return an object with necessary information to present a title to the user in the client. The main content depends on the collection
 
 The object always contains the key `collection` which must be set to the collection of the parameter `fqid`.
