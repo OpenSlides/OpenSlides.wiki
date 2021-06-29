@@ -19,7 +19,7 @@
 ```
 
 ## Basic _see_ property:
-The user must be in `committee/user_ids` or have the OML `can_manage_organization` or higher.
+The user must be in `committee/user_ids` or have the OML `can_manage_users` or higher.
 
 ## Group restrictions
 
