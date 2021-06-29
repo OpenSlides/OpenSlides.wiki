@@ -15,6 +15,7 @@ Import one meeting from a file. The file must only contain exactly one meeting.
 - All previously set user passwords will be replaced
 - `meeting/enable_anonymous` will be disabled
 - `meeting/imported_at` hints if and when the meeting was imported.
+- The request user is assigned to the admin group.
 
 ## Permissions
 The user must be the committee manager of the given committee.
