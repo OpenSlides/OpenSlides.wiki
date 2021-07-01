@@ -13,6 +13,7 @@
   history_projector_id
   content_object_id
   meeting_id
+  content
 ```
 
 ## Basic _see_ property:
