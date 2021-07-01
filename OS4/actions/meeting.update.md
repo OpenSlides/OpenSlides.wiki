@@ -23,6 +23,7 @@
     conference_open_microphone: boolean;
     conference_open_video: boolean;
     conference_auto_connect_next_speakers: number;
+    conference_enable_helpdesk: boolean;
 
     projector_countdown_default_time: number;
     projector_countdown_warning_time: number;
