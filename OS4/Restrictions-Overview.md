@@ -29,7 +29,7 @@ The `id` field of a model must be coupled to the basic see property. This allows
 - [[Personal note|personal_note-restrictions]]
 - [[Poll|poll-restrictions]]
 - [[Projector|projector-restrictions]]
-- [[Projection|projection]]
+- [[Projection|projection-restrictions]]
 - [[Projector countdown|projector_countdown-restrictions]]
 - [[Projector message|projector_message-restrictions]]
 - [[Resource|resource-restrictions]]
