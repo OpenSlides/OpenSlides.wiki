@@ -53,7 +53,7 @@
   number_value
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a motion if:
 - The user has `motion.can_see` in the meeting, and
 - For each `restriction` in the motion's state `state/restriction` field:

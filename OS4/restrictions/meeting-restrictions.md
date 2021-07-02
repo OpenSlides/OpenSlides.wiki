@@ -82,7 +82,7 @@
   admin_group_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a meeting, if the user is in `meeting/user_ids` or the user has the CML `can_manage` of the meeting's committee or the user has the OML `superadmin`.
 
 ## Group restrictions

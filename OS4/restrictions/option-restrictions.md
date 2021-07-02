@@ -18,7 +18,7 @@
   abstain
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ an option if the user can see the linked poll.
 
 ## Group restrictions

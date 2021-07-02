@@ -10,7 +10,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ an assignment candidate, if the user can see the linked assignment.
 
 ## Group restrictions

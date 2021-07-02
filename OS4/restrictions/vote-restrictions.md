@@ -15,7 +15,7 @@
   user_token
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a vote if any of:
 - The associated `poll/state` is `published`.
 - The user can _manage_ the associated poll.

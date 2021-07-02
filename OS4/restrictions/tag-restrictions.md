@@ -8,7 +8,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a tag, if the user can see the tag's meeting.
 
 ## Group restrictions

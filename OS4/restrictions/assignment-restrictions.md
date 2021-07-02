@@ -22,7 +22,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ an assignment, if the user has `assignment.can_see`.
 
 ## Group restrictions

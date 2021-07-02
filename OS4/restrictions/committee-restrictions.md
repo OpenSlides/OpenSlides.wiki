@@ -18,7 +18,7 @@
   receive_forwardings_from_committee_ids
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user must be in `committee/user_ids` or have the OML `can_manage_users` or higher.
 
 ## Group restrictions

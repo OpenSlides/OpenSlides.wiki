@@ -15,7 +15,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a projector countdown, if the user has `projector.can_see`.
 
 ## Group restrictions

@@ -16,7 +16,7 @@
   content
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a projection, if the user has `projector.can_see`.
 
 ## Group restrictions

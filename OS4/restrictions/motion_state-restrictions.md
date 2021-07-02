@@ -23,7 +23,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a motion state if the user has `motion.can_see`.
 
 ## Group restrictions

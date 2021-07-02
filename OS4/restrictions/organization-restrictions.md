@@ -21,7 +21,7 @@
   organization_tag_ids
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can always _see_ an organization.
 
 ## Group restrictions

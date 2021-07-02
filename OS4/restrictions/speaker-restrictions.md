@@ -15,7 +15,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a speaker if the user can see the linked list of speakers.
 
 ## Group restrictions

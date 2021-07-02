@@ -10,7 +10,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a motion submitter if the user can see the linked motion.
 
 ## Group restrictions

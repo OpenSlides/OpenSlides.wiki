@@ -59,7 +59,7 @@
   password
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user Y can _see_ a user X, if at least one condition is true:
 - Y has the OML `can_manage_users` or higher.
 - There exists a committee where Y has the CML `can_manage` and X is in `committee/user_ids`.

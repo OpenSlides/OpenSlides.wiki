@@ -15,7 +15,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a motion block if any of:
 - The user has `motion.can_manage`
 - The user has `motion.can_see` and the motion block has `internal` set to `false`.

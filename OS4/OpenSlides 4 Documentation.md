@@ -21,6 +21,7 @@
 1. [[Development organization]]
 1. Services
    1. [[Auth Service]]
+   1. [[Autoupdate Service]]
    1. [[Action Service]]
    1. [[Datastore Service]]
    1. [[Media Service]]

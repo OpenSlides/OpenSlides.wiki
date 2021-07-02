@@ -22,7 +22,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a group, if the user can see the group's meeting.
 
 ## Group restrictions

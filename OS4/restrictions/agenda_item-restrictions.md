@@ -25,7 +25,7 @@
   comment
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ an agenda item if any of:
 - The user has `agenda.can_manage` in the meeting
 - The user has `agenda.can_see_internal` in the meeting and the item has `is_hidden` set to `false`.

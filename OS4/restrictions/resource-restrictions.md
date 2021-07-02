@@ -9,7 +9,7 @@
   organization_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can always see a resource.
 
 ## Group restrictions

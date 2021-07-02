@@ -12,7 +12,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a motion comment section if any of:
 - The user has `motion.can_see` and has at least one group in common with `motion_comment_section/read_group_ids`
 - The user has `motion.can_manage`.

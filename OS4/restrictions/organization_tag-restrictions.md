@@ -10,7 +10,7 @@
   organization_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 A logged in user can always _see_ an organization tag.
 
 ## Group restrictions

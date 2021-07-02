@@ -27,7 +27,7 @@
   used_as_font_$_in_meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a mediafile, if any of:
 - The user is an admin of the meeting
 - The user can see the meeting and `used_as_logo_$_in_meeting_id` or `used_as_font_$_in_meeting_id` is not empty.

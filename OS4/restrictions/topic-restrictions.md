@@ -16,7 +16,7 @@
   meeting_id
 ```
 
-## Basic _see_ property:
+## _See_ property
 The user can _see_ a topic, if the user has `agenda.can_see`.
 
 ## Group restrictions

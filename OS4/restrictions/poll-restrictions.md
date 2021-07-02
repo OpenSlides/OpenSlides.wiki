@@ -35,13 +35,13 @@
   votescast
 ```
 
-## Basic _see_ property:
+## _See_ property
 If the user can _see_ a poll depends on the content object:
 - `motion`: The user needs `motion.can_see`.
 - `assignment`: The user needs `assignment.can_see`.
 - Other/no content object: The user can see the poll if he can see the meeting.
 
-## Basic _manage_ property:
+## _Manage_ property
 If the user can _manage_ the poll depends on the content object:
 - `motion`: The user needs `motion.can_manage_polls`.
 - `assignment`: The user needs `assignment.can_manage`.
