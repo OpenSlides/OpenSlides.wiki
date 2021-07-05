@@ -61,12 +61,12 @@ subscribe(request: ModelRequest[]): stream<ModelData>;
  * models, that the user can see, must be included in the response. The model
  * fields are handled according to `GenericRelationFieldDescriptor`.
  */
-Interface ModelRequest extends Fields {
+interface ModelRequest extends Fields {
     ids: ID[];
     collection: Collection;
 }
 
-Interface Fields {
+interface Fields {
     fields: {
         [field: Field]: GenericRelationFieldDescriptor
             | RelationFieldDescriptor
@@ -92,7 +92,7 @@ Interface Fields {
  * - StructuredFieldDescriptor: The field is a template field and should be
  *   handled in this way.
  */
-Interface GenericRelationFieldDecriptor extends Fields {
+interface GenericRelationFieldDecriptor extends Fields {
     type: 'generic-relation' | 'generic-relation-list';
 }
 
@@ -107,7 +107,7 @@ Interface GenericRelationFieldDecriptor extends Fields {
  * - If this interface is used in a field indication a relation, the id(s) are
  *   given by the actual model data.
  */
-Interface RelationFieldDescriptor extends Fields {
+interface RelationFieldDescriptor extends Fields {
     type: 'relation' | 'relation-list';
     collection: Collection;
 }
@@ -136,7 +136,7 @@ Interface RelationFieldDescriptor extends Fields {
  * parameter analog to the `fields` paramter as documented in
  * `GenericRelationFieldDescriptor`.
  */
-Interface StructuredFieldDecriptor {
+interface StructuredFieldDecriptor {
     type: 'template',
     values?: GenericRelationFieldDescriptor | RelationFieldDescriptor;
 }
@@ -146,7 +146,7 @@ Interface StructuredFieldDecriptor {
  * This structure holds all data given by the called service as a map of
  * fqfields to the fields values.
  */
-Interface ModelData {
+interface ModelData {
     [fqfield: Fqfield]: Value;
 }
 ```

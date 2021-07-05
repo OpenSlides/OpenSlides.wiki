@@ -16,7 +16,7 @@ The combination of cookie and token protects against XSS- and CSRF-attacks. Such
 
 
 // The properties of this interface have to be passed as HTTP-headers in a request. 
-Interface Ticket {
+interface Ticket {
     authentication: string,
     cookies: {
         refreshId: string,
@@ -25,7 +25,7 @@ Interface Ticket {
 }
 
 // This describes, which information is received by requesting `secure/authenticate`.
-Interface LoginInformation {
+interface LoginInformation {
     userId: number;
     sessionId: string;
 }
@@ -33,7 +33,7 @@ Interface LoginInformation {
 /**
 * Describes an http-response, which is sent back to any requesting service.
 */
-Interface Response <T> {
+interface Response <T> {
     set-authentication-header: string // If an old access-token is expired and refreshed, it is set as authentication-header.
     // This determines if a request was successful.
     success: boolean,

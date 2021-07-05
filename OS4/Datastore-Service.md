@@ -1,6 +1,6 @@
 ## Basics
 
-The datastore consists of a chain of _events_. An event captures a single modification of a single model, which may be the creation, an update, deletion or restoration. This is saved in the _event\_type_ (compare [the specs](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/interfaces/datastore-service.txt#L79)).
+The datastore consists of a chain of _events_. An event captures a single modification of a single model, which may be the creation, an update, deletion or restoration. This is saved in the _event\_type_ (compare [below](#interface)).
 
 Apart from the information about the event itself (e.g. the updated fields), every event is assigned a _position_. Every call to the `write` method generates a new position. Multiple events can share the same position if they are send in the same request. You can think of the position as a kind of "transaction number", except that there is no actual transaction happening. Instead, the datastore follows an optimistic concurrency control (OCC) pattern.
 
@@ -64,7 +64,7 @@ Exception InvalidFormat(msg: string);
 Exception InvalidRequest(msg: string);
 
 // Note: Error returns via HTTP 400:
-Interface ErrorResponse {
+interface ErrorResponse {
     error: InvalidFormatData |
         InvalidRequestData |
         ModelDoesNotExistData |
@@ -72,27 +72,27 @@ Interface ErrorResponse {
         ModelMotDeletedData |
         ModelLockedData;
 }
-Interface InvalidFormatData {
+interface InvalidFormatData {
     type: 1;
     msg: string;
 }
-Interface InvalidRequestData {
+interface InvalidRequestData {
     type: 2;
     msg: string;
 }
-Interface ModelDoesNotExistData {
+interface ModelDoesNotExistData {
     type: 3;
     fqid: string;
 }
-Interface ModelExistData {
+interface ModelExistData {
     type: 4;
     fqid: string;
 }
-Interface ModelNotDeletedData {
+interface ModelNotDeletedData {
     type: 5;
     fqid: string;
 }
-Interface ModelLockedData {
+interface ModelLockedData {
     type: 6;
     keys: string[];
 }
@@ -115,7 +115,7 @@ Interface ModelLockedData {
  */
 write(request: WriteRequest | WriteRequest[]): void publishes ModifiedFieldsEvent
 
-Interface WriteRequest {
+interface WriteRequest {
     events: (CreateEvent | RestoreEvent | UpdateEvent | DeleteEvent)[];
     information: {
         <fqid>: Object;
@@ -128,7 +128,7 @@ Interface WriteRequest {
     }
 }
 
-Interface CreateEvent {
+interface CreateEvent {
     type: 'create';
     fqid: Fqid;
     fields: {
@@ -154,7 +154,7 @@ Interface CreateEvent {
  *      - add: same function as if the value was given in `fields`
  *      - remove: nothing happens
  */
-Interface UpdateEvent {
+interface UpdateEvent {
     type: 'update';
     fqid: Fqid;
     fields: {
@@ -170,12 +170,12 @@ Interface UpdateEvent {
     }
 }
 
-Interface RestoreEvent {
+interface RestoreEvent {
     type: 'restore';
     fqid: Fqid;
 }
 
-Interface DeleteEvent {
+interface DeleteEvent {
     type: 'delete';
     fqid: Fqid;
 }
@@ -185,7 +185,7 @@ Interface DeleteEvent {
 // should always contain an equals check with the meeting_id, since this will be
 // indexed. Other filters can lead to long query times.
 // If no filter is given, it has the same meaning as just giving the position.
-Interface CollectionFieldLock {
+interface CollectionFieldLock {
     position: Position;
     filter: Filter | null;
 }
@@ -270,7 +270,7 @@ get(fqid: Fqid, mapped_fields?: Field[], position?: Position, get_deleted_models
  */
 get_many(requests: GetManyRequest[] | Fqfield[], mapped_fields?: Field[], position?: Position, get_deleted_models?: DeletedModelsBehaviour): Map<Collection, Map<Id, Partial<Model>>>;
 
-Interface GetManyRequest {
+interface GetManyRequest {
     collection: Collection;
     ids: Id[];
     mapped_fields?: Field[];

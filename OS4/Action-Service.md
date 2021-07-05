@@ -32,7 +32,7 @@ interface Action {
     data: object[];
 }
 
-interace ActionsResponse {
+interface ActionsResponse {
     success: true;
     message: string;
 

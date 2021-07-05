@@ -35,7 +35,7 @@ handle_request(payload: Presenter[], user_id: Id): PresenterResult[]
 /**
  * This interface specifies what presenter is used with the payload for the call.
  */
-Interface Presenter {
+interface Presenter {
     presenter: string;
     data: any;
 }
@@ -53,7 +53,7 @@ type PresenterResult = any | PresenterError;
 /**
  * A common format for errors.
  */
-Interface PresenterError {
+interface PresenterError {
     error: object;
 }
 ```
