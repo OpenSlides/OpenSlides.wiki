@@ -1,6 +1,8 @@
-TODO
+![Architecture](https://raw.githubusercontent.com/wiki/OpenSlides/OpenSlides/OS4/img/OpenSlides4.svg)
 
-# Documentation for the streaming Client-Server-Protocol
+The figure above gives a quick glance on the service existing and how they communicate with each other.
+
+## Documentation for the streaming Client-Server-Protocol
 
 0) Notation
 Special words with a definied meaning are surrounded by underscores. E.g. the
@@ -46,7 +48,7 @@ close the connection afterwards, because the client cannot react to the error.
 For normal packets, it is forbidden to send content with an error key in the
 outer most JSON-object.
 
-5) Outlook
+6) Outlook
 There might be an additional reserved keys. The protocol may be extended to:
  - a watchdog: the server sends a ping in regular time intervals. The client
    take note of them and notices, if there was a missing ping. E.g. the timeout
