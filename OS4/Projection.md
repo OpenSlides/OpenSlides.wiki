@@ -130,6 +130,12 @@ In contrast to `projector.project` this action does not affect all projectors of
 
 All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector: If there is a current equal projection, remove it. If it was not stable, put it into the history. If there is no such projection, create a new current projection.
 
+## Change projection options (`projection.update_options`)
+Without modifying the history or other projectors or projections, one has the ability to update `projeciton/options`. This is useful when e.g. projecting a pdf (mediafile). In the options the current page is stored, so when changing the page, just the options has to be updated. Payload:
+
+    id: Id;
+    options: JSON;
+
 ## Unproject without history (`projection.delete`)
 Payload
 
