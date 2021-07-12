@@ -256,7 +256,6 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
     is_pseudoanonymized: <poll/is_pseudoanonymized>,
     pollmethod: <poll/pollmethod>,
     onehundred_percent_base: <poll/onehundred_percent_base>,
-    majority_method: <poll/majority_method>,
     votesvalid: <poll/votesvalid>,
     votesinvalid: <poll/votesinvalid>,
     votescast: <poll/votescast>,

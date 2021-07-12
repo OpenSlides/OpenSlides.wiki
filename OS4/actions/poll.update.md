@@ -20,7 +20,6 @@
     title: string;
     description: string;
     onehundred_percent_base: string;
-    majority_method: string;
 
 // type==analog, every state
     votesvalid?: number;

@@ -35,7 +35,6 @@ Updating a poll is always possible in the _Created_ state. This includes all fie
 - `title`
 - `description`
 - `onehundred_percent_base`
-- `majority_method`
 
 For analog polls, six fields `votes*` and `amount_global_*` can also be given (see the section about analog polls).
 
@@ -54,7 +53,6 @@ The meeting model contains fields for defaults:
 - `poll_default_type`
 - `poll_default_method`
 - `poll_default_100_percent_base`
-- `poll_default_majority_method`
 - `poll_default_group_ids`
 The backend **does not** respect these defaults, they are only for the client. Also, if the content object if from `motion` or `assignment`, there are special defaults for them. Every setting for `poll_` is also available with the prefixes `motion_poll_` and `assignment_poll_`. These settings are also only relevant for the client.
 
@@ -135,13 +133,14 @@ The state is directly set to _finished_. If the flag `publish_immediately` is se
 
 One can update the results in the poll with [[poll.update]] and the `yes`, `no` and `abstain` for each option with [[option.update]]. This changes the `weight` of the votes using the existing objects and does not create new ones with equal `value`.
 
-## 100%-Base, majority
-Both fields `poll/onehundred_percent_base` and `majority_method` store the way of presenting voting results in the client. The 100%-Base specifies what should be the base number fo votes to calculate percentages on. The majority method sets the percentage to reach, so that a winner can be declared. The majority method can be `simple`, `two_thirds`, `three_quarters` or `disabled`. It can be set by the client without any other validation. The calculation of percentages and majorities are also done by the client.
+## 100%-Base
+The 100%-Base specifies what should be the base number for votes to calculate percentages on. The calculation of percentages is done by the client.
 
 The 100%-Base can be `Y`, `N`, `YN`, `YNA`, `valid`, `cast`, `entitled` or `disabled`. There are some restrictions:
 
 - If the pollmethod is `Y`, the bases `N`, `YN` and `YNA` are forbidden.
 - If the pollmethod is `N`, the bases `Y`, `YN` and `YNA` are forbidden.
 - If the pollmethod is `YN`, the base `YNA` is forbidden.
+- For analog polls, `entitled` is forbidden since there is no list of entitled users.
 
-The bases `valid`, `cast`, `entitled` and `disabled` can always be set.
+The bases `valid`, `cast` and `disabled` can always be set.

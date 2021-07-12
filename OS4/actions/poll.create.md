@@ -35,7 +35,6 @@ Payload:
     global_no: boolean;
     global_abstain: boolean;
     onehundred_percent_base: string;
-    majority_method: string;
 
 // Only for non analog types
     entitled_group_ids: Id[];
