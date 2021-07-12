@@ -16,7 +16,6 @@
   global_no
   global_abstain
   onehundred_percent_base
-  majority_method
   entitled_users_at_stop
 
   content_object_id
