@@ -21,6 +21,8 @@
 
   conference_*
 
+  applause_*
+
   projector_countdown_default_time
   projector_countdown_warning_time
 
