@@ -25,6 +25,14 @@
     conference_auto_connect_next_speakers: number;
     conference_enable_helpdesk: boolean;
 
+    applause_enable: boolean;
+    applause_type: string;
+    applause_show_level: boolean;
+    applause_min_amount: number;
+    applause_max_amount: number;
+    applause_timeout: number;
+    applause_particle_image_url: string;
+
     projector_countdown_default_time: number;
     projector_countdown_warning_time: number;
 
