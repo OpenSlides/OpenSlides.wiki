@@ -66,8 +66,6 @@ Not all agenda items are included in the flat tree:
 ```
 {
     title: <assignment/title>,
-    phase: <assignment/phase>,
-    open_posts: <assignment/open_posts>,
     description: <assignment/description>,
     number_poll_candidates: <assignment/number_poll_candidates>,
     candidates
