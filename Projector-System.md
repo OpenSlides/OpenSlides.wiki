@@ -204,7 +204,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
 - `recommendation_referencing_motions`: Must not be given, if `meeting/motions_show_referring_motions` is false. If it is true, map the list of motion ids in `motion/referenced_in_motion_recommendation_extension_ids` to a list of `GetTitleInformation(motion/<id>, <motion/meeting_id>)`.
 - `recommendation_label`: If the motion has a recommendation (`motion/recommendation_id`) and `meeting/motions_enable_recommendation_on_projector` is true, the value is set to the recommendation's `state/recommendation_label`.
 - `recommendation_extension`: If there is a value for `recommendation_label` (see above) and the recommendation has `state/show_recommendation_extension_field` set to true, set `recommendation_extension` to `motion/recommendation_extension`.
-- `recommendation_referenced_motions`: If there is a value for `recommendation_extension` (see above), create an object `{<fqid>: GetTitleInformation(<fqid>, <motion/meeting_id>)}`. There is a key-value-pair for each fqid in `motion_state/recommendation_extension_reference_ids`.
+- `recommendation_referenced_motions`: If there is a value for `recommendation_extension` (see above), create an object `{<fqid>: GetTitleInformation(<fqid>, <motion/meeting_id>)}`. There is a key-value-pair for each fqid in `motion/recommendation_extension_reference_ids`.
 - `recommender`: If there is no value for `recommendation_label` omit this key. Else, if `motion/statute_paragraph_id` is set, set `recommender` to `meeting/motions_statute_recommendations_by`, otherwise set it to `meeting/motions_recommendations_by`.
 
 ### `motion_block`
