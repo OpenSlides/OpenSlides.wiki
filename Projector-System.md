@@ -170,6 +170,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
 - `change_recommendations`: Map all *non-internal* (`motion_change_recommendation/internal != true`) change recommendations of `motion/change_recommendation_ids` to
   ```
   {
+      id: <motion_change_recommendation/id>
       rejected: <motion_change_recommendation/rejected>,
       type: <motion_change_recommendation/type>,
       other_description: <motion_change_recommendation/other_description>,
@@ -186,12 +187,14 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
       title: <motion/title>,
       number: <motion/number>,
       amendment_paragraphs,
+      change_recommendations,
       merge_amendment_into_final,
       merge_amendment_into_diff
   }
   ```
   with these fields:
   * `amendment_paragraphs`: Same as for the main motion: A mapping of template replacement to template value.
+  * `change_recommendations`: Same as for the main motion: A list of all *non-internal* change recommendations.
   * `merge_amendment_into_final`: `"do_merge"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_merge"`, else `"undefined"`.
   * `merge_amendment_into_diff`: The first match wins:
     - `"undefined"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_not_merge"`.
