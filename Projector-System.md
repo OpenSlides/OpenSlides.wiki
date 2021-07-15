@@ -247,6 +247,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
     description: <poll/description>,
     type: <poll/type>,
     state: <poll/state>,
+    entitled_users_at_stop: <poll/entitled_users_at_stop>,
     global_yes: <poll/global_yes>,
     glboal_no: <poll/global_no>,
     global_abstain: <poll/global_abstain>,
