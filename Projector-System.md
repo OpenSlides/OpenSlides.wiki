@@ -247,13 +247,13 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
     description: <poll/description>,
     type: <poll/type>,
     state: <poll/state>,
-    entitled_users_at_stop: <poll/entitled_users_at_stop>,
     global_yes: <poll/global_yes>,
     glboal_no: <poll/global_no>,
     global_abstain: <poll/global_abstain>,
     options,
 
 // These keys are only available, if poll/state == "published"
+    entitled_users_at_stop: <poll/entitled_users_at_stop>,
     is_pseudoanonymized: <poll/is_pseudoanonymized>,
     pollmethod: <poll/pollmethod>,
     onehundred_percent_base: <poll/onehundred_percent_base>,
