@@ -105,10 +105,9 @@ Given a list of speakers id this data must be rendered:
 ```
 {
     user: UserRepresentation(<speaker/user_id>, <projection/meeting_id>),
-    marked: <speaker/marked>,
-    point_of_order: <speaker/point_of_order>,
-    weight: <speaker/weight>,
-    end_time: <speaker/end_time>
+    speech_state: <speaker/speech_state>,
+    note: <speaker/note>,
+    point_of_order: <speaker/point_of_order>
 }
 ```
 
