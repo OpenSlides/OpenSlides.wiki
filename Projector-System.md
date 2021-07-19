@@ -14,7 +14,6 @@ TODO:
 For each projection a slide must be rendered. Which slide to render depends on the `content_object_id` and `type` of the projection.
 
 There are multiple slides:
-- `agenda_item`
 - `agenda_item_list` (*)
 - `assignment`
 - `current_list_of_speakers` (*)
