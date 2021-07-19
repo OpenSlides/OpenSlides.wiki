@@ -61,6 +61,7 @@
 
 ## _See_ property
 The user Y can _see_ a user X, if at least one condition is true:
+- Y==X
 - Y has the OML `can_manage_users` or higher.
 - There exists a committee where Y has the CML `can_manage` and X is in `committee/user_ids`.
 - There exists a meeting where Y has `user.can_see` and X is in `meeting/user_ids`.
@@ -79,7 +80,7 @@ Setup: The fields of user X are restricted for user Y, i.e. user Y requests an a
 
 Note: Template fields are not individually restricted. E.g. if X has a number for two meetings (`number_$=["1", "2"]`), Y can see X, but Y can only see one meeting, Y still receives the numbers for both meetings. It would be possible to restrict these fields (-> excluding meetings Y can not see), but this might degrade performance and can be done later.
 
-Group A: Y can _see_ X or Y==X.
+Group A: Y can _see_ X.
 
 Group B: Y==X.
 
