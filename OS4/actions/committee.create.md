@@ -15,7 +15,7 @@
 ```
 
 ## Action
-Creates the committee.
+Creates the committee. The request user should gain the CML `can_manage` in the newly created committee.
 
 ## Permissions
 The user needs to have the organization management level `can_manage_organization`.
