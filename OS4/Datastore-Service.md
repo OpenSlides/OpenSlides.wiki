@@ -66,6 +66,7 @@ Exception ModelNotDeleted(model: Fqid);
 Exception ModelLocked(key: (Fqid | Fqfield | CollectionField)[]);
 Exception InvalidFormat(msg: string);
 Exception InvalidRequest(msg: string);
+Exception InvalidDatastoreState(msg: string);
 
 // Note: Error returns via HTTP 400:
 interface ErrorResponse {
@@ -74,7 +75,8 @@ interface ErrorResponse {
         ModelDoesNotExistData |
         ModelExistData |
         ModelMotDeletedData |
-        ModelLockedData;
+        ModelLockedData |
+        InvalidDatastoreState;
 }
 interface InvalidFormatData {
     type: 1;
@@ -100,6 +102,10 @@ interface ModelLockedData {
     type: 6;
     keys: string[];
 }
+interface InvalidDatastoreState {
+    type: 7;
+    msg: string;
+}
 
 // Writer
 // Note: Different host and port than the reader!
@@ -116,6 +122,7 @@ interface ModelLockedData {
  * @throws ModelLocked
  * @throws InvalidFormat
  * @throws ModelNotDeleted
+ * @throws InvalidDatastoreState
  */
 write(request: WriteRequest | WriteRequest[]): void publishes ModifiedFieldsEvent
 
