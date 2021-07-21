@@ -6,22 +6,18 @@
   name
 
 // Group B
-  welcome_title
-  welcome_text
-
   description
   location
   start_time
   end_time
 
-  jitsi_*
+  jitsi_domain
+  jitsi_room_name
+  jitsi_room_password
   enable_chat
   url_name
   template_for_committee_id
-
-  conference_*
-
-  applause_*
+  custom_translations
 
   projector_countdown_default_time
   projector_countdown_warning_time
@@ -82,13 +78,43 @@
 
   default_group_id
   admin_group_id
+
+// Group C
+  welcome_title
+  welcome_text
+
+// Group D
+  conference_show
+  conference_auto_connect
+  conference_los_restriction
+  conference_stream_url
+  conference_stream_poster_url
+  conference_open_microphone
+  conference_open_video
+  conference_auto_connect_next_speakers
+  conference_enable_helpdesk
+  applause_enable
+  applause_type
+  applause_show_level
+  applause_min_amount
+  applause_max_amount
+  applause_timeout
+  applause_particle_image_url
 ```
 
 ## _See_ property
-The user can _see_ a meeting, if the user is in `meeting/user_ids` or the user has the CML `can_manage` of the meeting's committee or the user has the OML `superadmin`.
+The user can _see_ a meeting if one of the following is True:
+- `meeting/enable_anonymous`
+- the user is in `meeting/user_ids`
+- the user has the CML `can_manage` of the meeting's committee
+- the user has the OML `superadmin`
 
 ## Group restrictions
 
 Group A: Always visible to everyone.
 
 Group B: The user can _see_ the meeting.
+
+Group C: The user has `meeting.can_see_frontpage`.
+
+Group D: The user has `meeting.can_see_livestream`.
