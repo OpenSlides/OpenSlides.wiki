@@ -97,7 +97,7 @@ Given a list of speakers id this data must be rendered:
     finished,
     closed: <list_of_speakers/closed>,
     title_information: GetTitleInformation(<list_of_speakers/content_object_id>, <list_of_speakers/meeting_id>),
-    number_of_last_speakers
+    number_of_waiting_speakers
 }
 ```
 
@@ -113,7 +113,7 @@ Given a list of speakers id this data must be rendered:
 
 All speakers of the list of speakers are categorized into `waiting`, `current` and `finished` as described in [[List of speakers]]. The waiting speakers are sorted by their `weight` and the finished speakers by `end_time`. The amount of speaker in `waiting` must be limited to `meeting/list_of_speakers_amount_next_on_projector`, if `meeting/list_of_speakers_amount_next_on_projector` is >= 0 (-1 disables the limiting). The amount of `finished` must be limited to `meeting/list_of_speakers_amount_last_on_projector`, if `meeting/list_of_speakers_amount_last_on_projector` is >= 0 (-1 disables the limiting).
 
-`number_of_last_speakers`: If `meeting/list_of_speakers_show_amount_of_speakers_on_slide` is false, omit this field. Else, provide the number of waiting speakers (without the restriction of `meeting/list_of_speakers_amount_last_on_projector`).
+`number_of_waiting_speakers`: If `meeting/list_of_speakers_show_amount_of_speakers_on_slide` is false, omit this field. Else, provide the number of waiting speakers (without the restriction of `meeting/list_of_speakers_amount_next_on_projector`).
 
 ### `mediafile`
 ```
