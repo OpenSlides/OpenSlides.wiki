@@ -97,7 +97,7 @@ Given a list of speakers id this data must be rendered:
     finished,
     closed: <list_of_speakers/closed>,
     title_information: GetTitleInformation(<list_of_speakers/content_object_id>, <list_of_speakers/meeting_id>),
-    number_of_last_speakers: <meeting/list_of_speakers_show_amount_of_speakers_on_slide>
+    number_of_last_speakers
 }
 ```
 
