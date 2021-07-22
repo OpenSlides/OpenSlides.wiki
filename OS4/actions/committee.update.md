@@ -14,6 +14,7 @@
 
 // Group B
     user_ids: Id[];
+    manager_ids: Id[];
     forward_to_committee_ids: Id[];
     receive_forwardings_from_committee_ids: Id[];
 }
