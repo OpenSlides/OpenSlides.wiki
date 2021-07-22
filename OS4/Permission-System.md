@@ -20,7 +20,7 @@ A user with `can_manage_users` can see all committees and meetings (needed for a
 
 ### Committee management level (CML)
 
-The CML for each user and committee is given by the field `user/committee_$_management_level`. The replacement of the template field is the committee id. If there is no entry for a committee, the user does not have special rights in the committee (The "default" CML). Currentl, the field can only have this value:
+The CML for each user and committee is given by the field `user/committee_$_management_level`. The replacement of the template field is the committee id. If there is no entry for a committee, the user does not have special rights in the committee (The "default" CML). Currently, the field can only have this value:
 - `can_manage`
 
 Basic committee members, users without a CML in a specific committee, can see and access the associated meetings and basic properties of the committee.
@@ -28,6 +28,8 @@ Basic committee members, users without a CML in a specific committee, can see an
 Users with the CML `can_manage` can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
 
 Managers do not have implicit admin permissions due to the fact they are managers. They can be admins, but the committee-manager is not transitive into the meeting.
+
+Committee managers are members of the corresponding committee.
 
 ### In a meeting
 A user must be associated to the meeting to access it. Users with the OML `superadmin` can always access the meeting and have all permissions.
