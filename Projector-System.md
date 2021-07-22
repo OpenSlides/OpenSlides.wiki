@@ -238,7 +238,7 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
   }
   ```
 - If `motion_state/show_recommendation_extension_field` is true, set `recommendation_extension` to `motion/recommendation_extension`. Otherwise omit the key.
-- For each fqid in `motion_state/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `GetTitleInformation(<fqid>, <motion/meeting_id>)`.
+- For each fqid in `motion/recommendation_extension_reference_ids` set `referenced[<fqid>]` to `GetTitleInformation(<fqid>, <motion/meeting_id>)`.
 
 ### `poll`
 ```
