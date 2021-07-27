@@ -50,6 +50,10 @@ The current implementation of the datastore uses a PostgreSQL backend as its dat
 
 Longer keys will be rejected with an `InvalidFormat` error.
 
+## Potential Optimizations
+
+See [[Potential Optimizations]].
+
 ## Interface
 
 ```ts
