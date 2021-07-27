@@ -26,7 +26,6 @@
    1. [[Datastore Service]]
    1. [[Media Service]]
    1. [[Presenter Service]]
-   1. [[Restricter Service]]
    1. [[Search Service]]
 1. Technical details
    1. [[Backend-Repository]]

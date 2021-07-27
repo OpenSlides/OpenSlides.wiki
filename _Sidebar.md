@@ -40,10 +40,9 @@
    1. [[Datastore Service]]
    1. [[Media Service]]
    1. [[Presenter Service]]
-   1. [[Restricter Service]]
    1. [[Search Service]]
 1. Technical details
    1. [[Backend-Repository]]
    1. [[Models]]
-1. [[Whishes and changes to OS3]]
+1. [[Wishes and changes to OS3]]
 1. [[Potential Optimizations]]
