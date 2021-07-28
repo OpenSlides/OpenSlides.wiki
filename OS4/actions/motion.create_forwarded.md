@@ -19,12 +19,14 @@ Creates a new motion. This action is very similar to [[motion.create]] but very 
 
 The motion is created with all special rules for [[motion.create]]: The state/workflow must be set, A list of speakers must be created, and so on. There is one little catch: If the given meeting has `meeting/motions_reason_required` set it is ok for `reason` to be empty. It is just not checked.
 
-The original motion require to be updated as well:
+The original motion must be updated as well (this is done by the automatic relation handling):
 * The unique `id` of the newly created motion has to be linked to the _origin motion_s `derived_motion_ids` field.
-** Deleting the newly created motion has to ensure that the corresponding entry was removed from the _origin motion_s `derived_motion_ids` field
+  * Deleting the newly created motion has to ensure that the corresponding entry was removed from the _origin motion_s `derived_motion_ids` field
 
-* The unique `id` of **both** the newly created motion **and** the _origin motion_ have to be linked in their `forwarding_tree_motion_ids` field
-** Deleting one of the motions should update the left `forwarding_tree_motion_ids` field accordingly.
+### Forwarding tree fields
+
+* `all_origin_ids` of the newly created motion must be set to `all_origin_ids` of the origin motion plus the id of the newly created motion. It is important that the id is appended at the end of the list, since the order of this field represents the order of the tree in case a motion of the tree is deleted.
+* The id of the newly created motion must be added to the `all_derived_motion_ids` field of all motions in the `all_origin_ids` field of the origin motion. Order is not important here.
 
 ## Permissions
 The request user needs `motion.can_create` in the given meeting. The request user additionally needs `motion.can_manage` in the meeting of the _origin motion_.
