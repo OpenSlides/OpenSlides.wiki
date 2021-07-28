@@ -25,8 +25,8 @@ The original motion must be updated as well (this is done by the automatic relat
 
 ### Forwarding tree fields
 
-* `all_origin_ids` of the newly created motion must be set to `all_origin_ids` of the origin motion plus the id of the newly created motion. It is important that the id is appended at the end of the list, since the order of this field represents the order of the tree in case a motion of the tree is deleted.
-* The id of the newly created motion must be added to the `all_derived_motion_ids` field of all motions in the `all_origin_ids` field of the origin motion. Order is not important here.
+* `all_origin_ids` of the newly created motion must be set to `all_origin_ids` of the origin motion plus the given `origin_id`. It is important that the id is appended at the end of the list, since the order of this field represents the order of the tree in case a motion of the tree is deleted.
+* The id of the newly created motion must be added to the `all_derived_motion_ids` field of all motions in the `all_origin_ids` field of this motion. Order is not important here.
 
 ## Permissions
 The request user needs `motion.can_create` in the given meeting. The request user additionally needs `motion.can_manage` in the meeting of the _origin motion_.
