@@ -37,6 +37,9 @@
 
 // Group E
     organization_management_level: string;
+
+// Group F
+    is_demo_user: boolean;
 }
 ```
 
