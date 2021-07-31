@@ -35,6 +35,6 @@ The user can _see_ an agenda item if any of:
 
 Group A: The user can _see_ the agenda item
 
-Group B: Group A restrictions and the user has `agenda_item.can_see_internal`
+Group B: The user has `agenda_item.can_see_internal`
 
-Group C: Group A restrictions and the user has `agenda_item.can_manage`
+Group C: The user has `agenda_item.can_manage`
