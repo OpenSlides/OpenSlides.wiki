@@ -104,9 +104,9 @@ Payload:
     stable?: boolean;
     type?: string;
 
-As an example, we are going to project `motion/1` on projector 1 and 2 (unstable and no type). First it is checked, that the content object (the motion) can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
+First it is checked, that the content object can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
 
-Next, check all projectors of this meeting, if there is are current equal projections (here: `content_object_id="motion/1"`, `stable=False` and `type=None`). Unset all these `projector/current_projection_ids` relations and append only the projections with `stable=False` to the history of the corresponding projector.
+Next, check all projectors of this meeting, if there is are current equal projections. Unset all these `projector/current_projection_ids` relations and append only the projections with `stable=False` to the history of the corresponding projector.
 
 Additionally, if the stable flag is `false`:
 - move all unstable projections on the given projectors to the history.
@@ -128,7 +128,9 @@ Payload:
 
 In contrast to `projector.project` this action does not affect all projectors of the meeting but only the given ones. This is used to control a slide on a single projector without modifying other projectors.
 
-All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector: If there is a current equal projection, remove it. If it was not stable, put it into the history. If there is no such projection, create a new current projection.
+All projectors and content objects must belong to the same meeting given with `meeting_id` in the payload. For each projector:
+- There is a current equal projection: Remove the equal projection. If it was not stable, put it into the history.
+- There is not current equal projection: Create a new current projection. It it is unstable, move all unstable projections to the history and set the projector scroll to 0.
 
 ## Change projection options (`projection.update_options`)
 Without modifying the history or other projectors or projections, one has the ability to update `projection/options`. This is useful when e.g. projecting a pdf (mediafile). In the options the current page is stored, so when changing the page, just the options has to be updated. Payload:
