@@ -10,6 +10,7 @@
   location
   start_time
   end_time
+  imported_at
 
   jitsi_domain
   jitsi_room_name
