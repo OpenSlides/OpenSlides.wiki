@@ -12,7 +12,7 @@ We want to archive meetings for historical reasons and a limited choice of activ
 - setting the `meeting/archived` flag to true is allowed with CML can_manage or users with a OML of can_manage_organization
 - setting the `meeting/archived` flag to false again is only allowed with OML SUPERADMIN right
 - Archived meetings cannot be changed by anyone, except the field `meeting/archived` by OML SUPERADMIN
-- On changing the archived-flag of a meeting the readonly field organization/active_meeting will be updated
+- On changing the archived-flag of a meeting the readonly field organization/active_meetings will be updated
 - Creating a new meeting is not allowed, if organization/limit_of_meetings > 0 and and organization/active_meetings >= organization/limit_of_meetings
 
 ### Impact on client service
