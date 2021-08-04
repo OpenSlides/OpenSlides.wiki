@@ -9,7 +9,8 @@
 // Group B
   origin_id
   derived_motion_ids
-  forwarding_tree_motion_ids
+  all_origin_ids
+  all_derived_motion_ids
   meeting_id
 
 // Group C
