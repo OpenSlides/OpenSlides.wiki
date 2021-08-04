@@ -23,10 +23,10 @@
 ```
 
 ## _See_ property
-The user can _see_ an assignment, if the user has `assignment.can_see`.
+The user can _see_ an assignment, if the user has `assignment.can_see` or the user can _see_ the list of speakers (`assignment/list_of_speakers_id`) or agenda item (`assignment/agenda_item_id`).
 
 ## Group restrictions
 
-Group A: Group B restrictions or the user can _see_ the list of speakers (`assignment/list_of_speakers_id`) or agenda item (`assignment/agenda_item_id`).
+Group A: No further restrictions.
 
-Group B: The user can _see_ the assignment.
+Group B: The has `assignment.can_see`.
