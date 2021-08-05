@@ -163,6 +163,7 @@
 - [[user.set_password]]
 - [[user.set_password_self]]
 - [[user.set_present]]
+- [[user.set_present_by_number]]
 - [[user.update]]
 - [[user.update_self]]
 
