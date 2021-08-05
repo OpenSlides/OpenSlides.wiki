@@ -10,7 +10,7 @@
 
 ## Action
 
-This action switches the presence of a user identified by their number. If the user's presence is `True` it will switch to `False` by this action and vice versa. If the presence is `True` afterwards, the `meeting_id` is added to the user's list `is_present_in_meeting_ids` otherwise it is removed from this list.
+This action switches the presence of a user identified by their number. If the user's presence is `True` it will switch to `False` by this action and vice versa. as a result, `meeting_id` is added/removed from `user/is_present_in_meeting_ids`.
 
 If a user can not be identified by the given number (because there is no user with this number in the given meeting or there are at least two users with the same number in the given meeting), return with an error and a suitable error-message.
 
