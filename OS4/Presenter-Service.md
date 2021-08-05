@@ -1,7 +1,12 @@
-TODO:
-- Note about inclusion into openslides-backend together with the action service
-- Scope of the service: presenting data.
-- Currently existing presenters (Do not make a page for such less presenters. It can be splitted later)
+The presenter service is the counterpart of the action service: Instead of writing, data can be read. Just a few presenters are available for read-actions that cannot be done by the autoupdate. One example is getting the time of the server with the `servertime` presenter.
+
+These are the available presenters:
+- [[check_mediafile_id]]
+- [[check_resource_id]]
+- [[get_forwarding_meetings]]
+- [[get_users]]
+- [[servertime]]
+
 
 ## Interface
 ```ts
@@ -13,18 +18,6 @@ Exception PresenterException(message: string);
  * side-effect allowed (like tracking calls to one presenter), but the main
  * purpose is to get data of the server, which is not autoupdate-, projector-, or
  * icc-data.
- *
- * Some purposes may be:
- * - aggregating of login data
- * - managing of whoami, if additional data is needed, that the auth service
- *   doesn't provide
- * - To get history points
- * - To get history data
- * - To get the installed version
- * - To query statistics
- * - To calculate recursive trees (e.g. origins of motions; not possible with
- *   the autoupdate service)
- * - to synchronize the servertime for countdowns
  *
  * @throws PresenterException This exception might be thrown, if there was an
  * server error (Http-500-equivalent). For user error (e.g. wrong data) use the
