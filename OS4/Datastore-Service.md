@@ -119,6 +119,7 @@ interface InvalidDatastoreState {
  * If multiple WriteRequests are given, they are fully executed one-by-one, meaning
  * if a earlier event invalidates the locked_field of a later WriteRequest, an
  * exception is thrown.
+ * Sets `information` to null, if it is an empty value ([], {}, "", 0, false)
  * Url: POST to /internal/datastore/writer/write
  *
  * @throws ModelDoesNotExist
@@ -132,9 +133,7 @@ write(request: WriteRequest | WriteRequest[]): void publishes ModifiedFieldsEven
 
 interface WriteRequest {
     events: (CreateEvent | RestoreEvent | UpdateEvent | DeleteEvent)[];
-    information: {
-        <fqid>: Object;
-    };
+    information: JSON;
     user_id: number;
     locked_fields: {
         <fqid>: Position;
@@ -393,5 +392,24 @@ Interface And {
 
 Interface Or {
     or_filter: Filter[];
+}
+
+/**
+ * Url: POST to /internal/datastore/reader/history_information
+ * Returns a list for the provided fqid of HistoryInformation.
+ * If the models does not exist an empty list i returned. Currently,
+ * only one entry (the provided fqid) is given in the outer object.
+ *
+ * The returned timestamp is the unixtime as a number.
+ *
+ * @throws InvalidFormat
+ */
+history_information(fqid: Fqid): {[fqid: Fqid]: HistoryInformation[]}
+
+Interface HistoryInformation {
+    position: Position;
+    user_id: number;
+    information: JSON;
+    timestamp: number;
 }
 ```
