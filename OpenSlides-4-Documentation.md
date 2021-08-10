@@ -15,6 +15,7 @@
    1. [[Users]]
    1. [[Voting]]
    1. [[Chat]]
+    1. [[Meetings Archived|MeetingArchived]]
 1. [[Actions|Actions-Overview]]
 1. [[Restrictions|Restrictions-Overview]]
 1. [[Buildsystem]]
