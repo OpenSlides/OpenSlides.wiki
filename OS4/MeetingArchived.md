@@ -15,7 +15,8 @@ We want to archive meetings for historical reasons and a limited choice of activ
 - Creating a new meeting is not allowed, if organization/limit_of_meetings > 0 and and organization/active_meetings >= organization/limit_of_meetings
 
 ### Impact on client service
-- Archived meetings could be seen as usual, but could not be changed anyway, except the field `meeting/archived` by a user with OML SUPERADMIN right
+- Archived meetings could be seen as usual, but could not be changed anyway, except the field `meeting/is_active` by a user with OML SUPERADMIN right
+- An active meeting can be set to archived by setting field `is_active``to null with CML can_manage or users with a OML of can_manage_organization 
 - it is not possible to start a conference within an archived meeting
 - views with choices of meetings should have a limitation to active meetings, where archived meetings are not eligible and vice versa
 
