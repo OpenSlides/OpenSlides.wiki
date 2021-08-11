@@ -86,12 +86,12 @@ Group B: Y==X.
 
 Group C: Y can see these fields if at least one condition is true:
 - Y has the OML `can_manage_users` or higher.
-- There exists a meeting where Y has `user.can_see_extra_data` and X is in `meeting/user_ids`.
+- X is in a group of a meeting where Y has `user.can_see_extra_data`.
 - Y==X.
 
 Group D: Y can see these fields if at least one condition is true:
 - Y has the OML `can_manage_users` or higher.
-- There exists a meeting where Y has `user.can_manage` and X is in `meeting/user_ids`.
+- X is in a group of a meeting where Y has `user.can_manage`.
 
 Group E: Y can see these fields if at least one condition is true:
 - Y has the OML `can_manage_users` or higher.
