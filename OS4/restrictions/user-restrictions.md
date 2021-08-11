@@ -64,7 +64,7 @@ The user Y can _see_ a user X, if at least one condition is true:
 - Y==X
 - Y has the OML `can_manage_users` or higher.
 - There exists a committee where Y has the CML `can_manage` and X is in `committee/user_ids`.
-- There exists a meeting where Y has `user.can_see` and X is in `meeting/user_ids`.
+- X is in a group of a meeting where Y has `user.can_see`.
 - There exists a meeting where Y has the CML `can_manage` for the meeting's committee X is in `meeting/user_ids`.
 - There is a related object:
   * There exists a motion which Y can see and X is a submitter/supporter.
