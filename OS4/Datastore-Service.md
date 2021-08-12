@@ -311,7 +311,7 @@ get_all(collection: Collection, mapped_fields?: Field[], get_deleted_models?: De
  *
  * @returns The example data format: A mapping of a collection to a list of models.
  */
-get_everything(get_deleted_models?: DeletedModelsBehaviour): Map<Collection, Model[]>;
+get_everything(get_deleted_models?: DeletedModelsBehaviour): Map<Collection, Map<Id, Model>>;
 
 interface FilterResponse {
     position: Position;
