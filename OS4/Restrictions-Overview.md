@@ -2,6 +2,8 @@ Models are restricted by the server before sending them to the client. The model
 
 The `id` field of a model must be coupled to the basic see property. This allows to query the `id` field to decide, if a requesting client is allowed to see the object. The restricter service also restricts relations: Ids of models the requesting client can not see are removed.
 
+A user with the organization management level `superadmin` can see most fields. If the superadmin can not see a field, it is explicitly documented.
+
 ## Restrictions per collection:
 
 - [[Agenda item|agenda_item-restrictions]]
