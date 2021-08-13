@@ -17,7 +17,7 @@
 ```
 
 ## _See_ property
-The user can _see_ a topic, if the user has `agenda.can_see`.
+The user can _see_ a topic, if the user has `agenda_item.can_see`.
 
 ## Group restrictions
 
