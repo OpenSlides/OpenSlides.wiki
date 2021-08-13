@@ -100,4 +100,4 @@ Group E: Y can see these fields if at least one condition is true:
 
 Group F: Y has the OML `can_manage_users` or higher or Y==X.
 
-Group G: No one.
+Group G: No one. Not even the superadmin.
