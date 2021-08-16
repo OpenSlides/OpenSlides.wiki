@@ -36,8 +36,8 @@
 
 ## _See_ property
 If the user can _see_ a poll depends on the content object:
-- `motion`: The user needs `motion.can_see`.
-- `assignment`: The user needs `assignment.can_see`.
+- `motion`: The user can see the linked motion
+- `assignment`: The user can see the linked assignment.
 - Other/no content object: The user can see the poll if he can see the meeting.
 
 ## _Manage_ property
