@@ -110,6 +110,10 @@ interface InvalidDatastoreState {
     type: 7;
     msg: string;
 }
+interface DatastoreNotEmpty {
+    type: 8;
+    msg: string;
+}
 
 // Writer
 // Note: Different host and port than the reader!
@@ -128,6 +132,7 @@ interface InvalidDatastoreState {
  * @throws InvalidFormat
  * @throws ModelNotDeleted
  * @throws InvalidDatastoreState
+ * @throws DatastoreNotEmpty when a migration index is given, if the datastore is not empty.
  */
 write(request: WriteRequest | WriteRequest[]): void publishes ModifiedFieldsEvent
 
@@ -140,6 +145,7 @@ interface WriteRequest {
         <fqfield>: Position;
         <CollectionField>: Position | CollectionFieldLock | CollectionFieldLock[];
     }
+    migration_index?: number;
 }
 
 interface CreateEvent {
@@ -396,15 +402,14 @@ Interface Or {
 
 /**
  * Url: POST to /internal/datastore/reader/history_information
- * Returns a list for the provided fqid of HistoryInformation.
- * If the models does not exist an empty list i returned. Currently,
- * only one entry (the provided fqid) is given in the outer object.
+ * Returns a list of HistoryInformation for the provided fqids.
+ * If one models does not exist it is not included in the response.
  *
  * The returned timestamp is the unixtime as a number.
  *
  * @throws InvalidFormat
  */
-history_information(fqid: Fqid): {[fqid: Fqid]: HistoryInformation[]}
+history_information(fqids: Fqid[]): {[fqid: Fqid]: HistoryInformation[]}
 
 Interface HistoryInformation {
     position: Position;
