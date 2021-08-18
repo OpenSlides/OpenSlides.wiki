@@ -108,7 +108,7 @@ The user can _see_ a meeting if one of the following is True:
 - `meeting/enable_anonymous`
 - the user is in `meeting/user_ids`
 - the user has the CML `can_manage` of the meeting's committee
-- the user has the OML `superadmin`
+- the user has the OML `can_manage_organization`
 
 ## Group restrictions
 
