@@ -5,9 +5,9 @@ All models are defined in the [models.yml](https://github.com/OpenSlides/OpenSli
 Saving `null`/`undefined` (Javascript), `None` (Python), ... into a field deleted the field, so there is no difference between the absence of a field and a null value.
 
 ## Model fields
-- `collection`: E.g. `motion`. Holds all objects from the same type. Valid names must fully match `[a-z]+ | [a-z][a-z_]*[a-z]`
+- `collection`: E.g. `motion`. Holds all objects from the same type. Valid names must fully match `^([a-z]+|[a-z][a-z_]*[a-z])$`
 - `id`: Each model of a collection has a unique id. Valid ids must fully match `[1-9][0-9]*`
-- `field`: A model has fields. Valid fields must fully match `[a-z][a-z0-9_]*$?[a-z0-9_]*`
+- `field`: A model has fields. Valid fields must fully match `^[a-z][a-z0-9_]*\$?[a-z0-9_]*$`
 - `fqid` (full-qualified id): Identifies a specific model: `<collection>/<id>`
 - `fqfield`: (full-qualified field): Identifies a specific field of a specific model: `<collection>/<id>/<field>`
 - `collectionfield`: Identifies a "generic" field of a collection: `<collection>/<field>`
