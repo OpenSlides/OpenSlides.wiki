@@ -13,6 +13,7 @@
     {
         id: Id
         name: string
+        default_meeting_id: Id
         meeting: [{id: Id, name: string}, ...]
     },
     ...
@@ -31,6 +32,7 @@ For each meeting in the committee it is checked wheter the request user has `mot
 {
     id: <committee/id>,
     name: <committee/name>,
+    default_meeting_id: <committee/default_meeting_id>
     meetings: <List of meetings>
 }
 ```
