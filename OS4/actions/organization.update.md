@@ -14,9 +14,13 @@
     theme: {
         value: string,
         colors?: {
+            /* Required */
             primary-500: HTMLColor;
             accent-500: HTMLColor;
             warn-500: HTMLColor;
+
+            /* Optional */
+            background-color?: HTMLColor;
             primary-50?: HTMLColor;
             primary-100?: HTMLColor;
             primary-200?: HTMLColor;
@@ -43,10 +47,19 @@
             accent-A200?: HTMLColor;
             accent-A400?: HTMLColor;
             accent-A700?: HTMLColor;
+            warn-50?: HTMLColor;
             warn-100?: HTMLColor;
-            warn-100?: HTMLColor;
-            warn-100?: HTMLColor;
-            warn-100?: HTMLColor;
+            warn-200?: HTMLColor;
+            warn-300?: HTMLColor;
+            warn-400?: HTMLColor;
+            warn-600?: HTMLColor;
+            warn-700?: HTMLColor;
+            warn-800?: HTMLColor;
+            warn-900?: HTMLColor;
+            warn-A100?: HTMLColor;
+            warn-A200?: HTMLColor;
+            warn-A400?: HTMLColor;
+            warn-A700?: HTMLColor;
         }
     };
     
