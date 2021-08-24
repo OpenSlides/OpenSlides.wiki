@@ -20,7 +20,8 @@
             warn-500: HTMLColor;
 
             /* Optional */
-            background-color?: HTMLColor;
+            background_color?: HTMLColor;
+            is_dark_theme?: boolean;
             primary-50?: HTMLColor;
             primary-100?: HTMLColor;
             primary-200?: HTMLColor;
