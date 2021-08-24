@@ -11,7 +11,20 @@
     legal_notice: string;
     privacy_policy: string;
     login_text: string;
-    theme: string;
+    theme: {
+        value: string,
+        colors?: {
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+            primary-500: HTMLColor;
+        }
+    };
     
 // Group B
     enable_electronic_voting: boolean;
