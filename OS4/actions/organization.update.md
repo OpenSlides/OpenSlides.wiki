@@ -15,14 +15,38 @@
         value: string,
         colors?: {
             primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
-            primary-500: HTMLColor;
+            accent-500: HTMLColor;
+            warn-500: HTMLColor;
+            primary-50?: HTMLColor;
+            primary-100?: HTMLColor;
+            primary-200?: HTMLColor;
+            primary-300?: HTMLColor;
+            primary-400?: HTMLColor;
+            primary-600?: HTMLColor;
+            primary-700?: HTMLColor;
+            primary-800?: HTMLColor;
+            primary-900?: HTMLColor;
+            primary-A100?: HTMLColor;
+            primary-A200?: HTMLColor;
+            primary-A400?: HTMLColor;
+            primary-A700?: HTMLColor;
+            accent-50?: HTMLColor;
+            accent-100?: HTMLColor;
+            accent-200?: HTMLColor;
+            accent-300?: HTMLColor;
+            accent-400?: HTMLColor;
+            accent-600?: HTMLColor;
+            accent-700?: HTMLColor;
+            accent-800?: HTMLColor;
+            accent-900?: HTMLColor;
+            accent-A100?: HTMLColor;
+            accent-A200?: HTMLColor;
+            accent-A400?: HTMLColor;
+            accent-A700?: HTMLColor;
+            warn-100?: HTMLColor;
+            warn-100?: HTMLColor;
+            warn-100?: HTMLColor;
+            warn-100?: HTMLColor;
         }
     };
     
