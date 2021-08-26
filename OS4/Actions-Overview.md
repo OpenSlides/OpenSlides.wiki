@@ -55,6 +55,7 @@
 
 ## Meetings
 
+- [[meeting.clone]]
 - [[meeting.create_from_template]]
 - [[meeting.create]]
 - [[meeting.delete]]
