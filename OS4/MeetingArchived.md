@@ -11,7 +11,7 @@ We want to archive meetings for historical reasons and a limited choice of activ
 - [ ] changing of organization/limit_of_meetings is only allowed with OML-Level SUPERADMIN
 - [ ] archive a meeting is allowed with CML can_manage or users with a OML of can_manage_organization
 - [ ] get back the archived meeting is only allowed with OML SUPERADMIN right
-- [ ] **All'' data in an archived meeting cannot be changed by anyone, except the field meeting/is_active by OML SUPERADMIN
+- [ ] **All** data in an archived meeting cannot be changed by anyone, except the field meeting/is_active by OML SUPERADMIN
 - [ ] On changing the is_active-flag of a meeting the backward relation-list-field organization/active_meetings will be updated as usual
 - [ ] Creating a new meeting is not allowed, if organization/limit_of_meetings > 0 and and organization/active_meetings >= organization/limit_of_meetings
 - [ ] don't return archived meetings by presenter "get_forwarding_meetings", so we can't choose the archived meeting for forwarding
