@@ -24,7 +24,7 @@ Send an email to the user with
 - The `Reply-To` header: `meeting/users_email_replyto` it it is not empty
 - `subject` and `body`: see below.
 
-[This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
+[This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/70d5b32bd7c65d75c024fd2162516ed94ec9c080/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
 
 If the email could be send successfully you get a response for the corresponding ActionData-item with `{"send": true}` otherwise with `{"send": false}`.
 
