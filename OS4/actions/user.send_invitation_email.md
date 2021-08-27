@@ -43,8 +43,6 @@ It does an equal string formatting  as for the subject. Use `meeting/users_email
 - `username` as `user/username` 
 - `password` as `user/default_password`
 
-See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L252).
-
 ### Unknown keywords in Subject or Body
 Sending email is no longer refused, the wrong keyword will be injected instead.
 
