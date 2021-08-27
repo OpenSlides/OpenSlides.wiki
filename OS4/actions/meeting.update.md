@@ -156,6 +156,7 @@
     jitsi_room_name: string;
     jitsi_room_password: string;
     enable_chat: boolean;
+    limit_of_meetings: int
 }
 ```
 
