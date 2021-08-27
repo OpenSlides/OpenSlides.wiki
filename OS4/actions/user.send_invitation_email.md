@@ -8,25 +8,31 @@
 ```
 
 ## Action
-It must be checked, that the user belongs to the meeting. If not, raise an error. Also the user must have `user/email` set. If it is empty or invalid respond with `{"no_email": true}`.
+For each PayloadElement there can be multiple ActionData-items (user/meeting combinations) and there could be several PayloadElements.
+Therefore the action results usually with success = True, except there is an unexpected error. You have to check the individual results in the 2 dimensional (payloadElement/ActionData) array for a `send = true` or `false`. In case of `false` you'll get an error message, too.
+If possible, all result items contain the `recipient_user_id` and `recipient_meeting_id`. 
+For details of results have a look at the tests [here](https://github.com/OpenSlides/openslides-backend/blob/master/tests/system/action/user/test_send_invitation_email.py).
 
-Check the `meeting/users_email_sender`: If one of the characters `[`, `]` or `\` is in the string, raise an error (See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L275))
+It must be checked, that the user belongs to the meeting. If not, send is set to False and an explicit message is included.raise an error. Also the user must have `user/email` set. If it is empty or invalid respond with `{"no_email": true}`.
+
+Check the `meeting/users_email_sender` (senders name): If one of the characters `[`, `]` or `\` is in the string, you'll get an error message in the result.  (See [here for OS3-Code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L275))
 
 Send an email to the user with
 - The `to` header set to the users email address
 - The `from` header:
-  Use `meeting/users_email_sender` and append a space if it is not empty. Append `<DEFAULT_FROM_EMAIL>` with `DEFAULT_FROM_EMAIL` read from the environment variables.
-- The `replyto` header: `meeting/users_email_replyto` it it is not empty
+  if given, use `meeting/users_email_sender` as senders name together with `DEFAULT_FROM_EMAIL` read from the environment variables as eMail address..
+- The `Reply-To` header: `meeting/users_email_replyto` it it is not empty
 - `subject` and `body`: see below.
 
 [This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
 
-If the email could be send successfully respond with `{"send": true}` otherwise with `{"send": false}`.
+If the email could be send successfully you get a response for the corresponding ActionData-item with `{"send": true}` otherwise with `{"send": false}`.
 
 ### Subject
 Use `meeting/users_email_subject`. The string can have placeholders like `{username}` in it. Provide
 - `event_name` as `meeting/name` and
 - `username` as `user/username`
+- `name` as the users short name
 to be replaced in the template (see [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L266))
 
 ### Body
@@ -38,6 +44,9 @@ It does an equal string formatting  as for the subject. Use `meeting/users_email
 - `password` as `user/default_password`
 
 See [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L252).
+
+### Unknown keywords in Subject or Body
+Sending email is no longer refused, the wrong keyword will be injected instead.
 
 ## Permissions
 The request user needs user.can_manage in each referenced meeting.
