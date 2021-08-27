@@ -33,4 +33,4 @@ If `user_ids` are given, it must be checked that it is a subset of `committee/us
 If `admin_ids` are given, it must be checked that it is a subset of `committee/user_ids`. Each user is added to the meeting by being added to the admin group.
 
 ## Permissions
-The user must have CML `can_manage` and can change all fields, except `limit_of_meetings`, which is only allowed with OML `superadmin` rights.
+The user must have CML `can_manage`.
