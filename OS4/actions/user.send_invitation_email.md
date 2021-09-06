@@ -13,7 +13,7 @@ Therefore the action results usually with success = True, except there is an une
 If possible, all result items contain the `recipient_user_id` and `recipient_meeting_id`. 
 For details of results have a look at the tests [here](https://github.com/OpenSlides/openslides-backend/blob/master/tests/system/action/user/test_send_invitation_email.py).
 
-It must be checked, that the user belongs to the meeting. If not, send is set to False and an explicit message is included.raise an error. Also the user must have `user/email` set. If it is empty or invalid respond with `{"no_email": true}`.
+It must be checked, that the user belongs to the meeting. If not, `send` is set to False and an explicit message is included. Also the user must have `user/email` set. If it is empty or invalid there will be an appropiate message.
 
 Check the `meeting/users_email_sender` (senders name): If one of the characters `[`, `]` or `\` is in the string, you'll get an error message in the result.  (See [here for OS3-Code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L275))
 
@@ -21,7 +21,7 @@ Send an email to the user with
 - The `to` header set to the users email address
 - The `from` header:
   if given, use `meeting/users_email_sender` as senders name together with `DEFAULT_FROM_EMAIL` read from the environment variables as eMail address..
-- The `Reply-To` header: `meeting/users_email_replyto` it it is not empty
+- The `Reply-To` header: `meeting/users_email_replyto` if it is not empty
 - `subject` and `body`: see below.
 
 [This is the OS3 code](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236). [And this one](https://github.com/OpenSlides/OpenSlides/blob/70d5b32bd7c65d75c024fd2162516ed94ec9c080/server/openslides/users/views.py#L520). Please have a look at it due to excessive error handling.
