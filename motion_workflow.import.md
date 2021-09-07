@@ -9,7 +9,10 @@
   // Optional
   first_state_name: string;
   states: [{
+    // Required
     name: string;
+
+    // Optional
     recommendation_label: string;
     css_class: string;
     restrictions: string[];
