@@ -115,6 +115,7 @@
 - [[motion_workflow.create]]
 - [[motion_workflow.delete]]
 - [[motion_workflow.update]]
+- [[motion_workflow.import]]
 - [[motion_state.create]]
 - [[motion_state.delete]]
 - [[motion_state.update]]
