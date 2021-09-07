@@ -66,6 +66,8 @@
 - [[meeting.update]]
 - [[meeting.unset_font]]
 - [[meeting.unset_logo]]
+- [[meeting.archive]]
+- [[meeting.revert_archiving]]
 
 ## Motions
 
