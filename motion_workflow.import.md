@@ -1,0 +1,31 @@
+## Payload:
+
+```js
+  // Required
+  name: string;
+  meeting_id: Id;
+
+  // Optional
+  first_state_name: string;
+  states: [{
+    name: string;
+    recommendation_label: string;
+    css_class: string;
+    restrictions: string[];
+    allow_support: boolean;
+    allow_submitter_edit: boolean;
+    allow_create_poll: boolean;
+    set_number: boolean;
+    show_state_extension_field: boolean;
+    show_recommendation_extension_field: boolean;
+    merge_amendment_into_final: string;
+  }]
+```
+
+## Action
+
+This action creates a new `MotionWorkflow` with the given name in a meeting specified by the `meeting_id`. It also takes the optional array of states and creates for every state a new `MotionState` with the given parameter. It then links the created states to the previously created workflow. The first state for the workflow is defined by the `first_state_name`, if specified, otherwise it is the first state in the array (if not empty).
+
+## Permissions
+
+A user needs the permission `motion.can_manage`.
