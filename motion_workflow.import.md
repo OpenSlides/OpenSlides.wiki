@@ -1,6 +1,7 @@
 ## Payload:
 
 ```js
+{
   // Required
   name: string;
   meeting_id: Id;
@@ -20,6 +21,7 @@
     show_recommendation_extension_field: boolean;
     merge_amendment_into_final: string;
   }]
+}
 ```
 
 ## Action
