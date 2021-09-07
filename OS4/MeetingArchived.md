@@ -17,7 +17,7 @@ We want to archive meetings for historical reasons and a limited choice of activ
 - [ ] Creating a new meeting is not allowed, if organization/limit_of_meetings > 0 and and organization/active_meetings >= organization/limit_of_meetings
 - [ ] don't return archived meetings by presenter "get_forwarding_meetings", so we can't choose the archived meeting for forwarding
 - [ ] limit_of_meetings must also be checked when importing and cloning meetings.
-- [ ] creating a meeting sets the field is_active_in_organization_id to the current organization's id
+- [x] creating a meeting sets the field is_active_in_organization_id to the current organization's id => see meeting/test_create.py test_create_simple
 - [ ] don't count archived meetings on rights scope
 
 ### Impact on client service, see [Client side's to do Issue465](https://github.com/OpenSlides/openslides-client/issues/465)
