@@ -21,6 +21,8 @@
 ```
 
 ## Action
+It has to be checked, whether the organization.limit_of_meetings is unlimited(=0) or lower than the active meetings in organization.active_meeting_ids
+
 When creating a meeting the following objects have to be created, too:
 - Groups: `Default`, `Admin`, `Delegates`, `Staff`, `Committees`. The first one is set as `meeting/default_group_id`, the second one as `meeting/admin_group_id`. The permissions can be found in the [initial-data.json](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docker/initial-data.json#L289)).
 - Projector: One projector named `"Default projector"` must be created and set as `meeting/reference_projector_id`.
@@ -31,6 +33,8 @@ When creating a meeting the following objects have to be created, too:
 If `user_ids` are given, it must be checked that it is a subset of `committee/user_ids`. Each user is added to the meeting by being added to the default group.
 
 If `admin_ids` are given, it must be checked that it is a subset of `committee/user_ids`. Each user is added to the meeting by being added to the admin group.
+
+The meeting.is_active_in_organization_id field has to be set to the organization_id.
 
 ## Permissions
 The user must have CML `can_manage`.
