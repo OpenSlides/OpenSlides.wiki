@@ -35,8 +35,6 @@ This action creates a new `MotionWorkflow` with the given name in a meeting spec
 
 A previous or next state is found by its name. A state can give an array of strings to define possible next or previous states. If a string matches the name of another state in the same array, then this state is one of the next or previous states (respectively).
 
-If two or more states are found, that match a string, then the first reference will be used.
-
 ## Permissions
 
 A user needs the permission `motion.can_manage`.
