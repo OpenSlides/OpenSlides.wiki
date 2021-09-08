@@ -13,6 +13,7 @@
   // Required fields
   new_password: String;
 }
+```
 
 ## Action
 
