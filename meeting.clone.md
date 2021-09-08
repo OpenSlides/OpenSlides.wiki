@@ -12,6 +12,4 @@ The meeting will be duplicated as it is including all its items. That means, tha
 
 ## Permission
 
-One of the following has to be true:
-* The request user has the OML `can_manage_users`
-* The request user has the CML `can_manage` in the given meeting's committee
+The request user must have the CML `can_manage` in the given meeting's committee
