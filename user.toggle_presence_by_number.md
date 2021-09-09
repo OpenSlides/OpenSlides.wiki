@@ -11,7 +11,7 @@ All fields are required
 ## Return
 ```js
 {
-  id: Id
+  id: Id;
 }
 ```
 
