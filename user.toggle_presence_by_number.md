@@ -8,6 +8,13 @@ All fields are required
 }
 ```
 
+## Return
+```js
+{
+  id: Id
+}
+```
+
 ## Action
 
 This action switches the presence of a user identified by their number. In the first place use `user.number_$` to get the number for the given meeting_id. If it returns an empty string, use `user.default_number` as a fallback. 
@@ -15,6 +22,8 @@ This action switches the presence of a user identified by their number. In the f
 If the user's presence is `True` it will be changed to `False` by this action and vice versa. As a result, `meeting_id` is added/removed from `user/is_present_in_meeting_ids`.
 
 If a user can not be identified by the given number (because there is no user with this number in the given meeting and their default number is empty, too, or there are at least two users with the same number in the given meeting), return with an error and a suitable error-message.
+
+If the action is successful, it returns the id of the modified user. Thus the action-sender knows what user was modified.
 
 ## Permission
 
