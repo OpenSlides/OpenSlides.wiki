@@ -160,6 +160,8 @@
 
 - [[user.create]]
 - [[user.delete]]
+- [[user.forget_password]]
+- [[user.forget_password_confirm]]
 - [[user.generate_new_password]]
 - [[user.merge_together]]
 - [[user.reset_password_to_default]]
