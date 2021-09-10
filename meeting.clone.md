@@ -3,6 +3,7 @@
 ```js
 {
   meeting_id: Id;
+  committee_id: Id;  // optional: target committee for cloned meeting
 }
 ```
 
@@ -10,8 +11,11 @@
 
 The meeting will be duplicated as it is including all its items. That means, that every motion, every topic, every mediafile, every assignment and so will be duplicated to. Users should not be duplicated, instead the existing users from the source meeting should be included in the new meeting as part of the default- or admin-group.
 
+A differing committee_id can be given, otherwise the committee_id
+will be cloned untouched. 
+
 It has to be checked, whether the organization.limit_of_meetings is unlimited(=0) or lower than the active meetings in organization.active_meeting_ids, if the new meeting is not archived (`is_active_in_organization_id` is set)
 
 ## Permission
 
-The request user must have the CML `can_manage` in the given meeting's committee
+The request user must have the CML `can_manage` in the given meeting's committee and in the target committee, if given.
