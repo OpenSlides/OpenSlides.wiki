@@ -28,7 +28,7 @@ If the given meeting is archived or there is no committee, an exception will be 
 
 The relation `meeting/committee_id` -> `committee/forward_to_committee_ids` is followed. A list is returned. Every committee in `committee/forward_to_committee_ids` generates one entry:
 
-For each meeting in the committee it is checked wheater the request user has `motion-can_create` in this meeting. All those meetings are collected in a list represented by `{id: <meeting/id>, name: <meeting/name>}`. For the committee, this object is created:
+For each meeting in the committee it is checked whether the request user has `motion-can_create` in this meeting. All those meetings are collected in a list represented by `{id: <meeting/id>, name: <meeting/name>}`. For the committee, this object is created:
 ```
 {
     id: <committee/id>,
