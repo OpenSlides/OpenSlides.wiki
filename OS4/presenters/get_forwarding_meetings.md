@@ -23,11 +23,11 @@ or `{ok: False}` on errors
 
 # Logic
 
-If the user does not have `motion.can_manage` in the given meeting, an error is returned.
+If the user does not have `motion.can_manage` in the given meeting, an error is returned. The same happens, if the given meeting is archived.
 
 The relation `meeting/committee_id` -> `committee/forward_to_committee_ids` is followed. A list is returned. Every committee in `committee/forward_to_committee_ids` generates one entry:
 
-For each meeting in the committee it is checked wheter the request user has `motion-can_manage` in this meeting. All those meetings are collected in a list represented by `{id: <meeting/id>, name: <meeting/name>}`. For the committee, this object is created:
+For each meeting in the committee it is checked wheater the request user has `motion-can_create` in this meeting. All those meetings are collected in a list represented by `{id: <meeting/id>, name: <meeting/name>}`. For the committee, this object is created:
 ```
 {
     id: <committee/id>,
