@@ -135,6 +135,30 @@
 - [[personal_note.delete]]
 - [[personal_note.update]]
 
+## Projector and Projection
+- [projector.create](projection#projectorcreate)
+- [projector.update](projection#projectorupdate)
+- [projector.delete](projection#projectordelete)
+- [projector.control_view](projection#projectorcontrol_view)
+- [projector.project](projection#project-something-projectorproject)
+- [projector.toggle](projection#toggle-projections-projectortoggle)
+- [projection.update_options](projection#change-projection-options-projectionupdate_options)
+- [projection.delete](projection#unproject-without-historyprojectiondelete)
+- [projector.next](projection#projectornext)
+- [projector.previous](projection#projectorprevious)
+- [projector.add_to_preview](projection#projectoradd_to_preview)
+- [projector.project_preview](projection#projectorproject_preview)
+- [projector.sort_preview](projection#projectorsort_preview)
+
+## Projector content objects
+
+- [[projector_countdown.create]]
+- [[projector_countdown.delete]]
+- [[projector_countdown.update]]
+- [[projector_message.create]]
+- [[projector_message.delete]]
+- [[projector_message.update]]
+
 ## Speaker
 
 - [[speaker.create]]
@@ -149,6 +173,12 @@
 - [[tag.create]]
 - [[tag.delete]]
 - [[tag.update]]
+
+## Themes
+
+- [[theme.create]]
+- [[theme.update]]
+- [[theme.delete]]
 
 ## Topics
 
@@ -186,26 +216,3 @@
 - [[poll.anonymize]]
 - [[poll.vote]]
 
-## Projector and Projection
-- [projector.create](projection#projectorcreate)
-- [projector.update](projection#projectorupdate)
-- [projector.delete](projection#projectordelete)
-- [projector.control_view](projection#projectorcontrol_view)
-- [projector.project](projection#project-something-projectorproject)
-- [projector.toggle](projection#toggle-projections-projectortoggle)
-- [projection.update_options](projection#change-projection-options-projectionupdate_options)
-- [projection.delete](projection#unproject-without-historyprojectiondelete)
-- [projector.next](projection#projectornext)
-- [projector.previous](projection#projectorprevious)
-- [projector.add_to_preview](projection#projectoradd_to_preview)
-- [projector.project_preview](projection#projectorproject_preview)
-- [projector.sort_preview](projection#projectorsort_preview)
-
-## Projector content objects
-
-- [[projector_countdown.create]]
-- [[projector_countdown.delete]]
-- [[projector_countdown.update]]
-- [[projector_message.create]]
-- [[projector_message.delete]]
-- [[projector_message.update]]
