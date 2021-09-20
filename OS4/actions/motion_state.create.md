@@ -12,6 +12,7 @@
     allow_support: boolean;
     allow_create_poll: boolean;
     allow_submitter_edit: boolean;
+    dont_set_identifier: boolean;
     set_number: boolean;
     show_state_extension_field: boolean;
     merge_amendment_into_final: number;
