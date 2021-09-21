@@ -30,4 +30,4 @@ The result is a dictionary, whose keys the `user_ids` are. The values are two ar
 
 ## Permissions
 
-The requesting user needs at least `OML.can_manage_users`.
+The requesting user needs at least permissions to manage users (this can be within a meeting: `user.can_manage` or on the orga-layer: `OML.can_manage_users`).
