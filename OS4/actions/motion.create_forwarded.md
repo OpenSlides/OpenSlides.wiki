@@ -30,3 +30,8 @@ The original motion must be updated as well (this is done by the automatic relat
 
 ## Permissions
 The request user needs `motion.can_forward_to_this` in the target meeting. The request user additionally needs `motion.can_manage` in the source meeting of the _origin motion_.
+
+### Exceptions
+
+Although they would have meaningful title, text and reason, motions with `parent_id`, namely amendments and statute amendments, should not be forwarded. The backend should throws an error when an amendment (a motion with `parent_id`) was forwarded.
+The client does not offer to forward an amendment.
