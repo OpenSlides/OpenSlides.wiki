@@ -16,4 +16,6 @@ to the collection motion_state.
 1. Get the hash from initial-data.json with `md5sum docker/initial-data.json` and put it .github/workflow/md5_check_initial-data.yml.
 1. Backend: Run the tests and fix the errors. There can be errors, especially in meeting import.
 1. Backend: If everything is done, you could push the backend changes and create a pull request. 
+1. Manage Service: Update default initial data. Push and merge the changes. 
 1. If the PR from backend is merged and it's master is pulled, change the backend-submodule in openslides and create a pull request for it.  
+
