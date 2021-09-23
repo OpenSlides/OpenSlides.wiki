@@ -29,4 +29,4 @@ The original motion must be updated as well (this is done by the automatic relat
 * The id of the newly created motion must be added to the `all_derived_motion_ids` field of all motions in the `all_origin_ids` field of this motion. Order is not important here.
 
 ## Permissions
-The request user needs `motion.can_create` in the given meeting. The request user additionally needs `motion.can_manage` in the meeting of the _origin motion_.
+The request user needs `motion.can_forward_to_this` in the target meeting. The request user additionally needs `motion.can_manage` in the source meeting of the _origin motion_.
