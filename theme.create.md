@@ -2,6 +2,7 @@
 
 ```js
 {
+  // Required
   name: string;
   primary: {
     50: HtmlColor;
