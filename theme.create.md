@@ -57,7 +57,7 @@
 
 ## Action
 
-This action creates a new theme with the three given color-palettes under the given name.
+This action creates a new theme with the three given color-palettes under the given name. It returns the `id` of the new created theme.
 
 ## Permission
 
