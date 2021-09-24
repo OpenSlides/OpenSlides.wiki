@@ -18,4 +18,4 @@
 
 For the client-site, there is a command-line-interface (CLI), too. To use this, call `npx ts-node ./client/cli/generate-permissions.ts`.
 
-This generates an updated `permission-children.ts`. To update the permission-matrix for the `GroupListComponent`, go to "./client/src/app/core/core-services/permission.ts" and apply your changes to the `enum Permission` and the `const PERMISSIONS`.
+This generates an updated `permission-children.ts`. To update the permission-matrix for the `GroupListComponent`, go to "./client/src/app/core/core-services/permission.ts" and apply your changes to the `enum Permission` and the `const PERMISSIONS` (the last one is used by the `GroupListComponent` to display the several permissions).
