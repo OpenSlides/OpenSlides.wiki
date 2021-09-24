@@ -1,3 +1,4 @@
+# WIP: **With https://github.com/OpenSlides/OpenSlides/issues/6234 we could push and merge the models.yml in openslides before backend**
 ## Introduction
 
 Please, check if the steps are enough. Maybe we have to sync other services to, autoupdate and management services for instance. And maybe we will have states in this process, were the whole system doesn't fit together. 
