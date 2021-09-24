@@ -1,4 +1,4 @@
-## Best practices for developers
+## How to?
 
 - [[How to add a field to models.yml]]
 
