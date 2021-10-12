@@ -24,6 +24,7 @@
 Updates the committee.
 
 The `template_meeting_id` as well as the `default_meeting_id` must refer to a meeting of this committee.
+Removing a user from user_ids (= removing him from committee) removes him also from manager_ids. Adding him to manager_ids, add him also to user_ids, because he has to be a member of the committee.
 
 ## Permissions
 - Group A: The user needs the CML `can_manage` or the OML `can_manage_organization`
