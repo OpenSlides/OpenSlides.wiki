@@ -25,4 +25,4 @@ The user can _see_ an option if the user can see the linked poll.
 
 Group A: The user can _see_ the option.
 
-Group B: The user can _manage_ the linked poll or `poll/state` is `published`.
+Group B: The user can _see_ the poll and (_manage_ the linked poll or `poll/state` is `published`).
