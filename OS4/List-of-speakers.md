@@ -5,7 +5,7 @@ A list of speakers contains all speakers with `list_of_speakers/speaker_ids`. Th
 - **current** speaker: A speaker with `begin_time` set to a timestamp and `end_time` begin `null`. There can be at most one current speaker.
 - **finished** speakers: All speakers with a timestamp in `begin_time` and `end_time`. They are sorted by their end time.
 
-A list of speakers is not a stand-alone model. It always has a `list_of_speakers/content_object` and is auto created and deleted: If a valid content object (see [valid collections](https://github.com/OpenSlides/OpenSlides/blob/openslides4-dev/docs/models.yml#L1151)) is created or deleted, the corresponding list of speakers is also created or deleted.
+A list of speakers is not a stand-alone model. It always has a `list_of_speakers/content_object` and is auto created and deleted: If a valid content object (see [valid collections](https://github.com/OpenSlides/OpenSlides/blob/master/docs/models.yml#L1738)) is created or deleted, the corresponding list of speakers is also created or deleted.
 
 On creation, the value of `meeting/list_of_speakers_initially_closed` is used for `list_of_speakers/closed`.
 
