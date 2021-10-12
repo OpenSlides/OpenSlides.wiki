@@ -29,7 +29,7 @@ Users with the CML `can_manage` can do everything a basic member can do as well 
 
 Managers do not have implicit admin permissions due to the fact they are managers. They can be admins, but the committee-manager is not transitive into the meeting.
 
-Committee managers will be added as members of the corresponding committee, when they are assigned as managers. To remove committee managers completely from a committee, they have to removed as managers as well as removed as members of the corresponding committee. If a committee manager will be removed as manager from their committee, they will still stay as member of the committee. If they will be removed as member of the committee, they will still stay as manager of the committee.
+Committee managers will be added as members of the corresponding committee, when they are assigned as managers. To remove committee managers completely from a committee, they have to removed as managers as well as removed as members of the corresponding committee. Otherwise, if a committee manager will be removed as manager from their committee, they will still stay as member of the committee. If they will be removed as member of the committee, they will still stay as manager of the committee.
 
 ### In a meeting
 A user must be associated to the meeting to access it. Users with the OML `superadmin` can always access the meeting and have all permissions.
