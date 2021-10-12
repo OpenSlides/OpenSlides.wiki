@@ -16,7 +16,7 @@
 ```
 
 ## Action
-Creates the committee. All users in `manager_ids` (can be empty) should gain the CML `can_manage` in the newly created committee.
+Creates the committee. All users in `manager_ids` (can be empty) should gain the CML `can_manage` in the newly created committee and will be automatically inserted in `user_ids`.
 
 ## Permissions
 The user needs to have the organization management level `can_manage_organization`.
