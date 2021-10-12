@@ -25,6 +25,7 @@
     merge_amendment_into_final: string;
     next_state_names: string[];
     previous_state_names: string[];
+    weight: number;
   }]
 }
 ```
