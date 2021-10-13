@@ -9,7 +9,7 @@
 
 ## Action
 
-This action deletes the given theme (specified by the `id`).
+This action deletes the given theme (specified by the `id`). It should not be possible to delete the organizations default theme.
 
 ## Permission
 
