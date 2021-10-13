@@ -11,7 +11,8 @@
     legal_notice: string;
     privacy_policy: string;
     login_text: string;
-    theme: Id;
+    theme_id: Id;
+    theme_ids: Id[]
     
 // Group B
     enable_electronic_voting: boolean;
@@ -23,14 +24,7 @@
 
 ## Action
 Updates the organization.
-
-The property `theme` of an organization is a dictionary with the following keys: `value` and `colors`. `value` is a string, required and the name of the theme. `colors` is an optional dictionary, that contains keys to describe specific color-values for the theme.
-If the key `colors` is given, then the keys `primary-500`, `accent-500` and `warn-500` are required. With these keys the client can create a whole color-palette to have 14 different color-values per theme-palette (a theme-palette is either `primary`, `warn` or `accent`).
-Other keys are optional.
-42 of 44 keys have the format:
-`(primary | accent | warn)-(50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | A100 | A200 | A400 | A700)`
-
-The two other keys are: `is_dark_theme` and `background_color`.
+It has to be checked that the theme_id has to be one of the theme_ids and cannot be removed from theme_ids.
 
 ## Permissions
 - Users with OML of `can_manage_organization` can modify group A
