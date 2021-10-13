@@ -177,8 +177,8 @@
 ## Themes
 
 - [[theme.create]]
-- [[theme.update]]
 - [[theme.delete]]
+- [[theme.update]]
 
 ## Topics
 
