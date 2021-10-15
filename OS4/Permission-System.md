@@ -14,7 +14,7 @@ These are hierarchical: `superadmin` includes `can_manage_organization` which in
 
 A user with `superadmin` can do everything: He is allowed to see non-personal models (e.g. not personal notes or password hashes of other users), but can enter every committee and meeting and is transitively manager of each committee and admin of each meeting.
 
-A user with `can_manage_organization` is indirectly a committee manager for every committee. The user can create, edit and delete committees and administrating resources and the motion forwarding structure.
+A user with `can_manage_organization` is indirectly a committee manager for every committee. The user can create, edit and delete committees and administrating resources and the motion forwarding structure. The user is only indirectly a committee manager, because the user can not create, update or delete any meetings within a committee.
 
 A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including merging users together, setting users to active or not (`is_active`) and modify basic fields. The user can assign users to committees as members or managers as well as users to meetings as guests. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for assigning guests.
 
@@ -25,7 +25,7 @@ The CML for each user and committee is given by the field `user/committee_$_mana
 
 Basic committee members, users without a CML in a specific committee, can see and access the associated meetings and basic properties of the committee.
 
-Users with the CML `can_manage` can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
+Users with the CML `can_manage` (called as `manager`) can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
 
 Managers do not have implicit admin permissions due to the fact they are managers. They can be admins, but the committee-manager is not transitive into the meeting.
 
