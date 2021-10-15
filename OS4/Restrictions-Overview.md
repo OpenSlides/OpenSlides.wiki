@@ -37,6 +37,7 @@ A user with the organization management level `superadmin` can see most fields. 
 - [[Resource|resource-restrictions]]
 - [[Speaker|speaker-restrictions]]
 - [[Tag|tag-restrictions]]
+- [[Theme|theme-restrictions]]
 - [[Topic|topic-restrictions]]
 - [[User|user-restrictions]]
 - [[Vote|vote-restrictions]]
