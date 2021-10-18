@@ -1,7 +1,7 @@
 ## Payload
 ```
 {
-    // required
+// required
     user_id: Id;
     motion_id: Id;
 }
