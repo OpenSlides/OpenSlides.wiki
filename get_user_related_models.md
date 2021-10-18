@@ -33,4 +33,4 @@ Every committee is given by its name and id as well as the CML of the user (give
 
 ## Permissions
 
-The requesting user needs at least permissions to manage users (this can be within a meeting: `user.can_manage` or on the orga-layer: `OML.can_manage_users`).
+The requesting user needs at least permissions to manage users. This can be `OML.can_manage_users`. If the user has not the permission `OML.can_manage_users`, it is checked for every meeting (they are included), if the user has the permisssion `user.can_manage` in the meeting.
