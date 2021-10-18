@@ -29,5 +29,7 @@ The parent (`parent_id`; if given) must be a directory (flag `mediafile/is_direc
 
 The `file` is not stored into the datastore but uploaded to the mediaservice.
 
+A `list_of_speakers` will be created always on uploading a mediafile, so the field can be considered `required`.
+
 ## Permissions
 The request user needs `mediafile.can_manage`.
