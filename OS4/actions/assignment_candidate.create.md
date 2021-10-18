@@ -1,6 +1,7 @@
 ## Payload
 ```
 {
+    // required
     assignment_id: Id;
     user_id: Id;
 }
