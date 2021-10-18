@@ -1,5 +1,5 @@
 ## Fields
-```
+```js
 {
   // Group A
   name
@@ -36,7 +36,7 @@
   warn_200
   warn_300
   warn_400
-  warn_500: HTMLColor;  
+  warn_500
   warn_600
   warn_700
   warn_800
