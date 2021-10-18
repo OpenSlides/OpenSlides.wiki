@@ -51,4 +51,4 @@
 
 ## Group restrictions
 
-Group A: Every theme can only be managed (CREATE, UPDATE, DELETE), if a user has the permission `OML.can_manage_organization` or higher.
+Group A: Every user can see a theme.
