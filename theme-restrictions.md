@@ -1,1 +1,1 @@
-The theme restrictions
+Every theme can only be managed (CREATE, UPDATE, DELETE), if a user has `OML.can_manage_organization`.
