@@ -1,16 +1,14 @@
 ## Fields
-```json
+```
 {
-  // Required
-  name: string;
-  primary_500: HTMLColor;
-  accent_500: HTMLColor;
-  
+  // Group A
+  name
   primary_50
   primary_100
   primary_200
   primary_300
   primary_400
+  primary_500
   primary_600
   primary_700
   primary_800
@@ -24,6 +22,7 @@
   accent_200
   accent_300
   accent_400
+  accent_500
   accent_600
   accent_700
   accent_800
@@ -50,4 +49,6 @@
 
 ```
 
-Every theme can only be managed (CREATE, UPDATE, DELETE), if a user has `OML.can_manage_organization`.
+## Group restrictions
+
+Group A: Every theme can only be managed (CREATE, UPDATE, DELETE), if a user has `OML.can_manage_organization`.
