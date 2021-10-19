@@ -20,6 +20,7 @@ Two types of operation:
   - not a point of order and
   - the list of speakers is closed and
   - the request user has not `list_of_speakers.can_mange`
+
   The request must be rejected due to a closed list.
 - *adding another user* (`user_id` is *not* the request user id)
 
