@@ -57,7 +57,7 @@
 ## _See_ property
 The user can _see_ a motion if:
 - The user has `motion.can_see` in the meeting, and
-- For each `restriction` in the motion's state `state/restriction` field:
+- For one `restriction` in the motion's state `state/restriction` field:
   * If `restriction` is `"is_submitter"`: The user needs to be a submitter of the motion
   * Else (a permission string): The user needs the permission
 
