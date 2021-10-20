@@ -21,8 +21,9 @@ Two types of operation:
   - the list of speakers is closed and
   - the request user has not `list_of_speakers.can_manage`
 
-  The request must be rejected due to a closed list.
-- *adding another user* (`user_id` is *not* the request user id)
+  the request must be rejected due to a closed list. All other cases are allowed.
+
+- *adding another user* (`user_id` is *not* the request user id) is allowed with conditions see under **Permissions**
 
 There are many things to watch out for:
 - Point of order speakers are only allowed, if `meeting/list_of_speakers_enable_point_of_order_speakers` is true.
@@ -35,5 +36,5 @@ There are many things to watch out for:
 - `speech_state` can only be set to `contribution` if `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true
 
 ## Permissions
-- adding oneself: The request user needs `list_of_speakers.can_be_speaker`.
+- adding oneself: The request user needs `list_of_speakers.can_be_speaker`. Also see conditions above.
 - adding another user: The request user needs `list_of_speakers.can_manage`.
