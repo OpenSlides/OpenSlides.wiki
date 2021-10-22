@@ -8,12 +8,13 @@ We want to archive meetings for historical reasons and a limited choice of activ
 
 ### Impact on backend service [Backend side's to do Issue](https://github.com/OpenSlides/openslides-backend/issues/899)
 - [x] generate new models.py depending on [PullRequest6205](https://github.com/OpenSlides/OpenSlides/pull/6205)
-- [ ] archiving and unarchiving is made by actions meeting.archive and meeting.unarchive
-- [ ] changing of organization/limit_of_meetings is only allowed with OML-Level SUPERADMIN
-- [ ] archive a meeting is allowed with CML can_manage or OML can_manage_organization rights
-- [ ] get back the archived meeting is only allowed with OML SUPERADMIN right
-- [ ] **All** data in an archived meeting cannot be changed by anyone, even OML SUPERADMIN has to use action meeting.unarchive
-- [ ] On changing the is_active_in_organization_id-flag of a meeting the backward relation-list-field organization/active_meetings will be updated as usual
+- [x] archiving and unarchiving is made by actions meeting.archive and meeting.unarchive
+- [x] changing of organization/limit_of_meetings is only allowed with OML-Level SUPERADMIN
+- [x] archive a meeting is allowed with CML can_manage or OML can_manage_organization rights
+- [x] get back the archived meeting is only allowed with OML SUPERADMIN right
+- [ ] **All** data in an archived meeting cannot be changed by anyone, even OML SUPERADMIN has to use action meeting.unarchive.
+- [ ] Cascading delete actions from external objects could change data in archived meetings
+- [x] On changing the is_active_in_organization_id-flag of a meeting the backward relation-list-field organization/active_meetings will be updated as usual
 - [ ] Creating a new meeting is not allowed, if organization/limit_of_meetings > 0 and and organization/active_meetings >= organization/limit_of_meetings
 - [ ] don't return archived meetings by presenter "get_forwarding_meetings", so we can't choose the archived meeting for forwarding
 - [ ] limit_of_meetings must also be checked when importing, cloning meetings or crate them from template.
