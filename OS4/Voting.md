@@ -106,7 +106,7 @@ You can pseudoanonymize named polls (`poll.pseudoanonymize`), which removes both
 Each vote object is assigned a `user_token` upon creation. This should be the same for all vote objects with the saem vote user and the same underlying poll and different in all other cases. This serves the purpose of displaying the whole ballot for pseudoanonymous polls, where multiple votes for different options by the same user could not be associated otherwise.
 
 ### Vote weight
-If `meeting/users_enable_vote_weight` is true, the _vote weight_ system is active. Each user has a field `vote_weight` with their personal weights. If a weight is not given, 1 is implied. When creating vote objects, the actual `weight` of the vote object is multiplied with the `vote_weight` of the user.
+If `meeting/users_enable_vote_weight` is true, the _vote weight_ system is active. Each user has a field `vote_weight_$` with their personal weights for each meeting. If a weight is not given for the current meeting, the field `default_vote_weight` should be used. If this is empty, too,  1 is implied. When creating vote objects, the actual `weight` of the vote object is multiplied with the `vote_weight` of the user.
 
 ## Poll results
 The results are summarized per option and globally in the poll. The fields `yes`, `no` and `abstain` in each options are the sum of every vote of the option with the right `value` (which can be `Y`, `N`, `A`).
