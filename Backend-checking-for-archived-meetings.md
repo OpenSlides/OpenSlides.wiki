@@ -1,0 +1,3 @@
+- In actions.py the method `check_for_archived_meeting` is defined and used as default in all actions. It covers all actions inside a meeting. You have to do nothing special.
+- Collections outside the meeting like user, committee etc. could have relations to meetings. For this case and actions of type `update`, `create` etc. use the mixin `CheckForArchivedMeetingMixin`, that overwrites the `check_for_archived_meeting`-method.
+- Actions, that don't need any check for archived meetings, usually `delete`-actions of collections outside the meeting, i.e. users or the meeting itself, should get the class attribute `skip_archived_meeting_check` set to True. Any action called inside with `execute_another_action` will inherit this attribute.
