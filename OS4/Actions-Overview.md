@@ -6,6 +6,7 @@
 - [[resource.delete]]
 - [[resource.upload]]
 - [[organization.update]]
+- [[organization.initial_import]]
 
 ## Agenda item
 
