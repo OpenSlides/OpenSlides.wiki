@@ -21,4 +21,10 @@ To confirm the changing of the password, the action [[user.forget_password_confi
 
 ## Permission
 
-None 
+None
+
+## Questions (LR):
+
+* Which implemention of jwt should be used?
+* Where do I get the secret string from?
+* How do I send a email?
