@@ -19,7 +19,7 @@ As you can see, the user_id of the user and a token are given as query-parameter
 
 To confirm the changing of the password, the action [[user.forget_password_confirm]] has to be performed.
 
-## Questions (LR):
+## Email text:
 
 ```text
 You receive this email, because you have requested a new password for your OpenSlides-account.
