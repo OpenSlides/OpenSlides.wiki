@@ -41,22 +41,21 @@ welche Stimme zu welchem Nutzer gehört.]
 
 Der Request-Body ist Beispielsweise:
 
-{
-   id: Id; // poll_id
-   user_id: id; // vote-user. Für Vote-Delegation.
+    {
+        id: Id; // poll_id
+        user_id: id; // vote-user. Für Vote-Delegation.
+        
+        value: base64(enc({
+            // pollmethod in (Y, N)
+            votes: {<option_id>: <amount>} | 'Y' | 'N' | 'A';
 
-   value: base64(enc({
-     // pollmethod in (Y, N)
-     votes: {<option_id>: <amount>} | 'Y' | 'N' | 'A';
-
-     // pollmethod not in (Y, N)
-     votes: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
-
-     weight: Decimal(6);
-     token: string;
-     salt: string;
-   }))
-}
+            // pollmethod not in (Y, N)
+            votes: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
+                weight: Decimal(6);
+                token: string;
+                salt: string;
+        }))
+    }
 
 
 Der Client schickt den Request an den Vote-Service.
