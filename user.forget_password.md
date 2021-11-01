@@ -19,12 +19,20 @@ As you can see, the user_id of the user and a token are given as query-parameter
 
 To confirm the changing of the password, the action [[user.forget_password_confirm]] has to be performed.
 
+## Questions (LR):
+
+```text
+You receive this email, because you have requested a new password for your OpenSlides-account.
+
+Please open the following link and choose a new password:
+<link>
+
+For completeness your username: <username>
+
+--
+<instance>
+```
+
 ## Permission
 
 None
-
-## Questions (LR):
-
-* Which implemention of jwt should be used?
-* Where do I get the secret string from?
-* How do I send a email?
