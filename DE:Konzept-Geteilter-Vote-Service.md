@@ -1,11 +1,11 @@
 # Setup
 
-Der Vote-Service kann entweder alleinstehend oder in in zwei separaten Services betrieben werden: Dem
+Der Vote-Service kann entweder alleinstehend oder in zwei separaten Services betrieben werden: Dem
 Vote-Service und dem Vote-Decrypt-Service. Der Vote-Decrypt-Service
 sollte von einer neutralen dritten Partei in einem anderen
 Rechenzentrum betrieben werden.
 
-Der Vote-Decrypt-Service wird beim Start ein asyncrones Schlüsselpaar übergeben. Nur
+Der Vote-Decrypt-Service wird beim Start ein asynchrones Schlüsselpaar übergeben. Nur
 der Vote-Decrypt-Service darf den geheimen Schlüssel kennen.
 
 Der Vote-Decrypt-Service hat keinen Zugriff auf den Datastore oder
