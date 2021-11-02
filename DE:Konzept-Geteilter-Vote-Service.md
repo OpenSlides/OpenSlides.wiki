@@ -24,8 +24,7 @@ https://github.com/OpenSlides/OpenSlides/wiki/poll.vote
 Der Key `value` wird verschlüsselt. Die anderen Keys sind im Klartext.
 
 In das verschlüsselten `value`-object wird ein vom Client zufällig
-gewähltes token geschrieben und einige zufällige Bytes (salt)
-hinzugefügt.
+gewähltes token geschrieben.
 
 Außerdem speichert der Client seinen
 Vote-Weight. Das Ist der Wert, der im Key user/vote_weight steht.
@@ -53,7 +52,6 @@ Der Request-Body ist Beispielsweise:
             votes: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
                 weight: Decimal(6);
                 token: string;
-                salt: string;
         }))
     }
 
@@ -123,8 +121,7 @@ Der Vote-Service lädt alle verschlüsselten Stimmen aus dem Backend
 
 # Entschlüsseln der Ergebnisse
 
-Der Vote-Decrypt-Service entschlüsselt die Stimmen, entfernt das
-Salt, nicht aber das Token. Anschließend wird die Reihenfolge der
+Der Vote-Decrypt-Service entschlüsselt die Stimmen. Anschließend wird die Reihenfolge der
 Stimmen zufällig getauscht. Die Liste der entschlüsselten Stimmen
 wird an den Vote-Service zurückgegeben. Zum Beispiel:
 
@@ -180,8 +177,7 @@ Stimmen abgegeben wurden. Er weiß aber nicht, welche Nutzer wann
 abgestimmt hat. Der Admin des Vote-Service kennt die Reihenfolge,
 in der die Nutzer abgestimmt haben, kann aber die unverschlüsselten
 Stimmen nicht den Nutzern zuordnen. Insbesondere kann er die
-entschlüsselte Stimme nicht neu verschlüsseln. Wenn er es macht fehlt
-ihm der Salt, so dass ein anderer Datenblob entsteht.
+entschlüsselte Stimme nicht neu verschlüsseln um sie mit den gespeicherten verschlüsselten Stimmen zu vergleichen. Wenn er die entschlüsselten Stimmen neu verschlüsselt entstehen anderer Datenblobs.
 
 Keiner der Admins kann eine Stimme entfernen, verändern oder
 hinzufügen. Dies würde bei der Auswertung durch die Clients auffallen.
@@ -276,7 +272,7 @@ jemand anderes die URL aufruft.
 ## vote-results
 
 Nimmt eine Liste von verschlüsselten Stimmen entgegen und gibt diese
-(ohne salt) entschlüsselt in zufälliger Reihenfolge zurück.
+entschlüsselt in zufälliger Reihenfolge zurück.
 
 Wird nur vom Vote-Service aufgerufen, es ist aber unkritisch, wenn
 jemand anderes die URL aufruft.
@@ -295,3 +291,8 @@ Erhält einen signierten Daten-Blob und teilt mit, ob der Blob mit dem
 geheimen Schlüssel signiert wurde.
 
 Wird vom Client bzw. Manuell vom User aufgerufen.
+
+
+# Verschlüsselungsbibliothek
+
+Für die Verschlüsselung sollte [tink](https://developers.google.com/tink) verwendet werden. Es ist eine Bibliothek die sowohl für Javascript/Typescript als auch für Go entwickelt wird und alle für die crypographie wichtigen Schritte befolgt.
