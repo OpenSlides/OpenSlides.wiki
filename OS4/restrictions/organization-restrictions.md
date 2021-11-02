@@ -9,15 +9,19 @@
   legal_notice
   privacy_policy
   login_text
-  theme
 
   resource_ids
+  theme_id
+  theme_ids
 
 // Group B
   reset_password_verbose_errors
   enable_electronic_voting
+  limit_of_meetings
+  limit_of_users
 
   committee_ids
+  active_meeting_ids
   organization_tag_ids
 ```
 
