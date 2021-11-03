@@ -1,11 +1,3 @@
-## Header
-
-```js
-{
-  authorization: String;
-}
-```
-
 ## Payload
 
 ```js
@@ -13,6 +5,7 @@
   // Required fields
   new_password: String;
   user_id: Id;
+  authorization_token: String;
 }
 ```
 
