@@ -33,6 +33,12 @@
 - [[chat_group.sort]]
 - [[chat_group.update]]
 
+## Chat messages
+
+- [[chat_message.create]]
+- [[chat_message.delete]]
+- [[chat_message.update]]
+
 ## Groups
 
 - [[group.create]]
