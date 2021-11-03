@@ -12,9 +12,10 @@
 ```
 
 ## _See_ property
-The user can _see_ a chat group if any of:
-- The user is an admin in the meeting
-- The user has groups in common with `chat_group/read_group_ids`.
+A user can _see_ a chat group if any of:
+- The user is an admin in the meeting of the chat group (dedicated by the key `meeting_id`)
+- The user is assigned to groups in common with `chat_group/read_group_ids`
+- The user is assigned to groups in common with `chat_group/write_group_ids`
 
 ## Group restrictions
 
