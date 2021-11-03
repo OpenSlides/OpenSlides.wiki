@@ -28,9 +28,6 @@ Please open the following link and choose a new password:
 <link>
 
 For completeness your username: <username>
-
---
-<instance>
 ```
 
 ## Permission
