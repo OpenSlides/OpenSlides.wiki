@@ -2,6 +2,7 @@
 
 ```js
 {
+  // Required fields
   chat_group_id: Id;
   content: Html;
 }
