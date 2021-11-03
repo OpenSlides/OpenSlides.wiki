@@ -10,6 +10,7 @@ A user with the organization management level `superadmin` can see most fields. 
 - [[Assignment|assignment-restrictions]]
 - [[Assignment candidate|assignment_candidate-restrictions]]
 - [[Chat group|chat_group-restrictions]]
+- [[Chat message|chat-message-restrictions]]
 - [[Committee|committee-restrictions]]
 - [[Group|group-restrictions]]
 - [[List of speakers|list_of_speakers-restrictions]]
