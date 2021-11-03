@@ -1,6 +1,6 @@
 Key points:
 
-- Chat groups (as in OS3) are managed by the backend. They have read and write groups assigned.
+- Chat groups (as in OS3) are managed by the backend. User groups can gain permissions to read or write chats within a chat group.
 - There is the permission `chat.can_manage` to create/update/delete/sort chat groups. The management of those has nothing to do with read/write groups.
 - The chat system is enabled on a per-meeting basis with `meeting/enable_chat`. This works for chat groups. For User2User chats, it is soft-disabled in the UI - the server cannot catch this currently.
 - New in OS4:
