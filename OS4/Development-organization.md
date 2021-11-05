@@ -42,5 +42,8 @@ After the PR is merged it **and the issue** will automatically be moved to *Done
 
 - <service/meta>: The affected components by this issue. This must be set, regardless, if the issue is created in the right repo, so the board is consistent with the labelling
 - needs ...: This issue is incomplete and needs some information. This usually requires to be assigned to the person, that can resolve the need.
-- blocker: This blocks someones work and is prioritized higher than *high*
-- high: This issue has to be prioritized.
+- blocker: This blocks someone's work and is prioritized higher than *critical*. If such an issue appears, it has to be resolved first.
+- critical: Issues labelled by `critical` have an critical impact to OpenSlides, if they persist. Therefore, such issues have to be resolved even if one works on other issues with a lower priority.
+- high: Issues labelled by `high` have to be prioritized.
+- medium: This is the standard priority. There is no label called "medium", because every issue without a priority-label (like `high` or `low`) is `medium`. Such issues have to be resolved, if there are only issues with the priority `low` or `medium`.
+- low: Issues labelled by `low` have the lowest priority. Such issues have to be resolved, if there are no issues with other priority-labels left.
