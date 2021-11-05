@@ -40,8 +40,16 @@ After the PR is merged it **and the issue** will automatically be moved to *Done
 
 ## Labels
 
+### Meta information
+
 - <service/meta>: The affected components by this issue. This must be set, regardless, if the issue is created in the right repo, so the board is consistent with the labelling
+
+### Clarifying
+
 - needs ...: This issue is incomplete and needs some information. This usually requires to be assigned to the person, that can resolve the need.
+
+### Priorities
+
 - blocker: This blocks someone's work and is prioritized higher than *critical*. If such an issue appears, it has to be resolved first.
 - critical: Issues labelled by `critical` have an critical impact to OpenSlides, if they persist. Therefore, such issues have to be resolved even if one works on other issues with a lower priority.
 - high: Issues labelled by `high` have to be prioritized.
