@@ -9,7 +9,7 @@
     comment: string;
     closed: boolean;
     type: string;
-    duration: number; // in seconds
+    duration: number; // in minutes
     weight: number;
     tag_ids: Id[];
 }
