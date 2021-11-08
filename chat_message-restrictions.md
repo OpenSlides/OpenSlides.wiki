@@ -4,9 +4,10 @@
 {
   // Group A
   id
-  name
   content
+  timestamp
 
+  user_id
   chat_group_id
   meeting_id
 }
