@@ -34,7 +34,6 @@
     group_$_ids: Id[];
 
 // Group D
-    committee_ids: Id[];
     committee_$_management_level: string;
 
 // Group E
