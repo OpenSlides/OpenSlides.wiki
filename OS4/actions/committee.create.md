@@ -7,7 +7,6 @@
 
 // Optional
     description: HTML;
-    user_ids: Id[];
     manager_ids: Id[];
     organization_tag_ids: Id[];
     forward_to_committee_ids: Id[];
