@@ -30,6 +30,9 @@
   votesinvalid
   voted_ids
 
+// Group C
+  vote_count
+
 // Group D
   votescast
 ```
@@ -54,5 +57,7 @@ Group B: Depends on `poll/state`:
 - `published`: Accessible if the user can _see_ the poll.
 - `finished`: Accessible if the user can _manage_ the poll.
 - others: Not accessible for anyone.
+
+Group C: The user can _manage_ the poll and it is in the started state.
 
 Group D: Same as group B, but for `finished`: Accessible if the user can _manage_ the poll or the user has `list_of_speakers.can_manage`.
