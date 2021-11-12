@@ -1,12 +1,13 @@
 The user model generally does not belong to a meeting (in contrast to OS3). A user has a scope, which is mostly used to determinate, who can update a user
 
 ## User scopes
-- _Meeting_: The user is assigned to exactly one meeting and no committee.
+- _Meeting_: The user is assigned to exactly one meeting and no committee. **Proposal: The user is assigned to exactly one meeting**
 - _Committee_: The user is assigned to exactly one committee and all assigned meetings belong to this committee.
 - _organization_: None of the above: The user is in multiple meetings or committees.
 
 ## User association to committees
 A user is assigned to a committee with the `committee/user_ids` relation. The permissions are done with `user/committee_$_management_level`.
+**Proposal: A user is associated to a committee, if he has a committee_management_level for this committee or is associated via group-membership to minimum 1 meeting of the committee. The fields committee/user_ids respectively user/committee_ids just reflect the historical alltime-relations until the Issue https://github.com/OpenSlides/openslides-backend/issues/1018 is resolved.**  
 
 ## User association to meetings
 A user is associated to a meeting, if he is in at least one group of the meeting. There is a calculated relation `user/meeting_ids`, that the client can use. There is also a calculated reverse relation `meeting/user_ids`.
