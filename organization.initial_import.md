@@ -7,7 +7,7 @@
 ```
 
 ## Action
-Initialize the database with a set of data, defaulting in initial_data.json.
+Initialize the database with a set of data, defaulting in initial_data.json, when `data` is empty.
 The data is the only field in the payload.
 
 * The database must be empty
