@@ -36,5 +36,8 @@ If `admin_ids` are given, it must be checked that it is a subset of `committee/u
 
 The meeting.is_active_in_organization_id field has to be set to the organization_id.
 
+If a meeting is created `assignment_poll_default_type` should be `analog` and `assignment_poll_default_method` should be `Y`.
+If a meeting is created `assignment_poll_default_group_ids` and `motion_poll_default_group_ids` should have the Delegates group.
+
 ## Permissions
 The user must have CML `can_manage`.
