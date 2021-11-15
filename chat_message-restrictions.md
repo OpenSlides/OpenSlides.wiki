@@ -5,7 +5,7 @@
   // Group A
   id
   content
-  timestamp
+  created
 
   user_id
   chat_group_id
