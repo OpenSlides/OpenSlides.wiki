@@ -69,7 +69,6 @@ The request user must satisfy at least one of:
 - For each meeting:
   * `user.can_manage` for the meeting, OR
   * The CML `can_manage` for the committee of the meeting
-- Special: Adding or removing a meeting by assigning a new group/removing a group is only possible with the permission for the new scope. **Proposal:Adding a meeting by assigning a new group is only possible with the permission for the new scope.** or **2.Proposal: We should remove the whole special. Using this condition on adding would prevent inviting a user to an other meeting and using it on removing, that one could remove a user from a meeting, where the actor don't have any rights.**
 
 Group D:
 
