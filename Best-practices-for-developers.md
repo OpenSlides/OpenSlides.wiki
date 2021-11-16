@@ -4,3 +4,4 @@
 
 - [[How to add a new permission (in a meeting)]]
 - [[Backend checking for archived meetings]]
+- [[How to run a GitHub-workflow locally?|how_to_run_a_github_workflow_locally]]
