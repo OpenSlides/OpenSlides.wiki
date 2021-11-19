@@ -10,12 +10,12 @@
   privacy_policy
   login_text
 
-  enable_chat
   resource_ids
   theme_id
   theme_ids
 
 // Group B
+  enable_chat
   reset_password_verbose_errors
   enable_electronic_voting
   limit_of_meetings
