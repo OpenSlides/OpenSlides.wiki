@@ -10,6 +10,7 @@
   privacy_policy
   login_text
 
+  enable_chat
   resource_ids
   theme_id
   theme_ids
