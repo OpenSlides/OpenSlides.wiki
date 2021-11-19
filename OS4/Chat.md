@@ -2,7 +2,7 @@ Key points:
 
 - Chat groups (as in OS3) are managed by the backend. User groups can gain permissions to read or write chat-messages within a chat group (calling read/write groups).
 - There is the permission `chat.can_manage` to create/update/delete/sort chat groups.
-- The chat system is enabled on a per-meeting basis with `meeting/enable_chat`. This works for chat groups. For User2User chats, it is soft-disabled in the UI - the server cannot catch this currently.
+- The chat system is enabled on a per-meeting basis with `meeting/enable_chat` and globally on a an organization by `organization/enable_chat`. This works for chat groups. For User2User chats, it is soft-disabled in the UI - the server cannot catch this currently.
 - New in OS4 (wishes):
   * Sorting of chat groups (`weight` field, action `chat_group.sort`)
   * Chat messages are managed by a separate service
@@ -10,7 +10,7 @@ Key points:
   * Serverside persistence of read-status.
 - To receive chat-messages from a chat group, a user needs either `chat.can_manage` or they must be in at least one read group of the chat group.
 - To send a chat-message to a chat group, the user needs either `chat.can_manage` or they must be in at least one write group of the chat group.
-- Sending and receiving chat-messages to/from chat groups is only possible, if `meeting/enable_chat` is true.
+- Sending and receiving chat-messages to/from chat groups is only possible, if `organization/enable_chat` **and** `meeting/enable_chat` (for the related meeting) is true.
 - There must be a read-confirmation approach:
   * The client needs to know the number of unread messages per chat group/per user
   * The client needs to highlight unread messages of some kind
