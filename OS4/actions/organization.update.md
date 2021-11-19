@@ -17,7 +17,7 @@
     enable_electronic_voting: boolean;
     reset_password_verbose_errors: boolean;
     limit_of_meetings: int;
-
+    enable_chat: boolean;
 }
 ```
 
