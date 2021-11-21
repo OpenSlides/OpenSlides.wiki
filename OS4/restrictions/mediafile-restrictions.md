@@ -38,6 +38,4 @@ The user can _see_ a mediafile, if any of:
 
 ## Group restrictions
 
-Group A: Group B restrictions or the user can _see_ the list of speakers (`mediafile/list_of_speakers_id`).
-
-Group B: The user can _see_ the mediafile.
+Group A: The user can _see_ the mediafile.
