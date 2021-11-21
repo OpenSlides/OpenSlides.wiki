@@ -63,7 +63,7 @@ The user can _see_ a motion if:
 
 ## Group restrictions
 
-Group A: Group B restrictions or the user can _see_ the list of speakers (`motion/list_of_speakers_id`) or agenda item (`motion/agenda_item_id`).
+Group A: Group B restrictions or the user can _see_ the agenda item (`motion/agenda_item_id`).
 
 Group B: Group C restrictions or can _see_ a referenced motion in `motion/all_origin_ids` and `motion/all_derived_motion_ids`.
 
