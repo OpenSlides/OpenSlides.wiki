@@ -4,8 +4,6 @@
 // Group A
   id
   title
-
-// Group B
   text
   attachment_ids
   agenda_item_id
@@ -21,6 +19,4 @@ The user can _see_ a topic, if the user has `agenda_item.can_see`.
 
 ## Group restrictions
 
-Group A: Group B restrictions or the user can _see_ the list of speakers (`topic/list_of_speakers_id`).
-
-Group B: The user can _see_ the topic.
+Group A: The user can _see_ the topic.
