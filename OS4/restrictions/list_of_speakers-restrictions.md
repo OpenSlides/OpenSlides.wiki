@@ -12,7 +12,7 @@
 ```
 
 ## _See_ property
-The user can _see_ a list of speakers if the user has `list_of_speakers.can_see` in the meeting.
+The user can _see_ a list of speakers if the user has `list_of_speakers.can_see` in the meeting and can see the content_object.
 
 ## Group restrictions
 
