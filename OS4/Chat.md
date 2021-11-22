@@ -1,4 +1,4 @@
-State of the art:
+## State of the art:
 
 - Chat groups and chat messages are managed by the backend. User groups can gain permissions to read or write chat-messages within a chat group (calling read/write groups).
 - There is the permission `chat.can_manage` to create/update/delete/sort/clear chat groups.
@@ -11,11 +11,11 @@ State of the art:
   * Clearing a group chat. This is allowed for a user with `chat.can_manage`.
   * Sorting of chat groups (`weight` field, action `chat_group.sort`)
 
-- Wishes for OS4:
-  * User2User chats
-  * Serverside persistence of read-status.
-  * Clearing a user chat. This is allowed for both participants of the chat.
-- There must be a read-confirmation approach:
+## Wishes for OS4:
+- User2User chats
+- Serverside persistence of read-status.
+- Clearing a user chat. This is allowed for both participants of the chat.
+- A read-confirmation approach:
   * The client needs to know the number of unread messages per chat group/per user
   * The client needs to highlight unread messages of some kind
   * When a client reads messages, this needs to be propagated to other clients, so that the messages there are marked as read (and the number displaying the amount of unread messages can be updated)
