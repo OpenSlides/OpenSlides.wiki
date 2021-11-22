@@ -28,6 +28,7 @@
 
 ## Chat groups
 
+- [[chat_group.clear]]
 - [[chat_group.create]]
 - [[chat_group.delete]]
 - [[chat_group.sort]]
