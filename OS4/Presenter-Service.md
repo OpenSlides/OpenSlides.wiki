@@ -6,6 +6,7 @@ These are the available presenters:
 - [[get_forwarding_meetings]]
 - [[get_users]]
 - [[get_user_related_models]]
+- [[search_users_by_name_email]]
 - [[servertime]]
 
 
