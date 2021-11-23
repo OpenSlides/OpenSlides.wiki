@@ -15,6 +15,8 @@ Welcome to the OpenSlides wiki!
 
 ## [[OpenSlides 4 Documentation]]
 
+* [[DE:Konzept-Geteilter-Vote-Service]]
+
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[CSV Import]]
 * [[De:Code Richtlinien für OpenSlides]]
