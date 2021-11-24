@@ -2,52 +2,37 @@
 
 ```js
 {
-  permission_scope: [
-      {"enum": [1, 2, 3]},  # Permission scopes Meeting, Committee, Organization
-      {"type": "number"},   # Id of object, 1 for organization
-  ],
+  permission_type: number,  // 1=meeting, 2=committee, 3=organization
+  permission_id: number,    // Id of object, organization's id is the 1
   search: [
-      "type": "array",
-      "minItems": 1,
-      "items": [
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          {"type": "string"},  # username
-          {"type": "string"},  # email-adress
-      ],
+      {
+         "username": string,
+         "email": string
+      }
   ]
  }
 ```
-Example payload from test_search_users_by_name_email.py:
-```
-status_code, data = self.request(
-            "search_users_by_name_email",
-            {
-                "permission_scope": [1, 1],   
-                "search": [
-                    ["user2", ""],
-                    ["", "userX@test.de"],
-                    ["user2", "userX@test.de"],
-                ],
-            },
-        )
-```
-
 ## Returns
 
 ```js
 {
-  username/email: [(id, first_name, last_name, email)]
+  username/email: string [   // concatenated username and email from search
+      {
+          "id": number,
+          "first_name": string,
+          "last_name": string,
+          "email": string,
+      }
+  ]
 }
 ```
-A dictionary with a concatenated string of username and email from search as key and a result-list of tuples with user_id, first-, last-name and email.
+A dictionary with a concatenated string of username and email from search as key and a result-list of objects with user_id, first-, last-name and email.
 
 ## Logic
 
-This presenter can be used to search for users with a list of tuples from complete username and email. The result include all users, where either the correct username or the complete email-address matches on a per (username, email)-tuple basis. 
+This presenter can be used to search for users with a list of search-objects with complete username and email. The result include all users, where either the correct username or the complete email-address matches on a per search-object basis. 
 
 ## Permissions
 
-The necessary permission is part of the payload and send in the permission_scope. You should define it in context of your search, i.e. do you want to add a user to a meting use the scope of that meeting, do you look for a committee-manager, you should give him a committee-scope.
-The permission_scope consists of a number from enum UserScope, where 1 is the meeting, 2 the committee and 3 the organization. The second number is the id of the object, i.e. meeting with id=5 would be (1, 5).
+The necessary permission is part of the payload and send in the permission fields. You should define it in context of your search, i.e. do you want to add a user to a meeting use the scope of that meeting, do you look for a committee-manager, you should give him a committee-scope.
+The permission scope consists of a permission_type from enum UserScope, where 1 is the meeting, 2 the committee and 3 the organization. The second part is the permission_id of the object, for instance permission_type=1, permission_id=5 means permission for meeting/5.
