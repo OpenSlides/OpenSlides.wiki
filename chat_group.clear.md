@@ -2,13 +2,13 @@
 ```js
 {
   // Required
-  chat_group_id: Id;
+  id: Id;
 }
 ```
 
 ## Action
 
-Every `chat_message` in the respective `chat_group` (dedicated by the key `chat_group_id`) will be deleted.
+Every `chat_message` in the respective `chat_group` (dedicated by the key `id`) will be deleted.
 
 ## Permission
 
