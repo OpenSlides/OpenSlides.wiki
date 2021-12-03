@@ -15,7 +15,7 @@ Welcome to the OpenSlides wiki!
 
 ## [[OpenSlides 4 Documentation]]
 
-* [[DE:Konzept-Geteilter-Vote-Service]]
+* [[DE:Konzept-geheime-Wahlen-mit-OS4]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[CSV Import]]
