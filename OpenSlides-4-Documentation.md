@@ -34,4 +34,4 @@
 1. [[Wishes and changes to OS3]]
 1. [[Potential optimizations]]
 1. [[Best practices for developers]]
-1. [[DE:Konzept-Geteilter-Vote-Service]]
+1. [[DE:Konzept-geheime-Wahlen-mit-OS4]]
