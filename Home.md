@@ -1,9 +1,11 @@
 Welcome to the OpenSlides wiki!
 
 * [Release Notes](Releases)
-* [[De:Wuensche]]
-* [[De:Datenschutzerklärung]]
-* [[Code Sprint Meetings]]
+
+## OpenSlides 4
+
+* [[OpenSlides 4 Documentation]]
+* [[DE:Konzept-geheime-Wahlen-mit-OS4]]
 
 ## OpenSlides 3
 * [[Coding-Guidelines]]
@@ -13,9 +15,10 @@ Welcome to the OpenSlides wiki!
 * [[HTML-Coding-Guidelines]]
 * [[Typescript-Coding-Guidelines]]
 
-## [[OpenSlides 4 Documentation]]
-
-* [[DE:Konzept-geheime-Wahlen-mit-OS4]]
+## Misc
+* [[De:Wuensche]]
+* [[De:Datenschutzerklärung]]
+* [[Code Sprint Meetings]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[CSV Import]]
