@@ -1,6 +1,6 @@
 Welcome to the OpenSlides wiki!
 
-* [Release Notes](Releases)
+* [Versionshistorie OS3](https://support.openslides.com/help/de-de/11-basisfunktionen-openslides/80-versionshistorie)
 
 ## OpenSlides 4
 
@@ -16,11 +16,12 @@ Welcome to the OpenSlides wiki!
 * [[Typescript-Coding-Guidelines]]
 
 ## Misc
-* [[De:Wuensche]]
 * [[De:Datenschutzerklärung]]
 * [[Code Sprint Meetings]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
+* [[De:Wuensche]]
+* [Release Notes OS2](Releases)
 * [[CSV Import]]
 * [[De:Code Richtlinien für OpenSlides]]
 * [[De:Konzept Antragsverwaltung]]
