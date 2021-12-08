@@ -236,6 +236,12 @@ Der Vote-Service-Admin könnte beim Beenden einer Wahl für alle Nicht-Wähler e
 Dieser Angriff fällt nur auf, wenn Nutzer später beweisen könnten, dass sie nicht abgestimmt haben. Dies dürfte sehr unwahrscheinlich sein.
 
 
+## Abfangen und einzelnes entschlüsseln der Stimmen
+
+Der Vote-Service-Admin kann die eingehenden Requests (welche sowohl die User-ID als auch die verschlüsselte Stimme enthalten) überwachen und dann jeweils einzeln einen `vote-results` Request zum Vote-Decrypt-Service schicken, der nur genau eine Stimme enthält. Der Vote-Decrypt-Service wird diese ordnungsgemäß entschlüsseln, die nicht vorhandene Reihenfolge vertauschen und das entschlüsselte Ergebnis zurückgeben. Somit erfährt der Vote-Service-Admin, wer wie abgestimmt hat.
+
+Dieser Angriff würde nur auffallen, falls der Vote-Decrypt-Service irgendwie die Requests überwacht und die Diskrepanz zwischen entweder der Anzahl der Stimmen in den Polls und in den "falschen" Anfragen bemerkt oder zwischen den angelegten Polls und den gesandten Requests (beides extrem unwahrscheinlich/schwer sicherzustellen). Eine alternative Lösung wäre, `vote-result`-Requests mit nur einer Stimme nicht zuzulassen; dies würde allerdings bedeuten, dass, wenn ein Poll zufällig tatsächlich nur eine Stimme hat, dieser nicht ausgewertet werden kann und dieser Ausnahmefall zusätzlich von Vote-Service, Backend und Client abgefangen und dargestellt werden würde.
+
 # Performance
 
 Die Performance dürfte nicht viel schlechter sein als der aktuelle
