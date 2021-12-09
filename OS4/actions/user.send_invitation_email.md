@@ -38,10 +38,10 @@ Use `meeting/users_email_subject` (if a meeting is given by `meeting_id`); other
 to be replaced in the template (see [here](https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L266))
 
 ### Body
-It does an equal string formatting  as for the subject. Use `meeting/users_email_body` (if a meeting is given by `meeting_id`) and provide
+It does an equal string formatting  as for the subject. Use `meeting/users_email_body` (if a meeting is given by `meeting_id`, otherwise it's `organization/users_email_body`) and provide
 - `event_name` as `meeting/name` (if a meeting is given, otherwise `organization/name`)
 - `name` as the users short name
-- `url` as `meeting/users_pdf_url` (this can only be used, if a meeting is given)
+- `url` as `meeting/users_pdf_url` (this can only be used, if a meeting is given; otherwise it's the `organization/url`)
 - `username` as `user/username` 
 - `password` as `user/default_password`
 
