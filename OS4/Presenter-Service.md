@@ -8,6 +8,7 @@ These are the available presenters:
 - [[get_user_related_models]]
 - [[search_users_by_name_or_email]]
 - [[servertime]]
+- [[get_active_users_amount]]
 
 
 ## Interface
