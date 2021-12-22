@@ -18,7 +18,6 @@ Achtung: Treffen unter 2G+
 1. Ludwig (virtuell?)
 1. Abdu
 1. Adrian
-1. Gernot
 1. Bernhard
 
 
