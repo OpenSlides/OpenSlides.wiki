@@ -15,7 +15,7 @@ _Achtung: Treffen unter 2G+_
 1. Sean
 1. Ralf
 1. Joshua
-1. Ludwig
+1. evtl. Ludwig
 1. Abdu
 1. Adrian
 1. Bernhard
