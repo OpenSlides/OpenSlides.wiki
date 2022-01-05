@@ -9,15 +9,16 @@ _Achtung: Treffen unter 2G+_
 
 ## Teilnehmende
 1. Emanuel
-1. Norman
-1. Oskar
+1. Oskar (ab Mi)
+1. Norman (ab Do)
+1. Abdu (ab Do)
 1. Gabriel
 1. Sean
 1. Ralf
 1. Joshua
-1. evtl. Ludwig
-1. Abdu
 1. Adrian
+1. evtl. Ludwig
+1. evlt. Gernot
 1. Bernhard
 1. Eric (nur Sa)
 1. Finn (nur Sa Abend)
