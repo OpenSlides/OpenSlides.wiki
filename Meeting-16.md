@@ -7,7 +7,7 @@ _Achtung: Treffen unter 2G+_
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
 * Hotel: [Vienna House Remarque Osnabrück, Natruper-Tor-Wall 1, 49076 Osnabrück](https://www.viennahouse.com/de/remarque-osnabrueck/lage.html) (2G+)
 
-## Teilnehmer
+## Teilnehmende
 1. Emanuel
 1. Norman
 1. Oskar
