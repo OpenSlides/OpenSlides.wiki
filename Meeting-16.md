@@ -13,7 +13,7 @@ _Achtung: Treffen unter 2G+_
 1. Norman (ab Do)
 1. Abdu (ab Do)
 1. Gabriel
-1. Sean
+1. Sean (Fr und Sa)
 1. Ralf
 1. Joshua
 1. Adrian
