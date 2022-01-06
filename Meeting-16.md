@@ -23,7 +23,7 @@ _Achtung: Treffen unter 2G+_
 1. Eric (nur Sa)
 1. Finn (nur Sa Abend)
 1. Marvin (nur Sa Abend)
-1. evtl. Frank (nur Sa Abend)
+1. Frank (nur Sa Abend)
 
 
 ## Todos:
