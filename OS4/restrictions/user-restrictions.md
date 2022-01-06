@@ -29,16 +29,12 @@
   vote_delegated_vote_$_ids
   assignment_candidate_$_ids
   projection_$_ids
-
-// Group B
-  personal_note_$_ids
-
-// Group C
-  email
-
   vote_delegated_$_to_id
   vote_delegations_$_from_ids
   group_$_ids
+
+// Group B
+  personal_note_$_ids
 
 // Group D
   last_email_send
@@ -51,6 +47,7 @@
   committee_ids
   committee_$_management_level
   meeting_ids
+  email
 
 // Group F
   organization_management_level
