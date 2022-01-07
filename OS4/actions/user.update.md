@@ -22,7 +22,7 @@
 
 // Group B
     number_$: string;
-    structure_level_$: string;
+    structure_level_$_ids: Id[];
     vote_weight_$: decimal;
     about_me_$: HTML;
     comment_$: HTML;
