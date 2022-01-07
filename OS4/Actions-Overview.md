@@ -176,6 +176,12 @@
 - [[speaker.sort]]
 - [[speaker.update]]
 
+## Structure levels
+
+- [[structure_level.create]]
+- [[structure_level.delete]]
+- [[structure_level.update]]
+
 ## Tags
 
 - [[tag.create]]
