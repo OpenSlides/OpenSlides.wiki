@@ -1,0 +1,13 @@
+## Payload
+
+```js
+
+```
+
+## Action
+
+This action deletes the structure_level given by the `id`.
+
+## Permissions
+
+A user needs at least the permission `user.can_manage`.
