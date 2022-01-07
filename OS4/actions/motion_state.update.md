@@ -16,6 +16,7 @@
     show_state_extension_field: boolean;
     merge_amendment_into_final: number;
     show_recommendation_extension_field: boolean;
+    weight: number;
 
     next_state_ids: Id[];
     previous_state_ids: Id[];
