@@ -204,6 +204,7 @@
 
 - [[user.create]]
 - [[user.delete]]
+- [[user.delete_or_remove_from_meeting]]
 - [[user.forget_password]]
 - [[user.forget_password_confirm]]
 - [[user.generate_new_password]]
