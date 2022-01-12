@@ -3,6 +3,7 @@
 ```
 // Group A
   id
+  sequential_number
   number
   title
 
@@ -14,7 +15,6 @@
   meeting_id
 
 // Group C
-  sequential_number
   text
   amendment_paragraph_$
   modified_final_version
