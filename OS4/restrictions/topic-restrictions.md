@@ -12,6 +12,7 @@
   tag_ids
   projection_ids
   meeting_id
+  poll_ids
 ```
 
 ## _See_ property
