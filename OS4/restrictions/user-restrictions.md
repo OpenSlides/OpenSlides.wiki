@@ -89,6 +89,7 @@ Group D: Y can see these fields if at least one condition is true:
 Group E: Y can see these fields if at least one condition is true:
 - Y has the OML `can_manage_users` or higher.
 - There exists a committee where Y has the CML `can_manage` and X is in `committee/user_ids`.
+- X is in a group of a meeting where Y has `user.can_manage`.
 - Y==X.
 
 Group F: Y has the OML `can_manage_users` or higher or Y==X.
