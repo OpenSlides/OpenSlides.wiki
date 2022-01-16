@@ -18,9 +18,10 @@ _Achtung: Treffen unter 2G+_
 1. Joshua
 1. Adrian
 1. Magnus
-1. evtl. Ludwig
-1. evlt. Gernot
+1. Ludwig
+1. Gernot
 1. Bernhard
+1. Martin (nur Fr)
 1. Eric (nur Sa)
 1. Finn (nur Sa Abend)
 1. Marvin (nur Sa Abend)
