@@ -40,6 +40,12 @@
 - [[chat_message.delete]]
 - [[chat_message.update]]
 
+## Genders
+
+- [[gender.create]]
+- [[gender.delete]]
+- [[gender.update]]
+
 ## Groups
 
 - [[group.create]]
