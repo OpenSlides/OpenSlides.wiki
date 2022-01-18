@@ -15,6 +15,7 @@
     default_password: string;
     can_change_own_password: boolean;
     gender: string;
+    pronoun: string;
     email: string;
     default_number: string;
     default_structure_level: string;
