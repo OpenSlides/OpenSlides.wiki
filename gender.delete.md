@@ -3,13 +3,12 @@
 ```js
 {
     id: Id;
-    name: string;
 }
 ```
 
 ## Action
 
-Updates a gender specified by the given `id`.
+Deletes a gender specified by the given `id`.
 
 ## Permission
 
