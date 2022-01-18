@@ -13,9 +13,9 @@
 [
     {
         id: Id,
-        username: string,
+        name: string,
         deleted: boolean,
-        archived: boolean,string,
+        is_active_in_organization: int,
     },
     ...
 ]
