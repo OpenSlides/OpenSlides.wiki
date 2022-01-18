@@ -5,6 +5,8 @@
     username: string;
     about_me_$: HTML;
     email: string;
+    gender: string;
+    pronoun: string;
 }
 ```
 
