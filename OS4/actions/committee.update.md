@@ -13,7 +13,7 @@
     organization_tag_ids: Id[];
 
 // Group B
-    user_$_management_level: {management_level_level: [user_id]};
+    user_$_management_level: { [management_level: string]: Id[] };
     forward_to_committee_ids: Id[];
     receive_forwardings_from_committee_ids: Id[];
 }
