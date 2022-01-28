@@ -33,7 +33,7 @@
     group_$_ids: Id[];
 
 // Group D
-    committee_$_management_level: string;
+     committee_$_management_level: {management_level: string: Ids[]};
 
 // Group E
     organization_management_level: string;
@@ -48,6 +48,7 @@ Creates a user.
 * The field `organization_management_level` can only be set as high as the request users `organization_management_level` and defaults to `null`.
 * If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
 * If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
+* The management_level as replacement can be taken from the replacement_enum of the field committee_$_management_level.
 
 ### Generate a username
 If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)).
