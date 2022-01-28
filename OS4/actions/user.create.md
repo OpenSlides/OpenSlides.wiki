@@ -33,7 +33,7 @@
     group_$_ids: Id[];
 
 // Group D
-     committee_$_management_level: {`management_level`: string: Ids[]};
+     committee_$_management_level: { [management_level: string]: Id[]};
 
 // Group E
     organization_management_level: string;
