@@ -6,13 +6,18 @@ The goal when developing software is to achieve _high cohesion_ and _loose coupl
 
 High cohesion can be achieved by the _Single Responsibility Principle_. Build one class for one use-case.
 
+Also,
+- mark every function and variable as private, unless another instance has to use it (information hiding)
+- mark every variable as constant, unless it will be changed
+- bundle shared data and classes for the same concern into a module. Each module should interact with another module only in one way.
+
 ## Loose coupling
 
 Loose coupling can be achieved by these things, among others:
 
-- Make use of several patterns (builder-, publish-&-subscribe-, message-exchange-pattern)
-- Use interfaces to expect and use functions
-
+- Make use of several patterns (publish-&-subscribe-, message-exchange-pattern)
+- Use interfaces to expect and use functions (port-adapter-pattern)
+- Separate the construction of classes to a dedicated mechanism, like _dependency injection_, the usage of the _builder-pattern_ or _singletons_
 
 # Composition over inheritance
 
@@ -20,7 +25,12 @@ Inheritance is an anti-pattern. So, to avoid the usage of inheritance, implement
 
 # Classes
 
+To fulfill the _single responsibility principle_, every class must do only one thing. To know, if a class does only one thing, try to describe the functionality of the class. If there is an "and" in the description, it is a clue, that the class does more than one thing.
+
 # Structuring of functions
+
+Each function should have a maximum of eight lines. If this maximum will be exceeded, a part of the function could be extracted as an additional function, which can be called.
+Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
 
 # An overview of language specific guidelines:
 
