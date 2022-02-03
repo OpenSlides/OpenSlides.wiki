@@ -8,7 +8,6 @@ Welcome to the OpenSlides wiki!
 * [[DE:Konzept-geheime-Wahlen-mit-OS4]]
 
 ## OpenSlides 3
-* [[Coding-Guidelines]]
 * [[De:Eigenen Code beitragen]]
 * [[De:Repository-Struktur]]
 * [[Make-Release]]
@@ -18,6 +17,7 @@ Welcome to the OpenSlides wiki!
 ## Misc
 * [[De:Datenschutzerklärung]]
 * [[Code Sprint Meetings]]
+* [[Coding-Guidelines]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[De:Wuensche]]
