@@ -18,4 +18,4 @@ It has to be checked, whether the organization.limit_of_meetings is unlimited(=0
 
 ## Permission
 
-The request user must have the CML `can_manage` in the given meeting's committee and in the target committee, if given.
+The request user must have the CML `can_manage` in the target committee (where the meeting is created).
