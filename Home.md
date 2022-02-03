@@ -11,13 +11,13 @@ Welcome to the OpenSlides wiki!
 * [[De:Eigenen Code beitragen]]
 * [[De:Repository-Struktur]]
 * [[Make-Release]]
-* [[HTML-Coding-Guidelines]]
-* [[Typescript-Coding-Guidelines]]
 
 ## Misc
 * [[De:Datenschutzerklärung]]
 * [[Code Sprint Meetings]]
 * [[Coding-Guidelines]]
+* [[HTML-Coding-Guidelines]]
+* [[Typescript-Coding-Guidelines]]
 
 ## Outdated (mostly OpenSlides Version <= 2):
 * [[De:Wuensche]]
