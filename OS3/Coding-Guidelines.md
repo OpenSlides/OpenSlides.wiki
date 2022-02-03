@@ -4,7 +4,7 @@ The goal when developing software is to achieve _high cohesion_ and _loose coupl
 
 ## High cohesion
 
-High cohesion can be achieved by the _Single Responsibility Principle_. Build one class for one use-case.
+Cohesion is the degree of expediency. "High cohesion" means a very useful class. A high cohesion can be achieved by the _Single Responsibility Principle_. Build one class for one use-case.
 
 Also,
 - mark every function and variable as private, unless another instance has to use it (information hiding)
@@ -29,8 +29,11 @@ To fulfill the _single responsibility principle_, every class must do only one t
 
 # Structuring of functions
 
-Each function should have a maximum of eight lines. If this maximum will be exceeded, a part of the function could be extracted as an additional function, which can be called.
-Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
+When implementing a function, follow these steps:
+
+- Each function should have a maximum of eight lines. If this maximum will be exceeded, a part of the function could be extracted as an additional function, which can be called.
+- Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
+- Work on class variables. If this cannot be prevented
 
 # An overview of language specific guidelines:
 
