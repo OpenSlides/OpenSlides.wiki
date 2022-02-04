@@ -31,9 +31,13 @@ To fulfill the _single responsibility principle_, every class must do only one t
 
 When implementing a function, follow these steps:
 
-- Each function should have a maximum of eight lines. If this maximum will be exceeded, a part of the function could be extracted as an additional function, which can be called.
+- Each function should have a maximum of twenty lines. If this maximum will be exceeded, it is an indication that a part of the function could be extracted as an additional function, which can be called. However, it is not bad, if a function have more than twenty lines, but hold it readable.
 - Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
 - Work on class variables. If this cannot be prevented
+
+# Naming of variables, functions & classes
+
+Use descriptive names for every variable, function and class. Try to describe the usage of a variable, function or class by its name.
 
 # An overview of language specific guidelines:
 
