@@ -13,7 +13,7 @@ Also,
 
 ## Loose coupling
 
-Loose coupling can be achieved by these things, among others:
+Coupling is the degree of dependencies of a class. "Loose coupling" can be achieved by these things, among others:
 
 - Make use of several patterns (publish-&-subscribe-, message-exchange-pattern)
 - Use interfaces to expect and use functions (port-adapter-pattern)
