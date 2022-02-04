@@ -33,11 +33,12 @@ When implementing a function, follow these steps:
 
 - Each function should have a maximum of twenty lines. If this maximum will be exceeded, it is an indication that a part of the function could be extracted as an additional function, which can be called. However, it is not bad, if a function have more than twenty lines, but hold it readable.
 - Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
-- Work on class variables. If this cannot be prevented
+- Work on class variables. If it is necessary, that a function takes parameters (for example in case of a builder-/factory-function), try to use one or maximal two parameters. If it is necessary, that a function takes more than two parameters, use for example an object that share data.
 
 # Naming of variables, functions & classes
 
-Use descriptive names for every variable, function and class. Try to describe the usage of a variable, function or class by its name.
+Use descriptive names for every variable, function and class. Try to describe the usage of a variable, function or class by its name. For example, use for variables of the type boolean or functions, which returns a boolean, something that suggests, that it can be asked.
+E.g. ask yourself "If it ...".
 
 # An overview of language specific guidelines:
 
