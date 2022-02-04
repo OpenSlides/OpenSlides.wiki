@@ -128,8 +128,8 @@
 - [[motion_workflow.import]]
 - [[motion_state.create]]
 - [[motion_state.delete]]
+- [[motion_state.sort]]
 - [[motion_state.update]]
-
 
 ## Organization Tags
 
