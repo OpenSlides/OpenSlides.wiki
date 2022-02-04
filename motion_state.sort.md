@@ -1,6 +1,6 @@
 ## Payload
 
-```json
+```js
 {
     workflow_id: Id;
     tree: TreeIdNode[];
@@ -9,7 +9,7 @@
 
 ## Interface
 
-```json
+```js
 TreeIdNode {
     id: Id;
     children: TreeIdNode[];
