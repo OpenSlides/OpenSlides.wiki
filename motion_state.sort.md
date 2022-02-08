@@ -12,7 +12,7 @@
 ## Action
 
 This action sets the `weight`-field of each motion_state in a specified workflow according to the sent `tree`. The first item gets the lowest weight, whereover the last item gets the highest weight.
-The sent `tree` must include every motion_state in the specified workflow.
+The sent `motion_state_ids` must include every motion_state in the specified workflow.
 
 ## Permission
 
