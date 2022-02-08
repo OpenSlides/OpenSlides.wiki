@@ -5,15 +5,7 @@
 ```js
 {
     workflow_id: Id;
-    tree: TreeIdNode[];
-}
-```
-
-## Interface
-
-```js
-TreeIdNode {
-    id: Id;
+    motion_state_ids: Id[];
 }
 ```
 
