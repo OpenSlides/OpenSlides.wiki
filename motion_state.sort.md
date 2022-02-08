@@ -14,7 +14,6 @@
 ```js
 TreeIdNode {
     id: Id;
-    children: TreeIdNode[];
 }
 ```
 
