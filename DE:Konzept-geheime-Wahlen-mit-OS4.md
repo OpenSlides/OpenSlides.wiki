@@ -2,9 +2,9 @@
 
 Der Vote-Service besteht aus zwei Komponenten. Dem Collector und dem Decrypter. 
 
-Der Collector entspricht dem aktuellen Vote-Service. Er nimmt die Steuerungsbefehle des OpenSlides-backend entgegen, sowie die einzelnen Votes der Nutzer.
+Der Collector entspricht dem aktuellen Vote-Service. Er nimmt die Steuerungsbefehle des OpenSlides-backend entgegen, sowie die einzelnen Stimmen der Nutzer.
 
-Der Decrypter hat zugriff auf die privaten krypografischen Schlüssel. Er ist in der Lage die verschlüsselten Stimmen der Clients zu öffnen.
+Der Decrypter hat zugriff auf die privaten krypografischen Schlüssel. Nur er ist in der Lage die verschlüsselten Stimmen der Clients zu öffnen.
 
 Der Vote-Service wird entweder mit beiden Komponenten zusammen gestartet oder nur mit dem Collector. Im zweiten Fall muss ein separater Vote-Decrypt-Service gestartet werden. Dieser sollte von einer neutralen dritten Partei in auf einem eigenen Server betrieben werden.
 
@@ -24,16 +24,14 @@ Vor den Abstimmungen erhalten die Clients den öffentlichen Hauptschlüssel von 
 
 ## Starten einer Abstimmung
 
-Beim starten einer Abstimmung erhält der Collector ein Kontrollsignal über das OpenSlides-Backend. Dieser leitet das Signal an den Decrypter weiter. Zusätzlich werden Meta-Daten zur Abstimmung übertragen. Zum Beispiel welche Abstimmungsmodi erlaubt sind (Ja, nein enthaltung, global yes, etc).
+Beim starten einer Abstimmung erhält der Collector ein Kontrollsignal über das OpenSlides-Backend. Dieser leitet das Signal an den Decrypter weiter.
 
-Der Decrypter genieriert daraufhin ein neues geheimes Schlüsselpaar. Dieser wird poll-key genannt. Der Poll-key wird mit dem Hauptschlüssel signiert und zusammen mit den Poll-Meta-Data gespeichert. Anschließend wird der öffentliche poll-key über den Collector an die stimmberechtigten User weitergegeben.
-
-Der Decrypter legt für jede Poll ein Audit-Log an. In diesem werden alle wesentlichen vorgänge protokolliert.
+Der Decrypter genieriert daraufhin ein neues geheimes Schlüsselpaar. Dieser wird poll-key genannt. Der Poll-key wird mit dem Hauptschlüssel signiert und gespeichert. Anschließend wird der öffentliche poll-key über den Collector an die stimmberechtigten User weitergegeben.
 
 
 ## Abstimmung im Client
 
-Der Client überprüft die mit dem öffentlichen Hauptschlüssel die Signatur des öffentlichen poll-key. Anschließend wird mit dem öffentlichen poll-key die Stimme sowie ein paar Metadaten verschlüsselt.
+Der Client überprüft mit dem öffentlichen Hauptschlüssel die Signatur des öffentlichen poll-key. Anschließend wird mit dem öffentlichen poll-key die Stimme verschlüsselt.
 
 Das Request-Body ist fast wie bisher.
 
@@ -43,22 +41,6 @@ Der Key `value` wird verschlüsselt. Die anderen Keys sind im Klartext.
 
 In das verschlüsselten `value`-object wird ein vom Client zufällig
 gewähltes Token geschrieben.
-
-Außerdem speichert der Client seinen
-Vote-Weight. Das Ist der Wert, der im Key user/vote_weight steht.
-Bisher wurde der Wert vom Server eingesetzt. Durch die
-Verschlüsselung geht das nicht mehr. Der Client muss exakt den Wert
-nutzen, der in der Datenbank steht. Anderenfalls wird seine Stimme
-als ungültig zurückgewiesen.
-
-[Der Vote-Weight ist problematisch. Dieser wird am Ende zusammen mit
-der Stimme veröffentlicht. Wenn jeder Nutzer einen anderen
-Vote-Weight hat, dann kann am Ende ganz leicht ausgelesen werden,
-welche Stimme zu welchem Nutzer gehört.]
-
-Außerdem schreibt in den verschlüsselten Bereich eine qualifizierte Poll-ID. Das ist die Domain der OpenSlides-Instanz (z. B. aus dem Key organization/1/url) sowie die poll id. Zum Beispiel `example.openslides.com/1`.
-
-
 
 Der Request-Body ist Beispielsweise:
 
@@ -73,9 +55,7 @@ Der Request-Body ist Beispielsweise:
             // pollmethod not in (Y, N)
             votes: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
             
-            weight: Decimal(6);
-            token: string;
-            poll_id: string;
+            token: string; // Zufällige Zeichen die nur der Client kennt.
         }))
     }
 
@@ -83,7 +63,7 @@ Der Request-Body ist Beispielsweise:
 Der Client schickt den Request an den Vote-Service.
 
 
-## Validierung durch Vote-Service
+## Validierung und Speichern durch Vote-Service
 
 Der Vote-Service funktioniert fast wie jetzt:
 
@@ -95,36 +75,10 @@ anwesend ist, überprüft, dass der Request-user für den Vote-User
 abstimmen darf (Stimm-Delegierung) und der Vote-User in einer Gruppe
 ist, die abstimmen darf.
 
-Anschließend wird der verschlüsselte Value an
-den Decrypter weitergegeben. Jedoch ohne die user-id. Außerdem
-wird die qualifierzierte poll-id und der Vote-Weight-Wert aus der Datenbank
-für den Nutzer mitgesandt.
-
-
-## Validierung durch den Decrypter
-
-Der Decrypter entschlüsselt die Stimme. Anschließend wird
-sie validiert. Nach der Entschlüsselung wird daher dieser Code
-ausgeführt:
-
-https://github.com/OpenSlides/openslides-vote-service/blob/fad912ac41081796005601849b00dd21ec5f1a50/internal/vote/vote.go#L414-L500
-
-
-Zusätzlich wird überprüft, dass der übergebene Vote-Weight-Wert mit
-dem entschlüsselten Vote-Weight-Wert identisch ist und die verschlüsselte qualifizierte poll_id mit der übergeben poll_id.
-
-Als Rückgabewert wird dem Vote-Service mitgeteilt, ob die Stimme
-valide ist (true oder false). Die entschlüsselte Stimme wird nicht zurückgegeben. Die
-Stimme wird NICHT gespeichert.
-
-
-## Speichern der Stimme
-
-Wenn der Collector die Antwort bekommt, dass die Stimme valide
-ist, dann speichert er im Vote-Backend (Redis oder Postgres) sowohl die
+Anschlißend speichert er im Vote-Backend (Redis oder Postgres) sowohl die
 verschlüsselte Stimme als auch die Information, dass der Nutzer
 abgestimmt hat. In der selben Datenbank-Transaktion wird
-sichergestellt, dass der Nutzer vorher noch nicht abgestimmt hat.
+sichergestellt, dass der Nutzer vorher noch nicht abgestimmt hat und die Abstimmung noch läuft.
 
 Dies entspricht der aktuellen Implementierung des Vote-Service.
 
@@ -144,27 +98,26 @@ Der Vote-Service lädt alle verschlüsselten Stimmen aus dem Backend
 
 ## Entschlüsseln der Ergebnisse
 
-Der Vote-Decrypt-Service entschlüsselt die Stimmen. Anschließend wird die Reihenfolge der
+Der Vote-Decrypt-Service entschlüsselt die Stimmen.
+
+Kann eine stimme nicht entschlüsselt werden, so wird als Platzhalter eine Fake-Stimme eingefügt, die die Fehlermeldung enthält, dass die Stimme nicht entschlüsselt werden konnte.
+
+Über alle eingegangenen Stimmen wird ein Hash gebildet. Beim ersten Request zu einer poll_id wird dieser Hash gespeichert. Bei allen weiteren Requests wird der Hash mit dem bereits gespeicherten Hash verglichen. Stimmt er nicht überein, dann wurden andere Daten gesendet und das Request wird abgewiesen.
+
+Anschließend wird die Reihenfolge der
 Stimmen zufällig getauscht. Die Liste der entschlüsselten Stimmen
 wird an den Vote-Service zurückgegeben. Zum Beispiel:
 
 [{
-   votes: {<option_id>: <amount>} | 'Y' | 'N' | 'A'};
-   token: string;
-   weight: decimal(6);
-   poll_id: string;
+   "votes": "Y",
+   "token": "abc",
   },{
-   votes: {<option_id>: <amount>} | 'Y' | 'N' | 'A'};
-   token: string;
-   weight: decimal(6);
-   poll_id: string;
-}]
+   "votes": "N",
+   "token": "123",
+  }]
 
 Die Liste der Werte wird mit dem Hauptschlüssel signiert und die
 Signatur mit zurückgegeben.
-
-Es wird erneut nichts gespeichert. Geht beim Vote-Service etwas
-schief, kann das selbe Request mehrfach gesandt werden.
 
 
 ## Auswerten der Abstimmung
@@ -183,19 +136,17 @@ Wie jetzt auch schon sendet das OpenSlides-Backend nach dem erfolgreichen Speich
 
 Der Collector löscht hieraufhin alle Informationen zur Abstimmung (die verschlüsselten Stimmen) aus dem Vote-Backedn.
 
-Der Decrypter löscht hieraufhin den poll-key. Anschließend ist der Decrypter nicht mehr in der Lage Votes für diese Abstimmung entgegenzunehmen. Anschließend signiert er das audit-log und sendet über den Collector an OpenSlides zurück.
+Der Decrypter löscht hieraufhin den poll-key und den oben angelegten Hash. Anschließend ist der Decrypter nicht mehr in der Lage Votes für diese Abstimmung zu entschlüsseln.
 
-Geht bei dem Request etwas schief, kann das OpenSlides-Backend erneut das Clear-Request absenden. Das Audit-Log wird dann erneut zurückgegeben.
-
-Es ist unschädlich, wenn der poll-key sich in einem Backup befindet und daher nicht endgültig gelöscht werden kann. Wichtig ist nur, dass der Decrypter nach einem Clear-Request keinen Zugriff mehr auf den poll-key hat.
+Es ist unschädlich, wenn der poll-key sich in einem Backup befindet und daher nicht endgültig gelöscht werden kann. Wichtig ist nur, dass der Decrypter nach einem Clear-Request keinen Zugriff mehr auf den poll-key hat. Der richtige Begriff ist daher nicht "löschen" sondern "sperren".
 
 
 ## Überprüfung durch die Clients
 
-Die Client erhalten nun die signierte Liste der Abstimmungsergebnisse sowie das signierte audit-log. Sie überprüfen mit dem öffentlichen Hauptschlüssel, ob die Daten verändert wurden. Da der Client sein Token kennt, überprüft
-er, ob seine Stimme in der Liste finden kann und ob diese richtig. Außerdem überprüft ob die Anzahl der Stimmen in der List richtig ist. Hierfür muss der Client während der Abstimmung wissen, wieviele User Stimmberechtigt waren. Im audit log wird kontrolliert, ob es Auffälligkeiten gibt.
+Die Client erhalten nun die signierte Liste der Abstimmungsergebnisse. Sie überprüfen mit dem öffentlichen Hauptschlüssel, ob die Daten verändert wurden. Da der Client sein Token kennt, überprüft
+er, ob seine Stimme in der Liste finden kann und ob diese richtig. Außerdem überprüft ob die Anzahl der Stimmen in der List richtig ist. Hierfür muss der Client während der Abstimmung wissen, wieviele User Stimmberechtigt waren.
 
-Optional kann der Client den signierte Abstimmungsliste und den Auditlog durch eine externe software überprüfen. Diese externe software könnte der vote-decrypt-service sein oder ein weiterer "vote-validate-service". Auch eine unabhängige "validate-App" wäre möglich.
+Optional kann der Client den signierte Abstimmungsliste durch eine externe software überprüfen. Diese externe software könnte der vote-decrypt-service sein oder ein weiterer "vote-validate-service". Auch eine unabhängige "validate-App" wäre möglich.
 
 
 # Kommunikation zwischen Collector und Decrypter
@@ -209,7 +160,7 @@ Hierbei kann optional sichergestellt werden, dass kein Man in the middle angriff
 
 # Setup des vote-decrypt-service
 
-Das setup eines separat betriebenen vote-decrypt-service ist möglichst einfach. Es wird keine Datenbank benötigt. Die wenigen Daten, die gespeichert werden müssen, werden direkt auf der Festplatte abgelegt. Dies ist der audit log sowie die poll-keys zusammen mit den poll-meta-data.
+Das setup eines separat betriebenen vote-decrypt-service ist möglichst einfach. Es wird keine Datenbank benötigt. Die wenigen Daten, die gespeichert werden müssen, werden direkt auf der Festplatte abgelegt. Dies sind pro poll der poll-key zusammen mit dem entschlüsselungs-hash.
 
 Alternativ zum Speichern der Daten auf der Festplatte, wird es auch möglich sein die Daten in eine Postgres-Datenbank zu speichern.
 
@@ -244,8 +195,6 @@ ausliefern, der die Signatur falsch prüft, da die Client den
 Datenblob auch manuell prüfen können. Entweder im Terminal oder über
 einen externen service.
 
-Der Vote-Service-Admin kann eine Stimme nicht mit unterschiedlichen Poll-Meta-Daten an den Vote-Decrypt-Service übersenden um so über unterschiedliche Rückgaben der Validate-Funktion Rückschlüsse auf die Stimme zu erhalten. Denn der Vote-Service-Admin kann pro Poll-ID nur ein Satz an Poll-Meta-Daten übergeben. Durch die in der verschlüsselten Stimme enthaltene qualifizierte poll-id wird sichergestellt, dass nur dieser eine Datensatz für die validierung verwendet wird.
-
 Mögliche Angriffe sind folgende:
 
 
@@ -254,13 +203,6 @@ Mögliche Angriffe sind folgende:
 Der Vote-Service-Admin betreibt illegal seinen eigenen vote-decrypt-service und teilt den Usern über die Konfig die URL zu seinem eigenen Service mit. Diese bekommen den den öffentlichen Hauptschlüssel des falschen vote-decrypt-service.
 
 Dieser Angriff fällt auf, wenn die Clients die Signatur des Hauptschlüssels über eine sichere Quelle überprüfen.
-
-
-## Vote-Service-Admin markiert User über Vote-Weight
-
-Der Vote-Weight ist eine Dezimal-Zahl mit 6 Stellen. Ohne das Ergebnis wesentlich zu manipuliern kann der Admin jedem User ein individuelles Vote-Weight geben (User1: 1.000001, User2: 1.000002, etc). Am Ende wird der Vote-Weight zu jeder Stimme veröffentlicht. Der Admin weiß daher, wer wie abgestimmt hat.
-
-Dieser Angriff fällt auf, wenn die Nutzer am Ende die Gesamtstimmliste erhalten. Alternativ könnte Nutzern bei der Abstimmung der eigene Vote-Weight angezeigt werden, welcher in den verschlüsselten Bereich der Vote geschrieben wird. In diesem Fall fällt der Angriff bereits vor der Stimmabgabe auf.
 
 
 ## Manipulierte Client-Software
@@ -290,57 +232,46 @@ Dieser Angriff fällt nur auf, wenn Nutzer später beweisen könnten, dass sie n
 
 ## Abfangen und einzelnes entschlüsseln der Stimmen
 
-Der Vote-Service-Admin kann die eingehenden Requests (welche sowohl die User-ID als auch die verschlüsselte Stimme enthalten) überwachen und dann jeweils einzeln einen `vote-results` Request zum Vote-Decrypt-Service schicken, der nur genau eine Stimme enthält. Der Vote-Decrypt-Service wird diese ordnungsgemäß entschlüsseln, die nicht vorhandene Reihenfolge vertauschen und das entschlüsselte Ergebnis zurückgeben. Somit erfährt der Vote-Service-Admin, wer wie abgestimmt hat.
+Der Admin kann bei einer Person herausfinden, wie diese Abgestimmt hat, wenn er dafür in Kauf nimmt, dass die Abstimmung ungültig wird. Er sendet dafür die eine Stimme an zur Entschlüsselung an den decrypt service. Dieser entschlüsselt die Stimme. Da es nur eine Stimme gibt, kann die Reihenfolge nicht geändert werden und der ADmin erfährt, wie diese eine Stimme unverschlüsselt aussieht.
 
-Dieser Angriff fällt nach der Abstimmung im Audit-Log auf. Jeder `vote-result` request wird mit der Anzahl der übergebenen Stimmen überprüft. Sind hier viele Requests mit unterschiedlicher Anzahl an Votes vorhanden, dann gilt die Abstimmung als manipuliert.
+Allerdings kann der Admin anschließend die anderen Stimme nicht mehr entschlüsseln, da dies zu einem anderen Entschlüsselungs-Hash führen würde. Insbesondere kann er die anderen Stimmen nicht unter einer anderen poll_id an den decrypter senden, da dann die Stimmen mit einem anderen Poll_key verschlüsselt sind.
 
-Der Angriff ist nur möglich, bevor das `clear`-request an den Decrypter gesandt wurde. Danch kann der poll-key nicht mehr verwendet werden. Eine Abstimmung darf daher nur als nicht manipuliert gelten, wenn der letzte Eintrag im audit-log ein `clear`-request ist.
+Der Angriff kann nicht dadurch abgewehrt werden, dass der der vote-decrypt-service die Stimmen nur dann entschlüsselt, wenn mindestens X stimmen übergeben werden. Denn der OpenSlides-Admin kann ohne probleme X Fake-Stimmen erstellen und mit dem öffentlichen poll_key verschlüsseln. Wenn er die Fake-Stimmen und die eine User-Stimme übersendet und entschlüsseln lässt, dann kann er in der Rückgabeliste ohne Probleme seine eigenen Stimmen aussortieren und erhält nur die User-Stimme.
+
+Eine Verteidigung gegen diesen Angriff existiert noch nicht.
 
 
 # Performance
 
-Die Performance dürfte nicht viel schlechter sein als der aktuelle
-Vote-Service. Vorausgesetzt ist natürlich eine schnelle
-Netzwerkverbindung zwischen Vote-Service und Vote-Decrypt-Service. Da
-die Requests parallel gesandt werden, dürfte sich die
-Gesamtzeit nicht verschlechtern. Nur jeder Nutzer muss die Zeit des
-Roundtripps zwischen den Services länger warten (wenige Millisekunden).
+Die Performance ist identisch wie der aktuelle
+Vote-Service.
 
-Außerdem kommt die Entschlüsselung hinzu. Das sollte aber relativ
-schnell gehen. Es ist lediglich mehr CPU im vote-decrypt-Service. Den
-Vote-Decrypt-Service sollte gut skaliert werden können. Jedenfalls die `validate` requests, da bei diesen keine Daten gespeichert werden müssen, auch keine Einträge in das audit-log.
+Erst am Ende einer Abstimmung müssen die Einzelstimmen entschlüsselt werden.
 
 
 # Interface der Services
 
 Das Interface des Vote-Service verändert sich nicht. Nur die Rückgabe
 des Stop-Request ist nicht mehr die Einzellstimmen, sondern der
-Vote-Blob mit Signatur. Außerdem gibt das Clear-Request nun den audit-log zurück, der in der Datenbank gespeichert werden muss. Das Backend muss beim Stoppen einer Abstimmung entsprechend angepasst werden. 
+Vote-Blob mit Signatur. Das Backend muss beim Stoppen einer Abstimmung entsprechend angepasst werden. 
 
-Der Vote-Decrypt-Serivce hat vier URLs. Alle urls werden nur vom Vote-Service aufgerufen, es ist aber unkritisch, wenn
-jemand anderes diese aufruft.
-
+Der Vote-Decrypt-Serivce hat drei URLs. Alle urls werden nur vom Vote-Service aufgerufen, es ist aber unkritisch, wenn
+jemand anderes diese aufruft. Alle urls sind idempotent.
 
 ## vote-start
 
-Erhält und speichert die poll-meta-data. Erzeugt einen asymetrischen poll-key und gibt den öffentlichen zurück.
-
-
-## vote-validate
-
-Nimmt eine verschlüsselte Stimme und vote-metadaten entgegen und teilt mit, ob
-die stimme valide ist.
+Erzeugt einen asymetrischen poll-key und gibt den öffentlichen Key zurück.
 
 
 ## vote-results
 
 Nimmt eine Liste von verschlüsselten Stimmen entgegen und gibt diese
-entschlüsselt in zufälliger Reihenfolge zurück.
+entschlüsselt in zufälliger Reihenfolge zurück. Speichert den Hash und stellt sicher, dass dieser bei weiteren Requests nicht unterschiedlic hist.
 
 
 ## vote-clear
 
-Löscht den poll-key und gibt das audit-log zurück.
+Löscht alle Daten zu einer Poll
 
 
 # Kryptograhie
@@ -372,13 +303,11 @@ Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gl
 
 Die Verschlüsselung passiert verteilt in jedem Client. Die Geschwindigkeit beim verschlüsseln sollte daher keine rolle spielen.
 
-Alle stimmen werden zweimal entschlüsselt. Einmal zur validierung während der Abstimmung und einmal zum erstellen des Ergebnisses am Ende der Abstimmung.
+Die Entschlüsselung passiert in einem Request. Grundsätzlich sind es gleichviele einzel-votes. Eine parallelisieung sollte (auf die Anzahl der CPU-Kerne) möglich sein. Ein solcher Request ist zwar nicht zeitkrisch, sollte jedoch nicht mehr als ein paar Sekunden dauern. Während dem Request dürfte es keine weiteren Anfragen an den Decrypter geben.
 
-Zeitkritisch ist die Entschlüsselung zur Validierung. Die Validierung passiert innerhalb eines "vote"-requests eines Clients. Der Client erwartet daher eine schnelle Rückgabe. Viele dieser Requests werden gleichzeitig abgesendet. Es sollte daher möglich sein viele tausend einzelne votes in unter einer Sekunde zu entschlüsseln.
-
-Die Entschlüsselung am Ende passiert in einem Request. Grundsätzlich sind es gleichviele einzel-votes. Eine parallelisieung sollte (auf die Anzahl der CPU-Kerne) möglich sein. Ein solcher Request ist zwar nicht zeitkrisch, sollte jedoch nicht mehr als ein paar Sekunden dauern. Während dem Request dürfte es keine weiteren Anfragen an den Decrypter geben.
+Die Besonderheit ist, dass nicht ein großer Datenblob entschlüsselt wird, sondern viele kleine. Bei einer hybriden Verschlüsselung müssen daher sehr viele AES-Schlüssel mit dem asymetrischen Verfahren entschlüsselt werden. Das asymetrische Verfahren sollte daher schnell sein.
 
 
 ## Signieren 
 
-Durchd den Hauptschlüssel werden die öffentlichen poll-keys sowie die Liste aller Stimmen und das autit-log signiert. Dies passiert immer in nicht kritischen Momenten. Die Signatur des poll-keys muss nur für den Zeitraum der Abstimmung halten. Die signatur für die Gesamtliste und den Audit-Log sollte jedoch für einen längeren Zeitraum die Echtheit beweisen können.
+Durchd den Hauptschlüssel werden die öffentlichen poll-keys sowie die Liste aller Stimmen und das autit-log signiert. Dies passiert immer in nicht kritischen Momenten. Die Signatur des poll-keys muss nur für den Zeitraum der Abstimmung halten. Die signatur für die Gesamtliste sollte jedoch für einen längeren Zeitraum die Echtheit beweisen können.
