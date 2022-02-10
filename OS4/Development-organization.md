@@ -17,6 +17,26 @@ Do not forget to set the project to *OpenSlides 4*, so the github automation put
 
 If this issue blocks your work, set the `blocker` label and maybe inform the person who can resolve it directly.
 
+### Creating Issues & Pull Requests
+
+When creating issues or pull requests in OS4 repositories, all important metadata should be filled out. Here is a full overview on what should be set:
+
+#### Issues
+
+- Assignees: It should be empy until someone takes the issue to work on it and then assigns himself.
+- Labels: Assign suitable labels depending on the repository and issue. If in doubt, consult with the rest of the team, e.g. for priorization of issues (see below for more details)
+- Projects: Always select "OpenSlides 4". New issues are automatically inserted into the "To do" column. If the priority is low enough or the exact details still need to be specified, you can also move it to "Backlog/Discussion".
+- Milestone: If the issue is urgent enough that it affects the operation of the productive operation (either by being a bug that needs fixing or by being a required feature), assign it to `4.0`. If it can wait, assign it to `4.1`/`4.x`. Also see below for more details.
+
+#### Pull Requests
+
+- Reviewers: assign someone (or multiple people) who should review your PR (if in doubt, consult the list of ownerships in the OS wiki: https://openslides-intern.intevation.de/Entwicklung/Services). If it is not ready yet, leave empty until someone should review it.
+- Assignees: Assign yourself.
+- Labels: Copy the labels from the issue.
+- Projects: Always select "OpenSlides 4". New pull requests are automatically inserted into "Work in progress". As soon as your pull request is ready for review, move it to "Review in progress" (and assign reviewers).
+- Milestone: Copy the milestone from the issue.
+- Linked Issues: Link the issue(s) that this pull requests resolves. Also possible by using keywords: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
+
 ## Meaning of assignments in Backlog and To do
 
 Formerly, we used assignments as both a "reservation" and an indication that someone is working on the issue. The "reservation" results in many issues be assigned (even in the backlog!) that no one is actively working on.
