@@ -2,13 +2,13 @@
 
 Der Vote-Service besteht aus zwei Komponenten. Dem Collector und dem Decrypter. 
 
-Der Collector entspricht dem aktuellen Vote-Service. Er nimmt die Steuerungsbefehle des OpenSlides-backend entgegen, sowie die einzelnen Stimmen der Nutzer.
+Der Collector entspricht dem aktuellen Vote-Service. Er nimmt die Steuerungsbefehle des OpenSlides-Backends entgegen, sowie die einzelnen Stimmen der Nutzer.
 
-Der Decrypter hat zugriff auf die privaten krypografischen Schlüssel. Nur er ist in der Lage die verschlüsselten Stimmen der Clients zu öffnen.
+Der Decrypter hat Zugriff auf die privaten krypografischen Schlüssel. Nur er ist in der Lage die verschlüsselten Stimmen der Clients zu öffnen.
 
-Der Vote-Service wird entweder mit beiden Komponenten zusammen gestartet oder nur mit dem Collector. Im zweiten Fall muss ein separater Vote-Decrypt-Service gestartet werden. Dieser sollte von einer neutralen dritten Partei in auf einem eigenen Server betrieben werden.
+Der Vote-Service wird entweder mit beiden Komponenten zusammen gestartet oder nur mit dem Collector. Im zweiten Fall muss ein separater Vote-Decrypt-Service gestartet werden. Dieser sollte von einer neutralen dritten Partei auf einem separaten Server betrieben werden.
 
-Dem Decrypter wird beim Start ein asynchrones Schlüsselpaar übergeben: den Hauptschlüssel. Nur
+Dem Decrypter wird beim Start ein asynchrones Schlüsselpaar übergeben: der Hauptschlüssel. Nur
 der Decrypter darf den geheimen Hauptschlüssel kennen.
 
 Der Vote-Decrypt-Service hat keinen Zugriff auf den Datastore oder
