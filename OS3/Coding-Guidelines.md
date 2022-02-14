@@ -29,12 +29,18 @@ To fulfill the _single responsibility principle_, every class must do only one t
 
 # Structuring of functions
 
+## Implementation
+
 When implementing a function, follow these steps:
 
 - Each function should have a maximum of twenty lines. If this maximum will be exceeded, it is an indication that a part of the function could be extracted as an additional function, which can be called. However, it is not bad, if a function have more than twenty lines, but hold it readable.
 - Each function should do only one thing. Sometimes, to achieve a feature, multiple things have to be done. Then, there can be a function, which makes use of multiple functions and delegates data between them.
 - Each operation block should have a maximal depth of two. This means, a block (of an `if`, `for`, etc.) should be surrounded only one time by another block. If more blocks are needed, extract these blocks into another function and call it.
 - Work on class variables. If it is necessary, that a function takes parameters (for example in case of a builder-/factory-function), try to use one or maximal two parameters. If it is necessary, that a function takes more than two parameters, use for example an object that share data.
+
+## Return values & errors
+
+Do not try to return any error codes. Something like `{ isValid: false }` is an anti-pattern. Instead, throw an error. The best way is to create custom error-classes, which will be thrown. Thus, code can be executed depending on the class.
 
 # Naming of variables, functions & classes
 
