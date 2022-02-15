@@ -1,12 +1,12 @@
 ## Payload
-```
+```js
 {
 // Required
     committee_id: committee/meeting_ids;
     name: string;
 
 // Optional, modified the template_for_committee_id relation
-    set_as_template: boolean;
+    template_for_committee_id: Id;
 
 // Optional
     description: string;
