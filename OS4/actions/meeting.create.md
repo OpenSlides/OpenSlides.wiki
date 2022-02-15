@@ -6,7 +6,7 @@
     name: string;
 
 // Optional, modified the template_for_committee_id relation
-    template_for_committee_id: Id;
+    set_as_template: boolean;
 
 // Optional
     description: string;
