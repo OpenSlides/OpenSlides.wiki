@@ -1,5 +1,5 @@
 ## Payload
-```
+```js
 {
 // Required
     id: Id;
@@ -150,7 +150,7 @@
 
 // Group E
     organization_tag_ids: Id[];
-    set_as_template: boolean;
+    template_for_committee_id: Id;
 
 // Group F
     jitsi_domain: string;
