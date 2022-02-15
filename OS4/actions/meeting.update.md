@@ -150,7 +150,7 @@
 
 // Group E
     organization_tag_ids: Id[];
-    template_for_committee_id: Id;
+    set_as_template: boolean;
 
 // Group F
     jitsi_domain: string;
