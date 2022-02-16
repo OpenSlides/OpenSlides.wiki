@@ -163,6 +163,8 @@
 ## Action
 Updates the meeting.
 
+If `set_as_template` is `True`, `template_for_committee_id` has to be set to the given committee_id. If it is `False`, it has to be set to `None`.
+
 ## Permissions
 - Users with `meeting.can_manage_settings` can modify group A
 - Users with `user.can_manage` can modify group B
