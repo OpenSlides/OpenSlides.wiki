@@ -2,22 +2,30 @@
 ```
 {
 // Required
-    title: string;
-    meeting_id: Id;
+    owner_id: Id;
     file: string; // base64 encoded
     filename: string;
+    title: string;
 
 // Optional
-    access_group_ids: Id[];
     parent_id: Id;
+    access_group_ids: (group/mediafile_access_group_ids)[];  // only for meeting-wide mediafiles
+    token: string,                                           // only for organization-wide mediafiles
 }
 ```
 
 ## Action
-The parent (`parent_id`; if given) must be a directory (flag `mediafile/is_directory`). The access groups and parent must be from the same meeting. The created mediafile is not a directory, so `mediafile/is_directory` must be set to false. The `create_timestamp` must be set. Additional fields must be filled:
-- `inherited_access_group_ids` and `is_public` must be set. See [[Mediafiles]].
+
+The given `owner_id` determines whether a meeting-wide or an organization-wide mediafile is uploaded. See [[Mediafiles]] for more details.
+
+The `parent_id`, if given, must be a directory (flag `mediafile/is_directory`) and belong to the same `owner_id`. The combination of `title` and `parent_id` must be unique (a file with one title can only exist once in a directory). `access_group_ids` can only be given for meeting-wide mediafiles and must then belong to the meeting given in `owner_id`. `token` can only be given for organization-wide mediafiles and must be unique across all of them.
+
+Additional fields to set:
+- `is_directory` must be set to `false`.
+- `create_timestamp` must be set to the current timestamp.
+- `inherited_access_group_ids` and `is_public` must be calculated in case of a meeting-wide mediafile.
 - `mimetype` is guessed by the `filename`.
-- `pdf_information`: If the mimetype is `aplication/pdf` this pbject needs to be filled:
+- `pdf_information`: If the mimetype is `aplication/pdf` this object needs to be filled:
     ```
     {
         pages: number;
@@ -29,7 +37,5 @@ The parent (`parent_id`; if given) must be a directory (flag `mediafile/is_direc
 
 The `file` is not stored into the datastore but uploaded to the mediaservice.
 
-A `list_of_speakers` will be created always on uploading a mediafile, so the field can be considered `required`. But it can't be set `required`, because the mediafile-directory has no speakers list and prevents the technical setting of `required` for the collection `mediafile`.
-
 ## Permissions
-The request user needs `mediafile.can_manage`.
+The request user needs `mediafile.can_manage` for meeting-wide mediafiles or the OML `can_manage_organization` for organization-wide mediafiles.

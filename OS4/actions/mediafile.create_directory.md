@@ -3,18 +3,25 @@
 {
 // Required
     title: string;
-    meeting_id: Id;
+    owner_id: Id;
 
 // Optional
-    access_group_ids: (group/mediafile_access_group_ids)[];
     parent_id: Id;
+    access_group_ids: (group/mediafile_access_group_ids)[];
 }
 ```
 
 ## Action
-The parent (`parent_id`; if given) must be a directory (flag `mediafile/is_directory`). The access groups and parent must be from the same meeting. The created mediafile is a directory, so `mediafile/is_directory` must be set to true. The `create_timestamp` must be set. Additional fields must be filled:
-- `inherited_access_group_ids` and `is_public` must be set. See [[Mediafiles]].
-- `mimetype`, `pdf_information`, `filesize`, `filename` are set to `null`.
+
+The given `owner_id` determines whether a meeting-wide or an organization-wide mediafile is uploaded. See [[Mediafiles]] for more details.
+
+The `parent_id`, if given, must be a directory (flag `mediafile/is_directory`) and belong to the same `owner_id`. The combination of `title` and `parent_id` must be unique (a file with one title can only exist once in a directory). `access_group_ids` can only be given for meeting-wide mediafiles and must then belong to the meeting given in `owner_id`.
+
+Additional fields to set:
+- `is_directory` must be set to `true`.
+- `create_timestamp` must be set to the current timestamp.
+- `inherited_access_group_ids` and `is_public` must be calculated in case of a meeting-wide mediafile.
+- `mimetype`, `pdf_information`, `filesize`, `filename` and `token` must be left empty.
 
 ## Permissions
-The request user needs `mediafile.can_manage`.
+The request user needs `mediafile.can_manage` for meeting-wide mediafiles or the OML `can_manage_organization` for organization-wide mediafiles.
