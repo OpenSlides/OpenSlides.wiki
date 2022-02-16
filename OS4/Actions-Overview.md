@@ -3,8 +3,6 @@
 - [[committee.create]]
 - [[committee.delete]]
 - [[committee.update]]
-- [[resource.delete]]
-- [[resource.upload]]
 - [[organization.update]]
 - [[organization.initial_import]]
 
