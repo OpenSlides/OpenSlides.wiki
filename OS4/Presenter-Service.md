@@ -2,7 +2,6 @@ The presenter service is the counterpart of the action service: Instead of writi
 
 These are the available presenters:
 - [[check_mediafile_id]]
-- [[check_resource_id]]
 - [[get_forwarding_meetings]]
 - [[get_meetings]]
 - [[get_users]]
