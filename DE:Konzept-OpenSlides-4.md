@@ -520,7 +520,7 @@ Routing im Client:
 - Datastore Writer 9011
 - Autoupdate 9012
 - Vote 9013
-- Projector 9014
+- Vote-decrypt 9014
 - [WSProxy](https://github.com/openslides/openslides-wsproxy) 9015
 
 ## Anonymous
