@@ -8,4 +8,3 @@
 ## Worth reading
 
 - [[Coding-Guidelines]]
-- [[Guideline for Issues and Pull Requests]]
