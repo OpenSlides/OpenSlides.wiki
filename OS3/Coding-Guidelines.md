@@ -1,3 +1,5 @@
+Following these guidelines will let writing readable and maintainable code and developing a resilient software.
+
 # Primary goal
 
 The goal when developing software is to achieve _high cohesion_ and _loose coupling_.
