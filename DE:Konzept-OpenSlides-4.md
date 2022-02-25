@@ -419,6 +419,8 @@ Die [Smells und Heuristiken](https://moderatemisbehaviour.github.io/clean-code-s
 
 Das Design eines Services muss die fünf Design-Prinzipien von _SOLID_ einhalten. Dies wird durch das TDD begünstigt, da man durch die Tests gezwungen ist, eine überzeugende Abstraktion und De-Isolation im Quelltext zu haben.
 
+Siehe [[Coding-Guidelines]], um einen Überblick zu bekommen.
+
 ## 23) Migrationen
 Zwei Vorschläge (TODO):
 
