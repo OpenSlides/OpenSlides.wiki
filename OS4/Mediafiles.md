@@ -25,4 +25,6 @@ Files (images/fonts) can be used as logos and fonts per meeting, see the `used_a
 
 Organization-wide mediafiles follow the same basic structure, but cannot have `[inherited_]access_group_ids` and therefore neither `is_public` set, since there are no organization-wide groups. Instead, they can have a `token`. If a mediafile has a token, it is accessible by anyone, even users which are not logged in. This feature is necessary to provide dynamic control of the design, e.g. fonts and logos.
 
+Also, all other meeting-specific relations like `attachment_ids`, `used_as_logo_$_in_meeting_id` cannot be set for organization-wide mediafiles.
+
 Since organization-wide mediafiles don't have any other way to control permissions and visibility, every logged-in user can see them and no permission checks have to done.
