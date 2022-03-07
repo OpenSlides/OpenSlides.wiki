@@ -12,7 +12,7 @@
 
 ## Action
 Updates the request user. For `about_me_$` the user can only update the values for meetings the user is assigned to.
-Remove starting and trailing spaces from `username`.
+Removes starting and trailing spaces from `username`.
 
 ## Permissions
 The user must not be the anonymous.
