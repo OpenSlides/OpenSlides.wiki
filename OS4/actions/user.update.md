@@ -50,6 +50,7 @@ Updates a user.
 * The field `organization_management_level` can only be set as high as the request users `organization_management_level`.
 * The `username` must be unique within all users.
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* Remove starting and trailing spaces from `username`, `first_name` and `last_name`
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
 
