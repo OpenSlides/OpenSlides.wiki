@@ -49,9 +49,10 @@ Creates a user.
 * If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
 * If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* Remove starting and trailing spaces from `username`, `first_name` and `last_name`
 
 ### Generate a username
-If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)).
+If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)). Remove all spaces from a generated username.
 
 Check, if the generated username is unique. If not do the following in a loop:
 
