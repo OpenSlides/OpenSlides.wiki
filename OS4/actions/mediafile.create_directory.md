@@ -1,9 +1,9 @@
 ## Payload
-```
+```js
 {
 // Required
     title: string;
-    owner_id: Id;
+    owner_id: Fqid;
 
 // Optional
     parent_id: Id;
