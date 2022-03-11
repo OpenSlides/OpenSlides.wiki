@@ -1,8 +1,8 @@
 ## Payload
-```
+```js
 {
 // Required
-    owner_id: Id;
+    owner_id: Fqid;
     file: string; // base64 encoded
     filename: string;
     title: string;
