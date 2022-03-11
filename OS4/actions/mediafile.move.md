@@ -3,7 +3,7 @@
 {
     ids: Id[]
     parent_id: Id | null;
-    owner_id: Id;
+    owner_id: Fqid;
 }
 ```
 
