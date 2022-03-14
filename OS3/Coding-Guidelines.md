@@ -53,3 +53,4 @@ E.g. ask yourself "If it ...".
 
 - [[Typescript Coding Guidelines]]
 - [[HTML Coding Guidelines]]
+- [[Angular Coding Guidelines]]
