@@ -22,8 +22,7 @@ This action is not allowed for analog polls, use [[option.update]] to manipulate
  - `<option_id>` must be integers of valid option ids for this poll, but not the global option
 
 Notes for pollmethod in (Y, N):
- - amounts must be integer numbers >= 0.
- - amounts must be 0 or 1
+ - amounts must be integer numbers >= 0 and <= `poll/max_votes_per_option`.
  - The sum of all amounts must be >= `poll/min_votes_amount` and <= `poll/max_votes_amount`
 
 For more details, see [[voting#cast-a-ballot]]
