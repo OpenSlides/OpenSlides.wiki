@@ -80,7 +80,7 @@ The payload for [[poll.vote]] describes the possibilities on how to vote:
 
 In general, exactly one of the four possibilities for `value` must be given and the last three ones are for global votes. If one is given and the corresponding `global_*` is false, this will raise an error. If an option is omitted, no votes are created for the option. At least one option with one vote has to be present. This is enforced through `min_votes_amount` since it must always be >= 1.
 
-For the pollmethod `Y` and `N` the amount of votes is provided by the client and must be an integer >= 0. The value can only be 0 or 1. The sum of all votes must be >= `min_votes_amount` and <= `max_votes_amount`.
+For the pollmethod `Y` and `N` the amount of votes is provided by the client and must be an integer >= 0. The sum of all votes must be >= `min_votes_amount` and <= `max_votes_amount`. On each option there the number can not be bigger then `poll/max_votes_per_option`.
 
 For other poll methods, the value per candidate is provided. `A` is only valid for the pollmethod `YNA`. Currently, there is no possibility to provide multiple votes per candidate for the pollmethods `YN` and `YNA`. There is no check for min/max number of votes.
 
