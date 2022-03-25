@@ -21,6 +21,7 @@ Creates a new motion change recommendation. The `creation_time` must be set to t
 Two change recommendations are *disjunct*, if the intervals given by `line_from` and `line_to` are not overlapping. Given two change recommendations `a` and `b`: They are disjunct, if one of these conditions is true:
 - `a.line_from < b.line_from` and `a.line_to < b.line_from`
 - `a.line_from > b.line_to` and `a.line_to > b.line_to`
+
 as `a.line_from <= a.line_to` stated, it could be simplified to. If one of these conditions is true:
 - `a.line_to < b.line_from`
 - `a.line_from > b.line_to`
