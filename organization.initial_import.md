@@ -12,6 +12,8 @@ The data is the only field in the payload.
 
 * The database must be empty
 * The data has to be validated
+* The data must have a valid migration index with key `_migration_index`, that is greater or equal 1 and not greater than the MI from backend source code. If it is smaller then the action tries to import the data. On success there will be a hint in the result `Data imported, but must be migrated!`. In this state the service doesn't accept any action commands until the migration is done.
+* The database will be set to the migration index of the data.
 
 ## Permissions
 This action is an internal action and should technically only be reachable from inside the docker network.
