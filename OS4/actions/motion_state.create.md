@@ -13,7 +13,7 @@
     allow_create_poll: boolean;
     allow_submitter_edit: boolean;
     allow_motion_forwarding: boolean;
-    allow_motion_set_created: boolean;
+    set_created_timestamp: boolean;
     set_number: boolean;
     show_state_extension_field: boolean;
     merge_amendment_into_final: number;
@@ -24,7 +24,7 @@
 
 ## Action
 Creates a new state for a workflow.
-`allow_motion_set_created` is only allowed to be set `True` for 1 state in a workflow
+`set_created_timestamp` is only allowed to be set `True` for 1 state in a workflow
 
 ## Permissions
 The request user needs `motion.can_manage`.
