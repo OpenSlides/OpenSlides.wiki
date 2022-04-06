@@ -1,5 +1,13 @@
 The project management board: https://github.com/orgs/OpenSlides/projects/1
 
+## Start developing
+
+Before anyone develops on OS4, they have to set the correct remote repos. Our convention is to fork the OpenSlides repo (and the sub-repos to which a developer wants to contribute). Then, the developer set their own (forked) repo as "origin" and the OpenSlides' one as "upstream". Afterwards, the workflow is the following: 
+1. Checkout a new branch (it is a good common to reference an issue, the developer wants to resolve, in the name of the new branch)
+2. Start developing
+3. Changes have to be pushed to the remote "origin"'s branch (by `git push -u origin <branch>`)
+4. Then, create a pull request (PR) to the OpenSlides corresponding repository
+
 ## Backlog and To Do
 In the *Backlog* column all new issues are inserted, that do not require a fix/implementation in the near future. If an issue is urgent (blocker/high), it can be added directly to *To Do* with the correct labels set.
 
