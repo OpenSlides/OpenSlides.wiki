@@ -68,7 +68,7 @@ There are some fields that need special attention:
 
 Another things to do when creating a motions:
 - Set the field `sequential_number`: It is the `max+1` of `sequential_number` of all motions in the same meeting. If there are no other motions in this meeting (e.g. this is the first one), it gets 1.
-- Set timestamps: `created` and `last_modified`
+- Set timestamp: `last_modified` always and set `created` only, if the first motion_state of the workflow has the flag `set_created_timestamp` set.
 - Field `number`: Attention, it is a string, even if the field is named `number`. Note that the `number` must be unique within the meeting if it is set (so all numbers with length > 0 are unique). See the next paragraph how to get a value for `number`.
 
 ### Determinate a value for `number`
