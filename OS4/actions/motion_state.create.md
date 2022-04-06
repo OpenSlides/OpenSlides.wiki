@@ -24,6 +24,7 @@
 
 ## Action
 Creates a new state for a workflow.
+`allow_motion_set_created` is only allowed to be set `True` for 1 state in a workflow
 
 ## Permissions
 The request user needs `motion.can_manage`.
