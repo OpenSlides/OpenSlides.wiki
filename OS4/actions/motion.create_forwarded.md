@@ -28,8 +28,12 @@ The original motion must be updated as well (this is done by the automatic relat
 * `all_origin_ids` of the newly created motion must be set to `all_origin_ids` of the origin motion plus the given `origin_id`. It is important that the id is appended at the end of the list, since the order of this field represents the order of the tree in case a motion of the tree is deleted.
 * The id of the newly created motion must be added to the `all_derived_motion_ids` field of all motions in the `all_origin_ids` field of this motion. Order is not important here.
 
+### New user in receiving meeting
+
+* A new user on committee level will be generated automatically _inactive_ with meeting standard group and committee's name. This user is stored in the committee as `forwarding_user` and used in further forwardings, if necessary with new membership in standard group of new meetings.
+
 ## Permissions
-The request user needs `motion.can_forward_to_this` in the target meeting. The request user additionally needs `motion.can_manage` in the source meeting of the _origin motion_.
+The request user needs `motion.can_forward` in the source meeting. `motion.can_manage` is not explicitly needed for the request user, because it is included. There are no rights needed in the receiving meeting.
 
 ### Exceptions
 
