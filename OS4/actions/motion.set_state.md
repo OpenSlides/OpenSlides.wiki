@@ -8,6 +8,7 @@
 
 ## Action
 The `state_id` must be a next or previous state as the current motions state.
+The field `created` must be set, if the new state has the `set_created_timestamp`. If it is set, don't change it to prevent modification of created-date.
 
 The field `number` is potentially updated from the motion. This procedure diverges slightly from the [[motion.create]] one, but is essentially equal. Diverging steps are marked with CHANGED/NEW. This is the procedure to determine what to set for the field `number`:
   * If the motion already has a non-empty `number` or `meeting/motions_number_type` == `"manually"` or not `state.set_number`: Stop. We should not set the number automatically
