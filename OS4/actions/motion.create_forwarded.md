@@ -32,6 +32,10 @@ The original motion must be updated as well (this is done by the automatic relat
 
 * A new user on committee level will be generated automatically _inactive_ with meeting standard group and committee's name. This user is stored in the committee as `forwarding_user` and used in further forwardings, if necessary with new membership in standard group of new meetings.
 
+### State needs to allow forwarding
+
+* The origin state must allow forwarding (`allow_motion_forwarding` must be set to True).
+
 ## Permissions
 The request user needs `motion.can_forward` in the source meeting. `motion.can_manage` is not explicitly needed for the request user, because it is included. There are no rights needed in the receiving meeting.
 
