@@ -27,7 +27,6 @@
 
 ## Action
 All ids in `next_state_ids`/`previous_state_ids` must belong to the same workflow (this is not a tree, but a graph, so no checks for cycles, or any special checks).
-`set_created_timestamp` is only allowed to be set `True` for 1 state in a workflow. 
 
 ## Permissions
 The request user needs `motion.can_manage`.
