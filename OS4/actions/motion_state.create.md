@@ -24,7 +24,6 @@
 
 ## Action
 Creates a new state for a workflow.
-`set_created_timestamp` is only allowed to be set `True` for 1 state in a workflow
 
 ## Permissions
 The request user needs `motion.can_manage`.
