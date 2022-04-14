@@ -4,6 +4,13 @@
 {
   meeting_id: Id;
   committee_id: Id;  // optional: target committee for cloned meeting
+  welcome_title: str;
+  description: str;
+  start_time: timestamp;
+  end_time: timestamp;
+  location: str;
+  organization_tag_ids: List[Id];
+  name: str;
 }
 ```
 
@@ -15,6 +22,11 @@ A differing committee_id can be given, otherwise the committee_id
 will be cloned untouched. 
 
 It has to be checked, whether the organization.limit_of_meetings is unlimited(=0) or lower than the active meetings in organization.active_meeting_ids, if the new meeting is not archived (`is_active_in_organization_id` is set)
+
+### Pre Updating fields
+
+The fields `welcome_title, description, start_time, end_time, location, organization_tag_ids, name` could be updated for the 
+cloned meeting. If name is not updated this way, it gets the suffix _- Copy_.
 
 ## Permission
 
