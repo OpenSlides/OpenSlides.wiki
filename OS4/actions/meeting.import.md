@@ -2,6 +2,7 @@
 ```
 {
   committee_id: Id;
+  migration_index: positive int;
   meeting: File; // JSON file with Object<MeetingImportData>
 }
 ```
