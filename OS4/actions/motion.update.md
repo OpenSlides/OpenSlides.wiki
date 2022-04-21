@@ -43,3 +43,4 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `origin`
     * `supporters_id`
     * `recommendation_extension`
+    * `start_line_number`
