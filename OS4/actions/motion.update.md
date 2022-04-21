@@ -21,6 +21,7 @@
     tag_ids: Id[];
     attachment_ids: Id[];
     workflow_id: Id;
+    start_line_number: int;
 }
 ```
 
