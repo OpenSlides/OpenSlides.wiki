@@ -28,7 +28,7 @@ It has to be checked, whether the organization.limit_of_meetings is unlimited(=0
 
 ### Pre Updating fields
 
-The fields `welcome_title, description, start_time, end_time, location, organization_tag_ids, name, admin_ids` could be updated for the 
+The fields `welcome_title, description, start_time, end_time, location, organization_tag_ids, name` could be updated for the 
 cloned meeting. If name is not updated this way, it gets the suffix _- Copy_.
 
 ## Permission
