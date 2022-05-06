@@ -2,7 +2,7 @@
 
 ```js
 {
-  meeting_id: Id;    // optional required
+  meeting_id: Id;    // required
   committee_id: Id;  // optional: target committee for cloned meeting
   welcome_title: str;
   description: str;
