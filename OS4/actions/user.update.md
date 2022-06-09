@@ -47,7 +47,7 @@
 
 ## Action
 Updates a user.
-* The field `organization_management_level` can only be set as high as the request users `organization_management_level`.
+* The field `organization_management_level` can only be set as high as the request users `organization_management_level`. A user cannot withdraw/change his own OML "superadmin" or set himself inactive.
 * The `username` must be unique within all users.
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
