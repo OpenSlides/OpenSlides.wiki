@@ -11,6 +11,7 @@ All projector management actions:
 ### `projector.create`
 Payload
 
+```js
     // Required
     name: string;
     meeting_id: Id;
@@ -32,13 +33,16 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
+    used_as_projection_default_for: ProjectionDefault[];
     used_as_default_$_in_meeting_id
+```
 
 All color strings must match `^#[0-9a-f]{6}$`
 
 ### `projector.update`
 Payload
 
+```js
     // Required
     id: Id;
 
@@ -60,7 +64,15 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
+    used_as_projection_default_for: ProjectionDefault[];
     used_as_default_$_in_meeting_id
+```
+
+```js
+    enum ProjectionDefault {
+        agenda_item
+    }
+```
 
 All color strings must match `^#[0-9a-f]{6}$`
 
