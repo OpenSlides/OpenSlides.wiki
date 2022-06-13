@@ -276,6 +276,8 @@ If the motion has a recommendation (`motion/recommendation_id` is set):
    }
    ```
    `yes`, `no` and `abstain` are only available, if the `poll/state` is `"published"`, otherwise the keys are omitted.
+   `text` and `content_object` are only injected if the corresponding key is present in the option. This especially means that `GetTitleInformation` is not called if the `content_object_id` of the option is empty.
+
 - `global_option`: Use `poll/global_option_id` to fill this object:
   ```
   {
