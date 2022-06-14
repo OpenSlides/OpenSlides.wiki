@@ -70,7 +70,21 @@ Payload
 
 ```js
     enum ProjectionDefault {
-        agenda_item
+      - agenda_all_items
+      - topics
+      - list_of_speakers
+      - current_list_of_speakers
+      - motion
+      - amendment
+      - motion_block
+      - assignment
+      - user
+      - mediafile
+      - projector_message
+      - projector_countdowns
+      - assignment_poll
+      - motion_poll
+      - poll
     }
 ```
 
