@@ -33,8 +33,7 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_projection_default_for: ProjectionDefault[];
-    used_as_default_$_in_meeting_id
+    used_as_default_$_in_meeting_id: ProjectionDefault[];
 ```
 
 All color strings must match `^#[0-9a-f]{6}$`
@@ -64,8 +63,7 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_projection_default_for: ProjectionDefault[];
-    used_as_default_$_in_meeting_id
+    used_as_default_$_in_meeting_id: ProjectionDefault[];
 ```
 
 ```js
