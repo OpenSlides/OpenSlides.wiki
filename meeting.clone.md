@@ -13,6 +13,7 @@
   name: str;
   user_ids: Id[];
   admin_ids: Id[];
+  set_as_template: boolean;  // default False
 }
 ```
 
@@ -30,6 +31,7 @@ It has to be checked, whether the organization.limit_of_meetings is unlimited(=0
 
 The fields `welcome_title, description, start_time, end_time, location, organization_tag_ids, name` could be updated for the 
 cloned meeting. If name is not updated this way, it gets the suffix _- Copy_.
+If set_as_template is given, template_for_organization_id has to be set to 1.
 
 ## Permission
 
