@@ -12,6 +12,11 @@
     privacy_policy: string;
     login_text: string;
     theme_id: Id;
+
+    users_email_sender: string;
+    users_email_replyto: string;
+    users_email_subject: string;
+    users_email_body: text;
     
 // Group B
     enable_electronic_voting: boolean;
