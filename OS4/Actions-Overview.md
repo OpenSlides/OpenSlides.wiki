@@ -199,7 +199,7 @@
 - [[topic.update]]
 
 ## Users
-
+- [[user.assign_meetings]]
 - [[user.create]]
 - [[user.delete]]
 - [[user.forget_password]]
