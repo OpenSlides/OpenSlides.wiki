@@ -16,15 +16,20 @@ This feature should be used to add a user to many (100-1000?) different groups (
 ### Detailed
 Go thru all meetings:
 
-* If it finds the group with the name `group_name` in the meeting, add user to that group.
-* If it doesn't find the group in the meeting and the user is not in the meeting, add the user to the default group.
-* If it doesn't find the group in the meeting and the user is already in the meeting, do nothing.
+* If it finds the group with the name `group_name` in the meeting, add user to that group, if the user isn't already member of this group.
+* If it doesn't find the group with the name `group_name` in the meeting and the user is not in the meeting, add the user to the default group.
+* If it doesn't find the group with the name `group_name` in the meeting and the user is already in the meeting, do nothing.
 
-If it doesn't the group in at least one meeting, throw an `ActionException`.
-Return meeting_ids and what case it was the in result.
+If it doesn't find the `group_name` in at least one meeting, throw an `ActionException`.
+Returns dictionary with `"succeeded": [meeting_ids], "standard_group": [meeting_ids], "nothing": [meeting_ids]`.
 
 ## Permissions
-TODO
+Analogue to action `user.update` the request user must satisfy at least one of:
+- the OML `can_manage_users`
+- For each meeting:
+  * `user.can_manage` for the meeting, OR
+  * The CML `can_manage` for the committee of the meeting
+
  
 
 
