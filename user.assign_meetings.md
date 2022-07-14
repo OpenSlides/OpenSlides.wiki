@@ -24,11 +24,7 @@ If it doesn't find the `group_name` in at least one meeting, throw an `ActionExc
 Returns dictionary with `"succeeded": [meeting_ids], "standard_group": [meeting_ids], "nothing": [meeting_ids]`.
 
 ## Permissions
-Analogue to action `user.update` the request user must satisfy at least one of:
-- the OML `can_manage_users`
-- For each meeting:
-  * `user.can_manage` for the meeting, OR
-  * The CML `can_manage` for the committee of the meeting
+The request user must satisfy the OML `can_manage_users`
 
  
 
