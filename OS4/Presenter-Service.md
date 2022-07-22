@@ -1,6 +1,7 @@
 The presenter service is the counterpart of the action service: Instead of writing, data can be read. Just a few presenters are available for read-actions that cannot be done by the autoupdate. One example is getting the time of the server with the `servertime` presenter.
 
 These are the available presenters:
+- [[check_database]]
 - [[check_mediafile_id]]
 - [[get_forwarding_meetings]]
 - [[get_meetings]]
