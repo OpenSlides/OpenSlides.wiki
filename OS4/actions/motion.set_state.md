@@ -7,7 +7,8 @@
 ```
 
 ## Action
-The `state_id` must be a next or previous state as the current motions state.
+The `state_id` must be a next or previous state as the current motions state, except if the request user has `motion.can_manage_metadata`, in which case all states of the same workflow are valid.
+
 The field `created` must be set, if the new state has the `set_created_timestamp`. If it is set, don't change it to prevent modification of created-date.
 
 The field `number` is potentially updated from the motion. This procedure diverges slightly from the [[motion.create]] one, but is essentially equal. Diverging steps are marked with CHANGED/NEW. This is the procedure to determine what to set for the field `number`:
