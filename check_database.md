@@ -5,6 +5,13 @@
 ```
 
 # Returns
+If okay:
+```
+{
+    ok: boolean,
+}
+```
+else:
 ```
 {
     ok: boolean,
