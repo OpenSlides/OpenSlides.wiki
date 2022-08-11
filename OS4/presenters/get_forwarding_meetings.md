@@ -14,7 +14,7 @@
         id: Id
         name: string
         default_meeting_id: Id
-        meeting: [{id: Id, name: string}, ...]
+        meeting: [{id: Id, name: string, start_time:timestamp|null, end_time:timestamp|null}, ...]
     },
     ...
 ]
