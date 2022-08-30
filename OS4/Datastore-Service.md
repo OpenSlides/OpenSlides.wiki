@@ -78,7 +78,7 @@ interface ErrorResponse {
         InvalidRequestData |
         ModelDoesNotExistData |
         ModelExistData |
-        ModelMotDeletedData |
+        ModelNotDeletedData |
         ModelLockedData |
         InvalidDatastoreState;
 }
@@ -381,11 +381,14 @@ Type Filter = And | Or | Not | FilterOperator
 /**
  * The filter predicate. M[field] states the value of the field of a model M.
  * For all operations the predicate if true, if `M[field] <op> value` is true.
+ *
+ * In this case, `~=` is the case-insensitive equality operator and `%=` translates
+ * to the Postgres `ILIKE` operator with support for the wildcards `_` and `%`. 
  */
 Interface FilterOperator {
     field: Field;
     value: Value | null;
-    operator: '=' | '!=' | '<' | '>' | '>=' | '<=';
+    operator: '=' | '!=' | '<' | '>' | '>=' | '<=' | '~=' | '%=';
 }
 
 Interface Not {
