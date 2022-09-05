@@ -55,7 +55,7 @@ Updates a user.
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
 
 ## Permissions
-If the OML of the request user is lower than the OML of the user to update, the request should fail.
+If the OML of the request user is lower than the OML of the user to update, only meeting-specific fields (groups B and C) are allowed to be changed. If any other fields are present in the payload, the request must fail.
 
 Group A:
 
