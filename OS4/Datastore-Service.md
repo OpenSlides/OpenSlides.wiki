@@ -226,6 +226,13 @@ Event ModifiedFieldsEvent on topic ModifiedFields {
  */
 reserveIds(collection: Collection, amount: number): Id[]
 
+/**
+ * Deletes all history information from all positions. Use with caution, because this will
+ * make it impossible for the end user to access these positions!
+ * Url: POST to /internal/datastore/writer/delete_history_information
+ */
+delete_history_information(): void
+
 
 // Reader
 // Note: Different host and port than the writer!
