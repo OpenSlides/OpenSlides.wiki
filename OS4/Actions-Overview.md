@@ -5,6 +5,7 @@
 - [[committee.update]]
 - [[organization.update]]
 - [[organization.initial_import]]
+- [[organization.delete_history_information]]
 
 ## Agenda item
 
