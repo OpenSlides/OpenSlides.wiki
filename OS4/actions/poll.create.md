@@ -59,6 +59,8 @@ The options must be unique in the way that each non-empty `text` and non-empty `
 
 If the `type` is `pseudoanonymous`, `is_pseudoanonymized` has to be set to `true`.
 
+If the `content_object_id` points to a `motion` and the `motion_state` of the motion misses `allow_create_poll`, it is forbidden to create a poll.
+
 ## Permissions
 The request user needs:
 - `motion.can_manage_polls` if the poll's content object is a motion
