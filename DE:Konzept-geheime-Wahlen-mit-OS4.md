@@ -18,7 +18,7 @@ Der decrypter hat keinen Zugriff auf den Datastore oder andere Services innerhal
 
 ## Vorbereitung der Clients
 
-Vor den Abstimmungen erhalten die Clients den öffentlichen Hauptschlüssel von OpenSlides. Sie können den Fingerprint des Schlüssels sicherstellen, dass der Schlüssel nicht verfälscht wurde. Den Fingerprint des Hauptschlüssels müssen sie über eine sichere, vom OpenSlides Betreiber unabhängige Quelle erhalten.
+Vor den Abstimmungen erhalten die Clients den öffentlichen Hauptschlüssel von OpenSlides im vote-decrypt-Service. Sie können den Fingerprint des Schlüssels sicherstellen, dass der Schlüssel nicht verfälscht wurde. Den Fingerprint des Hauptschlüssels müssen sie über eine sichere, vom OpenSlides Betreiber unabhängige Quelle erhalten.
 
 
 ## Starten einer Abstimmung
