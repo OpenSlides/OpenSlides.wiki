@@ -1,21 +1,20 @@
 # User API von OpenSlides 4
 
-Um auf die Nutzerdaten von OpenSlides 4 zugreifen zu können müssen mit
-verschiedenen Services des OpenSlides-Servers kommuniziert werden.
+Um auf die Nutzerdaten von OpenSlides 4 zugreifen zu können muss mit
+verschiedenen Services von OpenSlides kommuniziert werden.
 
 
 ## Authentifizierung
 
-Um auf die Daten zugreifen zu können wird ein Zugangstoken benötigt. Dies ist
-ausschließlich über einen OpenSlides-User-Account möglich, welcher über nötigen
-Rechte verfügt.
+Zur authentifizierung wird ein Zugangstoken benötigt. Dies ist ausschließlich
+über einen OpenSlides-User-Account möglich welcher über nötigen Rechte verfügt.
 
 
 ### Login
 
-Ein Login ist über den [[Auth-Service]] möglich.
+Der Login ist über den [[Auth-Service]] möglich.
 
-Ein Beispielsrequest mit curl sieht wie folgt aus:
+Ein Beispielsrequest mit [curl](https://curl.se/) sieht wie folgt aus:
 
 ```
 curl -k -D - -H "Content-Type: application/json" https://localhost:8000/system/auth/login -d '{"username":"admin","password":"admin"}'
@@ -38,12 +37,12 @@ gesetzt werden. Hier ein Beispiel:
 ```
 
 Die beiden Tokens sind im [jwt](https://jwt.io/) Format. Der Payload beider
-Tokens enthalten das Feld `userId`. Über diesen Weg ist es möglich die User ID
-des Nutzers herauszufinden, für den das Login Request gesendet wurde.
+Tokens enthalten das Feld `userId`. Über auslesen des Tokens ist es möglich die
+User ID des Nutzers herauszufinden, für den das Login Request gesendet wurde.
 
 In allen folgenden Beispielen werden die beiden auth Tokens zur besseren
-Lesbarkeit ausgeblendet. Damit die Beispiele funktionieren müssen sie immer
-angegeben werden.
+Lesbarkeit ausgeblendet. Damit die Beispiele funktionieren müssen die Tokens
+übergeben werden.
 
 
 ## Daten abrufen
@@ -55,7 +54,8 @@ Referenzen verbunden. Über das Request-Format ist es möglich den Referenzen zu
 "folgen". Die Anfrage muss jedoch immer bei einem konkreten Objekt mit einer
 bestimmten ID  beginnen. Es ist über den Autoupdate Service nicht möglich User
 oder andere Objekte anhand eines Feldes zu "suchen". Beispielweise ist es nicht
-möglich einen Nutzer anhand seines Nutzernamens abzurufen.
+möglich einen Nutzer anhand seines Nutzernamens oder seiner E-Mail-Adresse
+abzurufen.
 
 Das Format wird auf der Seite des [[Autoupdate-Service]] abstrakt beschrieben.
 Die möglichen Felder werden in der
@@ -66,15 +66,15 @@ Im folgenden werden einige Beispiele genannt. Im ersten Beispiel wird das
 vollständige Request dargestellt, in allen weiteren Beispielen wird nur noch der
 Request-Body dargestellt.
 
-Über das Attribute `single=true` wird das Request nach der Rückgabe beendet,
-wie es bei den meisten HTTP-Requests üblich ist. Wird das Attribute weggelassen,
+Über das Attribute `single=true` wird das Request nach der Rückgabe beendet, wie
+dies bei den meisten HTTP-Requests üblich ist. Wird das Attribute weggelassen,
 dann bleibt die Verbindung offen. Änderung sich die angefragten Daten, dann
 werden diese über die Verbindung gepusht.
 
-Der Response ist im [json line format](https://jsonlines.org/). Jede Zeile ist
-ein JSON-Objekt mit Keys und Values. Ein Key ist eine sogenannte 'Full Qualified
-ID'. Er besteht immer aus drei Teilen: Dem Namen der Collection, der ID und den
-Feldnamen. Die Teile werden durch ein `/` getrennt. Zum Beispiel:
+Der Rückgabewert ist im [json line format](https://jsonlines.org/). Jede Zeile
+ist ein JSON-Objekt mit Keys und Values. Ein Key ist eine sogenannte 'Full
+Qualified ID'. Er besteht immer aus drei Teilen: Dem Namen der Collection, der
+ID und dem Feldnamen. Die Teile werden durch ein `/` getrennt. Zum Beispiel:
 `user/1/username`. Der Value ist der Wert des Feldes als JSON.
 
 Angefragte Felder die nicht existieren oder für die der anfragende Nutzer keine
@@ -116,8 +116,8 @@ curl -k https://localhost:8000/system/autoupdate?single=true -d '[{"collection":
 ### Username von allen Nutzern eines Meetings
 
 Ein Nutzer gehört zu einem Meeting, wenn er in einer Gruppe des Meetings ist.
-Das folgende Request gibt daher zu einem Meeting alle Gruppen und von diesen
-Gruppen alle Nutzer.
+Das folgende Request gibt zu einem Meeting alle Gruppen und von diesen Gruppen
+alle Nutzer zurück.
 
 ```json
 [{
@@ -142,10 +142,35 @@ Gruppen alle Nutzer.
 ```
 
 
+### Name aller Gruppen eines Meetings
+
+```json
+[{
+    "collection": "meeting",
+    "ids": [1],
+    "fields": {
+        "group_ids": {
+            "type": "relation-list",
+            "collection": "group",
+            "fields": {
+                "name": null
+            }
+        }
+    }
+}]
+```
+
+Über die Keys des Rückgabeobjektes erhält man eine Zuordnung von Gruppen-ID zu Gruppenname. Diese Information ist für schreibe Operationen wichtig. 
+
+```json
+{"group/1/name":"Default","group/2/name":"Admin","group/3/name":"Staff","group/4/name":"Committees","group/5/name":"Delegates","meeting/1/group_ids":[1,2,3,4,5]}
+```
+
+
 ## Daten schreiben
 
-Die Userdaten werden über das Backend geändert. Alle Änderungen erfolgen über
-eine sogenannte action. Jede action wird an die URL
+Die Userdaten werden über das Backend manipuliert. Alle Änderungen erfolgen über
+eine sogenannte Action. Jede Action wird an die URL
 `/system/action/handle_request` gesendet. Es wird ein `POST` Request mit einem
 JSON-Body erwartet. Beispielsweise:
 
@@ -155,7 +180,7 @@ curl -k -H "content-type: application/json"  https://localhost:8000/system/actio
         "action": "user.create",
         "data": [
             {
-                "username": "new-user2",
+                "username": "new-user",
                 "default_password": "sicher",
                 "is_active": true
             }
@@ -172,8 +197,7 @@ Eine Übersicht über alle Actions und deren Payload findet sich auf [im Wiki](h
 
 Die meisten Actions haben abgesehen von der Erfolgsmeldung keine Rückgabe. Die
 geänderten Daten müssen über den Autoupdate-Service abgerufen werden. Bei
-`Create` Actions wird in der Regel die ID des neu angelegten Objekts
-zurückgegeben.
+`Create` Actions wird in die ID des neu angelegten Objekts zurückgegeben.
 
 Über die Entwicklertools der Webbrowser können alle ausgehenden Requests
 betrachtet werden. Auf diese Weise lässt sich leicht feststellen, welche Action der OpenSlides-Client verwendet und welcher Payload gesandt wird. Im folgenden ein paar Beispiele:
