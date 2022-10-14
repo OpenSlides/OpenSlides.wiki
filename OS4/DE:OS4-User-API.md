@@ -144,4 +144,100 @@ Gruppen alle Nutzer.
 
 ## Daten schreiben
 
-TODO
+Die Userdaten werden über das Backend geändert. Alle Änderungen erfolgen über
+eine sogenannte action. Jede action wird an die URL
+`/system/action/handle_request` gesendet. Es wird ein `POST` Request mit einem
+JSON-Body erwartet. Beispielsweise:
+
+```
+curl -k -H "content-type: application/json"  https://localhost:8000/system/action/handle_request -d  '[
+    {
+        "action": "user.create",
+        "data": [
+            {
+                "username": "new-user2",
+                "default_password": "sicher",
+                "is_active": true
+            }
+        ]
+    }
+]'
+```
+
+Mit jedem Request können mehrere verschiedene Actions gesendet werden. Von jeder
+Action können mehrere Datensätze übergeben werden. Alle Actions in einem Request
+werden von OpenSlides als eine atomare Änderung betrachtet.
+
+Eine Übersicht über alle Actions und deren Payload findet sich auf [im Wiki](https://github.com/OpenSlides/OpenSlides/wiki/Actions-Overview).
+
+Die meisten Actions haben abgesehen von der Erfolgsmeldung keine Rückgabe. Die
+geänderten Daten müssen über den Autoupdate-Service abgerufen werden. Bei
+`Create` Actions wird in der Regel die ID des neu angelegten Objekts
+zurückgegeben.
+
+Über die Entwicklertools der Webbrowser können alle ausgehenden Requests
+betrachtet werden. Auf diese Weise lässt sich leicht feststellen, welche Action der OpenSlides-Client verwendet und welcher Payload gesandt wird. Im folgenden ein paar Beispiele:
+
+
+### Anlegen von zwei anwesenden Nutzern in einem Meeting.
+
+Es werden zwei Nutzer im Meeting 1 in der Gruppe `Delegierte` angelegt. Das die
+Gruppen-ID der Gruppe `Delegierte` die Nummer `5` ist, muss über den
+Autoupdate-Service herausgefunden werden.
+
+```json
+[
+    {
+        "action": "user.create",
+        "data": [
+            {
+                "username": "new-user1",
+                "default_password": "sicher",
+                "is_active": true,
+                "is_present_in_meeting_ids": 1,
+                "group_$_ids": {"1": [5]}
+            },
+            {
+                "username": "new-user2",
+                "default_password": "sicher",
+                "is_active": true,
+                "is_present_in_meeting_ids": 1,
+                "group_$_ids": {"1": [5]}
+            }
+        ]
+    }
+]
+```
+
+### Ändern des Namens eines Nutzers
+
+```json
+[
+    {
+        "action": "user.update",
+        "data": [
+            {
+                "id": 1,
+                "first_name": "Hans",
+                "last_name": "Glück"
+            }
+        ]
+    }
+]
+```
+
+
+### Löschen eines Nutzers
+
+```json
+[
+    {
+        "action": "user.delete",
+        "data": [
+            {
+                "id": 2
+            }
+        ]
+    }
+]
+```
