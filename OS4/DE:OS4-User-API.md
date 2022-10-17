@@ -218,14 +218,14 @@ Autoupdate-Service herausgefunden werden.
                 "username": "new-user1",
                 "default_password": "sicher",
                 "is_active": true,
-                "is_present_in_meeting_ids": 1,
+                "is_present_in_meeting_ids": [1],
                 "group_$_ids": {"1": [5]}
             },
             {
                 "username": "new-user2",
                 "default_password": "sicher",
                 "is_active": true,
-                "is_present_in_meeting_ids": 1,
+                "is_present_in_meeting_ids": [1],
                 "group_$_ids": {"1": [5]}
             }
         ]
