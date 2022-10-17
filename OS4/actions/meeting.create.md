@@ -4,6 +4,7 @@
 // Required
     committee_id: committee/meeting_ids;
     name: string;
+    language: string;
 
 // Optional
     description: string;
@@ -38,6 +39,8 @@ If a meeting is created, `assignment_poll_default_type` should be `analog` and `
 If a meeting is created, `assignment_poll_default_group_ids` and `motion_poll_default_group_ids` should have the Delegates group.
 
 If `set_as_template` is given, `template_for_organization_id` has to be set to `1`.
+
+It translates created objects (eg. groups, workflow, states, ...) to the given language `language`. 
 
 ## Permissions
 The user must have CML `can_manage`.
