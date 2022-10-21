@@ -8,6 +8,7 @@
     name: string;
     read_group_ids: Id[];
     write_group_ids: Id[];
+    submitter_can_write: boolean;
 }
 ```
 
