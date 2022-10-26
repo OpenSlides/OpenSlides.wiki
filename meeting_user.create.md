@@ -24,7 +24,7 @@ This action is part of the remove template fields feature.
 ```
 
 ## Action
-The action creates a user_meeting item.
+The action creates a meeting_user item.
 
 ## Permissions
 The request user needs `user.can_manage`.
