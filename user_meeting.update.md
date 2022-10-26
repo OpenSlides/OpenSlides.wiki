@@ -25,5 +25,5 @@ This action is part of the remove template fields feature.
 Updates a user_meeting.
 
 ## Permissions
-See group B of [[user.update]]
+The request user needs `user.can_manage`.
 
