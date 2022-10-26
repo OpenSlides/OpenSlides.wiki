@@ -27,4 +27,4 @@ This action is part of the remove template fields feature.
 The action creates a user_meeting item.
 
 ## Permissions
-See group B permissions of [[user.create]]
+The request user needs `user.can_manage`.
