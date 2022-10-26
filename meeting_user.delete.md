@@ -9,7 +9,7 @@ This action is part of the remove template fields feature.
 ```
 
 ## Action
-Deletes a user_meeting.
+Deletes a meeting_user.
 
 ## Permissions
 The request user needs `user.can_manage`.
