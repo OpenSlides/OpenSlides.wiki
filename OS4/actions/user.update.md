@@ -21,7 +21,7 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
-// Group B
+// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
     number_$: string;
     structure_level_$_ids: Id[];
     vote_weight_$: decimal;
