@@ -12,4 +12,4 @@ This action is part of the remove template fields feature.
 Deletes a user_meeting.
 
 ## Permissions
-See [[users#Permissions-for-altering-a-user]].
+The request user needs `user.can_manage`.
