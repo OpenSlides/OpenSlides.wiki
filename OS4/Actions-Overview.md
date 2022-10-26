@@ -215,9 +215,9 @@
 - [[user.toggle_presence_by_number]]
 - [[user.update]]
 - [[user.update_self]]
-- [[user_meeting.create]]
-- [[user_meeting.update]]
-- [[user_meeting.delete]]
+- [[meeting_user.create]]
+- [[meeting_user.update]]
+- [[meeting_user.delete]]
 
 ## Voting
 
