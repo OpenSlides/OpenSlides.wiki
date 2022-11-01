@@ -1,8 +1,8 @@
 ## Payload
 ```
 {
-    id: Id;
-    user_id: id;
+    id: Id;  // poll.id to vote for
+    user_id: id;  // in case of vote delegation the user to vote for
 
 // pollmethod in (Y, N)
     value: {<option_id>: <amount>} | 'Y' | 'N' | 'A';
