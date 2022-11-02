@@ -11,7 +11,7 @@ This action is part of the remove template fields feature.
     meeting_id: Id;
 
 // Optional
-// Group B
+// Group A
     number: string;
     structure_level: string;
     vote_weight: decimal;
