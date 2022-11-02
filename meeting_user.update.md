@@ -10,7 +10,7 @@ This action is part of the remove template fields feature.
     id: Id;
 
 // Optional
-// Group B
+// Group A
     number: string;
     structure_level_ids: Id[];
     vote_weight: decimal;
