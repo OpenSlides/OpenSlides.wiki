@@ -3,7 +3,7 @@
 {
 // Optional
     username: string;
-    about_me_$: HTML;   This field will be moved to user_meeting in feature_remove_template_fields. You'll have to use https://github.com/OpenSlides/OpenSlides/wiki/meeting_user.update. 
+    about_me_$: HTML;   This field will be moved to user_meeting in feature_remove_template_fields. You'll have to use [meeting_user.update](https://github.com/OpenSlides/OpenSlides/wiki/meeting_user.update). 
     email: string;
     gender: string;
     pronoun: string;
