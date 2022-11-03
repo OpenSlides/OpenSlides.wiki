@@ -20,7 +20,7 @@
     default_number: string;
     default_structure_level: string;
     default_vote_weight: decimal(6);
-    presence: {Id: boolean};
+    presence: {meeting_id: boolean};
 
 // Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
     number_$: string;
