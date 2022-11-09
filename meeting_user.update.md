@@ -27,8 +27,7 @@ This action is part of the remove template fields feature.
 Updates a meeting_user.
 
 ## Permissions
-Group A:
-The request user needs `user.can_manage`.
-Group B:
-The request user needs `user.can_manage` or must be the request user
+Group A: The request user needs `user.can_manage`.
+
+Group B: The request user needs `user.can_manage` or must be the request user
 
