@@ -14,16 +14,21 @@ This action is part of the remove template fields feature.
     number: string;
     structure_level_ids: Id[];
     vote_weight: decimal;
-    about_me: HTML;
     comment: HTML;
 
     vote_delegated_to_id: Id;
     vote_delegations_from_ids: Id[];
+
+// Group B
+    about_me: HTML;
 }
 ```
 ## Action
 Updates a meeting_user.
 
 ## Permissions
+Group A:
 The request user needs `user.can_manage`.
+Group B:
+The request user needs `user.can_manage` or must be the request user
 
