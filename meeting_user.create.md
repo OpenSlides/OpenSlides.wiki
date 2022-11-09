@@ -31,4 +31,4 @@ The action creates a meeting_user item.
 ## Permissions
 Group A: The request user needs `user.can_manage`.
 
-Group B: The request user needs `user.can_manage` or or must be the request user
+Group B: The request user needs `user.can_manage` or must be the request user
