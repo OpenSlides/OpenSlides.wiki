@@ -3,7 +3,7 @@ The user model generally does not belong to a meeting (in contrast to OS3). A us
 ## User scopes
 - _Meeting_: The user is assigned to exactly one meeting and one committee.
 - _Committee_: The user is assigned to exactly one committee and more than one assigned meeting belonging to this committee.
-- _organization_: None of the above: The user is in multiple committees.
+- _Organization_: None of the above: The user is in multiple committees or the user is neither in a meeting nor in a committee.
 
 ## User association to committees
 A user is associated to a committee, if he has a committee_management_level for this committee or is associated via group-membership to minimum 1 meeting of the committee. He will be removed, if this conditions are not fulfilled anymore.
