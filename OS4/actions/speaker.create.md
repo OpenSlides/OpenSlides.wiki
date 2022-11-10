@@ -4,6 +4,8 @@
 // Required
     list_of_speakers_id: Id;
     user_id: Id;
+// in feature_remove_template_fields this is replaced by:
+    meeting_user_id: Id;  
 
 // Optional
     speech_state: string;
