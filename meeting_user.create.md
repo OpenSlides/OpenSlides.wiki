@@ -16,6 +16,8 @@ This action is part of the remove template fields feature.
     structure_level: string;
     vote_weight: decimal;
     comment: HTML;
+    personal_note_ids: Id[];
+    speaker_ids: Id[];
 
 //    vote_delegated_to_id: Id;
 //    vote_delegations_from_ids: Id[];
