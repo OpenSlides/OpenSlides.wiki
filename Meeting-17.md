@@ -7,8 +7,8 @@
 
 ## Teilnehmende
 * Emanuel (Do-Sa)
-* Oskar (ab Do)
-* Norman (ab Do)
+* Oskar (Do-So)
+* Norman (Do-So)
 
 ## Themen
 - OpenSlides 4.1 Planung
