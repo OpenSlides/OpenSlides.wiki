@@ -14,3 +14,4 @@
 * [[Meeting 14]] | Osnabrück, 3.-5.1.2020
 * [[Meeting 15]] | virtuell, 7.-8.1.2021
 * [[Meeting 16]] | Osnabrück, 7.-8.1.2022
+* [[Meeting 17]] | Osnabrück, 12.-14.1.2022
