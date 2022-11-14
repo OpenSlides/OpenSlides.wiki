@@ -9,6 +9,7 @@
 * Emanuel (Do-Sa)
 * Oskar (Do-So)
 * Norman (Do-So)
+* Joshua (Do-Sa)
 
 ## Themen
 - OpenSlides 4.1 Planung
