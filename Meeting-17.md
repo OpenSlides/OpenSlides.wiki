@@ -11,6 +11,7 @@
 * Norman (Do-So)
 * Joshua (Do-Sa)
 * Marcus (Do-Sa)
+* Luisa (Do-Sa)
 
 ## Themen
 - OpenSlides 4.1 Planung
