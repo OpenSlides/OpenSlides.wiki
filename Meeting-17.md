@@ -6,7 +6,7 @@
 * Hotel: [Vienna House Remarque Osnabrück, Natruper-Tor-Wall 1, 49076 Osnabrück](https://www.viennahouse.com/de/remarque-osnabrueck/lage.html) 
 
 ## Teilnehmende
-* Emanuel
+* Emanuel (Do-Sa)
 * Oskar (ab Do)
 * Norman (ab Do)
 
