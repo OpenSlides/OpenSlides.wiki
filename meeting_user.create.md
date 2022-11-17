@@ -18,6 +18,7 @@ This action is part of the remove template fields feature.
     comment: HTML;
     personal_note_ids: Id[];
     speaker_ids: Id[];
+    supported_motion_ids: Id[];
     submitted_motion_ids: Id[];
 
 //    vote_delegated_to_id: Id;
