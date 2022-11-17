@@ -9,7 +9,6 @@
     username: string;
     is_active: boolean;
     is_physical_person: boolean;
-    default_password: string;
     can_change_own_password: boolean;
     gender: string;
     pronoun: string;
@@ -39,6 +38,9 @@
     organization_management_level: string;
 
 // Group F
+    default_password: string;
+
+// Group G
     is_demo_user: boolean;
 }
 ```
@@ -85,8 +87,12 @@ The request user must satisfy at least one of:
 
 Group E:
 
-The request user needs the OML `can_manage_users`.
+The request user needs the OML equal or higher than that he wants to set. So the minimum is `can_manage_users`.
 
 Group F:
+
+The request user needs the permissions under the rules of user_scope, see [[users#Permissions-for-altering-a-user]], but at minimum the OML-Level of the requested user.
+
+Group G:
 
 The request user needs the OML superadmin.
