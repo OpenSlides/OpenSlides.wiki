@@ -14,4 +14,4 @@
 Sets the password of the user given by `id` to `password`. If `set_as_default` is true, the `default_password` is also updated.
 
 ## Permissions
-See [[users#Permissions-for-altering-a-user]].
+See [[users#Permissions-for-altering-a-user]]. Additionally the OML-Level of the request user must be higher or equal than the requested user's one.
