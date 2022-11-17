@@ -20,6 +20,7 @@ This action is part of the remove template fields feature.
     speaker_ids: Id[];
     supported_motion_ids: Id[];
     submitted_motion_ids: Id[];
+    chat_message_ids: Id[];
 
 //    vote_delegated_to_id: Id;
 //    vote_delegations_from_ids: Id[];
