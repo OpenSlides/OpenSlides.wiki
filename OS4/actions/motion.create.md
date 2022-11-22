@@ -7,7 +7,6 @@
 
 // Optional
     number: string;
-    state_extension: string;
     sort_parent_id: Id;
     category_id: Id;
     block_id: Id;
