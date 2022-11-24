@@ -76,6 +76,7 @@
     motions_show_referring_motions: boolean;
     motions_show_sequential_number: boolean;
     motions_recommendations_by: string;
+    motions_block_slide_columns: number;
     motions_statute_recommendations_by: string;
     motions_recommendation_text_mode: string;
     motions_default_sorting: string;
