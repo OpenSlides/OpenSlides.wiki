@@ -12,6 +12,7 @@
 * Joshua (Do-Sa)
 * Marcus (Do-Sa)
 * Luisa (Do-Sa)
+* Finn (ab Sa Nachmittag)
 
 ## Themen
 - OpenSlides 4.1 Planung
