@@ -167,6 +167,30 @@ alle Nutzer zurück.
 ```
 
 
+### Name aller Gruppen eines Users
+
+```json
+[{
+    "collection": "user",
+    "ids": [
+        1
+    ],
+    "fields": {
+        "group_$_ids": {
+            "type": "template",
+            "values": {
+                "type": "relation-list",
+                "collection": "group",
+                "fields": {
+                    "name": null
+                }
+            }
+        }
+    }
+}]
+```
+
+
 ## Daten schreiben
 
 Die Userdaten werden über das Backend manipuliert. Alle Änderungen erfolgen über
