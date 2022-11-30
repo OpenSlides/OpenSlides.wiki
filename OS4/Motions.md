@@ -49,7 +49,7 @@ States hold some information on how to handle motions:
 
 
 ## Motion recommendation
-Next to a state, a motion can have a _recommendation_. The system is activated, if `meeting/motions_recommendations_by` (for motions and amendments) and `meeting/motions_statute_recommendations_by` (for statute amendments) are not empty. This is only checked by the client.
+A motion can have a _recommendation_, which is a recommendation for the next state in workflow to go. The system is activated, if `meeting/motions_recommendations_by` (for motions and amendments) and `meeting/motions_statute_recommendations_by` (for statute amendments) are not empty. This is only checked by the client.
 
 A recommendation is also a state of the same workflow as the motions state, which is used to point to the favorable next state. Only states with the field `recommendation_label` set to a non-empty value can be used as recommendations. A recommendation can be set ([[motion.set_recommendation]]) to a recommendable state or reset to no state at all ([[motion.reset_recommendation]]). If a motion has a recommendation, it can be followed ([[motion.follow_recommendation]]), so the motions state is set to the recommendation. If the new state (the recommendation) has `show_state_extension_field` and `show_recommendation_extension_field` and an actual extension in `motion/recommendation_extension`, this value is copied into `motion/state_extension`.
 
