@@ -13,6 +13,7 @@
 * Marcus (Do-Sa)
 * Luisa (Do-Sa)
 * Finn (ab Sa Nachmittag)
+* Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
 
 ## Themen
 - OpenSlides 4.1 Planung
