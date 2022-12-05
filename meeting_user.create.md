@@ -33,7 +33,7 @@ This action is part of the remove template fields feature.
 ```
 
 ## Action
-The action creates a meeting_user item.
+The action creates a meeting_user item. `vote_delegated_to_id` and `vote_delegations_from_ids` have special checks, see user checks.
 
 ## Permissions
 Group A: The request user needs `user.can_manage`.
