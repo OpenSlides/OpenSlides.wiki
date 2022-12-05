@@ -21,10 +21,11 @@ This action is part of the remove template fields feature.
     supported_motion_ids: Id[];
     submitted_motion_ids: Id[];
     assignment_candidate_ids: Id[];
+    projection_ids: Id[];
     chat_message_ids: Id[];
-
-//    vote_delegated_to_id: Id;
-//    vote_delegations_from_ids: Id[];
+    vote_delegeted_vote_ids: Id[];
+    vote_delegated_to_id: Id;
+    vote_delegations_from_ids: Id[];
 
 // Group B
     about_me: HTML;
