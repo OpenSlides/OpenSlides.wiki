@@ -34,6 +34,22 @@ Payload
 
     // Additional optional fields
     used_as_default_$_in_meeting_id: ProjectionDefault[];
+    // replaced in *feature_remove_template_fields* with:
+    used_as_default_agenda_all_items_in_meeting_id:Id;
+    used_as_default_topics_in_meeting_id:Id;
+    used_as_default_list_of_speakers_in_meeting_id:Id;
+    used_as_default_current_list_of_speakers_in_meeting_id:Id;
+    used_as_default_motion_in_meeting_id:Id;
+    used_as_default_amendment_in_meeting_id:Id;
+    used_as_default_motion_block_in_meeting_id:Id;
+    used_as_default_assignment_in_meeting_id:Id;
+    used_as_default_user_in_meeting_id:Id;
+    used_as_default_mediafile_in_meeting_id:Id;
+    used_as_default_projector_message_in_meeting_id:Id;
+    used_as_default_projector_countdowns_in_meeting_id:Id;
+    used_as_default_assignment_poll_in_meeting_id:Id;
+    used_as_default_motion_poll_in_meeting_id:Id;
+    used_as_default_poll_in_meeting_id:Id;
 ```
 
 All color strings must match `^#[0-9a-f]{6}$`
