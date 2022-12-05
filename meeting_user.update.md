@@ -31,7 +31,7 @@ This action is part of the remove template fields feature.
 }
 ```
 ## Action
-Updates a meeting_user.
+Updates a meeting_user. `vote_delegated_to_id` and `vote_delegations_from_ids` has special checks, see user checks.
 
 ## Permissions
 Group A: The request user needs `user.can_manage`.
