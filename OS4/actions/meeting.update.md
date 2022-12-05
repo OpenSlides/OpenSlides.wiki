@@ -145,6 +145,22 @@
 // Group C
     reference_projector_id: Id;
     default_projector_$_id: Id;
+// replaced in *feature_remove_template_fields* with:
+    default_projector_agenda_all_items_id:Id;
+    default_projector_topics_id:Id;
+    default_projector_list_of_speakers_id:Id;
+    default_projector_current_list_of_speakers_id:Id;
+    default_projector_motion_id:Id;
+    default_projector_amendment_id:Id;
+    default_projector_motion_block_id:Id;
+    default_projector_assignment_id:Id;
+    default_projector_user_id:Id;
+    default_projector_mediafile_id:Id;
+    default_projector_projector_message_id:Id;
+    default_projector_projector_countdowns_id:Id;
+    default_projector_assignment_poll_id:Id;
+    default_projector_motion_poll_id:Id;
+    default_projector_poll_id:Id;
 
 // Group D
     url_name: string;
