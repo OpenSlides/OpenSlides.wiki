@@ -146,20 +146,20 @@ Es ist unschädlich, wenn der Poll-Key sich in einem Backup befindet und daher n
 
 ## Überprüfung durch die Clients
 
-Die Client erhalten nun die signierte Liste der Abstimmungsergebnisse. Sie überprüfen mit dem
+Die Clients erhalten nun die signierte Liste der Abstimmungsergebnisse. Sie überprüfen mit dem
 öffentlichen Hauptschlüssel, ob die Daten verändert wurden. Da der Client sein Token kennt,
-überprüft er, ob seine Stimme in der Liste finden kann und ob diese richtig ist. Außerdem überprüft er,
-ob die Anzahl der Stimmen in der List richtig ist. Hierfür muss der Client während der Abstimmung
+überprüft er, ob er seine Stimme in der Liste finden kann und ob diese richtig ist. Außerdem überprüft er,
+ob die Anzahl der Stimmen in der Liste richtig ist. Hierfür muss der Client während der Abstimmung
 wissen, wie viele User stimmberechtigt waren.
 
-Optional kann der Client den signierte Abstimmungsliste durch eine externe Software überprüfen. Hierdurch wird sichergestellt, das der OpenSlides-Client nicht manipuliert wurde.
+Optional kann der Client die signierte Abstimmungsliste durch eine externe Software überprüfen. Hierdurch wird sichergestellt, das der OpenSlides-Client nicht manipuliert wurde.
 
 
 # Kommunikation zwischen Collector und Decrypter
 
 Die Kommunikation zwischen vote-service und dem decrypter passiert über gRPC.
 
-Hierbei kann optional sichergestellt werden, dass kein Man-in-the-middle-Angriff passiert und nur berechtigte Services miteinander kommunizieren. Dies ist jedoch außerhalb des vorliegenden Konzepts sondern wird über entsprechende Firewall-Regeln bzw. TLS-Zertifikate sichergestellt.
+Hierbei kann optional sichergestellt werden, dass kein Man-in-the-middle-Angriff passiert und nur berechtigte Services miteinander kommunizieren. Dies ist jedoch außerhalb des vorliegenden Konzepts und wird über entsprechende Firewall-Regeln bzw. TLS-Zertifikate sichergestellt.
 
 
 # Setup des decrypters
