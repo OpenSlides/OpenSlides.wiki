@@ -12,7 +12,8 @@
 {
   user_id: Id: {
     collection: String,  # one of "meeting", "committee" or "organization"
-    id: Id
+    id: Id,
+    user_oml: String, # one of "superadmin", "can_manage_organization", "can_manage_users", ""
   }
 }
 ```
