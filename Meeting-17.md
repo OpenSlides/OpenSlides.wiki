@@ -7,14 +7,16 @@
 
 ## Teilnehmende
 * Emanuel (Do-Sa)
-* Oskar (Do-So)
-* Norman (Do-So)
+* Oskar (Do-So)*
+* Norman (Do-So)*
 * Joshua (Do-Sa)
-* Marcus (Do-Sa)
+* Marcus (Do-Sa)*
 * Luisa (Do-Sa)
 * Finn (ab Sa Nachmittag)
 * Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
-* Abdu (Do-So)
+* Abdu (Do-So)*
+
+ *) Unterkunft benötigt
 
 ## Themen
 - OpenSlides 4.1 Planung
