@@ -20,6 +20,7 @@
 
 ## Themen
 - OpenSlides 4.1 Planung
+- SingleSignOn (SSO) via SAML
 - Crypto-Voting
 - Motion Diff serverseitig?
 - CSV Imports serverseitig?
