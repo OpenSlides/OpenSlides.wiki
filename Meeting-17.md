@@ -10,7 +10,7 @@
 * Oskar (Do-So)*
 * Norman (Do-So)*
 * Joshua (Do-Sa)
-* Marcus (Do-Sa)*
+* Marcus (Do-So)*
 * Luisa (Do-Sa)
 * Finn (ab Sa Nachmittag)
 * Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
