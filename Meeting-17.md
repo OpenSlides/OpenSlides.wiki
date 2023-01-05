@@ -6,17 +6,17 @@
 * Hotel: [Vienna House Easy Osnabrück, Neuer Graben 39, 49074 Osnabrück](https://www.viennahouse.com/de/easy-osnabrueck/das-hotel/uebersicht.html) 
 
 ## Teilnehmende
-* Emanuel (Do-Sa)
-* Oskar (Do-So)*
-* Norman (Do-So)*
-* Marcus (Do-So)*
-* Abdu (Do-So)*
-* Johannes (Do-So)*
-* Luisa (Do-Sa)
-* Joshua (Do-Sa)
-* Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
-* Finn (ab Sa Nachmittag)
-* Christian (?)
+1. Emanuel (Do-Sa)
+1. Oskar (Do-So)*
+1. Norman (Do-So)*
+1. Marcus (Do-So)*
+1. Abdu (Do-So)*
+1. Johannes (Do-So)*
+1. Luisa (Do-Sa)
+1. Joshua (Do-Sa)
+1. Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
+1. Finn (ab Sa Nachmittag)
+1. Christian (?)
 
  *) Unterkunft benötigt
 
