@@ -16,6 +16,7 @@
 * Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
 * Abdu (Do-So)*
 * Johannes (Do-So)*
+* Christian (?)
 
  *) Unterkunft benötigt
 
@@ -23,5 +24,7 @@
 - OpenSlides 4.1 Planung
 - SingleSignOn (SSO) via SAML
 - Crypto-Voting
-- Motion Diff serverseitig?
+- Performance AU/Restrictor
+- UI Verbesserungen
 - CSV Imports serverseitig?
+- Motion Diff serverseitig?
