@@ -9,13 +9,13 @@
 * Emanuel (Do-Sa)
 * Oskar (Do-So)*
 * Norman (Do-So)*
-* Joshua (Do-Sa)
 * Marcus (Do-So)*
-* Luisa (Do-Sa)
-* Finn (ab Sa Nachmittag)
-* Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
 * Abdu (Do-So)*
 * Johannes (Do-So)*
+* Luisa (Do-Sa)
+* Joshua (Do-Sa)
+* Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
+* Finn (ab Sa Nachmittag)
 * Christian (?)
 
  *) Unterkunft benötigt
