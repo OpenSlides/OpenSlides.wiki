@@ -17,6 +17,7 @@
 1. Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
 1. Finn (ab Sa Nachmittag)
 1. Christian (?)
+1. Ralf (Fr-Sa)*
 
  *) Unterkunft benötigt
 
