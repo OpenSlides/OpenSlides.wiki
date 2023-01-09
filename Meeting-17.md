@@ -29,3 +29,4 @@
 - UI Verbesserungen
 - CSV Imports serverseitig?
 - Motion Diff serverseitig?
+- Einheitliche Permissions
