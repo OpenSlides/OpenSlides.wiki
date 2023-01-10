@@ -22,10 +22,13 @@
  *) Unterkunft benötigt
 
 ## Themen
+- Transform Data Storage (Templatefelder entfernen, relationales DB-Modell)
+- Performance AU/Restrictor
+
+weitere Themen:
 - OpenSlides 4.1 Planung
 - SingleSignOn (SSO) via SAML
 - Crypto-Voting
-- Performance AU/Restrictor
 - UI Verbesserungen
 - CSV Imports serverseitig?
 - Motion Diff serverseitig?
