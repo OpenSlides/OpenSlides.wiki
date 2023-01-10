@@ -25,7 +25,7 @@
 - Performance AU/Restrictor
 - Transform Data Storage (Templatefelder entfernen, relationales DB-Modell)
 - Permissions (fachlich und technisch vereinheitlichen)
-- UI Verbesserungen
+- UI Verbesserungen (Client Wünsche und Issues)
 - TN-Management
 - SingleSignOn (SSO) via SAML
 - Crypto-Voting
