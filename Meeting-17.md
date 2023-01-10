@@ -29,8 +29,9 @@
 - TN-Management
 - SingleSignOn (SSO) via SAML
 - Crypto-Voting
+- History
+- globale Suche
 
 weitere Themen:
 - OpenSlides 4.1 Planung
-- CSV Imports serverseitig?
 - Motion Diff serverseitig?
