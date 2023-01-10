@@ -19,8 +19,7 @@
     default_number: string;
     default_structure_level: string;
     default_vote_weight: decimal(6);
-    presence: {meeting_id: boolean};
-
+    
 // Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
     number_$: string;
     structure_level_$_ids: Id[];
@@ -54,7 +53,6 @@ Updates a user.
 * The `username` must be unique within all users.
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
-* The `presence` field is set `{<meeting_id>: boolean}` and used to call the `UserSetPresentAction` with meeting and the boolean as present. 
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
 
