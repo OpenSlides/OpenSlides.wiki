@@ -19,6 +19,7 @@
 1. Finn (ab Sa Nachmittag)
 1. Christian (?)
 1. Ralf (Fr-Sa)*
+1. Raimund (Fr-Sa)*
 
  *) Unterkunft benötigt
 
