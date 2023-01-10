@@ -217,7 +217,7 @@ Mit jedem Request können mehrere verschiedene Actions gesendet werden. Von jede
 Action können mehrere Datensätze übergeben werden. Alle Actions in einem Request
 werden von OpenSlides als eine atomare Änderung betrachtet.
 
-Eine Übersicht über alle Actions und deren Payload findet sich auf [im Wiki](https://github.com/OpenSlides/OpenSlides/wiki/Actions-Overview).
+Eine Übersicht über alle Actions und deren Payload findet sich auf [im Wiki](https://github.com/OpenSlides/OpenSlides/wiki/Actions-Overview). Die Seite ist sortiert nach den Objekten, die bearbeitet werden können, und den zugehörigen Aktionen.
 
 Die meisten Actions haben abgesehen von der Erfolgsmeldung keine Rückgabe. Die
 geänderten Daten müssen über den Autoupdate-Service abgerufen werden. Bei
@@ -256,6 +256,7 @@ Autoupdate-Service herausgefunden werden.
     }
 ]
 ```
+Hinweis: Bei bestehenden Nutzern kann die An- oder Abwesenheit nur über die Aktion [[user.set_present]] gesetzt werden.
 
 ### Ändern des Namens eines Nutzers
 
