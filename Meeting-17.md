@@ -15,12 +15,14 @@
 1. Johannes (Do-So)*
 1. Luisa (Do-Sa)
 1. Joshua (Do-Sa)
+1. Magnus (Do-Sa)
+1. Adrian (Do-Sa)
 1. Bastian (Do ab 11 Uhr, Fr ab 13 Uhr, Sa)
-1. Finn (ab Sa Nachmittag)
-1. Christian (Fr/Sa)
+1. Christian (Fr-Sa)
 1. Ralf (Fr-Sa)*
 1. Raimund (Fr-Sa)*
-1. Magnus (Do-Sa)
+1. Finn (ab Sa Nachmittag)
+1. Eric (Sa)
 
  *) Unterkunft benötigt
 
