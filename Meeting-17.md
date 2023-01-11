@@ -20,6 +20,7 @@
 1. Christian (Fr/Sa)
 1. Ralf (Fr-Sa)*
 1. Raimund (Fr-Sa)*
+1. Magnus (Do-Sa)
 
  *) Unterkunft benötigt
 
