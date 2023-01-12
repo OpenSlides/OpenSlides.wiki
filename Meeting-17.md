@@ -24,6 +24,9 @@
 1. Finn (ab Sa Nachmittag)
 1. Eric (Sa)
 1. Sean (Fr)
+1. SLT (Fr)
+
++ 4 ABS (Fr)
 
  *) Unterkunft benötigt
 
