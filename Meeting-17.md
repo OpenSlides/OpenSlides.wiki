@@ -11,7 +11,6 @@
 1. Oskar (Do-So)*
 1. Norman (Do-So)*
 1. Marcus (Do-So)*
-1. Abdu (Do-So)*
 1. Johannes (Do-So)*
 1. Luisa (Do-Sa)
 1. Joshua (Do-Sa)
