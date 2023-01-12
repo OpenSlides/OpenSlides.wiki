@@ -34,7 +34,8 @@ zzgl. 4 ABS (Fr)
 - Performance AU/Restrictor
 - Transform Data Storage (Templatefelder entfernen, relationales DB-Modell)
 - Permissions (fachlich und technisch vereinheitlichen)
-- UI Verbesserungen (Client Wünsche und Issues)
+- neue Features
+- UI-Verbesserungen
 - TN-Management
 - Listenwahl
 - SingleSignOn (SSO) via SAML
