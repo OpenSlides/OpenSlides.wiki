@@ -32,6 +32,7 @@
 - Permissions (fachlich und technisch vereinheitlichen)
 - UI Verbesserungen (Client Wünsche und Issues)
 - TN-Management
+- Listenwahl
 - SingleSignOn (SSO) via SAML
 - Crypto-Voting
 - History
