@@ -27,4 +27,4 @@ Organization-wide mediafiles follow the same basic structure, but cannot have `[
 
 Also, all other meeting-specific relations like `attachment_ids`, `used_as_logo_$_in_meeting_id` cannot be set for organization-wide mediafiles.
 
-Since organization-wide mediafiles don't have any other way to control permissions and visibility, every logged-in user can see them and no permission checks have to done.
+Since organization-wide mediafiles don't have any other way to control permissions and visibility, every logged-in user can see them and no permission checks have to be done.
