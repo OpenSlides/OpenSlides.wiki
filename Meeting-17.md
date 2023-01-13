@@ -1,4 +1,4 @@
-**17. OpenSlides-Entwicklertreffen | Osnabrück, 12.-14.1.2023**
+**17. OpenSlides-Entwicklungstreffen | Osnabrück, 12.-14.1.2023**
 
 ## Organisatorisches
 * **Termin:** 12.-14.1.2023 (Do: Anreise/erste Koordination/Agenda/Issues etc., Fr: 9h bis open end, Sa: 9h bis open end, ca. 19h gemeinsames Abendessen im Restaurant, So: Abreise)
