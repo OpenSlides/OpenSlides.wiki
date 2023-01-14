@@ -39,13 +39,11 @@ When creating issues or pull requests in OS4 repositories, all important metadat
 
 ## Meaning of assignments in Backlog and To do
 
-Formerly, we used assignments as both a "reservation" and an indication that someone is working on the issue. The "reservation" results in many issues be assigned (even in the backlog!) that no one is actively working on.
-
-Now, we use the assignment only to indicate, who is currently **working** on an issue or who is **required** to do some action.
+We use the assignment only to indicate, who is currently **working** on an issue or who is **required** to do some action.
 
 The required case is meant to be in combination with a `needs *` label. For example, if there is an issue where discussion or info is needed, the person who can resolve it can be assigned.
 
-As a result only issues in the *Backlog* can have an assignee if some action is needed. It is not possible to have an assignee in the *Backlog*, if he/she is working on it (it must be in *To Do*). This enables searching for issues one could do since only issues in *To Do* are assigned, someone is working on or action is required. Unassigned issues can be taken for work. Additionally one has a good overview who is working on which issue.
+As a result only issues in the *Backlog* can have an assignee if some action is needed. It is not possible to have an assignee in the *Backlog*, if he/she is working on it (it must be in *Todo*). This enables searching for issues one could do since only issues in *Todo* are assigned, someone is working on or action is required. Unassigned issues can be taken for work. Additionally, one has a good overview who is working on which issue.
 
 ## Workflow for resolving an issue
 
