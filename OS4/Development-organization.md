@@ -8,14 +8,14 @@ Before anyone develops on OS4, they have to set the correct remote repos. Our co
 3. Changes have to be pushed to the remote "origin" branch (by `git push -u origin <branch>`)
 4. Then, create a pull request (PR) to the OpenSlides corresponding repository
 
-## Backlog and To Do
+## Backlog and Todo
 In the *Backlog* column all new issues are inserted that do not require a fix/implementation in the near future. If an issue is urgent (`blocker`/`high`), it can be added directly to *To Do* with the correct labels set.
 
-In *To do* are tasks that are focused and must be done before falling back to the backlog. If an issue has the `high` or `blocker` label, it is prioritized.
+In *Todo* are tasks that are focused and must be done before falling back to the backlog. If an issue has the `high` or `blocker` label, it is prioritized.
 
-Assign an issue to yourself if you are going to work on this. If you do not find an issue in *To do*, you can look in the backlog and move the issue into *To Do*.
+Assign an issue to yourself if you are going to work on this. If you do not find an issue in *Todo*, you can look in the backlog and move the issue into *Todo*.
 
-In our regular meeting we will put new issues into the *To do* column and prioritize them with the *high* label.
+In our regular meeting we will put new issues into the *Todo* column and prioritize them with the *high* label.
 
 ## Creating Issues & Pull Requests
 
@@ -26,7 +26,7 @@ When creating issues or pull requests in OS4 repositories, all important metadat
 - Assignees: It should be empy until someone takes the issue to work on it and then assigns himself. Afterwards, additional people should be assigned if input from them is required and de-assigned again when their work is done. One can de-assign him- or herself from an issue if needed, this should be communicated with the team.
 - Labels: Use `bug` or `feature` if it is one of these kinds. If non of `{bug, feature}` is assigned, the meaning is a general *enhancement*, but we do not set extra labels for this. Set additional labels as needed. If in doubt, consult with the rest of the team, e.g. for priorization of issues (see below for more details).
 - Projects: This is set automatically by the GitHub action.
-- Milestone: This is set automatically by the GitHub action to the most current milestone. If the issue should not be fixed in the near future, consider manually changing it to a later one after creation.
+- Milestone: Normally, user the most current milestone. If the issue should not be fixed in the near future, consider manually changing it to a later one after creation.
 
 #### Pull Requests
 
@@ -34,7 +34,7 @@ When creating issues or pull requests in OS4 repositories, all important metadat
 - Assignees: Assign the persons whose actions are required for this PR to proceed. If you still need to do work, assign yourself; if someone should review it or otherwise fiven their input, assign them. Multiple assignment is allowed and encouraged, if needed.
 - Labels: Copy the labels from the issue. If this is waiting for another issue to be fixed first or another PR to be merged first, add the `waiting` label. _Backend only_: If this PR introduces a new migration, add the `migration` label.
 - Projects: This is set automatically by the GitHub action.
-- Milestone: This is set automatically by the GitHub action to the most current milestone.
+- Milestone: Copy the milestone from the issue.
 - Linked Issues: Link the issue(s) that this pull requests resolves. Also possible by using keywords: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
 
 ## Meaning of assignments in Backlog and To do
