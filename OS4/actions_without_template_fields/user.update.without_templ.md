@@ -1,0 +1,94 @@
+## Payload
+```
+{
+// Required
+    id: Id;
+
+// Optional
+// Group A
+    title: string;
+    first_name: string;
+    last_name: string;
+    username: string;
+    is_active: boolean;
+    is_physical_person: boolean;
+    can_change_own_password: boolean;
+    gender: string;
+    pronoun: string;
+    email: string;
+    default_number: string;
+    default_structure_level: string;
+    default_vote_weight: decimal(6);
+    
+// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
+    number_$: string;
+    structure_level_$_ids: Id[];
+    vote_weight_$: decimal;
+    about_me_$: HTML;
+    comment_$: HTML;
+
+    vote_delegated_$_to_id: Id;
+    vote_delegations_$_from_ids: Id[]; 
+
+// Group C
+    group_$_ids: Id[];
+
+// Group D
+    committee_$_management_level: { [management_level: string]: Id[] };
+
+// Group E
+    organization_management_level: string;
+
+// Group F
+   default_password: string;
+
+// Group G
+    is_demo_user: boolean;
+}
+```
+
+## Action
+Updates a user.
+* The field `organization_management_level` can only be set as high as the request users `organization_management_level`. A user cannot withdraw/change his own OML "superadmin" or set himself inactive.
+* The `username` must be unique within all users.
+* The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* Remove starting and trailing spaces from `username`, `first_name` and `last_name`
+
+Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
+
+## Permissions
+If the OML of the request user is lower than the OML of the user to update, only meeting-specific fields (groups B and C) are allowed to be changed. If any other fields are present in the payload, the request must fail.
+
+Group A:
+
+See [[users#Permissions-for-altering-a-user]].
+
+Group B:
+
+The request user needs `user.can_manage` in each referenced meeting.
+
+Group C:
+
+The request user must satisfy at least one of:
+- the OML `can_manage_users`
+- For each meeting:
+  * `user.can_manage` for the meeting, OR
+  * The CML `can_manage` for the committee of the meeting
+
+Group D:
+
+The request user must satisfy at least one of:
+- the OML `can_manage_users`
+- the CML `can_manage` for each referenced committee
+
+Group E:
+
+The request user needs the OML equal or higher than that he wants to set. So the minimum is `can_manage_users`.
+
+Group F:
+
+The request user needs the permissions under the rules of user_scope, see [[users#Permissions-for-altering-a-user]], but at minimum the OML-Level of the requested user.
+
+Group G:
+
+The request user needs the OML `superadmin`.
