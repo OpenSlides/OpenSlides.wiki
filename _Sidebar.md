@@ -31,7 +31,7 @@
    1. [[Chat]]
    1. [[Archived Meetings|ArchivedMeetings]]
    1. [[History]]
-1. [[Actions|Actions-Overview]]
+1. [[Actions|actions_overview]]
 1. [[Restrictions|Restrictions-Overview]]
 1. [[Buildsystem]]
 1. [[Development organization]]
