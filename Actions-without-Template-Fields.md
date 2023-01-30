@@ -1,6 +1,6 @@
 ## Organization and committees
 
-- [[committee.create]]
+- [[committee.without_templ.create]]
 - [[committee.delete]]
 - [[committee.update]]
 - [[organization.update]]
