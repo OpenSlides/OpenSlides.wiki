@@ -3,15 +3,16 @@
 Helper Interface for options to create:
 ```
 Interface Option {
-    // Exactly one of text and content_object_id must be given
-    text: string;
-    content_object_id: Fqid; // must be one of topic, user or motion and unique.
+    // Exactly one of text, content_object_id or poll_candidate_user_ids must be given
+    text: string;  // topic-poll
+    content_object_id: Fqid; // must be one of  user or motion.
+    poll_candidate_user_ids: [user_ids]; // sorted list of user ids for candidate list election
 
     // Only for type==analog, optional votes can be given
     Y?: decimal(6); // Y, YN, YNA mode
-    N?: decimal(6); // N, YN mode
+    N?: decimal(6); // N, YN, YNA mode
     A?: decimal(6); // YNA mode
-}
+}}
 ```
 
 Payload:

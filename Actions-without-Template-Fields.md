@@ -1,146 +1,146 @@
 ## Organization and committees
 
-- [[without_templ.committee.create]]
-- [[without_templ.committee.delete]]
-- [[without_templ.committee.update]]
-- [[without_templ.organization.update]]
-- [[without_templ.organization.initial_import]]
-- [[without_templ.organization.delete_history_information]]
+- [committee.create](without_templ.committee.create)
+- [committee.delete](without_templ.committee.delete)
+- [committee.update](without_templ.committee.update)
+- [organization.update](without_templ.organization.update)
+- [organization.initial_import](without_templ.organization.initial_import)
+- [organization.delete_history_information](without_templ.organization.delete_history_information)
 
 ## Agenda item
 
-- [[without_templ.agenda_item.assign]]
-- [[without_templ.agenda_item.create]]
-- [[without_templ.agenda_item.delete]]
-- [[without_templ.agenda_item.numbering]]
-- [[without_templ.agenda_item.sort]]
-- [[without_templ.agenda_item.update]]
+- [agenda_item.assign](without_templ.agenda_item.assign)
+- [agenda_item.create](without_templ.agenda_item.create)
+- [agenda_item.delete](without_templ.agenda_item.delete)
+- [agenda_item.numbering](without_templ.agenda_item.numbering)
+- [agenda_item.sort](without_templ.agenda_item.sort)
+- [agenda_item.update](without_templ.agenda_item.update)
 
 ## Assignments
 
-- [[without_templ.assignment.create]]
-- [[without_templ.assignment.delete]]
-- [[without_templ.assignment.update]]
-- [[without_templ.assignment_candidate.create]]
-- [[without_templ.assignment_candidate.delete]]
-- [[without_templ.assignment_candidate.sort]]
+- [assignment.create](without_templ.assignment.create)
+- [assignment.delete](without_templ.assignment.delete)
+- [assignment.update](without_templ.assignment.update)
+- [assignment_candidate.create](without_templ.assignment_candidate.create)
+- [assignment_candidate.delete](without_templ.assignment_candidate.delete)
+- [assignment_candidate.sort](without_templ.assignment_candidate.sort)
 
 ## Chat groups
 
-- [[without_templ.chat_group.clear]]
-- [[without_templ.chat_group.create]]
-- [[without_templ.chat_group.delete]]
-- [[without_templ.chat_group.sort]]
-- [[without_templ.chat_group.update]]
+- [chat_group.clear](without_templ.chat_group.clear)
+- [chat_group.create](without_templ.chat_group.create)
+- [chat_group.delete](without_templ.chat_group.delete)
+- [chat_group.sort](without_templ.chat_group.sort)
+- [chat_group.update](without_templ.chat_group.update)
 
 ## Chat messages
 
-- [[without_templ.chat_message.create]]
-- [[without_templ.chat_message.delete]]
-- [[without_templ.chat_message.update]]
+- [chat_message.create](without_templ.chat_message.create)
+- [chat_message.delete](without_templ.chat_message.delete)
+- [chat_message.update](without_templ.chat_message.update)
 
 ## Groups
 
-- [[without_templ.group.create]]
-- [[without_templ.group.delete]]
-- [[without_templ.group.set_permission]]
-- [[without_templ.group.update]]
+- [group.create](without_templ.group.create)
+- [group.delete](without_templ.group.delete)
+- [group.set_permission](without_templ.group.set_permission)
+- [group.update](without_templ.group.update)
 
 ## List of speakers (LOS)
 
-- [[without_templ.list_of_speakers.delete_all_speakers]]
-- [[without_templ.list_of_speakers.re_add_last]]
-- [[without_templ.list_of_speakers.update]]
+- [list_of_speakers.delete_all_speakers](without_templ.list_of_speakers.delete_all_speakers)
+- [list_of_speakers.re_add_last](without_templ.list_of_speakers.re_add_last)
+- [list_of_speakers.update](without_templ.list_of_speakers.update)
 
 ## Mediafiles
 
-- [[without_templ.mediafile.create_directory]]
-- [[without_templ.mediafile.delete]]
-- [[without_templ.mediafile.move]]
-- [[without_templ.mediafile.update]]
-- [[without_templ.mediafile.upload]]
+- [mediafile.create_directory](without_templ.mediafile.create_directory)
+- [mediafile.delete](without_templ.mediafile.delete)
+- [mediafile.move](without_templ.mediafile.move)
+- [mediafile.update](without_templ.mediafile.update)
+- [mediafile.upload](without_templ.mediafile.upload)
 
 ## Meetings
 
-- [[without_templ.meeting.clone]]
-- [[without_templ.meeting.create_from_template]]
-- [[without_templ.meeting.create]]
-- [[without_templ.meeting.delete]]
-- [[without_templ.meeting.import]]
-- [[without_templ.meeting.delete_all_speakers_of_all_lists]]
-- [[without_templ.meeting.set_font]]
-- [[without_templ.meeting.set_logo]]
-- [[without_templ.meeting.update]]
-- [[without_templ.meeting.unset_font]]
-- [[without_templ.meeting.unset_logo]]
-- [[without_templ.meeting.archive]]
-- [[without_templ.meeting.unarchive]]
+- [meeting.clone](without_templ.meeting.clone)
+- [meeting.create_from_template](without_templ.meeting.create_from_template)
+- [meeting.create](without_templ.meeting.create)
+- [meeting.delete](without_templ.meeting.delete)
+- [meeting.import](without_templ.meeting.import)
+- [meeting.delete_all_speakers_of_all_lists](without_templ.meeting.delete_all_speakers_of_all_lists)
+- [meeting.set_font](without_templ.meeting.set_font)
+- [meeting.set_logo](without_templ.meeting.set_logo)
+- [meeting.update](without_templ.meeting.update)
+- [meeting.unset_font](without_templ.meeting.unset_font)
+- [meeting.unset_logo](without_templ.meeting.unset_logo)
+- [meeting.archive](without_templ.meeting.archive)
+- [meeting.unarchive](without_templ.meeting.unarchive)
 
 ## Motions
 
-- [[without_templ.motion.create]]
-- [[without_templ.motion.create_forwarded]]
-- [[without_templ.motion.delete]]
-- [[without_templ.motion.update]]
-- [[without_templ.motion.sort]]
-- [[without_templ.motion.follow_recommendation]]
-- [[without_templ.motion.set_recommendation]]
-- [[without_templ.motion.reset_recommendation]]
-- [[without_templ.motion.set_support_self]]
-- [[without_templ.motion.set_state]]
-- [[without_templ.motion.reset_state]]
+- [motion.create](without_templ.motion.create)
+- [motion.create_forwarded](without_templ.motion.create_forwarded)
+- [motion.delete](without_templ.motion.delete)
+- [motion.update](without_templ.motion.update)
+- [motion.sort](without_templ.motion.sort)
+- [motion.follow_recommendation](without_templ.motion.follow_recommendation)
+- [motion.set_recommendation](without_templ.motion.set_recommendation)
+- [motion.reset_recommendation](without_templ.motion.reset_recommendation)
+- [motion.set_support_self](without_templ.motion.set_support_self)
+- [motion.set_state](without_templ.motion.set_state)
+- [motion.reset_state](without_templ.motion.reset_state)
 
 ## Motion related objects
 
-- [[without_templ.motion_block.create]]
-- [[without_templ.motion_block.delete]]
-- [[without_templ.motion_block.update]]
-- [[without_templ.motion_category.create]]
-- [[without_templ.motion_category.delete]]
-- [[without_templ.motion_category.number_motions]]
-- [[without_templ.motion_category.sort_motions_in_category]]
-- [[without_templ.motion_category.sort]]
-- [[without_templ.motion_category.update]]
-- [[without_templ.motion_change_recommendation.create]]
-- [[without_templ.motion_change_recommendation.delete]]
-- [[without_templ.motion_change_recommendation.update]]
-- [[without_templ.motion_comment.create]]
-- [[without_templ.motion_comment.delete]]
-- [[without_templ.motion_comment.update]]
-- [[without_templ.motion_comment_section.create]]
-- [[without_templ.motion_comment_section.delete]]
-- [[without_templ.motion_comment_section.sort]]
-- [[without_templ.motion_comment_section.update]]
-- [[without_templ.motion_statute_paragraph.create]]
-- [[without_templ.motion_statute_paragraph.delete]]
-- [[without_templ.motion_statute_paragraph.sort]]
-- [[without_templ.motion_statute_paragraph.update]]
-- [[without_templ.motion_submitter.create]]
-- [[without_templ.motion_submitter.delete]]
-- [[without_templ.motion_submitter.sort]]
+- [motion_block.create](without_templ.motion_block.create)
+- [motion_block.delete](without_templ.motion_block.delete)
+- [motion_block.update](without_templ.motion_block.update)
+- [motion_category.create](without_templ.motion_category.create)
+- [motion_category.delete](without_templ.motion_category.delete)
+- [motion_category.number_motions](without_templ.motion_category.number_motions)
+- [motion_category.sort_motions_in_category](without_templ.motion_category.sort_motions_in_category)
+- [motion_category.sort](without_templ.motion_category.sort)
+- [motion_category.update](without_templ.motion_category.update)
+- [motion_change_recommendation.create](without_templ.motion_change_recommendation.create)
+- [motion_change_recommendation.delete](without_templ.motion_change_recommendation.delete)
+- [motion_change_recommendation.update](without_templ.motion_change_recommendation.update)
+- [motion_comment.create](without_templ.motion_comment.create)
+- [motion_comment.delete](without_templ.motion_comment.delete)
+- [motion_comment.update](without_templ.motion_comment.update)
+- [motion_comment_section.create](without_templ.motion_comment_section.create)
+- [motion_comment_section.delete](without_templ.motion_comment_section.delete)
+- [motion_comment_section.sort](without_templ.motion_comment_section.sort)
+- [motion_comment_section.update](without_templ.motion_comment_section.update)
+- [motion_statute_paragraph.create](without_templ.motion_statute_paragraph.create)
+- [motion_statute_paragraph.delete](without_templ.motion_statute_paragraph.delete)
+- [motion_statute_paragraph.sort](without_templ.motion_statute_paragraph.sort)
+- [motion_statute_paragraph.update](without_templ.motion_statute_paragraph.update)
+- [motion_submitter.create](without_templ.motion_submitter.create)
+- [motion_submitter.delete](without_templ.motion_submitter.delete)
+- [motion_submitter.sort](without_templ.motion_submitter.sort)
 
 ## Motion workflows and states
 
-- [[without_templ.motion_workflow.create]]
-- [[without_templ.motion_workflow.delete]]
-- [[without_templ.motion_workflow.update]]
-- [[without_templ.motion_workflow.import]]
-- [[without_templ.motion_state.create]]
-- [[without_templ.motion_state.delete]]
-- [[without_templ.motion_state.sort]]
-- [[without_templ.motion_state.update]]
+- [motion_workflow.create](without_templ.motion_workflow.create)
+- [motion_workflow.delete](without_templ.motion_workflow.delete)
+- [motion_workflow.update](without_templ.motion_workflow.update)
+- [motion_workflow.import](without_templ.motion_workflow.import)
+- [motion_state.create](without_templ.motion_state.create)
+- [motion_state.delete](without_templ.motion_state.delete)
+- [motion_state.sort](without_templ.motion_state.sort)
+- [motion_state.update](without_templ.motion_state.update)
 
 ## Organization Tags
 
-- [[without_templ.organization_tag.create]]
-- [[without_templ.organization_tag.delete]]
-- [[without_templ.organization_tag.update]]
+- [organization_tag.create](without_templ.organization_tag.create)
+- [organization_tag.delete](without_templ.organization_tag.delete)
+- [organization_tag.update](without_templ.organization_tag.update)
 
 ## Personal notes
 
-- [[without_templ.personal_note.create]]
-- [[without_templ.personal_note.delete]]
-- [[without_templ.personal_note.update]]
+- [personal_note.create](without_templ.personal_note.create)
+- [personal_note.delete](without_templ.personal_note.delete)
+- [personal_note.update](without_templ.personal_note.update)
 
 ## Projector and Projection
 - [projector.create](without_templ.projection#projectorcreate)
@@ -159,75 +159,75 @@
 
 ## Projector content objects
 
-- [[without_templ.projector_countdown.create]]
-- [[without_templ.projector_countdown.delete]]
-- [[without_templ.projector_countdown.update]]
-- [[without_templ.projector_message.create]]
-- [[without_templ.projector_message.delete]]
-- [[without_templ.projector_message.update]]
+- [projector_countdown.create](without_templ.projector_countdown.create)
+- [projector_countdown.delete](without_templ.projector_countdown.delete)
+- [projector_countdown.update](without_templ.projector_countdown.update)
+- [projector_message.create](without_templ.projector_message.create)
+- [projector_message.delete](without_templ.projector_message.delete)
+- [projector_message.update](without_templ.projector_message.update)
 
 ## Speaker
 
-- [[without_templ.speaker.create]]
-- [[without_templ.speaker.delete]]
-- [[without_templ.speaker.end_speech]]
-- [[without_templ.speaker.speak]]
-- [[without_templ.speaker.sort]]
-- [[without_templ.speaker.update]]
+- [speaker.create](without_templ.speaker.create)
+- [speaker.delete](without_templ.speaker.delete)
+- [speaker.end_speech](without_templ.speaker.end_speech)
+- [speaker.speak](without_templ.speaker.speak)
+- [speaker.sort](without_templ.speaker.sort)
+- [speaker.update](without_templ.speaker.update)
 
 ## Structure levels
 
-- [[without_templ.structure_level.create]]
-- [[without_templ.structure_level.delete]]
-- [[without_templ.structure_level.update]]
+- [structure_level.create](without_templ.structure_level.create)
+- [structure_level.delete](without_templ.structure_level.delete)
+- [structure_level.update](without_templ.structure_level.update)
 
 ## Tags
 
-- [[without_templ.tag.create]]
-- [[without_templ.tag.delete]]
-- [[without_templ.tag.update]]
+- [tag.create](without_templ.tag.create)
+- [tag.delete](without_templ.tag.delete)
+- [tag.update](without_templ.tag.update)
 
 ## Themes
 
-- [[without_templ.theme.create]]
-- [[without_templ.theme.delete]]
-- [[without_templ.theme.update]]
+- [theme.create](without_templ.theme.create)
+- [theme.delete](without_templ.theme.delete)
+- [theme.update](without_templ.theme.update)
 
 ## Topics
 
-- [[without_templ.topic.create]]
-- [[without_templ.topic.delete]]
-- [[without_templ.topic.update]]
+- [topic.create](without_templ.topic.create)
+- [topic.delete](without_templ.topic.delete)
+- [topic.update](without_templ.topic.update)
 
 ## Users
-- [[without_templ.user.assign_meetings]]
-- [[without_templ.user.create]]
-- [[without_templ.user.delete]]
-- [[without_templ.user.forget_password]]
-- [[without_templ.user.forget_password_confirm]]
-- [[without_templ.user.generate_new_password]]
-- [[without_templ.user.merge_together]]
-- [[without_templ.user.reset_password_to_default]]
-- [[without_templ.user.send_invitation_email]]
-- [[without_templ.user.set_password]]
-- [[without_templ.user.set_password_self]]
-- [[without_templ.user.set_present]]
-- [[without_templ.user.toggle_presence_by_number]]
-- [[without_templ.user.update]]
-- [[without_templ.user.update_self]]
-- [[without_templ.meeting_user.create]]
-- [[without_templ.meeting_user.update]]
-- [[without_templ.meeting_user.delete]]
+- [user.assign_meetings](without_templ.user.assign_meetings)
+- [user.create](without_templ.user.create)
+- [user.delete](without_templ.user.delete)
+- [user.forget_password](without_templ.user.forget_password)
+- [user.forget_password_confirm](without_templ.user.forget_password_confirm)
+- [user.generate_new_password](without_templ.user.generate_new_password)
+- [user.merge_together](without_templ.user.merge_together)
+- [user.reset_password_to_default](without_templ.user.reset_password_to_default)
+- [user.send_invitation_email](without_templ.user.send_invitation_email)
+- [user.set_password](without_templ.user.set_password)
+- [user.set_password_self](without_templ.user.set_password_self)
+- [user.set_present](without_templ.user.set_present)
+- [user.toggle_presence_by_number](without_templ.user.toggle_presence_by_number)
+- [user.update](without_templ.user.update)
+- [user.update_self](without_templ.user.update_self)
+- [meeting_user.create](without_templ.meeting_user.create)
+- [meeting_user.update](without_templ.meeting_user.update)
+- [meeting_user.delete](without_templ.meeting_user.delete)
 
 ## Voting
 
-- [[without_templ.option.update]]
-- [[without_templ.poll.create]]
-- [[without_templ.poll.delete]]
-- [[without_templ.poll.update]]
-- [[without_templ.poll.start]]
-- [[without_templ.poll.stop]]
-- [[without_templ.poll.publish]]
-- [[without_templ.poll.reset]]
-- [[without_templ.poll.anonymize]]
-- [[without_templ.poll.vote]]
+- [option.update](without_templ.option.update)
+- [poll.create](without_templ.poll.create)
+- [poll.delete](without_templ.poll.delete)
+- [poll.update](without_templ.poll.update)
+- [poll.start](without_templ.poll.start)
+- [poll.stop](without_templ.poll.stop)
+- [poll.publish](without_templ.poll.publish)
+- [poll.reset](without_templ.poll.reset)
+- [poll.anonymize](without_templ.poll.anonymize)
+- [poll.vote](without_templ.poll.vote)
