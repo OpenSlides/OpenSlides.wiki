@@ -2,9 +2,10 @@
 
 ```
 {
-   user_id: Id,
-   poll_candidate_list_id: Id,
-   weight: number
+   // Required
+   user_id: Id;
+   poll_candidate_list_id: Id;
+   weight: number;
 }
 ```
 
