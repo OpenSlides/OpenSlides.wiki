@@ -9,9 +9,9 @@
     number: string;
     text: HTMLStrict;
     reason: HTMLStrict;
-    amendment_paragraph_$: {
+    amendment_paragraph: {
         [paragraph_number: number]: HTMLStrict
-    };
+    }; // JSON Field
     modified_final_version: HTMLStrict;
     state_extension: string;
     recommendation_extension: string;
@@ -36,7 +36,7 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `title`
     * `text`
     * `reason`
-    * `amendment_paragraph_$`
+    * `amendment_paragraph`
 - the request user has `motion.can_manage_metadata`:
     * `category_id`
     * `motion_block_id`
