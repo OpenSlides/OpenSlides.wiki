@@ -1,8 +1,3 @@
-## Notice
-
-This action is part of the remove template fields feature.
-(See branch **feature_remove_template_fields**)
-
 ## Payload
 ```
 {
