@@ -17,22 +17,11 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
-// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
-    number_$: string;
-    structure_level_$: string;
-    vote_weight_$: decimal;
-    about_me_$: HTML;
-    comment_$: HTML;
-
-    vote_delegated_$_to_id: Id;
-    vote_delegations_$_from_ids: Id[];
-    is_present_in_meeting_ids: Id[];
-
 // Group C
     group_$_ids: Id[];
 
 // Group D
-     committee_$_management_level: { [management_level: string]: Id[] };
+     committee_management_ids: Id[];
 
 // Group E
     organization_management_level: string;
