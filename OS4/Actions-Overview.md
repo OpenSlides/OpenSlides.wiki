@@ -231,4 +231,8 @@
 - [[poll.reset]]
 - [[poll.anonymize]]
 - [[poll.vote]]
+- [[poll_candidate_list.create]]
+- [[poll_candidate_list.delete]]
+- [[poll_candidate.create]]
+- [[poll_candidate.delete]]
 
