@@ -17,7 +17,7 @@
     recommendation_extension: string;
     category_id: Id;
     block_id: Id;
-    supporter_ids: Id[];
+    supporter_meeting_user_ids: Id[];
     tag_ids: Id[];
     attachment_ids: Id[];
     workflow_id: Id;
@@ -41,6 +41,6 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `category_id`
     * `motion_block_id`
     * `origin`
-    * `supporters_id`
+    * `supporter_meeting_user_ids`
     * `recommendation_extension`
     * `start_line_number`
