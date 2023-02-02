@@ -4,7 +4,8 @@ Payload:
 ```
 {
     // Required
-    option_id: Id
+    option_id: Id,
+    meeting_id: Id,
     entries: [{
         user_id: Id,
         weight: number
@@ -13,4 +14,4 @@ Payload:
 ```
 
 ## Action
-Internal action. It gets the meeting_id from the option_id, creates poll candidates for the entries and creates a poll_candidate_list. 
+Internal action. It creates poll candidates for the entries and creates a poll_candidate_list. 
