@@ -3,8 +3,7 @@
 {
 // required
     assignment_id: Id;
-    user_id: Id;
-// replaced by meeting_user_id: Id; in *feature_remove_template_fields*.
+    meeting_user_id: Id;
 }
 ```
 
