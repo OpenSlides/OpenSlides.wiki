@@ -43,7 +43,6 @@
 
 - [[group.create]]
 - [[group.delete]]
-- [[group.set_permission]]
 - [[group.update]]
 
 ## List of speakers (LOS)
