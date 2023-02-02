@@ -10,7 +10,7 @@
     sort_parent_id: Id;
     category_id: Id;
     block_id: Id;
-    supporter_ids: Id[]; // user ids
+    supporter_meeting_user_ids: Id[]; // user ids
     tag_ids: Id[];
     attachment_ids: Id[];
 
