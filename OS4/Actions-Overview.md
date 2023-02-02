@@ -149,7 +149,7 @@
 - [projector.project](projection#project-something-projectorproject)
 - [projector.toggle](projection#toggle-projections-projectortoggle)
 - [projection.update_options](projection#change-projection-options-projectionupdate_options)
-- [projection.delete](projection#unproject-without-historyprojectiondelete)
+- [projection.delete](projection#unproject-without-history-projectiondelete)
 - [projector.next](projection#projectornext)
 - [projector.previous](projection#projectorprevious)
 - [projector.add_to_preview](projection#projectoradd_to_preview)
