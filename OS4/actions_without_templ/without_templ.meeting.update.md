@@ -144,8 +144,6 @@
 
 // Group C
     reference_projector_id: Id;
-    default_projector_$_id: Id;
-// replaced in *feature_remove_template_fields* with:
     default_projector_agenda_all_items_id:Id;
     default_projector_topics_id:Id;
     default_projector_list_of_speakers_id:Id;
