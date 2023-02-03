@@ -33,8 +33,6 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_default_$_in_meeting_id: ProjectionDefault[];
-    // replaced in *feature_remove_template_fields* with:
     used_as_default_agenda_all_items_in_meeting_id:Id;
     used_as_default_topics_in_meeting_id:Id;
     used_as_default_list_of_speakers_in_meeting_id:Id;
@@ -79,8 +77,6 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_default_$_in_meeting_id: ProjectionDefault[];
-    // replaced in *feature_remove_template_fields* with:
     used_as_default_agenda_all_items_in_meeting_id:Id;
     used_as_default_topics_in_meeting_id:Id;
     used_as_default_list_of_speakers_in_meeting_id:Id;
