@@ -17,7 +17,7 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
-// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
+// Group B
     meeting_id: Id;  # required if there are group B or C fields. All Group B and C fields are part of this meeting.
     number: string;
     structure_level: string;
