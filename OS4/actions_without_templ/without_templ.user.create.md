@@ -17,8 +17,20 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
+// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
+    meeting_id: Id;  # Group B and C fields are part of this meeting
+    number: string;
+    structure_level: string;
+    vote_weight: decimal;
+    about_me: HTML;
+    comment: HTML;
+
+    vote_delegated_to_id: Id;
+    vote_delegations_from_ids: Id[];
+    is_present_in_meeting_ids: Id[];
+
 // Group C
-    group_$_ids: Id[];
+    group_ids: Id[];
 
 // Group D
      committee_management_ids: Id[];
@@ -38,8 +50,8 @@
 Creates a user. 
 * The field `organization_management_level` can only be set as high as the request users `organization_management_level` and defaults to `null`.
 * If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
-* If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
-* The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* If `username` is given, it has to be unique within all users. If there already exists a user with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
+* The `organization_management_level` as restring can be taken from the enum of this user field.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
 
 ### Generate a username
@@ -58,7 +70,7 @@ No special permissions
 
 Group B:
 
-The request user needs `user.can_manage` in each referenced meeting.
+The request user needs `user.can_manage` in the meeting of meeting_id.
 
 Group C:
 
