@@ -20,8 +20,19 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
+// Group B
+    meeting_id: Id;  # required if there are group B or C fields. All Group B and C fields are part of this meeting.
+    number: string;
+    structure_level: string;
+    vote_weight: decimal;
+    about_me: HTML;
+    comment: HTML;
+
+    vote_delegated_to_id: Id;
+    vote_delegations_from_ids: Id[];
+
 // Group C
-    group_$_ids: Id[];
+    group_ids: Id[];
 
 // Group D
     committee_management_ids: Id[];
@@ -41,7 +52,7 @@
 Updates a user.
 * The field `organization_management_level` can only be set as high as the request users `organization_management_level`. A user cannot withdraw/change his own OML "superadmin" or set himself inactive.
 * The `username` must be unique within all users.
-* The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* The `organization_management_level` as replacement can be taken from the enum of the field user.organization_management_level.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
@@ -54,16 +65,13 @@ Group A:
 See [[users#Permissions-for-altering-a-user]].
 
 Group B:
-
-The request user needs `user.can_manage` in each referenced meeting.
+The request user needs user.can_manage in the meeting of meeting_id.
 
 Group C:
-
 The request user must satisfy at least one of:
 - the OML `can_manage_users`
-- For each meeting:
-  * `user.can_manage` for the meeting, OR
-  * The CML `can_manage` for the committee of the meeting
+- `user.can_manage` for the meeting, OR
+- The CML `can_manage` for the committee of the meeting
 
 Group D:
 
