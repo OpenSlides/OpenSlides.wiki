@@ -22,7 +22,7 @@
     
 // Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
     number_$: string;
-    structure_level_$_ids: Id[];
+    structure_level_$: string;
     vote_weight_$: decimal;
     about_me_$: HTML;
     comment_$: HTML;
