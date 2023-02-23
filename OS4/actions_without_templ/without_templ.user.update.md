@@ -21,7 +21,6 @@
     default_vote_weight: decimal(6);
 
 // Group B
-    meeting_id: Id;  # required if there are group B or C fields. All Group B and C fields are part of this meeting.
     number: string;
     structure_level: string;
     vote_weight: decimal;
@@ -32,6 +31,8 @@
     vote_delegations_from_ids: Id[];
 
 // Group C
+    meeting_id: Id;  # required if there are group B or C fields. All Group B and C fields are part of this meeting.
+                     # meeting_id belongs to group C, because this group is less restrictive.
     group_ids: Id[];
 
 // Group D
