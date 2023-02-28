@@ -26,7 +26,6 @@
 The action is some kind of [[user.create]]: It creates a user and puts him in the place of all given users (= users in `user_ids`) and finally, all given users are deleted.
 
 Create a new user with the information given in the request. Handling of other fields:
-- `meeting_id`: Set to `null`.
 - `number_$`: Merge.
 - `structure_level_$`: Merge.
 - `vote_weight_$`: Merge.
@@ -35,7 +34,6 @@ Create a new user with the information given in the request. Handling of other f
 - `committee_ids`: The union of committees from all meetings of the old temporary users.
 - `is_present_in_meeting_ids`: Merge.
 - `organization_management_level`: Set to `null`.
-- `guest_meeting_ids`: Set to `[]`.
 
 All other relations are merged:
 - `group_$_ids`
@@ -48,7 +46,6 @@ All other relations are merged:
 - `vote_$_ids`
 - `vote_delegated_vote_$_ids`
 - `assignment_candidate_$_ids`
-- `projection_$_ids`
 - `vote_delegated_$_to_id`
 - `vote_delegations_$_from_ids`
 
