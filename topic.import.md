@@ -12,4 +12,4 @@ If command is *import*, check again for duplicates and import all *okay* entries
 If command is *abort*, remove the action worker.
 
 ## Permission
-TODO
+agenda_item.CAN_MANAGE
