@@ -12,21 +12,69 @@
 }
 ```
 ## Returns
+
 ```
-id: Id // action_worker id to call for import or abort
-result: {"okay": boolean,
-         "error": string, // if okay is false
-         "entry": {"title": string,
-                   "text": string, // perhaps mission
-                   "agenda_comment": string, // perhaps missing
-                   "agenda_duration": number, // perhaps missing
-                   "agenda_type": number, // perhaps missing
-                   "meeting_id": Id}
-         }[]
+{
+    success: boolean,
+    message: string,
+    results: {
+        id: number,            # number of action_worker to import
+        headers: {
+            property: string,  # field name/column title
+            type: "boolean"|"number"|"string"|"object"
+        }[],
+        rows: {
+            status: string,    # one of ["new", "error", "done"], could be expanded
+            error: string[],
+            data: {
+                property: value,   # in case of type not object
+                property: {        # in case of type is object
+                    value: boolean|number|string,
+                    info: string,      # one of ["exists", "new"], could be expanded
+                    type: "boolean"|"number"|"string"
+            }[],
+        }[],
+        statistics: {
+            text: number,     # text like "Total Number of Items","Created", "Updated", depending the action
+        }[],
+    }[]  
+}  
 ```
+
+Example of one result element:
+```
+{
+    headers: [{
+        property: "name",
+        type: "boolean",
+    }, {
+        property: "admin",
+        type: "object"
+    }],
+    rows: [{
+        status: "new",
+        error: ["none"],
+        data: {
+            name: "test",
+            admin: {
+                value: "fritz",
+                info: "exists",
+                type: "string"
+            }
+        }
+    }]
+    statistics: {
+        itemCount: 8,
+        bla: 3,
+        blub: 5
+    }
+}  
+``
+
+
 
 ## Action
 The data, which is enriched with the meeting_id, is saved in an action_worker. And the action_worker id and the preview data will are returned. For generating the preview data it is looked for errors or duplicates.
 
 ## Permission
-TODO
+Need agenda_item.CAN_MANAGE in this meeting
