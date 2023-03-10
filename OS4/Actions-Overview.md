@@ -197,6 +197,8 @@
 - [[topic.create]]
 - [[topic.delete]]
 - [[topic.update]]
+- [[topic.json_upload]]
+- [[topic.import]]
 
 ## Users
 - [[user.assign_meetings]]
