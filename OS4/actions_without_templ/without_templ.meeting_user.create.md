@@ -24,6 +24,9 @@
 
 // Group B
     about_me: HTML;
+
+// Group C
+    group_ids: Id[];
 }
 ```
 
@@ -34,3 +37,8 @@ The action creates a meeting_user item. `vote_delegated_to_id` and `vote_delegat
 Group A: The request user needs `user.can_manage`.
 
 Group B: The request user needs `user.can_manage` or must be the request user
+
+Group C: The request user must satisfy at least one of:
+- the OML `can_manage_users`
+- `user.can_manage` for the meeting
+- The CML `can_manage` for the committee of the meeting
