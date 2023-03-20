@@ -7,7 +7,7 @@
            "text": string,
            "agenda_comment": string,
            "agenda_duration": number,
-           "agenda_type": number}[],
+           "agenda_type": string}[],
     meeting_id: Id, // id of the current meeting.
 }
 ```
