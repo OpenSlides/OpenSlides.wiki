@@ -12,7 +12,7 @@ These are the available presenters:
 - [[get_user_related_models]]
 - [[get_user_scope]]
 - [[search_deleted_models]]
-- [[search_users]
+- [[search_users]]
 - [[servertime]]
 
 ## Interface
