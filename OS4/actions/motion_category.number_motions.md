@@ -6,24 +6,24 @@
 ## Actions
 `motion_category.number_motions` is called with the id of the _main category_ to number all motions. Categories itself build a tree with the `motion_category/parent_id`/`motion_category/children_ids` and `motion_category/weight` fields. We are going to number all motions in all *affected categories*. The set of affected categories includes the main category and all categories in the tree of categories below it. These motions are called _affected motions_, since they all will be renamed. All affected motions are numbered in the order of `motion/category_weight`.
 
-First a precheck regarding *amendments* (A motion, which has a lead motion; relation `motion/lead_motion_id`). For each affected motion is checked, if it is an amendment and if so, that the lead motion is also an affected motion. If this is not true for each affected motion, an error must be returned. [This is the original error message](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/motions/numbering.py#L168).
+First a precheck regarding *amendments* (A motion, which has a lead motion; relation `motion/lead_motion_id`). For each affected motion is checked, if it is an amendment and if so, that the lead motion is also an affected motion. If this is not true for each affected motion, an error must be returned. [This is the original error message](https://github.com/OpenSlides/OpenSlides/blob/stable/3.4.x/server/openslides/motions/numbering.py#L168).
 
-Next, we need to handle motion category prefixes. The prefix is optional, so it can be empty. The prefix is going to be a part of the `motion/1number`. We want to have the following: If a prefix of an affected category is empty, it should get the prefix form the parent. This stops when reaching the main category, e.g. if it has no prefix, each children that to not have prefixes will also not get a prefix (this is intended). Also the prefixes of the categories do not change, this is just for numbering. So it might be good to create a dictionary `prefixes`, which maps a calculated prefix to each category. E.g. is you have this (linear) tree (Synatx `<id>: <prefix>`): `1: "A"` -> `2: ""` -> `3: "B"`, this would be the mapping: `{1: "A", 2: "A", 3: "B"}`. Another example: `1: "A"` -> `2: ""` -> `3: "B"` where the main category is 2 (1 is not an affected category!), this would be the mapping: `{2: "", 3: "B"}`.
+Next, we need to handle motion category prefixes. The prefix is optional, so it can be empty. The prefix is going to be a part of the `motion/1number`. We want to have the following: If a prefix of an affected category is empty, it should get the prefix form the parent. This stops when reaching the main category, e.g. if it has no prefix, each children that to not have prefixes will also not get a prefix (this is intended). Also the prefixes of the categories do not change, this is just for numbering. So it might be good to create a dictionary `prefixes`, which maps a calculated prefix to each category. E.g. if you have this (linear) tree (syntax: `<id>: <prefix>`): `1: "A"` -> `2: ""` -> `3: "B"`, this would be the mapping: `{1: "A", 2: "A", 3: "B"}`. Another example: `1: "A"` -> `2: ""` -> `3: "B"` where the main category is 2 (1 is not an affected category!), this would be the mapping: `{2: "", 3: "B"}`.
 
-Now onto the new `number` values to generate. Remember, that `motion/number` is a string. We have multiple counters for the actual number-value (the actual integer), named *number_value* (See similarities to [[motion.create]]),  beginning at 1. For all non-amendments, there is one single counter, named _main counter_. There is also a counter for every amendment's lead motion, so the amendments of one lead motion can be numbered. For every affected motion, do:
+Now onto the new `number` values to generate. Remember that `motion/number` is a string. We have multiple counters for the actual number-value (the actual integer), named *number_value* (See similarities to [[motion.create]]),  beginning at 1. For all non-amendments, there is one single counter, named _main counter_. There is also a counter for every amendment's lead motion, so the amendments of one lead motion can be numbered. For every affected motion, do:
 
 - If the motion is not an amendment, the `number` consists of three parts `ABC`:
   - `A`: the prefix form `prefixes` of the category of the motion
   - `B`: `" "` if `meeting/motions_number_with_blank` is set, else `""`
   - `C`: Take the value of the main counter. Fill it with leading zeros until the `meeting/motions_number_min_digits` number of digits is reached. Increase the counter.
-- If the motion is an amendment, the `number` consists of three parts `ABCDE`:
+- If the motion is an amendment, the `number` consists of five parts `ABCDE`:
   - `A`: The lead motions **new** number
   - `B`: `" "` if `meeting/motions_number_with_blank` is set, else `""`
   - `C`: The value of `meeting/motions_amendments_prefix`
   - `D`: `" "` if `meeting/motions_number_with_blank` is set, else `""`
   - `E`: Take the value of the counter for the lead motion of the motion. Fill it with leading zeros until the `meeting/motions_number_min_digits` number of digits is reached. Increase the counter.
 
-Check new numbers: if there is a non-affected motion in the meeting which has one of the fresh calculated numbers, [return a nice error](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/motions/numbering.py#L230). This ensures, that all numbers are unique.
+Check new numbers: if there is a non-affected motion in the meeting which has one of the fresh calculated numbers, [return a nice error](https://github.com/OpenSlides/OpenSlides/blob/stable/3.4.x/server/openslides/motions/numbering.py#L230). This ensures that all numbers are unique.
 
 At last, set all new numbers.
 
