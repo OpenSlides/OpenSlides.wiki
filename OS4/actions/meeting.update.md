@@ -131,6 +131,8 @@
     assignment_poll_default_100_percent_base: string;
     assignment_poll_default_group_ids: Id[];
 
+    topic_poll_default_group_ids: Id[];
+
     poll_ballot_paper_selection: string;
     poll_ballot_paper_number: number;
     poll_sort_poll_result_by_votes: boolean;
