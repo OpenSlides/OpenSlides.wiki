@@ -17,7 +17,6 @@
     assignment_candidate_ids: Id[];
     projection_ids: Id[];
     chat_message_ids: Id[];
-    vote_delegated_vote_ids: Id[];
     vote_delegated_to_id: Id;
     vote_delegations_from_ids: Id[];
 
