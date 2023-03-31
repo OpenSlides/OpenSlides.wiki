@@ -198,6 +198,8 @@
 - [topic.create](without_templ.topic.create)
 - [topic.delete](without_templ.topic.delete)
 - [topic.update](without_templ.topic.update)
+- [topic.json_upload](without_templ.topic.json_upload)
+- [topic.import](without_templ.topic.import)
 
 ## Users
 - [user.assign_meetings](without_templ.user.assign_meetings)
