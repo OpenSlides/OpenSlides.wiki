@@ -31,7 +31,7 @@
             type: "boolean"|"number"|"string"|"object"
         }[],
         rows: {
-            status: string,    # one of ["created", "updated", "error"], could be expanded
+            status: string,    # one of ["create", "update", "error"], could be expanded
             error: string[],
             data: {
                 property: value,   # in case of type not object
@@ -52,7 +52,7 @@
 
 ## Action
 The data will create or update users.
-The data, enriched with building some field values, is saved in an action_worker. And the action_worker, id and the preview data are returned. For generating the preview data it is looked for errors.
+The data, enriched with building some field values and a first new column "state" from row state (update, create, error), is saved in an action_worker. And the action_worker, id and the preview data (without new status-column) are returned. For generating the preview data it is looked for errors.
 
 Users are updated
 - if the data from upload matches with fields username, first_name, last_name and email. **Therefore these fields can_t be changed by import, there will be a new user!**
