@@ -198,6 +198,9 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[topic.create]]
 - [[topic.delete]]
 - [[topic.update]]
+- [topic.json_upload => moved to actions without template fields](without_templ.topic.json_upload)
+- [topic.import => moved to actions without template fields](without_templ.topic.import)
+
 - [[topic.json_upload]]
 - [[topic.import]]
 
