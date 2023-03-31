@@ -13,4 +13,4 @@ If command is *import*, use the row as it is and check, if it is still to create
 If command is *abort*, remove the action worker.
 
 ## Permission
-OrganizationManagementLevel.can_manage_users
+OrganizationManagementLevel.can_manage_users, but only allow importing data,if there are no errors in preview.
