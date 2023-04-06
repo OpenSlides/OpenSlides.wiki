@@ -220,9 +220,9 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[user.toggle_presence_by_number]]
 - [[user.update]]
 - [[user.update_self]]
-- [[meeting_user.create]]
-- [[meeting_user.update]]
-- [[meeting_user.delete]]
+- [meeting_user.create => moved to actions without template fields](without_templ.meeting_user.create)
+- [meeting_user.update => moved to actions without template fields](without_templ.meeting_user.update)
+- [meeting_user.delete => moved to actions without template fields](without_templ.meeting_user.delete)
 
 ## Voting
 
