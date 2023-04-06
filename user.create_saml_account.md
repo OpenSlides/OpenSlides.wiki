@@ -19,6 +19,10 @@ Creates a user only for SingleSignOn with a unique `saml_id`.
 As the field `username` is required, we copy the `saml_id` from payload to the `username`-field. It is guaranteed to be unique!
 The action must be created with ActionType.STACK_INTERNAL. It should be called only from auth-service. 
 
+Error- Checks:
+- The saml_id from Payload may not exist in user collection
+- There may be no user with equal first_name, last_name and email.
+
 Fields to set other as the given values:
 
 - single_sign_on_only: True
