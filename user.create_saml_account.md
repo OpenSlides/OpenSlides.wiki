@@ -15,13 +15,9 @@
 ```
 
 ## Action
-Creates a user only for Single Sign On with a unique `saml_id`. The `saml_id` must not exist yet
+Creates a user only for Single Sign On with a unique `saml_id`. There must be no other user with the given `saml_id`.
 As the field `username` is required, we copy the `saml_id` from payload to the `username` field. It is guaranteed to be unique.
 The action must be `STACK_INTERNAL`. It should be called only from the auth service. 
-
-Error- Checks:
-- 
-- There may be no user with equal first_name, last_name and email.
 
 Fields to set other as the given values:
 
