@@ -14,8 +14,8 @@
 ```
 
 ## Action
-Updates a user from SSO-Provider with the unique key `saml_id`, not using the `record.id`.
-The action must be created with ActionType.STACK_INTERNAL. It should be called only from auth-service. 
+Updates a user from SSO-Provider with the unique key `saml_id` instead of the user's `id`.
+The action must `STACK_INTERNAL`. It should be called only from auth service. 
 
 ## Permissions
-This action can be called only from inside the stack. This will be done from the auth-service on login of a new user for openslides. There are no more permissions required.
+This action can be called only from inside the stack. This will be done from the auth service on login of a new user for OpenSlides. There are no more permissions required.
