@@ -16,7 +16,7 @@
 
 ## Action
 Creates a user only for Single Sign On with a unique `saml_id`. There must be no other user with the given `saml_id`.
-As the field `username` is required, we copy the `saml_id` from payload to the `username` field. It is guaranteed to be unique.
+As the field `username` is required, we copy the `saml_id` from payload to the `username` field. Check and append the `username` with a current number to be unique.
 The action must be `STACK_INTERNAL`. It should be called only from the auth service. 
 
 Fields to set other as the given values:
