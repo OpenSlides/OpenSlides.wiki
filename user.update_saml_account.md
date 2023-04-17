@@ -15,7 +15,7 @@
 
 ## Action
 Updates a user from SSO-Provider with the unique key `saml_id` instead of the user's `id`.
-The action must `STACK_INTERNAL`. It should be called only from auth service. 
+The action must be `STACK_INTERNAL`. It should be called only from auth service. 
 
 ## Permissions
 This action can be called only from inside the stack. This will be done from the auth service on login of a new user for OpenSlides. There are no more permissions required.
