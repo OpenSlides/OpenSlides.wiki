@@ -111,3 +111,18 @@ The action [[user.send_invitation_email]] is mostly called as a bulk action. Ple
 - PayloadElement: A single Element of this list which contains the name of the action and the ActionData.
 - ActionData: The list of data that is supplied for a single action.
 - Instance (Action data element, ...): May have different names, depending on the context. Most of the time it reflects an instance of a model (e.g. for CUD actions)
+
+## Routes
+
+There are 3 different kind of routes for using actions:
+- The usual one is the route from outside the proxy into our containerized Open Slides installation. This is `handle_request` for atomic payloads and
+- as 2nd route the `handle_separately` for separate transactions in one payload.
+- The third one is the `/internal/handle_request`, which is only reachable inside our application stack.
+
+## Action Types
+
+There are 3 different Action Types:
+
+- BACKEND_INTERNAL This type of action is only usable inside the backend-service. They are a kind of helper actions, we use them without permissions.
+- STACK_INTERNAL This type is only callable inside our application stack. They only can be used with the internal route, see above, and with a special password.
+- PUBLIC These actions can be called from everywhere, but you need to authenticate and present a session token.
