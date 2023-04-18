@@ -123,6 +123,6 @@ There are 3 different kind of routes for using actions:
 
 There are 3 different Action Types:
 
-- BACKEND_INTERNAL This type of action is only usable inside the backend-service. They are a kind of helper actions, we use them without permissions.
+- BACKEND_INTERNAL This type of action is only usable inside the backend service source. They are a kind of helper actions, we use them without permissions.
 - STACK_INTERNAL This type is only callable inside our application stack. They only can be used with the internal route, see above, and with a special password.
-- PUBLIC These actions can be called from everywhere, but you need to authenticate and present a session token.
+- PUBLIC These actions can be called from everywhere, but you need to authenticate, present a session token and the users permissions will be checked.
