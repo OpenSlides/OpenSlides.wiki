@@ -115,14 +115,14 @@ The action [[user.send_invitation_email]] is mostly called as a bulk action. Ple
 ## Routes
 
 There are 3 different kind of routes for using actions:
-- The usual one is the route from outside the proxy into our containerized Open Slides installation. This is `handle_request` for atomic payloads and
-- as 2nd route the `handle_separately` for separate transactions in one payload.
-- The third one is the `/internal/handle_request`, which is only reachable inside our application stack.
+- `handle_request`: The publicly accesible route from outside the proxy into our containerized OpenSlides installation. This handles the full payload in one transaction.
+- `handle_separately`: Same as above, but handles each payload element in its own transaction.
+- `/internal/handle_request`: Needs a password supplied in the `AUTHORIZATION` header, which is supplied via secrets to the backend and all using services. Can execute more actions than the public route, e.g. `organization.initial_import`.
 
 ## Action Types
 
 There are 3 different Action Types:
 
-- BACKEND_INTERNAL This type of action is only usable inside the backend service source. They are a kind of helper actions, we use them without permissions.
-- STACK_INTERNAL This type is only callable inside our application stack. They only can be used with the internal route, see above, and with a special password.
-- PUBLIC These actions can be called from everywhere, but you need to authenticate, present a session token and the users permissions will be checked.
+- `BACKEND_INTERNAL`: This type of action is only usable inside the backend service source. They are a kind of helper actions, we use them without permissions.
+- `STACK_INTERNAL`: This type can only be used with the internal route (see above).
+- `PUBLIC`: These actions can be called from everywhere, but you need to authenticate, present a session token and the users permissions will be checked.
