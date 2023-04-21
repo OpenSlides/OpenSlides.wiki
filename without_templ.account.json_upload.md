@@ -20,45 +20,26 @@
 ```
 ## Return value
 
-```
-{
-    success: boolean,
-    message: string,
-    results: {
-        id: number,  # number of action_worker to import
-        headers: {
-            property: string,  # field name/column title
-            type: "boolean" | "number" | "string" | "object"
-        }[],
-        rows: {
-            status: "create" | "update" | "error",  # could be expanded
-            error: string[],
-            data: {
-                property: value,   # in case of type != object
-                property: {        # in case of type == object
-                    value: boolean | number | string,
-                    info: "generated" | null,
-                    type: "boolean" | "number" | "string"
-                }
-            }[],
-        }[],
-        statistics: {
-            [text: string]: number  # currently, possible texts are "Total Number of Items", "Created", "Updated", "Errors"
-        }[]
-    }[]  
-}  
-```
+Besides the usual headers as seen in payload (name and type), there are these differences:
+
+- username: object with info in "generated", "done", depending whether the username was generated or not.
+- default_password: object with info in "generated" or "done", depending whether the default_password was generated or not.
+
+The row state can be one of "new", "done" or "error". In case of error no import should be possible.
+
+See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
+
 
 ## Action
 The data will create or update users.
 
-The data, enriched with building some field values and a first new column "state" from row state (`update`, `create`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new status column) are returned. For generating the preview data it is looked for errors.
+The data, enriched with building some field values and a first new column "state" from row state (`done`, `new`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new status column) are returned. For generating the preview data it is looked for errors.
 
 ### User matching
 
 To decide whether to update an existing user with a row or to create a new one, the data is tried to match to the existing users analogously to the [`search_users` presenter](https://github.com/OpenSlides/OpenSlides/wiki/search_users#logic):
 - If `username` is provided, it is only matched by username. All other data is ignored for the matching. If the username does not exist yet, a new user is created.
-- If `username` is not provided, all of `first_name`, `last_name` and `email` must be provided instead. A user matches the row if all three fields are equal. If no user is found which matches the data, a new user is created and a username generated.
+- If `username` is not provided, all of `first_name`, `last_name` and `email` must be provided instead. A user matches the row if all three fields are equal. In this case fill the `username` in data from db. If no user is found which matches the data, a new user is created and a username generated.
 
 One of these cases must be true. If fewer fields are given than necessary (e.g. `first_name` is missing), no matching to existing users is done at all. Instead, a new user is created and a username generated. If both `first_name` and `last_name` are missing, the row is invalid since no username can be generated.
 
