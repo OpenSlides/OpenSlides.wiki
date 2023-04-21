@@ -5,14 +5,14 @@
     data: {
       name: string,    // required 
       description: string,
-      forward_to_committees: string[],  // names of committees to forward to
-      organization_tags: string[],
-      committee_manager: string,        // username|saml_id|first-/last-name to set as committee manager
-      meeting_name: string,             // meeting name to create
+      forward_to_committees: string[],  // names of committees to forward to, info: create, found
+      organization_tags: string[],      // info: create, found
+      committee_manager: string[],      // usernames, info: found, warning
+      meeting_name: string,             // meeting name, will always be created
       start_time: date,                 // meeting start yyyy-mm-dd
       end_time: date,                   // meeting end yyyy-mm-dd
-      meeting_admin: string,            // username|saml_name|first-/last-name to set as meeting admin
-      meeting_template: string,         // name of meeting that will be used as template
+      meeting_admins: string[],         // usernames, states: found, warning
+      meeting_template: string,         // name of meeting that will be used as template, state: found, warning
 }
 ```
 ## Return value
@@ -24,11 +24,12 @@
     results: {
         id: number,  # number of action_worker to import
         headers: {
+            is_list: boolean, optional, default = False
             property: string,  # field name/column title
-            type: "boolean" | "number" | "string" | "object" | "date" | "list of strings"
+            type: "boolean" | "number" | "string" | "object" | "date" 
         }[],
         rows: {
-            status: "create" | "update" | "error",  # could be expanded
+            status: "create" | "update" | "error" | "warning",  # could be expanded
             error: string[],
             data: {
                 property: value,   # in case of type != object
