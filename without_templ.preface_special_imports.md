@@ -22,7 +22,7 @@ The client will prepare the csv-data as an payload to do the `json-upload`-actio
                 property: value,   # in case of type not `object`
                 property: {        # in case of type is `object`
                     value: boolean|number|string|date,
-                    info: string,      # one of ["exists", "new"], could be expanded
+                    info: string,      # one of ["done", "new", "error", "warning"], could be expanded
                     type: "boolean"|"number"|"string"|"date"
             }[],
         }[],
@@ -46,12 +46,12 @@ The client will prepare the csv-data as an payload to do the `json-upload`-actio
     }],
     rows: [{
         status: "new",
-        error: ["none"],
+        error: [],
         data: {
             name: "test",
             admin: {
                 value: "fritz",
-                info: "exists",
+                info: "done",
                 type: "string"
             }
         }
@@ -72,3 +72,4 @@ For notifying the client about the result or state of the whole preview, row or 
 - warning: Problem found, but the user may import if he accepts the warning
 - new: The referenced object of row/column will be created
 - done: The referenced object will be treated as updated, added, found, existent depending the context
+- generated: Can be used for fields like default_password or username, if they are generated
