@@ -3,7 +3,6 @@
 - [committee.create](without_templ.committee.create)
 - [committee.delete](without_templ.committee.delete)
 - [committee.update](without_templ.committee.update)
-
 - [organization.update](without_templ.organization.update)
 - [organization.initial_import](without_templ.organization.initial_import)
 - [organization.delete_history_information](without_templ.organization.delete_history_information)
