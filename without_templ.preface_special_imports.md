@@ -33,7 +33,7 @@ enum ImportState {
                     value: boolean | number | string | date;
                     info: ImportState;
                     type: "boolean" | "number" | "string" | "date";
-                };
+                }[]; // if is_list is set in corresponding header column, we need here also a list
             }[];
         }[];
         statistics: {
@@ -59,11 +59,18 @@ enum ImportState {
         error: [],
         data: {
             name: "test",
-            admin: {
-                value: "fritz",
-                info: "done",
-                type: "string"
-            }
+            admin: [
+                {
+                    value: "fritz",
+                    info: "done",
+                    type: "string"
+                },
+                {
+                    value: "kalle",
+                    info: "new",
+                    type: "string"
+                },
+            ]
         }
     }],
     statistics: {
