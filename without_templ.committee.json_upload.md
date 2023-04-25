@@ -17,7 +17,7 @@
 ```
 ## Return value
 
-Besides the usual headers as seen in payload (name, type, is_list). The fields with info are of type object.
+Besides the usual headers as seen in payload (name, type, is_list) see the fields with info are of type object. In case of `forward_to_committee`, `organization_tags`, `committee_managers`, `meeting_admins` and `meeting_template` store the `id`, if exist, in the object (IMO best place to store) for use in import.
 
 The row state can be one of "new", "done" or "error". In case of error no import should be possible.
 
@@ -36,11 +36,11 @@ See [common description](without_templ.preface_special_imports#general-format-of
 
 ## Action
 The data will create or update committees. The committees will be identified by their exact name.
-The fields `description`, `forward_to_committees` and `organization_tags` belong to committee and will be updated in an existing committee. This way you could add, but also remove forwardings and organization_tags.
-The `committee_manager`-users will replace the list of existing committee managers.
-Giving a `meeting_name` will always create a new meeting, if a `meeting_template` is given this will be used to copy from. 
+The fields `description`, `forward_to_committees`,`committee_managers` and `organization_tags` belong to committee and will be updated in an existing committee. This way you could add, but also remove forwardings, managers and organization_tags.
 
-The data, enriched with building some field values and a first new column "state" from row state (`update`, `create`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new status column) are returned. For generating the preview data it is looked for errors.
+Giving a `meeting_name` will always create a new meeting, if a `meeting_template` is given this will be used to copy from, otherwise the meeting.create action will be used. 
+
+The data, enriched with building some field values and a first new column "state" from row state (`new`, `done`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new status column) are returned. For generating the preview data it is looked for errors.
 
 ### User matching
 
