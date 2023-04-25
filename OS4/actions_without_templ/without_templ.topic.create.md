@@ -14,7 +14,7 @@
     agenda_type: number;
     agenda_parent_id: number;
     agenda_comment: string;
-    agenda_duration: number;
+    agenda_duration: number;  // in sec.
     agenda_weight: number;
 }
 ```
