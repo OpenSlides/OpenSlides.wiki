@@ -21,7 +21,7 @@ All other content objects are optionally in the agenda. When creating e.g. an as
 - `agenda_type: number;`
 - `agenda_parent_id: number;`
 - `agenda_comment: string;`
-- `agenda_duration: number;`
+- `agenda_duration: number;`  // in sec.
 - `agenda_weight: number;`
 
 Regarding `agenda_create`: This field indicates, if the agenda item should be created (`true`), should not be created (`false`) or use the default (`undefined`/`null`). There is a setting (`meeting/agenda_item_creation`) which takes precedence over this field:
