@@ -6,7 +6,7 @@
            //optional
            "text": string,
            "agenda_comment": string,
-           "agenda_duration": number,
+           "agenda_duration": number,  // in sec.
            "agenda_type": string}[],
     meeting_id: Id, // id of the current meeting.
 }
