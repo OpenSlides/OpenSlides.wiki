@@ -29,11 +29,15 @@ enum ImportState {
             error: string[];
             data: {
                 // property name and type must match an entry in the given `headers`
-                [property: string]: null | boolean | number | string | date | {
+                [property: string]: (null | boolean | number | string | date | {
                     value: boolean | number | string | date;
                     info: ImportState;
                     type: "boolean" | "number" | "string" | "date";
-                }[]; // if is_list is set in corresponding header column, we need here also a list
+                  }) | (null | boolean | number | string | date | {
+                    value: boolean | number | string | date;
+                    info: ImportState;
+                    type: "boolean" | "number" | "string" | "date";
+                  }[]); // if is_list is set in corresponding header column, we need here also a list
             }[];
         }[];
         statistics: {
