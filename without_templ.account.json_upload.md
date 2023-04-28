@@ -1,31 +1,33 @@
 ## Payload
-```
+```js
 {
-// required
-    data: {  // all optional, but see rules below
-      username: string,
-      first_name: string,
-      last_name: string,
-      email: string,
-      title: string,
-      pronoun: string,
-      gender: "male" | "female" | "diverse",
-      default_password: string,
-      is_active: boolean,
-      is_physical_person: boolean,
-      default_structure_level: string,
-      default_number: string,
-      default_vote_weight: Decimal
+    // required
+    data: {
+        // all optional, but see rules below
+        username: string;
+        first_name: string;
+        last_name: string;
+        email: string;
+        title: string;
+        pronoun: string;
+        gender: "male" | "female" | "diverse";
+        default_password: string;
+        is_active: boolean;
+        is_physical_person: boolean;
+        default_structure_level: string;
+        default_number: string;
+        default_vote_weight: decimal(6);
+    }[];
 }
 ```
 ## Return value
 
 Besides the usual headers as seen in payload (name and type), there are these differences:
 
-- username: object with info in "generated", "done", depending whether the username was generated or not.
-- default_password: object with info in "generated" or "done", depending whether the default_password was generated or not.
+- `username`: object with info in "generated", "done", depending on whether the username was generated or not.
+- `default_password`: object with info in "generated" or "done", depending on whether the default_password was generated or not.
 
-The row state can be one of "new", "done" or "error". In case of error no import should be possible.
+The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
 See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
 
