@@ -1,22 +1,25 @@
 ## Payload
+
+Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#internal-types) for the representation of the types.
 ```js
 {
     // required
     data: {
         // all optional, but see rules below
-        username: string;
-        first_name: string;
-        last_name: string;
-        email: string;
-        title: string;
-        pronoun: string;
-        gender: "male" | "female" | "diverse";
-        default_password: string;
-        is_active: string;             // internal type: boolean
-        is_physical_person: string;    // internal type:boolean
-        default_structure_level: string;
-        default_number: string;
-        default_vote_weight: string;   // internal type decimal(6);
+        username: string,
+        first_name: string,
+        last_name: string,
+        email: string,
+        title: string,
+        pronoun: string,
+        gender: "male" | "female" | "diverse",
+        default_password: string,
+        is_active: boolean,
+        is_physical_person: boolean,
+        default_structure_level: string,
+        default_number: string,
+        default_vote_weight: decimal(6),
     }[];
 }
 ```
