@@ -2,13 +2,14 @@
 ```
 {
 // required
-    data: {"title": string, //required
-           //optional
-           "text": string,
-           "agenda_comment": string,
-           "agenda_duration": number,  // in sec.
-           "agenda_type": string}[],
-    meeting_id: Id, // id of the current meeting.
+    data: {
+    title: string; //required
+    //optional
+    text: string;
+    agenda_comment: string;
+    agenda_duration: string; // internal type: number in minutes
+    agenda_type: string;     // internal type: string[];
+    meeting_id: Id;          // internal type: integer, id of the current meeting.
 }
 ```
 ## Returns
