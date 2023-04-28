@@ -41,7 +41,8 @@ enum ImportState {
             }[];
         }[];
         statistics: {
-            [text: string]: number;  // text like "Total Number of Items", "Created", "Updated", depending the action
+            name: string, // text like "Total Number of Items", "Created", "Updated", depending the action
+            value: number
         }[];
     }[];
 }
@@ -78,9 +79,9 @@ enum ImportState {
         }
     }],
     statistics: [
-        {"itemCount": 8},
-        {"bla foo": 3},
-        {"blub": 5}
+        {name: "itemCount", value: 8},
+        {name: "bla foo", value: 3},
+        {name: "blub", value: 5}
     ]
 }  
 ```
