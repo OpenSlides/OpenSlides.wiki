@@ -24,9 +24,9 @@ If it doesn't find the `group_name` in at least one meeting, throw an `ActionExc
 Returns dictionary with `"succeeded": [meeting_ids], "standard_group": [meeting_ids], "nothing": [meeting_ids]`.
 
 ## Permissions
-The request user must satisfy the OML `can_manage_users`
+The request user must needs OML `can_manage_users`
 
-explanation: Usually the field `group_$_id` can be changed also with committee- or meeting-rights for all related objects, see [user.update](https://github.com/OpenSlides/OpenSlides/wiki/user.update#permissions) Field-Group C. Currently the client allows this functionality only for users with OrganizationManagementLevel `can_manage_users`.
+explanation: Usually the field `group_$_id` can be changed also with committee- or meeting-rights for all related objects, see [user.update](https://github.com/OpenSlides/OpenSlides/wiki/user.update#permissions) Field-Group C. Currently the client allows this functionality only for users with OML `can_manage_users`.
 
  
 

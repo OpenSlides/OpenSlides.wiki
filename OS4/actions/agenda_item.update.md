@@ -20,4 +20,4 @@ Updates the agenda item. `tag_ids` must be from the same meeting.
 The `type` attribute of one `agenda_item` must be one of [`common`, `internal`, `hidden`].
 
 ## Permissions
-The request user needs `agenda.can_manage`.
+The request user needs `agenda_item.can_manage`.

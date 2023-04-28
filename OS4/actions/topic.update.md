@@ -17,4 +17,4 @@
 `attachment_ids` and `tag_ids` must be from the same meeting.
 
 ## Permissions
-The request user needs `agenda.can_manage`.
+The request user needs `agenda_item.can_manage`.

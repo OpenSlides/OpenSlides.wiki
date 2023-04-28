@@ -20,4 +20,4 @@ All `meeting/agenda_item_ids` must be given. Sorts the agenda items with the `ag
 
 
 ## Permissions
-The request user needs `agenda.can_manage`.
+The request user needs `agenda_item.can_manage`.

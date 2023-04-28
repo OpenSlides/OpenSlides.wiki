@@ -8,8 +8,8 @@ Meetings can be archived for historical reasons and there is only a limited numb
 
 ### Functionality in the backend service
 - archiving and unarchiving is done via [[meeting.archive]] and [[meeting.unarchive]]
-- changing `organization/limit_of_meetings` is only allowed with OML-Level `superadmin` (see [[organization.update]])
-- **All** data in an archived meeting cannot be changed by anyone, even OML SUPERADMIN has to use
+- changing `organization/limit_of_meetings` is only allowed with OML `superadmin` (see [[organization.update]])
+- **All** data in an archived meeting cannot be changed by anyone, even OML `superadmin` has to use
   `meeting.unarchive` first
 - Cascading delete actions from external objects can change data in archived meetings
 - Creating a new meeting is not allowed if `organization/limit_of_meetings > 0` and `len(organization/active_meetings) >= organization/limit_of_meetings`

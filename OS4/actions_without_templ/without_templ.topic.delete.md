@@ -7,4 +7,4 @@
 Deletes the topic.
 
 ## Permissions
-The request user needs `agenda.can_manage`.
+The request user needs `agenda_item.can_manage`.

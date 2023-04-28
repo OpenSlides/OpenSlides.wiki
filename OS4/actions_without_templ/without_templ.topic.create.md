@@ -23,4 +23,4 @@
 Note: `attachement_ids` and `tag_ids` must be from the same meeting. For the agenda fields see [[Agenda#additional-fields-during-creation-of-agenda-content-objects]].
 
 ## Permissions
-The request user needs `agenda.can_manage`.
+The request user needs `agenda_item.can_manage`.
