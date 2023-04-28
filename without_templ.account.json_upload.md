@@ -12,11 +12,11 @@
         pronoun: string;
         gender: "male" | "female" | "diverse";
         default_password: string;
-        is_active: boolean;
-        is_physical_person: boolean;
+        is_active: string;             // internal type: boolean
+        is_physical_person: string;    // internal type:boolean
         default_structure_level: string;
         default_number: string;
-        default_vote_weight: decimal(6);
+        default_vote_weight: string;   // internal type decimal(6);
     }[];
 }
 ```
