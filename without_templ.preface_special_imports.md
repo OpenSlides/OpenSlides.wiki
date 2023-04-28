@@ -109,3 +109,4 @@ The internal types will be created by the backend service from the CSV-strings
 - **integer** Use something like "1234" without fraction
 - **number** means a `,` (comma) or `.` (point) separated value like "3123,45" or "3123.45", but not "3.123,45" or "3,123.45"
 - **decimal** Same as **number**
+- **date** Use a string in Isoformat "YYYY-MM-DD", for example "2023-04-26"  
