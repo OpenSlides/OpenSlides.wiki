@@ -77,11 +77,11 @@ enum ImportState {
             ]
         }
     }],
-    statistics: {
-        "itemCount": 8,
-        "bla": 3,
-        "blub": 5
-    }
+    statistics: [
+        {"itemCount": 8},
+        {"bla foo": 3},
+        {"blub": 5}
+    ]
 }  
 ```
 
