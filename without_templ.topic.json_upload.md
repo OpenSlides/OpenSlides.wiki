@@ -1,15 +1,18 @@
 ## Payload
+
+Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#internal-types) for the representation of the types.
 ```
 {
 // required
     data: {
-    title: string; //required
+    title: string, //required
     //optional
-    text: string;
-    agenda_comment: string;
-    agenda_duration: string; // internal type: number in minutes
-    agenda_type: string;     // internal type: string[];
-    meeting_id: Id;          // internal type: integer, id of the current meeting.
+    text: string,
+    agenda_comment: string,
+    agenda_duration: number, // in minutes
+    agenda_type: string[],
+    meeting_id: Id,          // id of the current meeting.
 }
 ```
 ## Returns
