@@ -16,4 +16,4 @@ Fetches every user stored in the database of an organization, filtered by their 
 
 ## Permission
 
-A user must have at least `OML.can_manage_users`.
+A user must have at least OML `can_manage_users`.

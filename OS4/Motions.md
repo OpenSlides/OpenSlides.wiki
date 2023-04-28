@@ -37,10 +37,10 @@ The states of one workflow build a graph: Each state has zero to many next state
 States hold some information on how to handle motions:
 - `recommendation_label`: If this field is set, the state can be used as an recommendation
 - `restrictions`: This field holds a list of restrictions. These restrict who can see a motion (See [[motion-restrictions]]). There are 4 available restrictions:
-    - motions.can_see_internal
-    - motions.can_manage_metadata
-    - motions.can_manage
-    - is_submitter
+    - `motions.can_see_internal`
+    - `motions.can_manage_metadata`
+    - `motions.can_manage`
+    - `is_submitter`
 - `allow_support`: If it is true, users can support a motion. This affects `motion.set_support` and `motion.update`.
 - `allow_create_poll`: If it is true, a poll can be created for the motion. Affects only `poll.create`.
 - `allow_submitter_edit`: If this is true, every change to a motion is forbidden, if the user has no manage perms. Users without manage perms can edit the motion, if they are submitters. This can be disallowed with this field. This is checked by the permission service.

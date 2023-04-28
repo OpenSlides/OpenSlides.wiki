@@ -57,4 +57,4 @@ This action creates a new theme with the three given color-palettes under the gi
 
 ## Permission
 
-A user needs at least `OML.can_manage_organization`.
+A user needs at least OML `can_manage_organization`.

@@ -19,4 +19,4 @@ Nothing special for this json_upload, see [common description](without_templ.pre
 The data, which is enriched with the meeting_id, is saved in an action_worker. And the action_worker, id and the preview data are returned. For generating the preview data it is looked for errors or duplicates.
 
 ## Permission
-Need agenda_item.CAN_MANAGE in this meeting
+Need `agenda_item.can_manage` in this meeting.

@@ -59,4 +59,4 @@ This action changes the values of a theme given by the `id`.
 
 ## Permission
 
-A user needs at least `OML.can_manage_organization`.
+A user needs at least OML `can_manage_organization`.

@@ -1,15 +1,16 @@
 ## Payload
-```
+```js
 {
 // required
   id: Id; // action worker id
-  command: string; // import or abort
+  import: boolean;
 }
 ```
 
 ## Action
-If command is *import*, check again for duplicates and import all *okay* entries with a bulk TopicCreate action.
-If command is *abort*, remove the action worker.
+If `import` is `true`, check again for duplicates and import all *okay* entries with a bulk `topic.create` action.
+
+If `import` is `false` or if the import was successful, remove the action worker.
 
 ## Permission
-agenda_item.CAN_MANAGE
+The request user needs `agenda_item.can_manage`.
