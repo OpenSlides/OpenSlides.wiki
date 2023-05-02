@@ -21,6 +21,7 @@ enum ImportState {
     success: boolean;
     message: string;
     results: {
+        status: ImportState; // one of `error` (no import possible), `warning` or `done` 
         id: number;  // id of action_worker to import
         headers: {
             property: string; // field name/column title
