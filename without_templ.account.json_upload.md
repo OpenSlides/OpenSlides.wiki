@@ -38,7 +38,7 @@ See [common description](without_templ.preface_special_imports#general-format-of
 ## Action
 The data will create or update users.
 
-The data, enriched with building some field values and a first new column "state" from row state (`done`, `new`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new status column) are returned. For generating the preview data it is looked for errors.
+The data, enriched with building some field values and a first new column "state" from row state (`done`, `new`, `error`), is saved in an action worker. The action worker, its id and the preview data (without the new state column) are returned. For generating the preview data it is looked for errors.
 
 ### User matching
 
