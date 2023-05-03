@@ -21,7 +21,7 @@ enum ImportState {
     success: boolean;
     message: string;
     results: {
-        status: ImportState; // one of `error` (no import possible), `warning` or `done` 
+        state: ImportState; // one of `error` (no import possible), `warning` or `done` 
         id: number;  // id of action_worker to import
         headers: {
             property: string; // field name/column title
@@ -29,7 +29,7 @@ enum ImportState {
             is_list: boolean; // optional, if not given defaults to `false`
         }[];
         rows: {
-            status: ImportState;
+            state: ImportState;
             messages: string[];
             data: {
                 // property name and type must match an entry in the given `headers`
@@ -64,7 +64,7 @@ enum ImportState {
         is_list: true,
     }],
     rows: [{
-        status: "new",
+        state: "new",
         messages: [],
         data: {
             name: "test",
