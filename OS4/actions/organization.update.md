@@ -23,6 +23,9 @@
     reset_password_verbose_errors: boolean;
     limit_of_meetings: int;
     enable_chat: boolean;
+    sso_enabled: boolean;
+    login_button_text: string;
+    save_attr_config: JSON;
 }
 ```
 
