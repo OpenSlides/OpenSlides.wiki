@@ -222,6 +222,7 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[user.update_self]]
 - [[user.create_saml_account]]
 - [[user.update_saml_account]]
+- [[user.save_saml_account]]
 - [[user.delete_saml_account]]
 - [meeting_user.create => moved to actions without template fields](without_templ.meeting_user.create)
 - [meeting_user.update => moved to actions without template fields](without_templ.meeting_user.update)
