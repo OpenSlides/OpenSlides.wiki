@@ -12,7 +12,7 @@
     privacy_policy: string;
     login_text: string;
     theme_id: Id;
-
+    default_language: string;
     users_email_sender: string;
     users_email_replyto: string;
     users_email_subject: string;
