@@ -16,6 +16,7 @@ The types noted below are the internal types after conversion in the backend. Se
       end_time: date,                   // meeting end yyyy-mm-dd
       meeting_admins: string[],         // usernames, states: done, warning
       meeting_template: string,         // name of meeting that will be used as template, state: done, warning
+    }[]
 }
 ```
 ## Return value
