@@ -31,5 +31,9 @@ On creation the following fields will be set different from their default values
 
 As you can see there is no password for local login and the user can't change it.
 
+## Return Value
+
+The action always returns the user_id in the response object in `response.json["results"][0][0]['user_id']` 
+
 ## Permissions
 This action can be called only from inside the stack. This will be done from the auth service on login of a user for OpenSlides. There are no more permissions required.
