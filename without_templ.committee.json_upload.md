@@ -21,7 +21,7 @@ The types noted below are the internal types after conversion in the backend. Se
 ```
 ## Return value
 
-Besides the usual headers as seen in payload (name, type, is_list) see the fields with info are of type [object](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports/_edit#the-special-type-object). In case of `forward_to_committee`, `organization_tags`, `committee_managers`, `meeting_admins` and `meeting_template` store the `id`, if exist, in the object (IMO best place to store) for use in import.
+Besides the usual headers as seen in payload (name, type, is_list) see the fields with info are of type [object](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#the-special-type-object). In case of `forward_to_committee`, `organization_tags`, `committee_managers`, `meeting_admins` and `meeting_template` store the `id`, if exist, in the object (IMO best place to store) for use in import.
 
 The row state can be one of "new", "done" or "error". In case of error no import should be possible.
 
