@@ -33,17 +33,7 @@ enum ImportState {
             messages: string[];
             data: {
                 // property name and type must match an entry in the given `headers`
-                [property: string]: (null | boolean | number | string | date | {
-                    value: boolean | number | string | date;
-                    info: ImportState;
-                    type: "boolean" | "number" | "string" | "date";
-                    id: number;  // optional 
-                  }) | (null | boolean | number | string | date | {
-                    value: boolean | number | string | date;
-                    info: ImportState;
-                    type: "boolean" | "number" | "string" | "date";
-                    id: number;  // optional
-                  }[]); // if is_list is set in corresponding header column, we need here also a list
+                [property: string]: (null | boolean | number | string | date | object) []; // if is_list is set in corresponding header column, we need here also a list
             };
         }[];
         statistics: {
@@ -51,6 +41,17 @@ enum ImportState {
             value: number
         }[];
     }[];
+}
+```
+
+## The special type `object`
+This type will be used, if we need to give more information than just a value (or a list of values) for one column. It will include the value, but in `info` it gives one of the predefined ImportStates, which the client can use to format the cell output. Also the type of the value is given and optionally the `id` of a found or created database object like an user. The format:
+```
+{
+  value: boolean | number | string | date;
+  info: ImportState;
+  type: "boolean" | "number" | "string" | "date";
+  id: number;  // optional 
 }
 ```
 
@@ -114,3 +115,15 @@ The internal types will be created by the backend service from the CSV-strings
 - **number** means a `,` (comma) or `.` (point) separated value like "3123,45" or "3123.45", but not "3.123,45" or "3,123.45"
 - **decimal** Same as **number**
 - **date** Use a string in Isoformat "YYYY-MM-DD", for example "2023-04-26"  
+===========================
+                [property: string]: (null | boolean | number | string | date | object {
+                    value: boolean | number | string | date;
+                    info: ImportState;
+                    type: "boolean" | "number" | "string" | "date";
+                    id: number;  // optional 
+                  }) | (null | boolean | number | string | date | {
+                    value: boolean | number | string | date;
+                    info: ImportState;
+                    type: "boolean" | "number" | "string" | "date";
+                    id: number;  // optional
+                  }[]); // if is_list is set in corresponding header column, we need here also a list
