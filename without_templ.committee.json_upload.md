@@ -8,7 +8,7 @@ The types noted below are the internal types after conversion in the backend. Se
     data: {
       name: string;    // required 
       description: string,
-      forward_to_committees: string[],  // names of committees to forward to, info: new, done
+      forward_to_committees: string[],  // names of committees to forward to, info: new (if in data), done (found in database), warning (not found, will not be created)
       organization_tags: string[],      // info: new, done
       committee_managers: string[],      // usernames, info: done, warning
       meeting_name: string,             // meeting name, will always be created
