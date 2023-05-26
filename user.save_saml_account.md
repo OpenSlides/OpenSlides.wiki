@@ -1,4 +1,4 @@
-## Payload of possible target attributes, see description below
+## Payload
 
 ```
 {
