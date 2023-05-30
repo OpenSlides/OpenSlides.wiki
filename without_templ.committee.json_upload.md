@@ -27,14 +27,11 @@ The row state can be one of "new", "done" or "error". In case of error no import
 
 The statistics part of the result:
 ```
- Tags created: x
  Committees created: x
  Committees updated: x
- Additional committees have been created, because they are mentioned in the forwardings: x
  Meetings created without template: x
  Meetings copied from template: x
- Committee managers relations: x
- Meeting administrator relations: x
+ Organization tags created: x
 ```
 See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
 
