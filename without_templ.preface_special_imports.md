@@ -14,6 +14,7 @@ enum ImportState {
     New = "new",
     Done = "done",
     Generated = "generated",
+    None = "none",
     // could be expanded later
 }
 
