@@ -26,7 +26,7 @@
     saml_enabled: boolean;
     saml_login_button_text: string;
     saml_attr_mapping: JSON;
-    saml_metadata_isp: text;
+    saml_metadata_idp: text;
     saml_metadata_sp: text;
     saml_private_key: text;
 }
