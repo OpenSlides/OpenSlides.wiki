@@ -1,6 +1,4 @@
 
-
-
 ## Special uploads and imports
 The use case of these imports are some client side CSV uploads with data preview and following import. To use the features and technical abilities of our backend service actions we detached the server parts.
 The client will prepare the CSV data as a payload to execute the `*.json-upload` action. Finally all values in the payload are represented as strings to the backend action. For representing the internal types, see [here](#internal-types). The response of the upload will be the prepared data for the preview, which will be shown by the client. After viewing the data, the user can call the `*.import` action.
@@ -26,8 +24,8 @@ enum ImportState {
         id: number;  // id of action_worker to import
         headers: {
             property: string; // field name/column title
-            type: "boolean" | "number" | "string" | "date" | "object";  // date must be in format yyyy-mm-dd
-            value_type: "boolean" | "number" | "string" | "date"; // only for type = "object"
+            type: "boolean" | "number" | "string" | "date";  // date must be in format yyyy-mm-dd
+            is_object: boolean;  // optional, if not given defaults to `false`
             is_list: boolean; // optional, if not given defaults to `false`
         }[];
         rows: {
@@ -35,7 +33,7 @@ enum ImportState {
             messages: string[];
             data: {
                 // property name and type must match an entry in the given `headers`
-                [property: string]: (null | boolean | number | string | date | object) []; // if is_list is set in corresponding header column, we need here also a list
+                [property: string]: (null | boolean | number | string | date | object) []; // if is_list is set in corresponding header column, we need here also a list. "object" only with `is_object` set
             };
         }[];
         statistics: {
@@ -52,7 +50,6 @@ This type will be used, if we need to give more information than just a value (o
 {
   value: boolean | number | string | date;
   info: ImportState;
-  type: "boolean" | "number" | "string" | "date";
   id: number;  // optional 
 }
 ```
@@ -65,7 +62,8 @@ This type will be used, if we need to give more information than just a value (o
         type: "boolean",
     }, {
         property: "admin",
-        type: "object",
+        type: "string",
+        is_object: true,
         is_list: true,
     }],
     rows: [{
@@ -77,13 +75,11 @@ This type will be used, if we need to give more information than just a value (o
                 {
                     value: "fritz",
                     info: "done",
-                    type: "string",
                     id: 234
                 },
                 {
                     value: "kalle",
                     info: "new",
-                    type: "string"
                 },
             ]
         }
