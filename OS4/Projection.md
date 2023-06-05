@@ -17,6 +17,7 @@ Payload
     meeting_id: Id;
 
     // Optional
+    is_internal: boolean
     width: number
     aspect_ratio_numerator: number
     aspect_ratio_denominator: number
@@ -63,6 +64,7 @@ Payload
 
     // Optional
     name: string;
+    is_internal: boolean
     width: number
     aspect_ratio_numerator: number
     aspect_ratio_denominator: number
