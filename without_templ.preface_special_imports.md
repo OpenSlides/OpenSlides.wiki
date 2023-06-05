@@ -27,6 +27,7 @@ enum ImportState {
         headers: {
             property: string; // field name/column title
             type: "boolean" | "number" | "string" | "date" | "object";  // date must be in format yyyy-mm-dd
+            value_type: "boolean" | "number" | "string" | "date"; // only for type = "object"
             is_list: boolean; // optional, if not given defaults to `false`
         }[];
         rows: {
@@ -112,7 +113,7 @@ The internal types will be created by the backend service from the CSV-strings
 
 - **string[]** The string list is represented as a comma-separated list of strings: `"admin"` or `"admin", "Miller, Frank"`
 - **string** is just a string
-- **boolean** for `True` use one of "True", "true", "T", "t" or "1", for `False` one of "False", "false", "F", "f" or "0"
+- **boolean** for `True` use one of "True", "true", "T", "t", "Yes", "yes", "Y", "y" or "1", for `False` one of "False", "false", "F", "f", "No", "no", "N", "n" or "0"
 - **integer** Use something like "1234" without fraction
 - **number** means a `,` (comma) or `.` (point) separated value like "3123,45" or "3123.45", but not "3.123,45" or "3,123.45"
 - **decimal** Same as **number**
