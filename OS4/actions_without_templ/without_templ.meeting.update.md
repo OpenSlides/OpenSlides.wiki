@@ -181,6 +181,7 @@
 Updates the meeting.
 
 If `set_as_template` is `True`, `template_for_organization_id` has to be set to `1`. If it is `False`, it has to be set to `None`.
+`reference_projector_id` can only be set to a projector, which is not internal.
 
 ## Permissions
 - Users with `meeting.can_manage_settings` can modify group A
