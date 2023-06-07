@@ -24,4 +24,4 @@ Updates the given speaker. This table shows the conditions needed to change `spe
 ## Permissions
 The request user needs either:
 - `list_of_speakers.can_manage`
-- `list_of_speakers.can_see` and the request user is the the speaker' user
+- `list_of_speakers.can_see` or `list_of_speakers.can_be_speaker` and the request user is the the speaker' user
