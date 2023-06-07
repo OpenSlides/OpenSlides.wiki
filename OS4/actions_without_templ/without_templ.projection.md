@@ -50,7 +50,8 @@ Payload
     used_as_default_poll_in_meeting_id:Id;
 ```
 
-All color strings must match `^#[0-9a-f]{6}$`
+- All color strings must match `^#[0-9a-f]{6}$`
+- `is_internal` may not be set, if the `projector/used_as_reference_projector_meeting_id` is set.
 
 ### `projector.update`
 Payload
@@ -114,7 +115,8 @@ Payload
     }
 ```
 
-All color strings must match `^#[0-9a-f]{6}$`
+- All color strings must match `^#[0-9a-f]{6}$`
+- `is_internal` may not be set, if the `projector/used_as_reference_projector_meeting_id` is set.
 
 ### `projector.delete`
 Payload
