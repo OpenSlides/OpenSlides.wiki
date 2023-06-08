@@ -15,6 +15,7 @@
 
 ## [[OpenSlides 4 Documentation]]
 1. [[DE:Konzept OpenSlides 4]]
+1. [[Update Workflow]]
 1. [[Architecture]]
 1. Introduction to functionality
    1. [[Agenda]]
