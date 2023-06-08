@@ -44,8 +44,11 @@ interface ActionsResponse {
      * null can be used. If the inner array is given, each entry must be an object
      * with the result (e.g. for a create action `{id: <the id>}`) or null.
      *
+     * An empty inner array is the same as one filled with only null.
+     *
      * E.g. for valid arrays (two actions with two data entries each):
      * - [null, null]
+     * - [[], []]
      * - [null, [null, null]]
      * - [null, [{id: 2}, null]]
      * - [[{id: 2}, {id: 3}], [{id: 5}, {id: 8}]]
