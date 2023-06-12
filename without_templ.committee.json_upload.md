@@ -27,6 +27,7 @@ The row state can be one of "new", "done" or "error". In case of error no import
 
 The statistics part of the result:
 ```
+ Row errors: x
  Committees created: x
  Committees updated: x
  Meetings created without template: x
