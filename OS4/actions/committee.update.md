@@ -10,6 +10,7 @@
     description: HTML;
     default_meeting_id: Id;
     organization_tag_ids: Id[];
+    external_id: string;
 
 // Group B
     user_$_management_level: { [management_level: string]: Id[] };
