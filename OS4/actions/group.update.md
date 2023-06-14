@@ -6,7 +6,8 @@
 
 // Optional
     name: string;
-    permissions: string[]
+    permissions: string[];
+    external_id: string
 }
 ```
 
