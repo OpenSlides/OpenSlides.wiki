@@ -165,7 +165,7 @@
     default_projector_poll_id:Id;
 
 // Group D
-    url_name: string;
+    external_id: string;
     enable_anonymous: boolean;
     custom_translations: JSON;
 
