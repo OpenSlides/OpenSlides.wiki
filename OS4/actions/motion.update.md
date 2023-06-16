@@ -39,8 +39,10 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `amendment_paragraph_$`
 - the request user has `motion.can_manage_metadata`:
     * `category_id`
-    * `motion_block_id`
+    * `block_id`
     * `origin`
     * `supporters_id`
     * `recommendation_extension`
     * `start_line_number`
+    * `tag_ids`
+    * `state_extension`
