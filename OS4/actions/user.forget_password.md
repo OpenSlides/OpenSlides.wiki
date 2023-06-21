@@ -32,4 +32,4 @@ For completeness your username: <username>
 
 ## Permission
 
-None, but action not allowed if saml_id is set
+None, but action raises action error, if saml_id of user is set
