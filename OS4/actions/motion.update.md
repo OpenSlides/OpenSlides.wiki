@@ -46,3 +46,4 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `start_line_number`
     * `tag_ids`
     * `state_extension`
+    * `created`
