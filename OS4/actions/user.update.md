@@ -58,6 +58,7 @@ Note: `is_present_in_meeting_ids` is not available in update, since there is no 
 
 ## Permissions
 If the OML of the request user is lower than the OML of the user to update, only meeting-specific fields (groups B and C) are allowed to be changed. If any other fields are present in the payload, the request must fail.
+If the user to be updated has a saml_id, the fields user.can_change_own_password and default_password don't may be set, because the user is a SingleSignOn user.
 
 Group A:
 
