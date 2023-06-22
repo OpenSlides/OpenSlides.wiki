@@ -4,7 +4,7 @@ A meeting has multiple projectors that can project some models within this meeti
 ## Projectors
 Projectors have many fields, that plainly can be updated. The `scale` and `scroll` fields have a dedicated action to control them. The `projector/used_as_reference_projector_meeting_id` can only be updated by updating the `meeting/reference_projector_id`.
 
-Projectors can be the default projectors for something to project. The structured relation `meeting/default_projector_$_id` provides the default projector id for each type of default (Look in the models.yml to see a list of all template replacements). It is also only settable by updating the meeting.
+Projectors can be the default projectors for something to project. The relations `meeting/default_projector_XXX_ids` provides the default projector ids for each type of default (See `DEFAULT_PROJECTOR_ENUM). It is also only settable by updating the meeting.
 
 All projector management actions:
 
@@ -33,7 +33,7 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_default_agenda_all_items_list_in_meeting_id:Id;
+    used_as_default_agenda_item_list_in_meeting_id:Id;
     used_as_default_topics_in_meeting_id:Id;
     used_as_default_list_of_speakers_in_meeting_id:Id;
     used_as_default_current_list_of_speakers_in_meeting_id:Id;
@@ -78,7 +78,7 @@ Payload
     show_clock: boolean
 
     // Additional optional fields
-    used_as_default_agenda_all_items_in_meeting_id:Id;
+    used_as_default_agenda_item_list_in_meeting_id:Id;
     used_as_default_topics_in_meeting_id:Id;
     used_as_default_list_of_speakers_in_meeting_id:Id;
     used_as_default_current_list_of_speakers_in_meeting_id:Id;
@@ -97,7 +97,7 @@ Payload
 
 ```js
     enum ProjectionDefault {
-      - agenda_all_items
+      - agenda_item_list
       - topics
       - list_of_speakers
       - current_list_of_speakers
@@ -123,7 +123,7 @@ Payload
 
     id: Id;
 
-This must be prevented, if the `projector/used_as_reference_projector_meeting_id` is set. If the meeting had some defaults assigned to the projector to delete (`meeting/default_projector_$_id`), these must change to the `meeting/reference_projector_id`.
+This must be prevented, if the `projector/used_as_reference_projector_meeting_id` is set. If the meeting had some defaults assigned to the projector to delete (`meeting/default_projector_XXX_ids, these must change to the `meeting/reference_projector_id`.
 
 ### `projector.control_view`
 Payload:
