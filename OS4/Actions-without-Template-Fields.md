@@ -239,5 +239,7 @@
 - [account.import (meeting independent user import)](without_templ.account.import)
 - [committee.json_upload](without_templ.committee.json_upload)
 - [committee.import](without_templ.committee.import)
+- [participant.json_upload](without_templ.participant.json_upload)
+- [participant.import](without_templ.participant.json_upload)
 - [topic.json_upload](without_templ.topic.json_upload)
 - [topic.import](without_templ.topic.import)
