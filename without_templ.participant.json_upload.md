@@ -42,6 +42,8 @@ TODO: Add headers information
 
 TODO: Add statistics information
 
+TODO: Add steps to generate a row entry.
+
 ### User matching
 Matching username, saml_id, [first_name, last_name, email must all match]. On match warning, else create
 
