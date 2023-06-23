@@ -17,6 +17,7 @@
     users_email_replyto: string;
     users_email_subject: string;
     users_email_body: text;
+    genders: string[];
     
 // Group B
     enable_electronic_voting: boolean;
@@ -35,6 +36,8 @@
 ## Action
 Updates the organization.
 It has to be checked that the theme_id has to be one of the theme_ids.
+
+Checks for deleted genders and clean the gender of users which have deleted genders.
 
 ## Permissions
 - Users with OML of `can_manage_organization` can modify group A
