@@ -52,6 +52,7 @@ Creates a user.
 * If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
+* Check `gender` versus `organization/genders` 
 
 ### Generate a username
 If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)). Remove all spaces from a generated username.
