@@ -36,6 +36,7 @@
 
 // Group E
     organization_management_level: string;
+    saml_id: string;
 
 // Group F
     default_password: string;
@@ -53,6 +54,7 @@ Creates a user.
 * The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
 * Check `gender` versus `organization/genders` 
+* If `saml_id` is set in payload, there may be no (password or default_password set or generated) and the set_change_own_password will be set to False.
 
 ### Generate a username
 If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)). Remove all spaces from a generated username.
