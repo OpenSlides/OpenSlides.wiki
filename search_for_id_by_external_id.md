@@ -22,7 +22,7 @@ in the case one id is found.
 else.
 
 ## Logic
-TODO: permission check. 
+Check for OML can_manage_organization.
 
 It should be search for an `external_id` in the collection. If one id is found, return the id, else return an error msg and id as None.
 Following error cases are properly to be encountered: "No item with 'external_id' was found." and "More then one item with 'external_id' were found."
