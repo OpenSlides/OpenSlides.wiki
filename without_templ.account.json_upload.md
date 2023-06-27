@@ -20,6 +20,7 @@ The types noted below are the internal types after conversion in the backend. Se
         default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
+        saml_id: string,
     }[];
 }
 ```
@@ -44,9 +45,12 @@ The data, enriched with building some field values and a first new column "state
 
 To decide whether to update an existing user with a row or to create a new one, the data is tried to match to the existing users analogously to the [`search_users` presenter](https://github.com/OpenSlides/OpenSlides/wiki/search_users#logic):
 - If `username` is provided, it is only matched by username. All other data is ignored for the matching. If the username does not exist yet, a new user is created. If found add a new column with the Id to the data.
-- If `username` is not provided, all of `first_name`, `last_name` and `email` must be provided instead. A user matches the row if all three fields are equal. In this case fill the `username` in data from db and a also add a column with the Id to data. If no user is found which matches the data, a new user is created and a username generated.
+- If `saml_id` is provided, it is only matched by saml_id. All other data is ignored for the matching. If the saml_id does not exist yet, a new user is created. If found add a new column with the Id to the data.
+- If `username` and `saml_id` are not provided, all of `first_name`, `last_name` and `email` must be provided instead. A user matches the row if all three fields are equal. In this case fill the `username` in data from db and a also add a column with the Id to data. If no user is found which matches the data, a new user is created and a username generated.
 
 One of these cases must be true. If fewer fields are given than necessary (e.g. `first_name` is missing), no matching to existing users is done at all. Instead, a new user is created and a username generated. If both `first_name` and `last_name` are missing, the row is invalid since no username can be generated.
+
+If `saml_id` is given, there may be no password, default_password or can_change_own_password for local user access set.
 
 ### Generated and updated fields
 
