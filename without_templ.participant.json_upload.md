@@ -19,7 +19,7 @@ data: {
         structure_level: string,
         number: string,
         vote_weight: decimal(6),
-        groups: string[], // object possible states: WARNING, DONE
+        groups: string[], // object possible states: WARNING, DONE. This allows add and remove to groups, i.e. a missing group here will remove the user from group
        }[],
 }
 ```
@@ -61,8 +61,6 @@ Entweder username oder die drei. Reihenfolge!
 
 ## Permission
 permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
-In case of user.update and a set saml_id defaul_password, password and can_change_own_password must be empty/False
+In case of user.update and a set saml_id default_password, password and can_change_own_password must be empty/False
 
-The create_update_permission_mixins should be used. I need to discuss this.
-
-TODO: clarify this. There is no normal way to implement is. The permissions of user create/update are complex. (see `CreateUpdatePermissionsMixin`)
+Permissions: user.can_manage in the meeting
