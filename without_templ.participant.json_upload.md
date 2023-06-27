@@ -4,6 +4,7 @@
 
 ```
 // required
+meeting_id: ID, // current meeting
 data: {
         title: string,
         first_name: string,
@@ -17,15 +18,23 @@ data: {
         is_physical_person: boolean,
         structure_level: string,
         number: string,
-        vote_weight: Decimal,
-        // optional
+        vote_weight: decimal(6),
+        groups: string[], // object possible states: WARNING, DONE
         saml_id: string,
       }[],
+}
 ```
+TODO: saml_id in user.update should work  
+
+TODO: is_present should be in the payload. Is it a meeting_ids field?
 
 ## Action
 This action is the first part of the actions for the import of participants (mean: users in a meeting).
-It should use the `JsonUploadMixin`.
+It should use the `JsonUploadMixin` and is a single payload action.
+
+Das Groups feld soll lookuped, nicht gefunden warning, keine gefunden error=> Import kaputt, alle groups müssen aus dem meeting von meeting_id sein
+See committee_managers in committtee.import. 
+
 It checks the data and creates an action_worker with modified data (uses: `store_rows_in_the_action_worker`).
 
 And returns (with `create_action_result_element`):
@@ -38,18 +47,24 @@ And returns (with `create_action_result_element`):
      "state": self.state, // state
 }
 ```
-TODO: Add headers information
-
-TODO: Add statistics information
+The headers information is derived from the payload. 
+The statistics should be:
+```
+ Row errors: x
+ Participants created: x
+ Participants updated: x
+```
 
 TODO: Add steps to generate a row entry.
 
 ### User matching
-Matching username, saml_id, [first_name, last_name, email must all match]. On match warning, else create
+Matching username, saml_id, [first_name, last_name, email] must all match. On match done, else create
 
-TODO: clarify this.
+Entweder username oder saml_id oder die drei. Reihenfolge!
 
 ## Permission
 permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
+
+The create_update_permission_mixins should be used. I need to discuss this.
 
 TODO: clarify this. There is no normal way to implement is. The permissions of user create/update are complex. (see `CreateUpdatePermissionsMixin`)
