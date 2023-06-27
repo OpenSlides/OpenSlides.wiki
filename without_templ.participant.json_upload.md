@@ -62,5 +62,3 @@ Entweder username oder die drei. Reihenfolge!
 ## Permission
 permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
 In case of user.update and a set saml_id default_password, password and can_change_own_password must be empty/False
-
-Permissions: user.can_manage in the meeting
