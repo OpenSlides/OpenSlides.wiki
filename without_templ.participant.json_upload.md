@@ -20,12 +20,9 @@ data: {
         number: string,
         vote_weight: decimal(6),
         groups: string[], // object possible states: WARNING, DONE
-        saml_id: string,
-      }[],
+       }[],
 }
 ```
-TODO: saml_id in user.update should work  
-
 TODO: is_present should be in the payload. Is it a meeting_ids field?
 
 ## Action
@@ -58,12 +55,13 @@ The statistics should be:
 TODO: Add steps to generate a row entry.
 
 ### User matching
-Matching username, saml_id, [first_name, last_name, email] must all match. On match done, else create
+Matching username,[first_name, last_name, email] must all match. On match done, else create
 
-Entweder username oder saml_id oder die drei. Reihenfolge!
+Entweder username oder die drei. Reihenfolge!
 
 ## Permission
 permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
+In case of user.update and a set saml_id defaul_password, password and can_change_own_password must be empty/False
 
 The create_update_permission_mixins should be used. I need to discuss this.
 
