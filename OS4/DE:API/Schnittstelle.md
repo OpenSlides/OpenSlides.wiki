@@ -1,6 +1,7 @@
 # Schnittstelle für den Client
 
-> **Warning** 
+> :warning: **Warnung**
+>
 > Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
 > Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
 

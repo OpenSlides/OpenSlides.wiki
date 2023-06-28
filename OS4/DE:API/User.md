@@ -1,6 +1,7 @@
 # User Schnittstelle für den Client
 
-> **Warning** 
+> :warning: **Warnung**
+>
 > Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
 > Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
 
@@ -9,7 +10,7 @@
 
 ### Name eines Nutzers
 
-```
+```bash
 curl -k https://localhost:8000/system/autoupdate?single=true -d '[{"collection":"user","ids":[1],"fields":{"username":null,"first_name":null,"last_name":null}}]'
 ```
 

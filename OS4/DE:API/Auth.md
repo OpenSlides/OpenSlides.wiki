@@ -1,6 +1,7 @@
 # Authentifizierung für den Client
 
-> **Warning** 
+> :warning: **Warnung**
+>
 > Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
 > Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
 
@@ -12,7 +13,7 @@ Zur authentifizierung wird ein Zugangstoken benötigt. Dies ist ausschließlich
 
 Der Login ist über den [[Auth-Service]] möglich.
 
-```
+```bash
 curl -k -D - -H "Content-Type: application/json" https://localhost:8000/system/auth/login -d '{"username":"admin","password":"admin"}'
 ```
 
@@ -25,7 +26,7 @@ Header `authentication` und `set-cookie`, bzw. das Cookie `refreshId`.
 Um ein Request zu authentifizieren müssen die beiden oben genannten HTTP-Header
 gesetzt werden. Hier ein Beispiel:
 
-```
+```bash
  curl -k \
    --cookie "refreshId=bearer%20eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSWQiOiI1OTVjZTRiOGUyMTI4OGQ5NTk4ZmY4ZGNiMTRiMDQ3ZSIsInVzZXJJZCI6MSwiaWF0IjoxNjY1NTkwNzU5LCJleHAiOjE2NjgxODI3NTl9.FXjZ_B3tJbr3jz2uan-YAC3htrV5VMXbs3Hli1Ba1vQ" \
    -H "authentication: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uSWQiOiI1NjM4NDcxYjhjYzVmZmJlYThjN2EwZTdjZmQwZjIzNCIsInVzZXJJZCI6MSwiaWF0IjoxNjY1NTkwNzQxLCJleHAiOjE2NjU1OTEzNDF9.7VsxZ73bcXha29eO1u5bB9M8Z9Bt82NVDnDqVGXaEJs"  \
