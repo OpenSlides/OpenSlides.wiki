@@ -2,11 +2,11 @@
 
 > :warning: **Warnung**
 >
-> Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
-> Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
+> Die Schnittstelle existiert nur für den OpenSlides-Client. Eine
+> Aufwärts- bzw. Abwärtskompatibilität wird nicht garantiert. Schnittstellen können bei Bedarf ohne Ankündigung geändert werden.
 
 
-## User Abrufen
+## User abrufen
 
 ### Name eines Nutzers
 
@@ -82,7 +82,7 @@ alle Nutzer zurück.
 }]
 ```
 
-Über die Keys des Rückgabeobjektes erhält man eine Zuordnung von Gruppen-ID zu Gruppenname. Diese Information ist für schreibe Operationen wichtig. 
+Über die Keys des Rückgabeobjektes erhält man eine Zuordnung von Gruppen-ID zu Gruppenname. Diese Information ist für Schreiboperationen wichtig. 
 
 ```json
 {"group/1/name":"Default","group/2/name":"Admin","group/3/name":"Staff","group/4/name":"Committees","group/5/name":"Delegates","meeting/1/group_ids":[1,2,3,4,5]}
@@ -113,7 +113,7 @@ alle Nutzer zurück.
 ```
 
 
-### User ID über die SAML-ID
+### User-ID über die SAML-ID
 
 Ist die SAML-ID bekannt, kann die User-ID über den Presenter herausgefunden werden:
 
@@ -130,9 +130,11 @@ curl -k -H "content-type: application/json"  https://localhost:8000/system/prese
 ```
 
 
-### Gruppen ID über external-ID
+### Gruppen-ID über external-ID
 
-Die ID einer Gruppe eines bestimmten Meetings kann über die 
+Die ID einer Gruppe eines bestimmten Meetings kann über die external-id der Gruppe herausgefunden werden:
+
+TODO
 
 
 ## Daten schreiben
