@@ -6,7 +6,7 @@
 > Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
 
 
-## Daten Abrufen
+## User Abrufen
 
 ### Name eines Nutzers
 
