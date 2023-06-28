@@ -18,7 +18,12 @@ If a user adds himself as a POOS, the user may not have `list_of_speaker.can_be_
 
 The POO-feature lets a user be twice in the list of waiting speakers: Once as a non-POOS and once as a POOS. So if a user creates a speaker as a POOS and the user is already on the waiting list as a POOS, the request is denied. This includes, that adding normal speakers it must be checked, if the user is already waiting with `point_of_order=False`.
 
-### Weight calculation
+### 2 sort algorithms for poo
+ 
+The standard algorithm inserts the new point-of-order speaker in front of the first waiting speaker not beeing a POO speaker.
+The 2nd algorithm is used, if `meeting.point_of_order_category_enabled` is set `true`.
+
+### Weight calculation standard
 
 The new speaker must be sorted into the list of waiting speakers. If the first waiting speaker is not a POO speaker, the new speaker is inserted before the first speaker. Else, the new speaker is inserted before the first non-poo speaker. It follows, that if there is no first non-poo speaker, the new speaker will be the last one.
 
@@ -35,3 +40,20 @@ Example 2:
 - result: (1, 1, y), (3, 2, y), (2, 3, n)
 
 Note that the weight of all waiting speakers must be unique.
+
+### Weight calculation with point_of_order_category
+
+This weight calculation will be used, if `point_of_order_category_enabled` is true for this meeting. In this case the `point_of_order_category_id` is required in the speaker. 
+A new point-of-order speaker will be inserted after the first poo-speaker with a lower or equal point_of_order rank, beginning the search at the end of the waiting speakers. If there is no speaker with a lower or equal rank, the new speaker will be inserted at the first position.
+
+Example:
+
+- waiting Speakers (id, weight, poo, rank): (1, 1, y, 2), (2, 2, y, 3), (3, 3, n, -), (4, 4, y, 5) 
+- insert speaker with id 5 and poo=y with rank 3
+- result: (1, 1, y, 2), (2, 2, y, 3), (5, 3, y, 3), (3, 4, n, -), (4, 5, y, 5)
+
+Steps to reproduce:
+1. Will not be inserted after speaker with id=4, because rank 3 of the new speaker is lower than the 5 of the speaker with id=4
+2. Will not be inserted after speaker with id=3, because this is not a point-of-order-speaker
+3. Will be inserted after speaker with id=2, because rank 3 from speaker/2 is lower or equal than the rank 3 of the new user
+
