@@ -4,8 +4,6 @@
 >
 > Die Schnittstelle existiert nur für den OpenSlides-Client. Eine
 > Aufwärts- bzw. Abwärtskompatibilität wird nicht garantiert. Schnittstellen können bei Bedarf ohne Ankündigung geändert werden.
-> 
-> Der hier dokumentierte Stand bezieht sich auf OpenSlides 4.0.5.
 
 Zur Authentifizierung wird ein Zugangstoken benötigt. Dies ist ausschließlich
 über einen OpenSlides-User-Account möglich, welcher über nötigen Rechte verfügt.
