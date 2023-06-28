@@ -18,10 +18,10 @@ If a user adds himself as a POOS, the user may not have `list_of_speaker.can_be_
 
 The POO-feature lets a user be twice in the list of waiting speakers: Once as a non-POOS and once as a POOS. So if a user creates a speaker as a POOS and the user is already on the waiting list as a POOS, the request is denied. This includes, that adding normal speakers it must be checked, if the user is already waiting with `point_of_order=False`.
 
-### 2 sort algorithms for poo
+### 2 sort algorithms for point-of-order-speakers
  
 The standard algorithm inserts the new point-of-order speaker in front of the first waiting speaker not beeing a POO speaker.
-The 2nd algorithm is used, if `meeting.point_of_order_category_enabled` is set `true`.
+The 2nd algorithm is used, if `meeting.point_of_order_category_enabled` is set `true` and the weight calculation depends on the category of the poo.
 
 ### Weight calculation standard
 
