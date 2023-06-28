@@ -138,4 +138,5 @@ der OpenSlides-Client verwendet und welcher Payload gesandt wird.
 ## Beispile
 
 * [Authentifizierung](Auth).
-* [[User]]
+* [User und Gruppen](User)
+* [Gremien und Veranstaltungen](Veranstaltungsmanagement)
