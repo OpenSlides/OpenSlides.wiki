@@ -2,11 +2,13 @@
 
 > :warning: **Warnung**
 >
-> Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
-> Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
+> Die Schnittstelle existiert nur für den OpenSlides-Client. Eine
+> Aufwärts- bzw. Abwärtskompatibilität wird nicht garantiert. Schnittstellen können bei Bedarf ohne Ankündigung geändert werden.
+> 
+> Der hier dokumentierte Stand bezieht sich auf OpenSlides 4.0.5.
 
-Zur authentifizierung wird ein Zugangstoken benötigt. Dies ist ausschließlich
-über einen OpenSlides-User-Account möglich welcher über nötigen Rechte verfügt.
+Zur Authentifizierung wird ein Zugangstoken benötigt. Dies ist ausschließlich
+über einen OpenSlides-User-Account möglich, welcher über nötigen Rechte verfügt.
 
 
 ## Login
@@ -34,5 +36,5 @@ gesetzt werden. Hier ein Beispiel:
 ```
 
 Die beiden Tokens sind im [jwt](https://jwt.io/) Format. Der Payload beider
-Tokens enthalten das Feld `userId`. Über auslesen des Tokens ist es möglich die
-User ID des Nutzers herauszufinden.
+Tokens enthalten das Feld `userId`. Über Auslesen des Tokens ist es möglich die
+User-ID des Nutzers herauszufinden.
