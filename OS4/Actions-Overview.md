@@ -166,6 +166,12 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[projector_message.delete]]
 - [[projector_message.update]]
 
+## Point of order categories
+
+- [[point_of_order_category.create]]
+- [[point_of_order_category.delete]]
+- [[point_of_order_category.update]]
+
 ## Speaker
 
 - [[speaker.create]]
