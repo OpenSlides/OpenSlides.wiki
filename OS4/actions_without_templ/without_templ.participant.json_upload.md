@@ -29,8 +29,10 @@ TODO: is_present should be in the payload. Is it a meeting_ids field?
 This action is the first part of the actions for the import of participants (mean: users in a meeting).
 It should use the `JsonUploadMixin` and is a single payload action.
 
-Das Groups feld soll lookuped, nicht gefunden warning, keine gefunden error=> Import kaputt, alle groups müssen aus dem meeting von meeting_id sein
-See committee_managers in committtee.import. 
+The `groups` field includes a list of group names. The group names will be looked up in the meeting.
+If a group is found, info will be *done* and id is the id of the group. If no group is found, info will be *warning*.
+If no group in groups is found at all, the entry state will be *error* and import shouldn't be possible.
+(See committee_managers in the `committee.json_upload`) 
 
 It checks the data and creates an action_worker with modified data (uses: `store_rows_in_the_action_worker`).
 
@@ -55,10 +57,7 @@ The statistics should be:
 TODO: Add steps to generate a row entry.
 
 ### User matching
-Matching username,[first_name, last_name, email] must all match. On match done, else create
-
-Entweder username oder die drei. Reihenfolge!
+Matching username (if given) or [first_name, last_name, email], which must all match. On match done, else create
 
 ## Permission
 permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
-In case of user.update and a set saml_id default_password, password and can_change_own_password must be empty/False
