@@ -132,9 +132,7 @@ curl -k -H "content-type: application/json"  https://localhost:8000/system/prese
 
 ### Gruppen-ID über external-ID
 
-Die ID einer Gruppe eines bestimmten Meetings kann über die external-id der Gruppe herausgefunden werden:
-
-TODO
+Eine Gruppe kann direkt nicht über die external-ID aufgerufen werden. Um die Gruppen-ID in einem bestimmten Meeting über die external-ID aufzurufen, müssen [alle Gruppen eines Meetings](https://github.com/OpenSlides/OpenSlides/wiki/User#name-und-external-id-aller-gruppen-eines-meetings) abgerufen werden und das Ergebnis manuell gefiltert werden.
 
 
 ## Daten schreiben
