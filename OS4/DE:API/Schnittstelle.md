@@ -6,10 +6,10 @@
 
 Der Client kommuniziert mit dem OpenSlides-Server über verschiedene HTTP-Requests.
 
-* Zunächst muss der Client über den [Auth-Service] sich [authenitifieren](Auth).
-* Anschließend können über den [Autoupdate-Service] Daten über ihre ID abgerufen und abonniert werden.
+* Zunächst muss der Client über den [[Auth-Service]] sich [authenitifieren](Auth).
+* Anschließend können über den [[Autoupdate-Service]] Daten über ihre ID abgerufen und abonniert werden.
 * Der [Backend-Presenter](Presenter-Service) bietet konkrete Abfragen an, die nicht performant über den Autoupdate-Serive funktioniern würden.
-* Über die [Action-Service](Backend-Action) können Daten geändert werden.
+* Über die [Backend-Action](Action-Service) können Daten geändert werden.
 
 
 ## Beispiele mit Curl
@@ -24,7 +24,7 @@ Request-Bodies angegeben.
 
 ## Abrufen von Daten durch den Client
 
-Die Daten von OpenSlides werden über den [Autoupdate-Service] abgerufen. Der
+Die Daten von OpenSlides werden über den [[Autoupdate-Service]] abgerufen. Der
 Autoupdate-Service erwartet einen Request-Body im JSON-Format. Die
 Funktionsweise ist vergleichbar mit GraphQL. Die Daten von OpenSlides sind über
 Referenzen verbunden. Über das Request-Format ist es möglich den Referenzen zu
@@ -61,7 +61,7 @@ curl -k https://localhost:8000/system/autoupdate?single=true -d '[{"collection":
 
 Die Rückgabe sieht Beispielsweise wie folgt aus:
 
-```
+```json
 {"user/1/last_name":"Administrator","user/1/username":"admin"}
 ```
 
@@ -73,7 +73,7 @@ erfolgen über eine sogenannte Action. Jede Action wird an die URL
 `/system/action/handle_request` gesendet. Es wird ein `POST` Request mit einem
 JSON-Body erwartet. Beispielsweise:
 
-```
+```bash
 curl -k -H "content-type: application/json"  https://localhost:8000/system/action/handle_request -d  '[
     {
         "action": "user.create",
@@ -110,4 +110,4 @@ der OpenSlides-Client verwendet und welcher Payload gesandt wird.
 ## Beispile
 
 * [Authentifizierung](Auth).
-* [User]
+* [[User]]

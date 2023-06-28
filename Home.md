@@ -6,7 +6,7 @@ Welcome to the OpenSlides wiki!
 
 * [[OpenSlides 4 Documentation]]
 * [[DE:Konzept-geheime-Wahlen-mit-OS4]]
-* [[DE:OS4-User-API]]
+* [[DE:Schnittstelle]]
 
 ## OpenSlides 3
 * [[De:Eigenen Code beitragen]]
