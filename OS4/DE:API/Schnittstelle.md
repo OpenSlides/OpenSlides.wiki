@@ -67,6 +67,33 @@ Die Rückgabe sieht Beispielsweise wie folgt aus:
 ```
 
 
+## Aufrufen spezieller Daten über den Backend-Presenter
+
+Da Daten über den Autoupdate-Service nur über eine ID abgerufen werden können
+und das Autoupdate-Format keine Paginierung unterstützt, können spezielle
+Abfragen über den Presenter abgerufen werden.
+
+Eine Liste der bestehenden Presenter findet sich auf [[Presenter-Service]].
+
+Die Daten werden über die URL `/system/presenter/handle_request` abgerufen. Es
+wird ein `POST` Request mit einem JSON-Body erwartet. Beispielsweise:
+
+```bash
+curl -k -H "content-type: application/json"  https://localhost:8000/system/presenter/handle_request -d  '[
+    {
+        "presenter": "get_users",
+        "data": {
+            "start_index": 0,
+            "entries": 10,
+            "sort_criteria": ["first_name", "last_name"],
+            "reverse": false
+        }
+    }
+]'
+```
+
+
+
 ## Schreiben der Daten über die Backend-Actions
 
 Die Daten von OpenSlides werden über das Backend manipuliert. Alle Änderungen

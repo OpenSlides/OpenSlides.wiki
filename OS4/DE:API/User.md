@@ -63,7 +63,7 @@ alle Nutzer zurück.
 ```
 
 
-### Name aller Gruppen eines Meetings
+### Name und external-id aller Gruppen eines Meetings
 
 ```json
 [{
@@ -74,7 +74,8 @@ alle Nutzer zurück.
             "type": "relation-list",
             "collection": "group",
             "fields": {
-                "name": null
+                "name": null,
+                "external-id": null
             }
         }
     }
@@ -110,6 +111,28 @@ alle Nutzer zurück.
     }
 }]
 ```
+
+
+### User ID über die SAML-ID
+
+Ist die SAML-ID bekannt, kann die User-ID über den Presenter herausgefunden werden:
+
+```bash
+curl -k -H "content-type: application/json"  https://localhost:8000/system/presenter/handle_request -d  '[
+    {
+        "presenter": "search_for_id_by_external_id",
+        "data": {
+            "collection": "user",
+            "external_id": "Max Mustermann"
+        }
+    }
+]'
+```
+
+
+### Gruppen ID über external-ID
+
+Die ID einer Gruppe eines bestimmten Meetings kann über die 
 
 
 ## Daten schreiben
