@@ -18,7 +18,7 @@ Der Client kommuniziert mit dem OpenSlides-Server über verschiedene HTTP-Reques
 ## Beispiele mit Curl
 
 Alle Beispiele in der Beschreibung der Schnittstelle sind mit
-[curl](https://curl.se/) dargestelllt. Zur besseren Lesbarkeit enthalten die
+[curl](https://curl.se/) dargestellt. Zur besseren Lesbarkeit enthalten die
 Beispiele keine [Auth-Tokens](Auth).
 
 Bei Beispielen zum Abrufen von Daten über den Autoupdate-Service sind nur die
