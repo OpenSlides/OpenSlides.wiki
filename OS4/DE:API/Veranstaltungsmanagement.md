@@ -2,13 +2,13 @@
 
 > :warning: **Warnung**
 >
-> Die Schnittstelle existiert nur für den OpenSlides-Client. Sie ist weder
-> Aufwerts- noch Abwertskompatibel. Sie wird von uns ohne Ankündigung geändert.
+> Die Schnittstelle existiert nur für den OpenSlides-Client. Eine
+> Aufwärts- bzw. Abwärtskompatibilität wird nicht garantiert. Schnittstellen können bei Bedarf ohne Ankündigung geändert werden.
 
 
-## Daten zu Veranstaltungen Abrufen
+## Daten zu Veranstaltungen abrufen
 
-### Eine Gremien ID über external-id herausfinden
+### Eine Gremien-ID über external-id herausfinden
 
 Um weitere Daten zu einem Gremium abrufen zu können, muss die OpenSlides-ID
 herausgefunden werden. Ist nur die external-ID bekannt, kann die OpenSlides-ID
@@ -26,9 +26,9 @@ curl -k -H "content-type: application/json"  https://localhost:8000/system/prese
 ]'
 ```
 
-### Alle Gremien IDs herausfinden
+### Alle Gremien-IDs herausfinden
 
-Alle Gremien IDs können über den autoupdate-service abgerufen werden
+Alle Gremien-IDs können über den Autoupdate-Service abgerufen werden:
 
 ```json
 [{
@@ -47,7 +47,7 @@ Alle Gremien IDs können über den autoupdate-service abgerufen werden
 }]
 ```
 
-### Alle Veranstaltungen zu mehrern Gremien
+### Alle Veranstaltungen zu mehreren Gremien
 
 ```json
 [{
