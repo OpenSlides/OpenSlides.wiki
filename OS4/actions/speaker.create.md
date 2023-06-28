@@ -11,6 +11,7 @@
     speech_state: string;
     point_of_order: boolean;
     note: string;
+    point_of_order_category_id: Id;
 }
 ```
 
@@ -36,6 +37,8 @@ There are many things to watch out for:
 - The user must belong to the meeting.
 - `speech_state` can only be set to `pro` or `contra` if `meeting/list_of_speakers_enable_pro_contra_speech` is true
 - `speech_state` can only be set to `contribution` if `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true
+
+This action uses the existing behavior if there is no `point_of_order_category_id` in the payload or meeting.point_of_order_category_enabled is false. Otherwise the new speaker will be insert after the last speaker of equal or lower ranking of the category.
 
 ## Permissions
 - adding oneself: The request user needs `list_of_speakers.can_be_speaker`. Also see conditions above.
