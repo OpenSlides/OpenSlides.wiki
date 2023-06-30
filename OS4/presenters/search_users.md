@@ -6,6 +6,7 @@
   permission_id: number,    // Id of permission scope object
   search: {
     "username": string,
+    "saml_id",
     "first_name": string,
     "last_name": string,
     "email": string,
@@ -18,6 +19,7 @@
 {
   "id": number,
   "username": string,
+  "saml_id": string,
   "first_name": string,
   "last_name": string,
   "email": string,
@@ -25,13 +27,12 @@
 ```
 A double array: The outer array has the same length as the request's `search` array and contains
 exactly one entry (nested array) for each search entry, in the same order. Each nested array
-represents all users which matched the search entry.
+represents all users which matched the search entry with the given object of 6 fields.
 
 ## Logic
 
 The matching is performed independently per search entry. If a `username` is given, the other fields
-are ignored and users are only matched by `username`. If the `username` is empty, all other fields
-(`first_name`, `last_name`, `email`) must match instead.
+are ignored and users are only matched by `username`. If the `username` is empty, the users are only matched by `saml_id`. If the `saml_id` is also empty all other fields (`first_name`, `last_name`, `email`) must match instead.
 
 ## Permissions
 
