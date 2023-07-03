@@ -13,7 +13,7 @@ The types noted below are the internal types after conversion in the backend. Se
         email: string,
         title: string,
         pronoun: string,
-        gender: "male" | "female" | "diverse",
+        gender: string, // as defined in organization/genders
         default_password: string,
         is_active: boolean,
         is_physical_person: boolean,
@@ -28,12 +28,12 @@ The types noted below are the internal types after conversion in the backend. Se
 
 Besides the usual headers as seen in payload (name and type), there are these differences:
 
-- `username`: object with info in "generated", "done", depending on whether the username was generated or not.
-- `default_password`: object with info in "generated" or "done", depending on whether the default_password was generated or not.
+- `username`: object with info "generated" or "done", depending on whether the username was generated or not.
+- `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not.
 
 The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
-See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
+See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
 
 
 ## Action

@@ -1,43 +1,69 @@
-# Draft version
-
 ## Payload
 
-```
-// required
-meeting_id: ID, // current meeting
-data: {
-        title: string,
-        first_name: string,
-        last_name: string,
-        email: string,
-        pronoun: string,
-        gender: string,
-        username: string,
-        default_password: string,
-        is_active: boolean,
-        is_physical_person: boolean,
-        structure_level: string,
-        number: string,
-        vote_weight: decimal(6),
-        groups: string[], // object possible states: WARNING, DONE. This allows add and remove to groups, i.e. a missing group here will remove the user from group
-       }[],
+```js
+{
+     // required
+     meeting_id: Id,
+     data: {
+          // all optional, but see rules below
+          username: string,
+          first_name: string,
+          last_name: string,
+          email: string,
+          title: string,
+          pronoun: string,
+          gender: string, // as defined in organization/genders
+          default_password: string,
+          is_active: boolean,
+          is_physical_person: boolean,
+          structure_level: string,
+          number: string,
+          vote_weight: decimal(6),
+          comment: string,
+          is_present: boolean,
+          groups: string[],
+     }[],
 }
 ```
-TODO: is_present should be in the payload. Is it a meeting_ids field?
+## Return value
+Same as in [[without_templ.account.json_upload#return-value]], with the following addition:
+
+- `groups`: object with info "warning" or "done", depending on whether all group names were found or not.
 
 ## Action
+
+Basically does the same as [[without_templ.account.json_upload]] with a few different and
+meeting-specific fields, such as groups.
+
+**Important note**: The `groups` from the payload will override all current groups of the user in
+the given meeting, meaning that this import can be used to remove users from groups. If no groups
+are given, the user will be added to the default group of the meeting.
+
+The field `is_present` is a boolean in the payload. When importing this data, the actual user field
+`is_present_in_meeting_ids` will be modified based on its value.
+
+### User matching
+Same as in [[without_templ.account.json_upload#user-matching]], except that no `saml_id` can be given.
+
+### Generated and updated fields
+
+Same as in [[without_templ.account.json_upload#generated-and-updated-fields]], with the following
+addition (see also above):
+
+- If one or more group names were not found in the meeting, `groups` will get the info `warning`.
+
+## Backend interna
 This action is the first part of the actions for the import of participants (mean: users in a meeting).
 It should use the `JsonUploadMixin` and is a single payload action.
 
 The `groups` field includes a list of group names. The group names will be looked up in the meeting.
 If a group is found, info will be *done* and id is the id of the group. If no group is found, info will be *warning*.
 If no group in groups is found at all, the entry state will be *error* and import shouldn't be possible.
-(See committee_managers in the `committee.json_upload`) 
 
 It checks the data and creates an action_worker with modified data (uses: `store_rows_in_the_action_worker`).
 
 And returns (with `create_action_result_element`):
-```
+```python
 {
      "id": self.new_store_id, // action_worker id
      "headers": self.headers, // headers information
@@ -56,8 +82,8 @@ The statistics should be:
 
 TODO: Add steps to generate a row entry.
 
-### User matching
-Matching username (if given) or [first_name, last_name, email], which must all match. On match done, else create
-
 ## Permission
-permissions analogue to the user.create and user.update actions. In case of user update, remove fields from payload, that don't change the content compared to database for avoiding unnecessary permission errors. Don't forget the special permissions for default_passwort on user.update.
+Permissions are analogue to `user.create` and `user.update`. In case of an update, remove fields
+from the payload that don't change the content compared to database to avoid unnecessary
+permission errors. Don't forget the special permissions for `default_password` on `user.update`.
+
