@@ -30,7 +30,7 @@
    1. [[Users]]
    1. [[Voting]]
    1. [[Chat]]
-   1. [[Archived Meetings|ArchivedMeetings]]
+   1. [[Archived Meetings]]
    1. [[History]]
 1. Actions
    1. [[Actions|Actions-Overview]]
