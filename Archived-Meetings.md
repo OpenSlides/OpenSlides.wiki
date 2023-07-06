@@ -16,6 +16,7 @@ Meetings can be archived for historical reasons and there is only a limited numb
 - don't return archived meetings by presenter `get_forwarding_meetings`
 - `limit_of_meetings` must also be checked when importing or cloning meetings
 - creating a meeting sets the field `is_active_in_organization_id` to the current organization's id (`1`)
+- archived meetings are ignored during user scope calculation
 
 ### Funcionality in the client
 - Archived meetings could be seen as usual, but could not be changed in any way
