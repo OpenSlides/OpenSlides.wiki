@@ -17,8 +17,8 @@
       id: Id;
       name: String;
       is_active_in_organization_id: Id;
-      submitter_ids: Id[];
-      candidate_ids: Id[];
+      motion_submitter_ids: Id[];
+      assignemnt_candidate_ids: Id[];
       speaker_ids: Id[];
     }]
   }
