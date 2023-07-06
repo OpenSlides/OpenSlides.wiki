@@ -1,4 +1,4 @@
-The user model generally does not belong to a meeting (in contrast to OS3). A user has a scope, which is mostly used to determinate, who can update a user
+The user model generally does not belong to a meeting (in contrast to OS3). A user has a scope, which is mostly used to determinate, who can update a user. **Archived meetings are ignored for scope calculation.**
 
 ## User scopes
 - _Meeting_: The user is assigned to exactly one meeting and one committee.
@@ -6,10 +6,10 @@ The user model generally does not belong to a meeting (in contrast to OS3). A us
 - _Organization_: None of the above: The user is in multiple committees or the user is neither in a meeting nor in a committee.
 
 ## User association to committees
-A user is associated to a committee, if he has a committee_management_level for this committee or is associated via group-membership to minimum 1 meeting of the committee. He will be removed, if this conditions are not fulfilled anymore.
+A user is associated to a committee if he has a committee_management_level for this committee or is associated via group membership to at least one meeting of the committee. He will be removed if these conditions are not fulfilled anymore.
 
 ## User association to meetings
-A user is associated to a meeting, if he is in at least one group of the meeting. There is a calculated relation `user/meeting_ids`, that the client can use. There is also a calculated reverse relation `meeting/user_ids`.
+A user is associated to a meeting if he is in at least one group of the meeting. There is a calculated relation `user/meeting_ids` that the client can use. There is also a calculated reverse relation `meeting/user_ids`.
 
 ## Permissions for altering a user
 Whether the request user is allowed to execute the action depends on the scope of the updated user:
