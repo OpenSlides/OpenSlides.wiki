@@ -12,4 +12,4 @@
 Creates a `point_of_order_category` for the meeting `meeting_id`.
 
 ## Permissions
-The user needs to have the `list_of_speakers.can_manage` of the meeting.
+The user needs to have the `meeting.can_manage_settings` of the meeting.
