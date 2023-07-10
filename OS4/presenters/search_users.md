@@ -6,7 +6,7 @@
   permission_id: number,    // Id of permission scope object
   search: {
     "username": string,
-    "saml_id",
+    "saml_id": string,
     "first_name": string,
     "last_name": string,
     "email": string,
