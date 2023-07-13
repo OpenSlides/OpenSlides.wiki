@@ -19,6 +19,7 @@
     default_number: string;
     default_structure_level: string;
     default_vote_weight: decimal(6);
+    saml_id: string;
 
 // Group B
     number: string;
