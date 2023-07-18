@@ -10,7 +10,7 @@
     attachment_ids: Id[];
     tag_ids: Id[];
 
-// Non-model fields for customizing the agenda item creation, optional
+    // Non-model fields for customizing the agenda item creation
     agenda_type: number;
     agenda_parent_id: number;
     agenda_comment: string;
@@ -20,7 +20,7 @@
 ```
 
 ## Action
-Note: `attachement_ids` and `tag_ids` must be from the same meeting. For the agenda fields see [[Agenda#additional-fields-during-creation-of-agenda-content-objects]].
+Note: `attachment_ids` and `tag_ids` must be from the same meeting. For the agenda fields see [[Agenda#additional-fields-during-creation-of-agenda-content-objects]].
 
 ## Permissions
 The request user needs `agenda_item.can_manage`.
