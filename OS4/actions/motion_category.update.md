@@ -14,5 +14,7 @@
 ## Action
 Updates the category.
 
+The prefix must be unique in the meeting.
+
 ## Permissions
 The request user needs `motion.can_manage`.
