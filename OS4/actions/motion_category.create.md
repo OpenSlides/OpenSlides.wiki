@@ -14,7 +14,5 @@
 ## Action
 Creates a new category. The category must be sorted as the last child under the parent.
 
-The prefix must be unique in the meeting.
-
 ## Permissions
 The request user needs `motion.can_manage`.
