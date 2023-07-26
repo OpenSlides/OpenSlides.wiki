@@ -20,7 +20,7 @@ Two types of operation:
 - *adding oneself* (`user_id` is the request user id):
 
   If it is:
-  - not a point of order and
+  - (not a point of order or `meeting/list_of_speakers_closing_disables_point_of_order` is set) and
   - the list of speakers is closed and
   - the request user has not `list_of_speakers.can_manage`
 
