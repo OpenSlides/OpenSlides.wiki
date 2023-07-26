@@ -58,6 +58,7 @@
     list_of_speakers_show_first_contribution: boolean;
     list_of_speakers_enable_point_of_order_speakers: boolean;
     list_of_speakers_enable_point_of_order_categories: boolean;
+    list_of_speakers_closing_disables_point_of_order: boolean;
     list_of_speakers_enable_pro_contra_speech: boolean;
     list_of_speakers_can_set_contribution_self: boolean;
     list_of_speakers_speaker_note_for_everyone: boolean;
