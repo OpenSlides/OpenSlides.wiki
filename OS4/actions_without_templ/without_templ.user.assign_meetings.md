@@ -26,7 +26,7 @@ Returns dictionary with `"succeeded": [meeting_ids], "standard_group": [meeting_
 ## Permissions
 The request user needs OML `can_manage_users`
 
-explanation: Usually the field `group_$_id` can be changed also with committee- or meeting-rights for all related objects, see [user.update](https://github.com/OpenSlides/OpenSlides/wiki/user.update#permissions) Field-Group C. Currently the client allows this functionality only for users with OML `can_manage_users`.
+explanation: Usually the field `group_ids` can be changed also with committee- or meeting-rights for all related objects, see [user.update](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.user.update#permissions) Field-Group C. Currently the client allows this functionality only for users with OML `can_manage_users`.
 
  
 
