@@ -43,17 +43,19 @@ alle Nutzer zurück.
 ```json
 [{
     "collection": "meeting",
-    "ids": [1],
+    "ids": [
+        2
+    ],
     "fields": {
-        "group_ids": {
+        "meeting_user_ids": {
             "type": "relation-list",
-            "collection": "group",
+            "collection": "meeting_user",
             "fields": {
-                "user_ids": {
-                    "type": "relation-list",
+                "user_id": {
+                    "type": "relation",
                     "collection": "user",
                     "fields": {
-                        "username": null
+                        "username": null 
                     }
                 }
             }
@@ -98,13 +100,16 @@ alle Nutzer zurück.
         1
     ],
     "fields": {
-        "group_$_ids": {
-            "type": "template",
-            "values": {
-                "type": "relation-list",
-                "collection": "group",
-                "fields": {
-                    "name": null
+        "meeting_ids": {
+            "type": "relation-list",
+            "collection": "meeting",
+            "fields": {
+                "group_ids": {
+                    "type": "relation-list",
+                    "collection": "group",
+                    "fields": {
+                        "name": null
+                    }
                 }
             }
         }
@@ -153,14 +158,16 @@ Autoupdate-Service herausgefunden werden.
                 "default_password": "sicher",
                 "is_active": true,
                 "is_present_in_meeting_ids": [1],
-                "group_$_ids": {"1": [5]}
+                "meeting_id": 1,
+                "group_ids": [5]
             },
             {
                 "username": "new-user2",
                 "default_password": "sicher",
                 "is_active": true,
                 "is_present_in_meeting_ids": [1],
-                "group_$_ids": {"1": [5]}
+                "meeting_id": 1,
+                "group_ids": [5]
             }
         ]
     }
