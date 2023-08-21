@@ -7,7 +7,7 @@ The types noted below are the internal types after conversion in the backend. Se
     // required
     data: {
         // all optional, but see rules below
-        username: string,  // unique username, info: generated (if generated from first_name, last_name), done (usd the given username)
+        username: string,  // unique username, info: generated (if generated from first_name, last_name), done (used the given username)
         first_name: string,
         last_name: string,
         email: string,
