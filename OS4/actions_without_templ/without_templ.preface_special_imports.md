@@ -24,7 +24,7 @@ enum ImportState {
         id: number;  // id of action_worker to import
         headers: {
             property: string; // field name/column title
-            type: "boolean" | "number" | "string" | "date";  // date must be in format yyyy-mm-dd
+            type: "boolean" | "number" | "integer" | "string" | "date";  // date must be in format yyyy-mm-dd
             is_object: boolean;  // optional, if not given defaults to `false`
             is_list: boolean; // optional, if not given defaults to `false`
         }[];
@@ -48,7 +48,7 @@ enum ImportState {
 This type will be used, if we need to give more information than just a value (or a list of values) for one column. It will include the value, but in `info` it gives one of the predefined ImportStates, which the client can use to format the cell output. Also the type of the value is given and optionally the `id` of a found or created database object like an user. The format:
 ```
 {
-  value: boolean | number | string | date;
+  value: boolean | number | integer | string | date;
   info: ImportState;
   id: number;  // optional 
 }
@@ -59,7 +59,7 @@ This type will be used, if we need to give more information than just a value (o
 {
     headers: [{
         property: "name",
-        type: "boolean",
+        type: "string",
     }, {
         property: "admin",
         type: "string",
