@@ -10,7 +10,7 @@ The types noted below are the internal types after conversion in the backend. Se
     //optional
     text: string,
     agenda_comment: string,
-    agenda_duration: number, // in minutes
+    agenda_duration: integer, // in minutes
     agenda_type: string[],
     meeting_id: Id,          // id of the current meeting.
 }
