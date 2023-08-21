@@ -7,14 +7,14 @@ The types noted below are the internal types after conversion in the backend. Se
     // required
     data: {
         // all optional, but see rules below
-        username: string,
+        username: string,  // unique username, info: generated (if generated from first_name, last_name), done (usd the given username)
         first_name: string,
         last_name: string,
         email: string,
         title: string,
         pronoun: string,
         gender: string, // as defined in organization/genders
-        default_password: string,
+        default_password: string,  // info: generated or done
         is_active: boolean,
         is_physical_person: boolean,
         default_structure_level: string,
