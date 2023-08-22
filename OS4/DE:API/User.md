@@ -100,9 +100,9 @@ alle Nutzer zurück.
         1
     ],
     "fields": {
-        "meeting_ids": {
+        "meeting_user_ids": {
             "type": "relation-list",
-            "collection": "meeting",
+            "collection": "meeting_user",
             "fields": {
                 "group_ids": {
                     "type": "relation-list",
