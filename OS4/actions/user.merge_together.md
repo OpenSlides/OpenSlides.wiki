@@ -1,3 +1,5 @@
+**THIS IS A DRAFT AND NOT CURRENTLY IMPLEMENTED.**
+
 ## Payload
 ```
 {
@@ -23,7 +25,10 @@
 ```
 
 ## Action
-The action is some kind of [[user.create]]: It creates a user and puts him in the place of all given users (= users in `user_ids`) and finally, all given users are deleted.
+The action is some kind of [[user.create]]: It creates a user and puts him in the place of all given
+users (= users in `user_ids`) and finally, all given users are deleted.
+
+TODO: If actually implemented, this needs to be updated to remove the template fields.
 
 Create a new user with the information given in the request. Handling of other fields:
 - `number_$`: Merge.
@@ -64,4 +69,4 @@ The request user needs the organization management level `can_manage_users`.
 
 ## Client
 
-The client could/should fill the optional fields from a chosen `main` user to not force the editor to rewrite all the data.
+The client could/should fill the optional fields from a chosen "main" user to not force the editor to rewrite all the data.

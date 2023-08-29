@@ -4,6 +4,8 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[committee.create]]
 - [[committee.delete]]
 - [[committee.update]]
+- [[committee.json_upload]]
+- [[committee.import]]
 - [[organization.update]]
 - [[organization.initial_import]]
 - [[organization.delete_history_information]]
@@ -181,12 +183,6 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[speaker.sort]]
 - [[speaker.update]]
 
-## Structure levels
-
-- [[structure_level.create]]
-- [[structure_level.delete]]
-- [[structure_level.update]]
-
 ## Tags
 
 - [[tag.create]]
@@ -204,9 +200,6 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[topic.create]]
 - [[topic.delete]]
 - [[topic.update]]
-- [topic.json_upload => moved to actions without template fields](without_templ.topic.json_upload)
-- [topic.import => moved to actions without template fields](without_templ.topic.import)
-
 - [[topic.json_upload]]
 - [[topic.import]]
 
@@ -227,10 +220,13 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[user.update]]
 - [[user.update_self]]
 - [[user.save_saml_account]]
-- [[user.delete_saml_account]]
-- [meeting_user.create => moved to actions without template fields](without_templ.meeting_user.create)
-- [meeting_user.update => moved to actions without template fields](without_templ.meeting_user.update)
-- [meeting_user.delete => moved to actions without template fields](without_templ.meeting_user.delete)
+- [[meeting_user.create]]
+- [[meeting_user.update]]
+- [[meeting_user.delete]]
+- [[account.json_upload]]
+- [[account.import]]
+- [[participant.json_upload]]
+- [[participant.import]]
 
 ## Voting
 

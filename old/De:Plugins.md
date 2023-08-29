@@ -60,7 +60,7 @@ Packages und `openslides_csv_export` als Modulname.
 Es empfiehlt sich, in der `__init__.py` noch folgende Objekte zu definieren:
 `__verbose_name__`. `__description__`, `__version__`.
 
-Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/plugins.py).
+Vgl. [openslides/utils/plugins.py](https://github.com/OpenSlides/OpenSlides/blob/main/openslides/utils/plugins.py).
 
 ### URLs (urls.py)
 
@@ -120,7 +120,7 @@ Möglich sind auch gruppierte Seiten im Konfigurationsmenü. Dazu können die
 Klassen `ConfigGroupedCollection` und `ConfigGroup` genutzt werden. Sollen
 einzelne Variablen auf der Konfigurationsseite nicht angezeigt werden, ist
 `form_field=None` zu setzen. Näheres siehe
-[openslides/config/api.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/config/api.py#L93).
+[openslides/config/api.py](https://github.com/OpenSlides/OpenSlides/blob/main/openslides/config/api.py#L93).
 
 Wenn der Code in eine eigene Datei `config.py` oder `signals.py`
 ausgelagert wird, muss dieses Modul in der `__init__.py` importiert werden.
@@ -146,7 +146,7 @@ Wenn der Code in eine eigene Datei `main_menu.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
 
 Näheres siehe
-[openslides/utils/main_menu.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/main_menu.py).
+[openslides/utils/main_menu.py](https://github.com/OpenSlides/OpenSlides/blob/main/openslides/utils/main_menu.py).
 
 ### Widgets (widgets.py)
 
@@ -169,7 +169,7 @@ Wenn der Code in eine eigene Datei `widgets.py` ausgelagert wird, muss
 dieses Modul in der `__init__.py` importiert werden.
 
 Näheres siehe
-[openslides/utils/widgets.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/widgets.py).
+[openslides/utils/widgets.py](https://github.com/OpenSlides/OpenSlides/blob/main/openslides/utils/widgets.py).
 
 ### Personal Info (personal_info.py)
 
@@ -177,7 +177,7 @@ Damit das Plugin eigene Angaben in das Personal Info Widget einbringen kann, mus
 entsprechende Klasse definiert und beim Import des Plugins geladen werden.
 
 Näheres siehe
-[openslides/utils/personal_info.py](https://github.com/OpenSlides/OpenSlides/blob/master/openslides/utils/personal_info.py).
+[openslides/utils/personal_info.py](https://github.com/OpenSlides/OpenSlides/blob/main/openslides/utils/personal_info.py).
 
 ### Zugriff auf die Berechtigungen der Standardgruppen (signals.py)
 

@@ -22,7 +22,7 @@ Steps to make an OpenSlides release:
 
 4. Pull request:
    * Push commits to own github repository: `$ git push <repository> <branch>`.
-   * Send pull request to OpenSlides/OpenSlides master.
+   * Send pull request to OpenSlides/OpenSlides main.
    * Check pull request.
    * Merge pull request.
 

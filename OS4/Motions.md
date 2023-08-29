@@ -1,5 +1,5 @@
 ## General structure
-The important parts of a motion are the `title`, `text`, `amendment_paragraph_$` and `reason`. These fields hold the important content. All other fields are mostly for managing motions. All special fields described below are always bounded to the meeting, e.g. if something must be unique, it is unique within the meeting.
+The important parts of a motion are the `title`, `text`, `amendment_paragraphs` and `reason`. These fields hold the important content. All other fields are mostly for managing motions. All special fields described below are always bounded to the meeting, e.g. if something must be unique, it is unique within the meeting.
 
 The title is a required field, but users will sort and relate to motions via their `number`, which is not an integer value, but a string (be careful there!). A number might be `B 002`. Numbers must be unique, but multiple empty numbers are allowed. To easily do automatic numbering, the actual integer value of the number is saved as `number_value` and only modifiable by the backend.
 
@@ -16,9 +16,9 @@ The relations `lead_motion_id` and `statute_paragraph_id` define the type of a m
 
 It is allowed to create amendments of amendments and statute amendments if `meeting/motions_amendments_of_amendments` is true.
 
-When creating an amendment either `text` or `amendment_paragraph_$` has to be given. This is determinated by `meeting/motions_amendments_text_mode`, but only for the client. The backend must accept both formats, regardless of `meeting/motions_amendments_text_mode`.
+When creating an amendment, either `text` or `amendment_paragraphs` has to be given. This is determinated by `meeting/motions_amendments_text_mode`, but only for the client. The backend must accept both formats, regardless of `meeting/motions_amendments_text_mode`.
 
-The text mode describes the way an amendment amends the text of the lead motion. If the field `text` is set, it is an alternate text, e.g. with some changes. If `amendment_paragraph_$` is set, the given paragraphs (the replacement is the paragraph number) are amended. All other paragraphs are still original. The complete diff and line-number algorithms are done in the client. The backend does not have to care about text diffing and text relations between motions.
+The text mode describes the way an amendment amends the text of the lead motion. If the field `text` is set, it is an alternate text, e.g. with some changes. If `amendment_paragraphs` is set, the given paragraphs are amended. All other paragraphs are still original. The complete diff and line-number algorithms are done in the client. The backend does not have to care about text diffing and text relations between motions.
 
 ## Sorting and organizing motions
 Motions are organized within many structures. First, motions are sorted in a tree, named _calllist_. The tree is given via the field `motion/sort_weight` and relation `motion/sort_parent_id` (See [[Models#models-ordered-in-trees]]; here, no level field exists). This sorting is only changed by the user ([[motion.sort]]).

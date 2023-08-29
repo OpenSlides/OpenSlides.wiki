@@ -70,7 +70,6 @@ interface Fields {
     fields: {
         [field: Field]: GenericRelationFieldDescriptor
             | RelationFieldDescriptor
-            | StructuredFieldDescriptor
             | null;
     }
 }
@@ -80,8 +79,7 @@ interface Fields {
  *
  * `fields` (inherited from `Fields`, see above):
  * Regardless of the value of a field, the restricted values are given in the
- * response (multiple for structured fields). If the restricted value is null,
- * the field must be included here.
+ * response. If the restricted value is null, the field must be included here.
  *
  * If the value is not null, it is indicated, that there is a reference to
  * follow. There are three types of values:
@@ -89,8 +87,6 @@ interface Fields {
  *   that the actual value from the model is a fqid or an array of fqids.
  * - RelationFieldDescriptor: A collection is given, so it can be expected, that
  *  the actual model value is an id or an array of ids.
- * - StructuredFieldDescriptor: The field is a template field and should be
- *   handled in this way.
  */
 interface GenericRelationFieldDecriptor extends Fields {
     type: 'generic-relation' | 'generic-relation-list';
@@ -110,35 +106,6 @@ interface GenericRelationFieldDecriptor extends Fields {
 interface RelationFieldDescriptor extends Fields {
     type: 'relation' | 'relation-list';
     collection: Collection;
-}
-
-/**
- * Structured Fields: A field with `$` as a placeholder can be structured. The
- * `$` is a template placeholder. The `template field` holds a list of strings
- * with options to insert into `$`. All these fields are the `structured
- * fields`. Example:
- * B_$_ids is the template field. Its value may be `["1", "test"]`, so the
- * structured fields are B_1_ids and B_test_ids.
- *
- * This interface indicates, that there are structured fields related to the
- * given template field, that should be resolved. If one would give `B_$_ids:
- * null` without using this interface, the response would be just the template
- * field `B_$_ids` and no structured fields.
- *
- * For just resolving values, leave `values` out (hence the optional parameter).
- *
- * For retrieveing a single structured field, use `RelationFieldDescriptor`. E.g.
- * when trying to get the groups for a user from meeting 2, use `group_2_ids`
- * directly and do not bother with structured fields. The terminology is a
- * `specific structured field`.
- *
- * If the values of all structured fields are references, use the `values`
- * parameter analog to the `fields` paramter as documented in
- * `GenericRelationFieldDescriptor`.
- */
-interface StructuredFieldDecriptor {
-    type: 'template',
-    values?: GenericRelationFieldDescriptor | RelationFieldDescriptor;
 }
 
 

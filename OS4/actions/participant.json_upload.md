@@ -26,13 +26,13 @@
 }
 ```
 ## Return value
-Same as in [[without_templ.account.json_upload#return-value]], with the following addition:
+Same as in [[account.json_upload#return-value]], with the following addition:
 
 - `groups`: object with info "warning" or "done", depending on whether all group names were found or not.
 
 ## Action
 
-Basically does the same as [[without_templ.account.json_upload]] with a few different and
+Basically does the same as [[account.json_upload]] with a few different and
 meeting-specific fields, such as groups.
 
 **Important note**: The `groups` from the payload will override all current groups of the user in
@@ -43,11 +43,11 @@ The field `is_present` is a boolean in the payload. When importing this data, th
 `is_present_in_meeting_ids` will be modified based on its value.
 
 ### User matching
-Same as in [[without_templ.account.json_upload#user-matching]], except that no `saml_id` can be given.
+Same as in [[account.json_upload#user-matching]], except that no `saml_id` can be given.
 
 ### Generated and updated fields
 
-Same as in [[without_templ.account.json_upload#generated-and-updated-fields]], with the following
+Same as in [[account.json_upload#generated-and-updated-fields]], with the following
 addition (see also above):
 
 - If one or more group names were not found in the meeting, `groups` will get the info `warning`.

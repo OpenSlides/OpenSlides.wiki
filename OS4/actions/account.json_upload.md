@@ -1,7 +1,7 @@
 ## Payload
 
 Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
-The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#internal-types) for the representation of the types.
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
 ```js
 {
     // required
@@ -33,7 +33,7 @@ Besides the usual headers as seen in payload (name and type), there are these di
 
 The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
-See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
+See [common description](preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
 
 
 ## Action

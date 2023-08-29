@@ -10,16 +10,16 @@
     sort_parent_id: Id;
     category_id: Id;
     block_id: Id;
-    supporter_ids: Id[]; // user ids
+    supporter_meeting_user_ids: Id[]; // meeting user ids
     tag_ids: Id[];
     attachment_ids: Id[];
 
 
 // Special logic given by the type of the motion
     text: HTML;
-    amendment_paragraph_$: {
+    amendment_paragraph: {
         [paragraph_number: number]: HTML;
-    };
+    };  // JSON Field
     lead_motion_id: Id;
     statute_paragraph_id: Id;
     reason: HTML; // is required, if special settings are set
@@ -51,12 +51,12 @@ If `lead_motion_id` and `statute_paragraph_id` is given, it must result in an er
 
 - normal motion:
   - `text` required
-  -  error, if `amendment_paragraph_$` is given
+  -  error, if `amendment_paragraph` is given
 - amendment:
-  - `text` XOR `amendment_paragraph_$` required
+  - `text` XOR `amendment_paragraph` required
 - statute amendment:
   - `text` required
-  -  error, if `amendment_paragraph_$` is given
+  -  error, if `amendment_paragraph` is given
 
 `reason` is independent must be given, if `meeting/motions_reason_required` is true.
 
@@ -138,7 +138,7 @@ If the request user does not have `motion.can_manage`, the fields in the payload
 - `text`
 - `reason`
 - `lead_motion_id`
-- `amendment_paragraph_$`
+- `amendment_paragraph`
 - `category_id`
 - `statute_paragraph_id`
 - `workflow_id`

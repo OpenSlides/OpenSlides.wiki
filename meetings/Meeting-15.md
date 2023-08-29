@@ -18,7 +18,7 @@ Thema: OS4-Code-Sprint
 OS4-Aufgaben:
 - models.yml anpassen (Synchronisationspunkte zwischen den Anpassungen wichtig)
 - OS4-Gesamtsystem startbar machen (example-Daten sollten geladen werden)
-  - prüfen: Starten des Gesamtsystems mit allen aktuellen master-Branches
+  - prüfen: Starten des Gesamtsystems mit allen aktuellen main-Branches
 - Permission-Service 
   - Permissionstrings in permissions.yml prüfen (inkl. issue #106)
   - Anpassung Interface [Oskar/Norman/Finn]

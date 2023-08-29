@@ -5,7 +5,7 @@
   id: Id;
   
   // Optional
-  meeting_id?: Id;
+  meeting_id: Id;
 }
 ```
 
@@ -13,7 +13,7 @@
 For each PayloadElement there can be multiple ActionData-items and there could be several PayloadElements.
 Therefore, the action results usually with success = True, except there is an unexpected error. You have to check the individual results in the 2 dimensional (payloadElement/ActionData) array for a `send = true` or `false`. In case of `false` you'll get an error message, too.
 If possible, all result items contain the `recipient_user_id` and `recipient_meeting_id`. 
-For details of results have a look at the tests [here](https://github.com/OpenSlides/openslides-backend/blob/master/tests/system/action/user/test_send_invitation_email.py).
+For details of results have a look at the tests [here](https://github.com/OpenSlides/openslides-backend/blob/main/tests/system/action/user/test_send_invitation_email.py).
 
 It must be checked, that a user (given by the key `id`) belongs to a meeting (given by the key `meeting_id`). If not, `send` is set to `False` and an explicit message is included. Also, the user must have `user/email` set. If it is empty or invalid, there will be an appropiate message.
 

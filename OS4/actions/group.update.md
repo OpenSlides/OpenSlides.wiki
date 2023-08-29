@@ -2,12 +2,12 @@
 ```
 {
 // Required
-    id: Id
+    id: Id,
 
 // Optional
-    name: string;
-    permissions: string[];
-    external_id: string
+    name: string,
+    permissions: string[],
+    external_id: string,
 }
 ```
 

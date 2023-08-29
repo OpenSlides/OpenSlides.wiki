@@ -3,8 +3,6 @@
 {
 // Required
     list_of_speakers_id: Id;
-    user_id: Id;
-// in feature_remove_template_fields this is replaced by:
     meeting_user_id: Id;  
 
 // Optional
@@ -17,7 +15,7 @@
 
 ## Action
 Two types of operation:
-- *adding oneself* (`user_id` is the request user id):
+- *adding oneself* (`meeting_user_id` belongs to the request user):
 
   If it is:
   - (not a point of order or `meeting/list_of_speakers_closing_disables_point_of_order` is set) and
@@ -26,7 +24,7 @@ Two types of operation:
 
   the request must be rejected due to a closed list. All other cases are allowed.
 
-- *adding another user* (`user_id` is *not* the request user id) is allowed with conditions see under **Permissions**
+- *adding another user* (`meeting_user_id` does *not* belong to the request user) is allowed with conditions see under **Permissions**
 
 There are many things to watch out for:
 - Point of order speakers are only allowed, if `meeting/list_of_speakers_enable_point_of_order_speakers` is true.

@@ -14,7 +14,9 @@ This action "clones" a meeting from the source `from_committee_id` (`committee/t
 
 If the template meeting was archived the resulting target meeting should be set active (unarchived). 
 
-It has to be checked, whether the organization.limit_of_meetings is unlimited(=0) or lower than the active meetings in organization.active_meeting_ids, if the new meeting is not archived (`is_active_in_organization_id` is set).
+It has to be checked whether the `organization.limit_of_meetings` is unlimited (`0`) or lower than
+the amount of active meetings in `organization.active_meeting_ids` if the new meeting is not archived
+(`is_active_in_organization_id` is set).
 
 ## Permissions
 A user must be the committee manager of the committee of the meeting (CML `can_manage`).

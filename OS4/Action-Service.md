@@ -104,7 +104,7 @@ Available environment variables:
 
 Error handling in OS3:
 - https://github.com/OpenSlides/OpenSlides/blob/7315626e18c0515b6ff61551c705156cbd5056cb/server/openslides/users/models.py#L236
-- https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/views.py#L520
+- https://github.com/OpenSlides/OpenSlides/blob/main/server/openslides/users/views.py#L520
 
 The action [[user.send_invitation_email]] is mostly called as a bulk action. Please make sure, that exactly one connection to the email host is opened per request to the action service. All actions that access the email host must share the connection.
 

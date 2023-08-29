@@ -9,5 +9,6 @@ Payload:
 ```
 
 ## Action
-Internal action to delete the poll_candidate with id.
+
+Internal action to delete a poll candidate with the given id.
     

@@ -151,7 +151,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
 - `text`: Set to `motion/text` if `meeting/motions_enable_text_on_projector` is true. Otherwise the key is omitted.
 - `reason`: Set to `motion/reason` if `meeting/motions_enable_reason_on_projector` is true. Otherwise the key is omitted.
 - `modified_final_version`: Set to `motion/modified_final_version` if the `mode` key in `projection/options` is `"final"`. Note that the key is not required to exist. Otherwise the key is omitted.
-- `amendment_paragraphs`: A mapping of template replacement to template value (e.g.`{"2": "A text", "5": "Another text"}`)
+- `amendment_paragraphs`: A mapping of line numbers to the changed line (e.g.`{"2": "A text", "5": "Another text"}`)
 - `lead_motion`:`motion/lead_motion_id` is set, set this field to
   ```
   {
@@ -194,7 +194,7 @@ All speakers of the list of speakers are categorized into `waiting`, `current` a
   }
   ```
   with these fields:
-  * `amendment_paragraphs`: Same as for the main motion: A mapping of template replacement to template value.
+  * `amendment_paragraphs`: Same as for the main motion: A mapping of line numbers to the changed line.
   * `change_recommendations`: Same as for the main motion: A list of all *non-internal* change recommendations.
   * `merge_amendment_into_final`: `"do_merge"`, if the `motion/state_id -> motion_state/merge_amendment_into_final` is `"do_merge"`, else `"undefined"`.
   * `merge_amendment_into_diff`: The first match wins:
@@ -329,7 +329,7 @@ Build a string `short_name`. As a basis, use `user/first_name` and `user/last_na
 If `user/title` is not empty, prepend it to `short_name` with a space. Return `short_name`.
 
 ### `UserStructureLevel(user_id, meeting_id)`
-If `user/structure_level_$<meeting_id>` is set, return this structure level. Else, return `user/default_structure_level` or an empty string, if it not set.
+If `meeting_user/structure_level` of the meeting user defined by `user_id` and `meeting_id` is set, return this structure level. Else, return `user/default_structure_level` or an empty string if it not set.
 
 
 ### `UserRepresentation(user_id, meeting_id)`

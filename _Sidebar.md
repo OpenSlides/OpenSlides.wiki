@@ -32,9 +32,7 @@
    1. [[Chat]]
    1. [[Archived Meetings]]
    1. [[History]]
-1. Actions
-   1. [[Actions|Actions-Overview]]
-   1. [[Actions without Template Fields|Actions-without-Template-Fields]]
+1. [[Actions|Actions-Overview]]
 1. [[Restrictions|Restrictions-Overview]]
 1. [[Buildsystem]]
 1. [[Development organization]]

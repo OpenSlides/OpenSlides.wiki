@@ -1,7 +1,7 @@
 ## Payload
-(all fields are required)
 ```
 {
+    // Required
     id: Id;
     meeting_id: Id;
     present: boolean;
@@ -9,7 +9,7 @@
 ```
 
 ## Action
-Sets the user's present status in the given meeting. If `present == True`, `meeting_id` is added to `is_present_in_meeting_ids`, otherwise it's removed.
+Sets the user's present status in the given meeting. If `present` is true, `meeting_id` is added to `is_present_in_meeting_ids`, otherwise it's removed.
 
 ## Permissions
 

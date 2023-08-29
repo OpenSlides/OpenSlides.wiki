@@ -91,9 +91,9 @@ The key `user_id` in the vote payload allows the request user to vote for other 
 1) The _request user_, which votes about the _vote user_
 2) The user given by `user_id` (or the request user itself) is the _vote user_. This is the user for which the votes are created.
 
-If the request user and vote user are different users, it must be checked if the request user actually can vote for the vote user. This is the case if the request user is the user linked in the vote users `user/vote_delegated_$_to_id` for the current implicit meeting. In contrast, if both users are equal (voting for ones own), the user must not have his vote delegated, so `user/vote_delegated_$_to_id` must be empty.
+If the request user and vote user are different users, it must be checked if the request user actually can vote for the vote user. This is the case if the request user is the user linked in the vote users `meeting_user/vote_delegated_to_id` for the current implicit meeting. In contrast, if both users are equal (voting for ones own), the user must not have his vote delegated, so `meeting_user/vote_delegated_to_id` must be empty.
 
-A request user can vote if he is present (relation `user/is_present_in_meeting_ids` with the implicit meeting) and the vote user is a member of one of the entitled groups (`poll/entitled_group_ids`). _Entitled users_ are all users who can cast a ballot. So to be an entitled user one must be present and either in an entitled group or a user of `users/vote_delegations_$_from_ids` is in an entitled group. Additionally, a user cannot vote twice or change his votes, so the vote user must not be in `poll/voted_ids`.
+A request user can vote if he is present (relation `user/is_present_in_meeting_ids` with the implicit meeting) and the vote user is a member of one of the entitled groups (`poll/entitled_group_ids`). _Entitled users_ are all users who can cast a ballot. So to be an entitled user one must be present and either in an entitled group or a user of `meeting_user/vote_delegations_from_ids` is in an entitled group. Additionally, a user cannot vote twice or change his votes, so the vote user must not be in `poll/voted_ids`.
 
 The vote user is the one saved into the `poll/voted_ids` relation.
 
@@ -106,7 +106,7 @@ You can pseudoanonymize named polls (`poll.pseudoanonymize`), which removes both
 Each vote object is assigned a `user_token` upon creation. This should be the same for all vote objects with the saem vote user and the same underlying poll and different in all other cases. This serves the purpose of displaying the whole ballot for pseudoanonymous polls, where multiple votes for different options by the same user could not be associated otherwise.
 
 ### Vote weight
-If `meeting/users_enable_vote_weight` is true, the _vote weight_ system is active. Each user has a field `vote_weight_$` with their personal weights for each meeting. If a weight is not given for the current meeting, the field `default_vote_weight` should be used. If this is empty, too,  1 is implied. When creating vote objects, the actual `weight` of the vote object is multiplied with the `vote_weight` of the user.
+If `meeting/users_enable_vote_weight` is true, the _vote weight_ system is active. Each user has a field `meeting_user/vote_weight` with their personal weights in each meeting. If a weight is not given for the current meeting, the field `default_vote_weight` should be used. If this is empty, too,  1 is implied. When creating vote objects, the actual `weight` of the vote object is multiplied with the `vote_weight` of the user.
 
 ## Poll results
 The results are summarized per option and globally in the poll. The fields `yes`, `no` and `abstain` in each options are the sum of every vote of the option with the right `value` (which can be `Y`, `N`, `A`).

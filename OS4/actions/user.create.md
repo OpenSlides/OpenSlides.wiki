@@ -17,22 +17,24 @@
     default_structure_level: string;
     default_vote_weight: decimal(6);
 
-// Group B (This fields will be moved to user_meeting in feature_remove_template_fields)
-    number_$: string;
-    structure_level_$: string;
-    vote_weight_$: decimal;
-    about_me_$: HTML;
-    comment_$: HTML;
+// Group B
+    number: string;
+    structure_level: string;
+    vote_weight: decimal;
+    about_me: HTML;
+    comment: HTML;
 
-    vote_delegated_$_to_id: Id;
-    vote_delegations_$_from_ids: Id[];
+    vote_delegated_to_id: Id;
+    vote_delegations_from_ids: Id[];
     is_present_in_meeting_ids: Id[];
 
 // Group C
-    group_$_ids: Id[];
+    meeting_id: Id; // required if there are group B or C fields. All Group B and C fields are part of this meeting.
+                    // meeting_id belongs to group C, because this group is less restrictive.
+    group_ids: Id[];
 
 // Group D
-     committee_$_management_level: { [management_level: string]: Id[] };
+    committee_management_ids: Id[];
 
 // Group E
     organization_management_level: string;
@@ -50,18 +52,27 @@
 Creates a user. 
 * The field `organization_management_level` can only be set as high as the request users `organization_management_level` and defaults to `null`.
 * If no `default_password` is given a random one is generated. The default password is hashed via the auth service and the hash is saved within `password`. A given `default_password`is also stored as hashed password.
-* If `username` is given, it has to be unique qithin all users. If there already exists a useer with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
-* The `management_level` as replacement can be taken from the replacement_enum of the field committee_$_management_level.
+* If `username` is given, it has to be unique within all users. If there already exists a user with the same username, an error must be returned. If the `username` is not given, it has to be generated (see [[user.create#generate-a-username]] below).
+* The `organization_management_level` as restring can be taken from the enum of this user field.
 * Remove starting and trailing spaces from `username`, `first_name` and `last_name`
-* Check `gender` versus `organization/genders` 
-* If `saml_id` is set in payload, there may be no (password or default_password set or generated) and the set_change_own_password will be set to False.
+* The given `gender` must be present in `organization/genders`
+* If `saml_id` is set in payload, there may be no `password` or `default_password` set or generated and `set_change_own_password` will be set to False.
 
 ### Generate a username
-If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/master/server/openslides/users/serializers.py#L90)). Remove all spaces from a generated username.
+If no username is given, it is generated from `first_name` and `last_name`. Join all non-empty values from these two fields in the given order. If both fields are empty, raise an error, that one of the fields is required (see [OS3](https://github.com/OpenSlides/OpenSlides/blob/main/server/openslides/users/serializers.py#L90)). Remove all spaces from a generated username.
 
 Check, if the generated username is unique. If not do the following in a loop:
 
 Append a number starting at 1 to the username (append with a space). Check if the username is unique. If not increase the number. Do this until a free username is found.
+
+### Return value
+
+```
+{
+    id: Id;
+    meeting_user_id?: Id; // only if `meeting_id` was present in the payload
+}
+```
 
 ## Permissions
 The request user needs the basic permissions, see [[users#Permissions-for-altering-a-user]].
@@ -72,7 +83,7 @@ No special permissions
 
 Group B:
 
-The request user needs `user.can_manage` in each referenced meeting.
+The request user needs `user.can_manage` in the meeting of meeting_id.
 
 Group C:
 

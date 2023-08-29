@@ -17,7 +17,9 @@ All fields are required
 
 ## Action
 
-This action switches the presence of a user identified by their number. In the first place use `user.number_$` to get the number for the given meeting_id. If it returns an empty string, use `user.default_number` as a fallback. 
+This action switches the presence of a user identified by their number. In the first place use the
+field `meeting_user.number` to get the number for the given `meeting_id`. If it returns an empty
+string, use `user.default_number` as a fallback. 
 
 If the user's presence is `True` it will be changed to `False` by this action and vice versa. As a result, `meeting_id` is added/removed from `user/is_present_in_meeting_ids`.
 

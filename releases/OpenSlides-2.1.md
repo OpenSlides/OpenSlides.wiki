@@ -158,4 +158,4 @@ OpenSlides 2.1 offers also many other improvements:
 
 All issues and pull requests of OpenSlides 2.1: https://github.com/OpenSlides/OpenSlides/milestones/2.1
 
-For more details and technical information about this release please take a look at the [CHANGELOG](https://github.com/OpenSlides/OpenSlides/blob/master/CHANGELOG).
+For more details and technical information about this release please take a look at the [CHANGELOG](https://github.com/OpenSlides/OpenSlides/blob/main/CHANGELOG).

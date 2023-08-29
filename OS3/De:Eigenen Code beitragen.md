@@ -7,11 +7,11 @@ Zunächst solltest Du auf Deinem lokalen Rechner das OpenSlides Repository klone
 $ git clone https://github.com/OpenSlides/OpenSlides.git
 ```
 
-Vor neuen Änderungen bringe den Master-Branch auf den aktuellen Stand:
+Vor neuen Änderungen bringe den main-Branch auf den aktuellen Stand:
 ```bash
 $ git fetch origin
-$ git checkout master
-$ git pull master
+$ git checkout main
+$ git pull main
 ```
 
 ## Eigener Branch ##
@@ -25,14 +25,14 @@ Jetzt kannst Du Dateien im OpenSlides-Verzeichnis verändern und Dein Feature ei
 ## Rebase ##
 Mehrere Commits sollten mit `git rebase -i HEAD~<Anzahl der Commits>` in einen einzigen Commit zusammengefasst werden.
 
-Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, musst Du zunächst den Master-Branch aktualisieren und anschließend Deine Arbeit an dessen Spitze setzen:
+Sollte sich der Hauptstrom in der Zwischenzeit weiter entwickelt haben, musst Du zunächst den main-Branch aktualisieren und anschließend Deine Arbeit an dessen Spitze setzen:
 
 ```bash
-$ git checkout master
+$ git checkout main
 $ git fetch origin
-$ git pull master
+$ git pull main
 $ git checkout MyFeatureBrnach
-$ git rebase master
+$ git rebase main
 ```
 
 Wenn alles fertig ist, enthält Dein Feature-Branch nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.

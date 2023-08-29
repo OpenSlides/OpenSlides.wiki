@@ -4,7 +4,9 @@ A meeting has multiple projectors that can project some models within this meeti
 ## Projectors
 Projectors have many fields, that plainly can be updated. The `scale` and `scroll` fields have a dedicated action to control them. The `projector/used_as_reference_projector_meeting_id` can only be updated by updating the `meeting/reference_projector_id`.
 
-Projectors can be the default projectors for something to project. The structured relation `meeting/default_projector_$_id` provides the default projector id for each type of default (Look in the models.yml to see a list of all template replacements). It is also only settable by updating the meeting.
+Projectors can be the default projectors for something to project. The relations
+`meeting/default_projector_*_ids` provide the default projectors for each type of default (look in
+the `models.yml` to see a list of all possible fields). It is also only settable by updating the meeting.
 
 All projector management actions:
 
@@ -12,113 +14,90 @@ All projector management actions:
 Payload
 
 ```js
+{
     // Required
-    name: string;
-    meeting_id: Id;
+    name: string,
+    meeting_id: Id,
 
     // Optional
-    is_internal: boolean
-    width: number
-    aspect_ratio_numerator: number
-    aspect_ratio_denominator: number
-    color: string
-    background_color: string
-    header_background_color: string
-    header_font_color: string
-    header_h1_color: string
-    chyron_background_color: string
-    chyron_font_color: string
-    show_header_footer: boolean
-    show_title: boolean
-    show_logo: boolean
-    show_clock: boolean
+    is_internal: boolean,
+    width: number,
+    aspect_ratio_numerator: number,
+    aspect_ratio_denominator: number,
+    color: string,
+    background_color: string,
+    header_background_color: string,
+    header_font_color: string,
+    header_h1_color: string,
+    chyron_background_color: string,
+    chyron_font_color: string,
+    show_header_footer: boolean,
+    show_title: boolean,
+    show_logo: boolean,
+    show_clock: boolean,
 
-    // Additional optional fields
-    used_as_default_$_in_meeting_id: ProjectionDefault[];
-    // replaced in *feature_remove_template_fields* with:
-    used_as_default_agenda_all_items_in_meeting_id:Id;
-    used_as_default_topics_in_meeting_id:Id;
-    used_as_default_list_of_speakers_in_meeting_id:Id;
-    used_as_default_current_list_of_speakers_in_meeting_id:Id;
-    used_as_default_motion_in_meeting_id:Id;
-    used_as_default_amendment_in_meeting_id:Id;
-    used_as_default_motion_block_in_meeting_id:Id;
-    used_as_default_assignment_in_meeting_id:Id;
-    used_as_default_user_in_meeting_id:Id;
-    used_as_default_mediafile_in_meeting_id:Id;
-    used_as_default_projector_message_in_meeting_id:Id;
-    used_as_default_projector_countdowns_in_meeting_id:Id;
-    used_as_default_assignment_poll_in_meeting_id:Id;
-    used_as_default_motion_poll_in_meeting_id:Id;
-    used_as_default_poll_in_meeting_id:Id;
+    used_as_reference_projector_meeting_id: Id,
+    used_as_default_projector_for_agenda_item_list_in_meeting_id: Id,
+    used_as_default_projector_for_topic_in_meeting_id: Id,
+    used_as_default_projector_for_list_of_speakers_in_meeting_id: Id,
+    used_as_default_projector_for_current_list_of_speakers_in_meeting_id: Id,
+    used_as_default_projector_for_motion_in_meeting_id: Id,
+    used_as_default_projector_for_amendment_in_meeting_id: Id,
+    used_as_default_projector_for_motion_block_in_meeting_id: Id,
+    used_as_default_projector_for_assignment_in_meeting_id: Id,
+    used_as_default_projector_for_mediafile_in_meeting_id: Id,
+    used_as_default_projector_for_message_in_meeting_id: Id,
+    used_as_default_projector_for_countdown_in_meeting_id: Id,
+    used_as_default_projector_for_assignment_poll_in_meeting_id: Id,
+    used_as_default_projector_for_motion_poll_in_meeting_id: Id,
+    used_as_default_projector_for_poll_in_meeting_id: Id,
+}
 ```
 
 - All color strings must match `^#[0-9a-f]{6}$`
-- `is_internal` may not be set, if the `projector/used_as_reference_projector_meeting_id` is set.
+- `is_internal` may not be set if the `projector/used_as_reference_projector_meeting_id` relation is set.
 
 ### `projector.update`
 Payload
 
 ```js
+{
     // Required
-    id: Id;
+    id: Id,
 
     // Optional
-    name: string;
-    is_internal: boolean
-    width: number
-    aspect_ratio_numerator: number
-    aspect_ratio_denominator: number
-    color: string
-    background_color: string
-    header_background_color: string
-    header_font_color: string
-    header_h1_color: string
-    chyron_background_color: string
-    chyron_font_color: string
-    show_header_footer: boolean
-    show_title: boolean
-    show_logo: boolean
-    show_clock: boolean
+    name: string,
+    is_internal: boolean,
+    width: number,
+    aspect_ratio_numerator: number,
+    aspect_ratio_denominator: number,
+    color: string,
+    background_color: string,
+    header_background_color: string,
+    header_font_color: string,
+    header_h1_color: string,
+    chyron_background_color: string,
+    chyron_font_color: string,
+    show_header_footer: boolean,
+    show_title: boolean,
+    show_logo: boolean,
+    show_clock: boolean,
 
-    // Additional optional fields
-    used_as_default_$_in_meeting_id: ProjectionDefault[];
-    // replaced in *feature_remove_template_fields* with:
-    used_as_default_agenda_all_items_in_meeting_id:Id;
-    used_as_default_topics_in_meeting_id:Id;
-    used_as_default_list_of_speakers_in_meeting_id:Id;
-    used_as_default_current_list_of_speakers_in_meeting_id:Id;
-    used_as_default_motion_in_meeting_id:Id;
-    used_as_default_amendment_in_meeting_id:Id;
-    used_as_default_motion_block_in_meeting_id:Id;
-    used_as_default_assignment_in_meeting_id:Id;
-    used_as_default_user_in_meeting_id:Id;
-    used_as_default_mediafile_in_meeting_id:Id;
-    used_as_default_projector_message_in_meeting_id:Id;
-    used_as_default_projector_countdowns_in_meeting_id:Id;
-    used_as_default_assignment_poll_in_meeting_id:Id;
-    used_as_default_motion_poll_in_meeting_id:Id;
-    used_as_default_poll_in_meeting_id:Id;
-```
-
-```js
-    enum ProjectionDefault {
-      - agenda_all_items
-      - topics
-      - list_of_speakers
-      - current_list_of_speakers
-      - motion
-      - amendment
-      - motion_block
-      - assignment
-      - user
-      - mediafile
-      - projector_message
-      - projector_countdowns
-      - assignment_poll
-      - motion_poll
-      - poll
-    }
+    used_as_default_projector_for_agenda_item_list_in_meeting_id: Id,
+    used_as_default_projector_for_topic_in_meeting_id: Id,
+    used_as_default_projector_for_list_of_speakers_in_meeting_id: Id,
+    used_as_default_projector_for_current_list_of_speakers_in_meeting_id: Id,
+    used_as_default_projector_for_motion_in_meeting_id: Id,
+    used_as_default_projector_for_amendment_in_meeting_id: Id,
+    used_as_default_projector_for_motion_block_in_meeting_id: Id,
+    used_as_default_projector_for_assignment_in_meeting_id: Id,
+    used_as_default_projector_for_mediafile_in_meeting_id: Id,
+    used_as_default_projector_for_message_in_meeting_id: Id,
+    used_as_default_projector_for_countdown_in_meeting_id: Id,
+    used_as_default_projector_for_assignment_poll_in_meeting_id: Id,
+    used_as_default_projector_for_motion_poll_in_meeting_id: Id,
+    used_as_default_projector_for_poll_in_meeting_id: Id,
+}
 ```
 
 - All color strings must match `^#[0-9a-f]{6}$`
@@ -127,17 +106,30 @@ Payload
 ### `projector.delete`
 Payload
 
-    id: Id;
+```js
+{
+    id: Id,
+}
+```
 
-This must be prevented, if the `projector/used_as_reference_projector_meeting_id` is set. If the meeting had some defaults assigned to the projector to delete (`meeting/default_projector_$_id`), these must change to the `meeting/reference_projector_id`.
+This must be prevented if the `projector/used_as_reference_projector_meeting_id` relation is set. If
+the projector was the default projector for some collections
+(`used_as_default_projector_for_*_in_meeting_id`), the reverse relations must change to the
+`meeting/reference_projector_id`.
 
 ### `projector.control_view`
 Payload:
 
-    id: Id;
-    field: "scale" | "scroll";
-    direction: "up" | "down" | "reset";
-    step?: number;
+```js
+{
+    // required
+    id: Id,
+    field: "scale" | "scroll",
+    direction: "up" | "down" | "reset",
+    // optional
+    step: number,
+}
+```
 
 Calling this action modifies the given field. Directions:
 
@@ -157,20 +149,26 @@ Two projections are called *equal* if their `content_object_id`, `stable` and `t
 ## Project something (`projector.project`)
 Payload:
 
-    ids: Id[]; // you can project on multiple projectors
-    meeting_id: Id; // required, in particular to distinguish between meetings for user as content_object
-    content_object_id: Fqid;
-    options?: JSON;
-    stable?: boolean;
-    type?: string;
+```js
+{
+    // required
+    ids: Id[], // you can project on multiple projectors
+    meeting_id: Id, // to distinguish between meetings for user as content_object
+    content_object_id: Fqid,
+    // optional
+    options: JSON,
+    stable: boolean,
+    type: string,
+}
+```
 
-First it is checked, that the content object can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
+First, it is checked that the content object can be projected. It must be a valid object in regards to the `projection/content_object_id` relation and from the same meeting. Also all given projectors must be from the same meeting.
 
 Next, check all projectors of this meeting, if there is are current equal projections. Unset all these `projector/current_projection_ids` relations and append only the projections with `stable=False` to the history of the corresponding projector.
 
 Additionally, if the stable flag is `false`:
 - move all unstable projections on the given projectors to the history.
-- set the projector scroll to 0 for all given projectors.
+- set the projector scroll to `0` for all given projectors.
 
 Now create a projection for each projector to project on. In our example two projections, one for projector 1 and one for projector 2, must be created. These projections are added to the corresponding `projector/current_element_ids`.
 
@@ -179,12 +177,18 @@ Note that the `ids` in the payload can be an empty array. This is intentional an
 ## Toggle projections (`projector.toggle`)
 Payload:
 
-    ids: Id[]; // you can toggle on multiple projectors
-    meeting_id: Id;
-    content_object_id: Fqid;
-    options?: JSON;
-    stable?: boolean;
-    type?: string;
+```js
+{
+    // required
+    ids: Id[], // you can toggle on multiple projectors
+    meeting_id: Id,
+    content_object_id: Fqid,
+    // optional
+    options: JSON,
+    stable: boolean,
+    type: string,
+}
+```
 
 In contrast to `projector.project` this action does not affect all projectors of the meeting but only the given ones. This is used to control a slide on a single projector without modifying other projectors.
 
@@ -195,13 +199,23 @@ All projectors and content objects must belong to the same meeting given with `m
 ## Change projection options (`projection.update_options`)
 Without modifying the history or other projectors or projections, one has the ability to update `projection/options`. This is useful when e.g. projecting a pdf (mediafile). In the options the current page is stored, so when changing the page, just the options has to be updated. Payload:
 
-    id: Id;
-    options: JSON;
+```js
+{
+    // required
+    id: Id,
+    options: JSON,
+}
+```
 
 ## Unproject without history (`projection.delete`)
 Payload
 
-    id: Id; // projection id
+```js
+{
+    // required
+    id: Id, // projection id
+}
+```
 
 It is only allowed to do so for projections with the `current_projector_id` or `preview_projector_id` relation set.
 
@@ -220,14 +234,24 @@ To navigate projections between preview, current and history, there are two acti
 ### `projector.next`
 Payload:
 
-    id: Id; // projector id
+```js
+{
+    // required
+    id: Id, // projector id
+}
+```
 
 If there is no projection in the `projector/preview_projection_ids` do nothing. Move all unstable projections in `projector/current_projection_ids` to the history. Add the lowest-weight projection in `projector/preview_projection_ids` to `projector/current_projection_ids` and remove it from the preview.
 
 ### `projector.previous`
 Payload:
 
-    id: Id; // projector id
+```js
+{
+    // required
+    id: Id, // projector id
+}
+```
 
 If there is no projection in the `projector/history_projection_ids` do nothing. Move all unstable projections in `projector/current_projection_ids` to the front of the preview, so they get `min(weight)-1` weight. Add the highest-weight projection in `projector/history_projection_ids` to `projector/current_projection_ids` and remove it from the history.
 
@@ -240,15 +264,25 @@ This action has the same payload as `projector.project`, but it adds the implied
 ### `projector.project_preview`
 Payload:
 
-    id: Id; // projection id
+```js
+{
+    // required
+    id: Id, // projection id
+}
+```
 
 The given projection must be in a preview of a projector. Move all unstable projections in `projector/current_projection_ids` to the history. Add the given projection to `projector/current_projection_ids` and remove it from the preview.
 
 ### `projector.sort_preview`
 Payload:
 
-    id: Id; // projector id
-    projection_ids: Id[];
+```js
+{
+    // required
+    id: Id, // projector id
+    projection_ids: Id[],
+}
+```
 
 All projections from the projectors `projector/preview_projection_ids` must be given. The `projection/weight` must be changed accordingly.
 

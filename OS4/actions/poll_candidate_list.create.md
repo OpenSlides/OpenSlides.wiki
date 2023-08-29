@@ -14,4 +14,4 @@ Payload:
 ```
 
 ## Action
-Internal action. It creates poll candidates for the entries and creates a poll_candidate_list. 
+Internal action. It creates poll candidates for the entries and creates a `poll_candidate_list`. 

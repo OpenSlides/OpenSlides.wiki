@@ -1,7 +1,7 @@
 ## Payload
 
 Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
-The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#internal-types) for the representation of the types.
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
 ```
 {
 // required
@@ -21,7 +21,7 @@ The types noted below are the internal types after conversion in the backend. Se
 ```
 ## Return value
 
-Besides the usual headers as seen in payload (name, type, is_list) see the fields with info are of type [object](https://github.com/OpenSlides/OpenSlides/wiki/without_templ.preface_special_imports#the-special-type-object). In case of `forward_to_committee`, `organization_tags`, `committee_managers`, `meeting_admins` and `meeting_template` store the `id`, if exist, in the object (IMO best place to store) for use in import.
+Besides the usual headers as seen in payload (name, type, is_list) see the fields with info are of type [object](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#the-special-type-object). In case of `forward_to_committee`, `organization_tags`, `committee_managers`, `meeting_admins` and `meeting_template` store the `id`, if exist, in the object (IMO best place to store) for use in import.
 
 The row state can be one of "new", "done" or "error". In case of error no import should be possible.
 
@@ -34,7 +34,7 @@ The statistics part of the result:
  Meetings copied from template: x
  Organization tags created: x
 ```
-See [common description](without_templ.preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
+See [common description](preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview) 
 
 ## Action
 The data will create or update committees. The committees will be identified by their exact name.

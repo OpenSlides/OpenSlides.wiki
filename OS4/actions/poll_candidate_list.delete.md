@@ -9,4 +9,4 @@ Payload:
 ```
 
 ## Action
-Internal action. It deletes the poll_candidate_list of id and the poll_candidates, which belong to this poll_candidate_list.
+Internal action. It deletes the `poll_candidate_list` with the given id and all poll candidates which belong to this list.

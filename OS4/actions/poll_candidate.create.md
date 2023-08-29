@@ -10,4 +10,5 @@
 ```
 
 ## Action
-Internal action to create a poll candidate with meeting_id Inferred from the poll_candidate_list_id.
+
+Internal action to create a poll candidate with the `meeting_id` inferred from the `poll_candidate_list_id`.
