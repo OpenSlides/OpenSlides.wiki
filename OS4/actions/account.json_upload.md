@@ -20,7 +20,7 @@ The types noted below are the internal types after conversion in the backend. Se
         default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
-        saml_id: string,  // unique saml_id, info: new (if a new account will be created, because of the saml_id), done (if the saml_id will be set or changed in an acoount) and error, if the saml_id would be not unique
+        saml_id: string,  // unique saml_id, info: new (if a new account will be created, because of the saml_id), done (if the saml_id will be set or changed in an account) and error, if the saml_id would be not unique
     }[];
 }
 ```
