@@ -7,7 +7,7 @@ The types noted below are the internal types after conversion in the backend. Se
     // required
     data: {
         // all optional, but see rules below
-        username: string,  // unique username, info: generated (if generated from first_name, last_name), done (used the given username)
+        username: string,  // unique username, info: generated (if generated from first_name, last_name or saml_id, if given without first-/last-name), done (used the given username)
         first_name: string,
         last_name: string,
         email: string,
@@ -20,7 +20,7 @@ The types noted below are the internal types after conversion in the backend. Se
         default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
-        saml_id: string,
+        saml_id: string,  // unique saml_id, info: new (if a new account will be created, because of the saml_id), done (if the saml_id will be set or changed in an acoount) and error, if the saml_id would be not unique
     }[];
 }
 ```
