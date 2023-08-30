@@ -114,3 +114,17 @@ The internal types will be created by the backend service from the CSV-strings
 - **number** means a `,` (comma) or `.` (point) separated value like `3123,45` or `3123.45`, but not `3.123,45` or `3,123.45`
 - **decimal** A floating point number with exactly 6 digits, e.g. `1.500000`
 - **date** Use a string in Isoformat "YYYY-MM-DD", for example "2023-04-26"  
+
+## Action Worker to store the data to import in database
+```js
+{
+    id: int,              // id of the action worker
+    name: string,         // required by model: "Preview: _import_name_"
+    state: string,        // required: state of the whole import, one of done, error, warning.
+    created: timestamp,   // required
+    timestamp: timestamp, // required
+    result: json,    // as preview with following keys
+        import: string,   // filled with _import_name_
+        rows: json,  //details and example see above
+}
+```
