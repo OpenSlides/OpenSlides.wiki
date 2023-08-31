@@ -29,7 +29,7 @@ The types noted below are the internal types after conversion in the backend. Se
 Besides the usual headers as seen in payload (name and type), there are these differences:
 
 - `username`: object with info "generated" or "done", depending on whether the username was generated or not.
-- `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not.
+- `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not. The info "warning" signalizes, that `default_password`, `password` and `can_change_own_password` will be removed by setting `saml_id`, because local login will not be possible anymore.
 
 The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
