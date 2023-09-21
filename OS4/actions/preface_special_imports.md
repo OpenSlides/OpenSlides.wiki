@@ -122,10 +122,13 @@ The internal types will be created by the backend service from the CSV-strings
     name: string,         // required by model: filled with _import_name_
     state: string,        // required: state of the whole import, one of done, error, warning.
     created: timestamp,   // required
-    preview: json,    // as preview with following keys
-        rows: json,  //details and example see above
-             state: string,
-             messages: [string],
-             data: json,
+    preview:    // as preview with following keys
+        rows: [  //details and example see above
+            {
+                state: string,   // row state, one of done, new, error
+                messages: [string],
+                data: json,
+            }
+        ]
 }
 ```
