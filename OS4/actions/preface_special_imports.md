@@ -115,16 +115,17 @@ The internal types will be created by the backend service from the CSV-strings
 - **decimal** A floating point number with exactly 6 digits, e.g. `1.500000`
 - **date** Use a string in Isoformat "YYYY-MM-DD", for example "2023-04-26"  
 
-## Action Worker to store the data to import in database
+## Import_Preview to store the data to import in database
 ```js
 {
     id: int,              // id of the action worker
-    name: string,         // required by model: "Preview: _import_name_"
+    name: string,         // required by model: filled with _import_name_
     state: string,        // required: state of the whole import, one of done, error, warning.
     created: timestamp,   // required
-    timestamp: timestamp, // required
-    result: json,    // as preview with following keys
-        import: string,   // filled with _import_name_
+    preview: json,    // as preview with following keys
         rows: json,  //details and example see above
+             state: string,
+             messages: [string],
+             data: json,
 }
 ```
