@@ -118,7 +118,7 @@ The internal types will be created by the backend service from the CSV-strings
 ## Import_Preview to store the data to import in database
 ```js
 {
-    id: int,              // id of the action worker
+    id: int,              // id of the import_preview instance
     name: string,         // required by model: filled with _import_name_
     state: string,        // required: state of the whole import, one of done, error, warning.
     created: timestamp,   // required
