@@ -132,3 +132,23 @@ The internal types will be created by the backend service from the CSV-strings
         ]
 }
 ```
+
+## Json-Result from import
+```js
+{
+    success: boolean;  // Only False if status code  == 400 plus 
+    message: string;
+    results: {  // exist only if success  is True
+        state: ImportState; // one of `error` (no import possible), `warning` or `done` 
+        rows: {      
+            state: ImportState;  // row-state: one of done, new or error
+            messages: string[];
+            data: {
+                // property name and type must match an entry in the given `headers`
+                [property: string]: (boolean | number | string | date | object) []; // if is_list is set in corresponding header column, we need here also a list. `object` only on error
+            };
+        }[];  // row-list: Empty list, if `import` in payload was `false` to delete the import_preview-record on database
+    }[[]];  // nested lists for actions and data row per action
+}
+
+``
