@@ -22,7 +22,7 @@ The types noted below are the internal types after conversion in the backend. Se
           vote_weight: decimal(6),
           comment: string,
           is_present: boolean,
-          groups: string[],
+          groups: string[],  // info: 
           saml_id: string,  // unique saml_id, info: new (if the saml_id will be set newly in an existing or new account), warning (if the saml_id exist in an account. the saml_id will not be changed!) and error, if the saml_id would be not unique
      }[],
 }
