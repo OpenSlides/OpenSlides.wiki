@@ -49,13 +49,6 @@ The field `is_present` is a boolean in the payload. When importing this data, th
 ### User matching
 Same as in [[account.json_upload#user-matching]]
 
-### Generated and updated fields
-
-Same as in [[account.json_upload#generated-and-updated-fields]], with the following
-addition (see also above):
-
-- If one or more group names were not found in the meeting, `groups` will get the info `warning`.
-
 ## Backend interna
 This action is the first part of the actions for the import of participants (mean: users in a meeting).
 It should use the `JsonUploadMixin` and is a single payload action.
