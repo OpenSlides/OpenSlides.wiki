@@ -20,7 +20,7 @@ The types noted below are the internal types after conversion in the backend. Se
         default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
-        saml_id: string,  // unique saml_id, info: new (if the saml_id will be set in an existing or new account), done (if the saml_id will be set or changed in an account) and error, if the saml_id would be not unique
+        saml_id: string,  // unique saml_id, info: new (if the saml_id will be set newly in an existing or new account), done (if the saml_id will be changed in an account) and error, if the saml_id would be not unique
     }[];
 }
 ```
@@ -57,6 +57,7 @@ If `saml_id` is given, there may be no password, default_password or can_change_
 For most fields, the `info` section will be empty. The exceptions are as follows:
 - If the `username` was generated (see above), it will get the info `generated`
 - If no `default_password` is given, one will be generated analogously to a normal user creation and it will get the info `generated`
+- If the `saml_id` will be set newly in an existing account or a created account
 
 ## Permission
 Organization management level `can_manage_users`
