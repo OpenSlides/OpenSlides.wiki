@@ -7,14 +7,14 @@ The types noted below are the internal types after conversion in the backend. Se
      meeting_id: Id,
      data: {
           // all optional, but see rules below
-          username: string,  // unique username, info: generated (if generated from first_name, last_name or saml_id, if given without first-/last-name), done (used the given username)
+          username: string,  // unique username, info: generated, done or errorfirst-/last-name), done (used the given username)
           first_name: string,
           last_name: string,
           email: string,
           title: string,
           pronoun: string,
           gender: string, // as defined in organization/genders
-          default_password: string,  // info: generated or done
+          default_password: string,  // info: generated, done or warning
           is_active: boolean,
           is_physical_person: boolean,
           structure_level: string,
@@ -22,15 +22,17 @@ The types noted below are the internal types after conversion in the backend. Se
           vote_weight: decimal(6),
           comment: string,
           is_present: boolean,
-          groups: string[],  // info: 
-          saml_id: string,  // unique saml_id, info: new (if the saml_id will be set newly in an existing or new account), warning (if the saml_id exist in an account. the saml_id will not be changed!) and error, if the saml_id would be not unique
+          groups: string[],  // info per item: done, warning, generated
+          saml_id: string,  // unique saml_id, info: new, warning or error
      }[],
 }
 ```
 ## Return value
-Same as in [[account.json_upload#return-value]], with the following addition:
 
-- `groups`: object with info "warning" or "done", depending on whether all group names were found or not.
+- `username`: object with info "generated" or "done", depending on whether the username was generated or not.
+- `saml_id`: object with info "new" if set for the first time or "done" if changed. "error" will be reported on duplicate "saml_ids.
+- `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not. The info "warning" signalizes, that `default_password`, `password` and `can_change_own_password` will be removed by setting `saml_id`, because local login will not be possible anymore.
+- `groups`: object with info "warning" for not found groups, "done" for a found group. If there is no group found at all, the default group will added automatically with state "generated".
 
 ## Action
 
@@ -81,8 +83,6 @@ The statistics should be:
  Participants created: x
  Participants updated: x
 ```
-
-TODO: Add steps to generate a row entry.
 
 ## Permission
 Permissions are analogue to `user.create` and `user.update`. In case of an update, remove fields
