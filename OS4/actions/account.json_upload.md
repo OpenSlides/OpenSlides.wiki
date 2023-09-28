@@ -7,24 +7,24 @@ The types noted below are the internal types after conversion in the backend. Se
     // required
     data: {
         // all optional, but see rules below
-        username: string,  // unique username, info: generated (if generated from first_name, last_name or saml_id, if given without first-/last-name), done (used the given username)
+        username: object,  // unique username, info: generated, done or error
         first_name: string,
         last_name: string,
         email: string,
         title: string,
         pronoun: string,
         gender: string, // as defined in organization/genders
-        default_password: string,  // info: generated or done
+        default_password: string,  // info: generated, done or warning
         is_active: boolean,
         is_physical_person: boolean,
         default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
-        saml_id: string,  // unique saml_id, info: new (if the saml_id will be set newly in an existing or new account), done (if the saml_id will be changed in an account) and error, if the saml_id would be not unique
+        saml_id: string,  // unique saml_id, info: new, done or error
     }[];
 }
 ```
-## Return value
+## Return value and object fields
 
 Besides the usual headers as seen in payload (name and type), there are these differences:
 
@@ -52,13 +52,6 @@ To decide whether to update an existing user with a row or to create a new one, 
 One of these cases must be true. If fewer fields are given than necessary (e.g. `first_name` is missing), no matching to existing users is done at all. Instead, a new user is created and a username generated. If both `first_name` and `last_name` are missing, the row is invalid since no username can be generated.
 
 If `saml_id` is given, there may be no password, default_password or can_change_own_password for local user access set.
-
-### Generated and updated fields
-
-For most fields, the `info` section will be empty. The exceptions are as follows:
-- If the `username` was generated (see above), it will get the info `generated`
-- If no `default_password` is given, one will be generated analogously to a normal user creation and it will get the info `generated`
-- If the `saml_id` will be set newly in an existing account or a created account
 
 ## Permission
 Organization management level `can_manage_users`
