@@ -1,19 +1,20 @@
 ## Payload
-
+Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
 ```js
 {
      // required
      meeting_id: Id,
      data: {
           // all optional, but see rules below
-          username: string,
+          username: string,  // unique username, info: generated (if generated from first_name, last_name or saml_id, if given without first-/last-name), done (used the given username)
           first_name: string,
           last_name: string,
           email: string,
           title: string,
           pronoun: string,
           gender: string, // as defined in organization/genders
-          default_password: string,
+          default_password: string,  // info: generated or done
           is_active: boolean,
           is_physical_person: boolean,
           structure_level: string,
@@ -22,6 +23,7 @@
           comment: string,
           is_present: boolean,
           groups: string[],
+          saml_id: string,  // unique saml_id, info: new (if the saml_id will be set newly in an existing or new account), warning (if the saml_id exist in an account. the saml_id will not be changed!) and error, if the saml_id would be not unique
      }[],
 }
 ```
@@ -43,7 +45,7 @@ The field `is_present` is a boolean in the payload. When importing this data, th
 `is_present_in_meeting_ids` will be modified based on its value.
 
 ### User matching
-Same as in [[account.json_upload#user-matching]], except that no `saml_id` can be given.
+Same as in [[account.json_upload#user-matching]]
 
 ### Generated and updated fields
 
@@ -60,7 +62,7 @@ The `groups` field includes a list of group names. The group names will be looke
 If a group is found, info will be *done* and id is the id of the group. If no group is found, info will be *warning*.
 If no group in groups is found at all, the entry state will be *error* and import shouldn't be possible.
 
-It checks the data and creates an action_worker with modified data (uses: `store_rows_in_the_action_worker`).
+It checks the data and creates an import_preview-collection with modified data (uses: `store_rows_in_the_import_preview`).
 
 And returns (with `create_action_result_element`):
 ```python
