@@ -2,7 +2,7 @@
 ```js
 {
 // required
-  id: Id; // action worker id
+  id: Id; // import_preview id
   import: boolean;
 }
 ```
