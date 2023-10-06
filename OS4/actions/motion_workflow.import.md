@@ -26,6 +26,8 @@
     next_state_names: string[];
     previous_state_names: string[];
     weight: number;
+    set_workflow_timestamp: boolean;
+    allow_motion_forwarding: boolean;
   }]
 }
 ```
