@@ -18,4 +18,4 @@ but create data as in json_upload. Do the actual import with bulk actions.
 If `import` is `False` or the import was successful, remove the action worker.
 
 ## Permission
-The request user needs OML `can_manage_users`, but only allow importing data if there are no errors in preview.
+The request user needs permission `motion.can_manage`, but only allow importing data if there are no errors in preview.
