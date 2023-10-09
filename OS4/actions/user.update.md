@@ -60,6 +60,8 @@ Updates a user.
 
 Note: `is_present_in_meeting_ids` is not available in update, since there is no possibility to partially update this field. This can be done via [[user.set_present]].
 
+If the user is removed from all groups of the meeting, all his unstarted speakers in that meeting will be deleted.
+
 ## Permissions
 If the OML of the request user is lower than the OML of the user to update, only meeting-specific fields (groups B and C) are allowed to be changed. If any other fields are present in the payload, the request must fail.
 If the user to be updated has a `saml_id`, the fields `can_change_own_password` and
