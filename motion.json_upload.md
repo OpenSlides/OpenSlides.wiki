@@ -1,0 +1,48 @@
+## Payload
+
+Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
+The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
+```js
+{
+    // required
+    data: {
+        // required
+        title: string,
+        text: string,
+        // all optional, but see rules below
+        number: string,            // unique when set, info: done or error
+        reason: string,
+        submitters: string[],      // info: done or warning, (via username) reference to: user/meeting_user
+        supporter_users: string[], // info: done or warning, (via username) reference to: user/meeting_user
+        category_name: string,     // info: done or warning, partial reference to: motion_category
+        category_prefix: string,   // info: done or warning, partial reference to: motion_category
+        tags: string[],            // info: done or warning, reference to: tag
+        block: string,             // info: done or warning, reference to: motion_block
+    }[];
+    meeting_id: Id, // id of the current meeting.
+}
+```
+## Return value and object fields
+
+Besides the usual headers as seen in payload (name and type), there are these differences:
+
+- `submitters`, `supporter_users`, `category_name/prefix`, `tags` and `block`: Objects that show if the model has been found (`done`) or not (`warning`).
+- `text`: will be surrounded in html `<p></p>` tags if the string isn't encased in html tags already.
+- `number`: will be object with error, if the field is set and another row in the payload has the same number.
+
+The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
+
+See [common description](preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
+
+
+## Action
+The data will create or update motions.
+
+### Motion matching
+
+Motions can be updated via their `number`.
+If a motion has a `number`, it will be matched with and updated with the data of any import date that has the same `number`.
+Therefore motions that don't have a number can not be overwritten.
+
+## Permission
+Permission `motion.can_manage`
