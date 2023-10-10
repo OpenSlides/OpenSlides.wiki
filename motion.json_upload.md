@@ -12,12 +12,15 @@ The types noted below are the internal types after conversion in the backend. Se
         // all optional, but see rules below
         number: string,            // unique when set, info: done, generated or error
         reason: string,
-        submitters: string[],      // info: done or warning, (via username) reference to: user/meeting_user
-        supporter_users: string[], // info: done or warning, (via username) reference to: user/meeting_user
+        submitters_verbose: string[],      
+        submitters_username: string[], // info: done, warning, error if len(submitters_verbose) > len(submitters_username) 
+        supporters_verbose: string[],
+        supporters_username: string[], // info: done, warning, error if len(supporters_verbose) > len(supporters_username)
         category_name: string,     // info: done or warning, partial reference to: motion_category
-        category_prefix: string,   // info: done or warning, partial reference to: motion_category
+        category_prefix: string,
         tags: string[],            // info: done or warning, reference to: tag
         block: string,             // info: done or warning, reference to: motion_block
+        motion_amendment: boolean,    // info: done or warning, if True, warning, that motion amendments cannot be imported
     }[];
     meeting_id: Id, // id of the current meeting.
 }
