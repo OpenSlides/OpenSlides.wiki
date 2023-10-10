@@ -37,6 +37,9 @@ The row state can be one of "new", "done" or "error". In case of an error, no im
 
 See [common description](preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
 
+Other than the validity check for the username-fields, `submitters_verbose` and `supporters_verbose` are NOT otherwise used or taken note of in the import. They are merely accepted in order to check that someone didn't accidentally edit the wrong column in a file that has both verbose and non-verbose columns.
+They are not included in the return value.
+
 
 ## Action
 The data will create or update motions.
