@@ -10,7 +10,7 @@ The types noted below are the internal types after conversion in the backend. Se
         title: string,
         text: string,
         // all optional, but see rules below
-        number: string,            // unique when set, info: done or error
+        number: string,            // unique when set, info: done, generated or error
         reason: string,
         submitters: string[],      // info: done or warning, (via username) reference to: user/meeting_user
         supporter_users: string[], // info: done or warning, (via username) reference to: user/meeting_user
@@ -28,7 +28,7 @@ Besides the usual headers as seen in payload (name and type), there are these di
 
 - `submitters`, `supporter_users`, `category_name/prefix`, `tags` and `block`: Objects that show if the model has been found (`done`) or not (`warning`).
 - `text`: will be surrounded in html `<p></p>` tags if the string isn't encased in html tags already.
-- `number`: will be object with error, if the field is set and another row in the payload has the same number.
+- `number`: will be object with error, if the field is set and another row in the payload has the same number. If the `number` field is left empty and the motion is going to be created in a `motion_state` where `set_number` is true, a new `number` will be generated and the object is going to have the info `generated`.
 
 The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
