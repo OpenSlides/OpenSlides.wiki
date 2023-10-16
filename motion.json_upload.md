@@ -7,8 +7,8 @@ The types noted below are the internal types after conversion in the backend. Se
     // required
     data: {
         // required
-        title: string,
-        text: string,
+        title: string,             // info: done, error
+        text: string,              // info: done, error
         // all optional, but see rules below
         number: string,            // unique when set, info: done, generated or error
         reason: string,            // required if the meeting has "motions_reason_required", info: done or error
