@@ -27,7 +27,7 @@ The types noted below are the internal types after conversion in the backend. Se
      }[],
 }
 ```
-## Return value
+## Objects (fields with additional info) in the resulting preview-data
 
 - `username`: object with info "generated" or "done", depending on whether the username was generated or not.
 - `saml_id`: object with info "new" if set for the first time or "done" if changed. "error" will be reported on duplicate "saml_ids.
