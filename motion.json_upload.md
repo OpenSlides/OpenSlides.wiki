@@ -13,7 +13,7 @@ The types noted below are the internal types after conversion in the backend. Se
         number: string,            // unique when set, info: done, generated or error
         reason: string,            // required if the meeting has "motions_reason_required", info: done or error
         submitters_verbose: string[],      
-        submitters_username: string[], // info: done, warning, error if len(submitters_verbose) > len(submitters_username) 
+        submitters_username: string[], // info: done, generated, warning, error if len(submitters_verbose) > len(submitters_username) 
         supporters_verbose: string[],
         supporters_username: string[], // info: done, warning, error if len(supporters_verbose) > len(supporters_username)
         category_name: string,     // info: done or warning, partial reference to: motion_category
