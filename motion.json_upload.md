@@ -4,7 +4,7 @@ Because the data fields are all converted from CSV import file, **they are all o
 The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
 ```js
 {
-    // required
+    // required for new motions
     data: {
         // required
         title: string,             // info: done, error
