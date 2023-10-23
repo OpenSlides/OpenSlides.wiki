@@ -6,7 +6,7 @@ The types noted below are the internal types after conversion in the backend. Se
 {
     // required for new motions
     data: {
-        // required
+        // required in create
         title: string,             // info: done, error
         text: string,              // info: done, error
         // all optional, but see rules below
