@@ -81,5 +81,5 @@ The statistics should be:
 Permissions are analogue to `user.create` and `user.update`. In case of an update, remove fields
 from the payload that don't change the content compared to database to avoid unnecessary
 permission errors. Don't forget the special permissions for `default_password` on `user.update`.
-Anyway the user must have the permission `user.can_manage` in the given meeting.
+Anyway the user must have the permission `user.can_manage`, `cml.can_manage` or >= `oml.can_manage_users`. Otherwise the whole import will be finished with an exception.
 
