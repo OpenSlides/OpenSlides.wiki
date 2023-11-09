@@ -38,7 +38,6 @@
 
 // Group E
     organization_management_level: string;
-    saml_id: string;
 
 // Group F
     default_password: string;
