@@ -48,6 +48,9 @@
 // Group G
     is_demo_user: boolean;
 }
+
+// Group H
+    saml_id: string
 ```
 
 ## Action
@@ -99,3 +102,7 @@ The request user needs the permissions under the rules of user_scope, see [[user
 Group G:
 
 The request user needs the OML `superadmin`.
+
+Group H:
+
+The saml_id can only be updated if the action is an internal action.
