@@ -47,9 +47,6 @@
 // Group G
     is_demo_user: boolean;
 }
-
-// Group H
-    saml_id: string
 ```
 
 ## Action
