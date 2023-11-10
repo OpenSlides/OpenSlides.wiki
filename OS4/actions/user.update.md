@@ -46,6 +46,9 @@
 
 // Group G
     is_demo_user: boolean;
+
+// Group H
+    saml_id: string;
 }
 ```
 
@@ -98,3 +101,7 @@ The request user needs the permissions under the rules of user_scope, see [[user
 Group G:
 
 The request user needs the OML `superadmin`.
+
+Group H:
+
+Group H fields are only allowed in internal requests
