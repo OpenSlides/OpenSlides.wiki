@@ -7,23 +7,23 @@ The types noted below are the internal types after conversion in the backend. Se
      meeting_id: Id,
      data: {
           // all optional, but see rules below
-          username: string,  // unique username, info: generated, done or errorfirst-/last-name), done (used the given username)
-          first_name: string,
-          last_name: string,
-          email: string,
-          title: string,
-          pronoun: string,
-          gender: string, // as defined in organization/genders
-          default_password: string,  // info: generated, done or warning
-          is_active: boolean,
-          is_physical_person: boolean,
+          username: string,  // unique username, info: generated, done or error (first-/last-name), done (used the given username), remove(missed field permission)
+          first_name: string,  // info: done or remove (missing field permission)
+          last_name: string,  // info: done or remove (missing field permission)
+          email: string,  // info: done or remove (missing field permission)
+          title: string,  // info: done or remove (missing field permission)
+          pronoun: string,  // info: done or remove (missing field permission)
+          gender: string, // as defined in organization/genders, info: done or remove (missing field permission)
+          default_password: string,  // info: generated, done, warning or remove (missing field permission)
+          is_active: boolean,  // info: done or remove (missing field permission)
+          is_physical_person: boolean,  // info: done or remove (missing field permission)
           structure_level: string,
           number: string,
           vote_weight: decimal(6),
           comment: string,
           is_present: boolean,
           groups: string[],  // info per item: done, warning, generated
-          saml_id: string,  // unique saml_id, info: new, warning or error
+          saml_id: string,  // unique saml_id, info: new, warning, error, done or remove (missing field permission)
      }[],
 }
 ```
@@ -33,6 +33,7 @@ The types noted below are the internal types after conversion in the backend. Se
 - `saml_id`: object with info "new" if set for the first time or "done" if changed. "error" will be reported on duplicate "saml_ids.
 - `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not. The info "warning" signalizes, that `default_password`, `password` and `can_change_own_password` will be removed by setting `saml_id`, because local login will not be possible anymore.
 - `groups`: object with info "warning" for not found groups, "done" for a found group. If there is no group found at all, the default group will added automatically with state "generated".
+- All fields that could be removed by missing permission could have the state "remove" (will be removed on import) or "done" (will be imported). See `info` note in payload above for affected fields.
 
 ## Action
 
