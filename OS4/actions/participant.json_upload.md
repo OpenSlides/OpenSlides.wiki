@@ -17,11 +17,11 @@ The types noted below are the internal types after conversion in the backend. Se
           default_password: string,  // info: generated, done, warning or remove (missing field permission)
           is_active: boolean,  // info: done or remove (missing field permission)
           is_physical_person: boolean,  // info: done or remove (missing field permission)
-          structure_level: string,
-          number: string,
-          vote_weight: decimal(6),
-          comment: string,
-          is_present: boolean,
+          structure_level: string,  // info: done or remove (missing field permission)
+          number: string,  // info: done or remove (missing field permission)
+          vote_weight: decimal(6),  // info: done or remove (missing field permission)
+          comment: string,  // info: done or remove (missing field permission)
+          is_present: boolean,  // info: done or remove (missing field permission)
           groups: string[],  // info per item: done, warning, generated
           saml_id: string,  // unique saml_id, info: new, warning, error, done or remove (missing field permission)
      }[],
