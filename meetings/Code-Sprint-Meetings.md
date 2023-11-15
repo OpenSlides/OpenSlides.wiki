@@ -15,3 +15,4 @@
 * [[Meeting 15]] | virtuell, 7.-8.1.2021
 * [[Meeting 16]] | Osnabrück, 7.-8.1.2022
 * [[Meeting 17]] | Osnabrück, 12.-14.1.2023
+* [[Meeting 18]] | Osnabrück, 11.-13.1.2024
