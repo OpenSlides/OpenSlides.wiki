@@ -6,6 +6,10 @@
 
 ## Teilnehmende
 
+1. Emanuel
+1. Oskar*
+1. Norman* 
+1. Raimund*
 
 *) Unterkunft benötigt
 
