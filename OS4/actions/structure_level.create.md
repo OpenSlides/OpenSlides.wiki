@@ -17,4 +17,4 @@ The `name` must be unique in the meeting.
 
 ## Permissions
 
-A user needs at least `user.can_manage`.
+The request user needs `user.can_manage`.
