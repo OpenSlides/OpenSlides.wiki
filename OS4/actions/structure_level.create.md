@@ -13,6 +13,8 @@
 
 This action creates a new structure level with the given name and adds it to the collection of `structure_level_ids` in a meeting given by the `meeting_id`.
 
+The `name` must be unique in the meeting.
+
 ## Permissions
 
 A user needs at least `user.can_manage`.
