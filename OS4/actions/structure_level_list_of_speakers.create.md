@@ -20,4 +20,4 @@ The combination of `(structure_level_id, list_of_speakers_id)` must be unique in
 
 ## Permissions
 
-A user needs at least `list_of_speakers.can_manage`.
+The request user needs `list_of_speakers.can_manage`.
