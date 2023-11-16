@@ -17,4 +17,4 @@ Example: A speaker for structure level 1 spoke too long and the remaining time f
 
 ## Permissions
 
-A user needs at least `list_of_speakers.can_manage`.
+The request user needs `list_of_speakers.can_manage`.
