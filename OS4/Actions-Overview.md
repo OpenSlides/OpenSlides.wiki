@@ -183,6 +183,15 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[speaker.sort]]
 - [[speaker.update]]
 
+## Structure level
+
+- [[structure_level.create]]
+- [[structure_level.delete]]
+- [[structure_level.update]]
+- [[structure_level_list_of_speakers.add_time]]
+- [[structure_level_list_of_speakers.create]]
+- [[structure_level_list_of_speakers.delete]]
+
 ## Tags
 
 - [[tag.create]]

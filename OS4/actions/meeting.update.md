@@ -63,6 +63,9 @@
     list_of_speakers_can_set_contribution_self: boolean;
     list_of_speakers_speaker_note_for_everyone: boolean;
     list_of_speakers_initially_closed: boolean;
+    list_of_speakers_default_structure_level_time: number;
+    list_of_speakers_enable_interposed_question: boolean;
+    list_of_speakers_intervention_time: number;
 
     motions_default_workflow_id: Id;
     motions_default_amendment_workflow_id: Id;

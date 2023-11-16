@@ -1,18 +1,18 @@
-**THIS IS A DRAFT AND NOT CURRENTLY IMPLEMENTED.**
-
 ## Payload
 
 ```js
 {
-    // Required
-    id: Id;
-    name: String;
+    id: Id;  // required
+    name: string;
+    color: color;
+    default_time: number;
+    allow_additional_time: boolean;
 }
 ```
 
 ## Action
 
-This action updates a structure_level given by the `id` and sets its `name` to the given `name`.
+This action updates a structure level given by the `id`.
 
 ## Permission
 

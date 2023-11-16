@@ -10,6 +10,7 @@
     point_of_order: boolean;
     note: string;
     point_of_order_category_id: Id;
+    structure_level_id: Id;
 }
 ```
 
@@ -36,6 +37,12 @@ There are many things to watch out for:
 - The user must belong to the meeting.
 - `speech_state` can only be set to `pro` or `contra` if `meeting/list_of_speakers_enable_pro_contra_speech` is true
 - `speech_state` can only be set to `contribution` if `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true
+
+If the optional `structure_level_id` is given, it is checked whether a
+`structure_level_list_of_speakers` for this LOS and structure level exists. If it doesn't, it is
+first created. Then, its `id` is added to the speaker instance.
+
+`structure_level_id` is only allowed if `meeting/list_of_speakers_default_structure_level_time > 0`.
 
 ## Permissions
 - adding oneself: The request user needs `list_of_speakers.can_be_speaker`. Also see conditions above.

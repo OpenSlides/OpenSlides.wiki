@@ -1,18 +1,17 @@
-**THIS IS A DRAFT AND NOT CURRENTLY IMPLEMENTED.**
-
 ## Payload
 
 ```js
 {
-    // Required
-    name: String;
-    meeting_id: Id;
+    name: string; // required
+    color: color;
+    default_time: number;
+    allow_additional_time: boolean;
 }
 ```
 
 ## Action
 
-This action creates a new structure_level with the given name and adds it to the collection of `structure_levels` in a meeting given by the `meeting_id`.
+This action creates a new structure level with the given name and adds it to the collection of `structure_level_ids` in a meeting given by the `meeting_id`.
 
 ## Permissions
 
