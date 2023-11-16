@@ -10,6 +10,7 @@
 1. Oskar*
 1. Norman* 
 1. Raimund*
+1. Joshua
 
 *) Unterkunft benötigt
 
