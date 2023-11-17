@@ -79,9 +79,8 @@ The statistics should be:
 ```
 
 ## Permission
-Permissions are analogue to `user.create` and `user.update`. The `saml_id` can be used in import, because a the internal user.save_saml_account is used.
+Permissions are analogue to `user.create` and `user.update`. The `saml_id` can be used in import, because user.create/.update will be used internal.
 
 In case of an update, remove fields from the payload that don't change the content compared to database to avoid unnecessary
 permission errors. Don't forget the special permissions for `default_password` on `user.update`.
 Anyway the user must have the permission `user.can_manage`, `cml.can_manage` or >= `oml.can_manage_users`. Otherwise the whole import will be finished with an exception.
-
