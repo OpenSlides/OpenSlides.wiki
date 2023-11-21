@@ -6,11 +6,16 @@
 
 // Optional
     speech_state: string;
+    meeting_user_id: Id;
 }
 ```
 
 ## Action
-Updates the given speaker. This table shows the conditions needed to change `speech_state`. _X_ is a value for any of (None, contribution, pro, contra). The table state changes must be evaluated after the permission check since it sets the global frame for these checks.
+Updates the given speaker. This table shows the conditions needed to change `speech_state`. _X_ is a
+value for any of (None, contribution, pro, contra). The table state changes must be evaluated after
+the permission check since it sets the global frame for these checks.
+
+`meeting_user_id` is only allowed to be given if `speaker/meeting_user_id` is currently `None` and `speaker/speech_state` is `interposed_question`.
 
 
 | From         | To           | Conditions  |
@@ -20,6 +25,8 @@ Updates the given speaker. This table shows the conditions needed to change `spe
 | X            | pro/contra   | `meeting/list_of_speakers_enable_pro_contra_speech` is true |
 | contribution | None         | `list_of_speakers.can_manage` or `meeting/list_of_speakers_can_set_contribution_self` is true |
 | pro/contra   | None         | `meeting/list_of_speakers_enable_pro_contra_speech` is true |
+| X            | intervention/interposed_question | forbidden |
+| intervention/interposed_question | X | forbidden |
 
 ## Permissions
 The request user needs either:

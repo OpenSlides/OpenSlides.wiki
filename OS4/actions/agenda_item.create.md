@@ -13,6 +13,7 @@
     duration: number; // in seconds
     weight: number;
     tag_ids: Id[];
+    moderator_notes: HTML;
 }
 ```
 
@@ -22,4 +23,5 @@ item or the content object cannot have an agenda item (see available collections
 `models.yml`). `tag_ids` must be from the same meeting.
 
 ## Permissions
-The request user needs `agenda_item.can_manage`.
+The request user needs `agenda_item.can_manage_moderator_notes` to set `moderator_notes` and
+`agenda_item.can_manage` for all other fields.
