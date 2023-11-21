@@ -1,3 +1,5 @@
+### Includes changes of feature branch `los-extension`!
+
 ## Payload
 
 Because the data fields are all converted from CSV import file, **they are all of type `string`**. 
@@ -17,7 +19,6 @@ The types noted below are the internal types after conversion in the backend. Se
         default_password: string,  // info: generated, done or warning
         is_active: boolean,
         is_physical_person: boolean,
-        default_structure_level: string,
         default_number: string,
         default_vote_weight: decimal(6),
         saml_id: string,  // unique saml_id, info: new, done or error

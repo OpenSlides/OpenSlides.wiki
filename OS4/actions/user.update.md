@@ -1,3 +1,5 @@
+### Includes changes of feature branch `los-extension`!
+
 ## Payload
 ```
 {
@@ -17,16 +19,15 @@
     pronoun: string;
     email: string;
     default_number: string;
-    default_structure_level: string;
     default_vote_weight: decimal(6);
 
 // Group B
     number: string;
-    structure_level: string;
     vote_weight: decimal;
     about_me: HTML;
     comment: HTML;
 
+    structure_level_id: Id;
     vote_delegated_to_id: Id;
     vote_delegations_from_ids: Id[];
 
