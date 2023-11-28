@@ -12,6 +12,7 @@
 1. Raimund*
 1. Joshua
 1. André
+1. Luisa
 
 *) Unterkunft benötigt
 
