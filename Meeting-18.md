@@ -16,3 +16,7 @@
 *) Unterkunft benötigt
 
 ## Themen
+
+* Fallback Websocket
+* MessageBus
+* AU-Verbindungsprobleme beim Voting (Reload nötig)
