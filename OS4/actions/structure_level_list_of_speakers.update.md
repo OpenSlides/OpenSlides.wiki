@@ -7,7 +7,7 @@
 {
     id: Id;  // required
     initial_time: int;
-    current_start_time: Id | null;
+    current_start_time: int | null;
     spoken_time: int;
 }
 ```
