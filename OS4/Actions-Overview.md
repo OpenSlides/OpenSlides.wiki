@@ -179,8 +179,10 @@ A more general format description see in [Action-Service](https://github.com/Ope
 - [[speaker.create]]
 - [[speaker.delete]]
 - [[speaker.end_speech]]
+- [[speaker.pause]]
 - [[speaker.speak]]
 - [[speaker.sort]]
+- [[speaker.unpause]]
 - [[speaker.update]]
 
 ## Structure level
