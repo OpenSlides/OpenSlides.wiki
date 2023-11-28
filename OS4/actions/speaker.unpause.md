@@ -6,7 +6,7 @@
 ```
 
 ## Action
-It is only allowed if the given speaker has `pause_time != None`.
+It is only allowed if the given speaker has `begin_time != None && end_time == None && pause_time != None`.
 
 Unpauses the current speaker by increasing `total_pause` by `current_timestamp - pause_time` and setting `pause_time` to `None`.
 
