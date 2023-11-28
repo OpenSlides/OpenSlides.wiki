@@ -7,7 +7,6 @@
     name: string; // required
     color: color;
     default_time: number;
-    allow_additional_time: boolean;
 }
 ```
 
