@@ -11,6 +11,7 @@
 1. Norman* 
 1. Raimund*
 1. Joshua
+1. André
 
 *) Unterkunft benötigt
 
