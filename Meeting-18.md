@@ -13,7 +13,7 @@
 1. Joshua
 1. André
 1. Luisa
-1. Ralf (Fr-Sa)*
+1. Ralf (Do-Sa)*
 
 *) Unterkunft benötigt
 
