@@ -24,7 +24,7 @@ Additional fields to set:
 - `is_directory` must be set to `false`.
 - `create_timestamp` must be set to the current timestamp.
 - `inherited_access_group_ids` and `is_public` must be calculated in case of a meeting-wide mediafile.
-- `mimetype` is guessed by the `filename`.
+- `mimetype` is guessed by the ~~`filename`~~ `filecontent` (since 4.0.16)
 - `pdf_information`: If the mimetype is `aplication/pdf` this object needs to be filled:
     ```
     {
