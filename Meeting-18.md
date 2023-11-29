@@ -22,3 +22,7 @@
 * Fallback Websocket
 * MessageBus
 * AU-Verbindungsprobleme beim Voting (Reload nötig)
+* Einzelthemen zur relationalen Datenbank
+  * delete inc. History, Revert
+  * DB-Migration (tools, manual)
+  * ...
