@@ -14,7 +14,7 @@
 1. André
 1. Luisa
 1. Ralf (Do-Sa)*
-1. Marcus (Mi-Sa)* Unterkunft benötigt
+1. Marcus (Mi-Sa)*
 
 *) Unterkunft benötigt
 
