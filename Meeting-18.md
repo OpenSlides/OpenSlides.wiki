@@ -9,7 +9,7 @@
 1. Emanuel
 1. Oskar*
 1. Norman* 
-1. Raimund*
+1. Raimund (Do-Sa)*
 1. Joshua
 1. André
 1. Luisa
