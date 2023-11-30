@@ -15,6 +15,7 @@
 1. Luisa
 1. Ralf (Do-Sa)*
 1. Marcus (Mi-Sa)*
+1. Magnus
 
 *) Unterkunft benötigt
 
