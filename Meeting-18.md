@@ -16,6 +16,7 @@
 1. Ralf (Do-Sa)*
 1. Marcus (Mi-Sa)*
 1. Magnus
+1. Bastian
 
 *) Unterkunft benötigt
 
