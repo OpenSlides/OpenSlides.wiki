@@ -143,4 +143,4 @@ If the request user does not have `motion.can_manage`, the fields in the payload
 - `statute_paragraph_id`
 - `workflow_id`
 
-If `lead_motion_id` is given, the values of `category_id` and `block_id` are set to the values from the lead motion. If `category_id` is also given in the payload, an exception must be thrown since the user does not have the permission to update it. (Note that `block_id` cannot be given in the payload in this case, either, since it is not in the whitelist.)
+If `lead_motion_id` is given and `category_id` is empty, the value of `category_id` is set to the value of the lead motion.
