@@ -17,6 +17,7 @@
 1. Marcus (Mi-Sa)*
 1. Magnus
 1. Bastian
+1. Adrian
 
 *) Unterkunft benötigt
 
@@ -29,3 +30,9 @@
   * delete inc. History, Revert
   * DB-Migration (tools, manual)
   * ...
+* Zukunft manage-tool
+  * Als templating mechanismus sinnvoll? -> fraglich
+  * Gesonderte Server-Client-Struktur wirklich nötig?
+* media-service mit webDAV fähiger Software dahinter
+* OpenSlides paketieren (deb-Pakete)
+  * Docker-images sollten dann nur noch die Pakete installieren
