@@ -6,8 +6,7 @@
 ## Action
 Readds the last finished speaker user (the highest `end_time`) to the list of waiting speakers. This fails, if
 - There is no last finished speaker
-- The last finished speaker is a point of order speaker
-- The last finished speaker is already a waiting non point of order speaker.
+- The last finished speaker is already a waiting speaker with the same point-of-order status
 
 The new waiting speaker gets the weight of `min-1` of all waiting speakers or 1, if there are no waiting speakers.
 
