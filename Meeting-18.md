@@ -18,6 +18,7 @@
 1. Magnus
 1. Bastian
 1. Adrian
+1. Loki 
 
 *) Unterkunft benötigt
 
