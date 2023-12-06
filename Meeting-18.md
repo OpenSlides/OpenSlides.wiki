@@ -7,14 +7,14 @@
 ## Teilnehmende
 
 1. Emanuel
-1. Oskar*
-1. Norman* 
-1. Raimund (Do-Sa)*
-1. Joshua
-1. André
-1. Luisa
-1. Ralf (Do-Sa)*
 1. Marcus (Mi-Sa)*
+1. Oskar (Do-So)*
+1. Norman (Do-So)* 
+1. Raimund (Do-Sa)*
+1. Ralf (Do-Sa)*
+1. André
+1. Joshua
+1. Luisa
 1. Magnus
 1. Bastian
 1. Adrian
