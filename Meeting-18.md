@@ -37,3 +37,4 @@
 * media-service mit webDAV fähiger Software dahinter
 * OpenSlides paketieren (deb-Pakete)
   * Docker-images sollten dann nur noch die Pakete installieren
+* pgbouncer und dessen Notwendigkeit (ggf. nicht sinnvoll / nur kurz)
