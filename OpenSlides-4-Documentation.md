@@ -18,6 +18,7 @@
    1. [[Chat]]
    1. [[Archived Meetings|ArchivedMeetings]]
    1. [[History]]
+   1. [[Single Sign On (SAML)|SSO]]
 1. [[Actions|Actions-Overview]]
 1. [[Restrictions|Restrictions-Overview]]
 1. [[Buildsystem]]
