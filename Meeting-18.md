@@ -19,6 +19,7 @@
 1. Bastian
 1. Adrian
 1. Loki 
+1. Ludwig (Fr)
 
 *) Unterkunft benötigt
 
