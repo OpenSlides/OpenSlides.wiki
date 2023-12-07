@@ -39,3 +39,9 @@ official documentation](https://www.oasis-open.org/committees/download.php/51890
 ## Private Key
 
 A X509 key to encrypt the communication to the IdP.
+The attribute ``` <X509Certificate>``` in the SP metadata has to contain the public key (certificate) to this private key.
+
+The following command can be used to generate a key pair:
+```
+openssl req -new -x509 -days 3652 -nodes -out sp.crt -keyout sp.key
+```
