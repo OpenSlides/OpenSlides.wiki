@@ -26,7 +26,7 @@ Everytime the user performs a login via SSO the attributes are updated in OpenSl
 ## Metadata of Identity Provider (IdP)
 
 This metadata file is provided by the IdP.
-An example file is provided in [our auth-service](https://github.com/OpenSlides/openslides-auth-service/blob/main/auth/src/example_metadata_idp.xml)
+An example file of what it's form is expected to look like is provided in [our auth-service](https://github.com/OpenSlides/openslides-auth-service/blob/main/auth/src/example_metadata_idp.xml)
 
 ## Metadata of Service Provider (SP)
 
