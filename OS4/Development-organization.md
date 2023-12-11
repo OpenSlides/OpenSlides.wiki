@@ -8,6 +8,12 @@ Before anyone develops on OS4, they have to set the correct remote repos. Our co
 3. Changes have to be pushed to the remote "origin" branch (by `git push -u origin <branch>`)
 4. Then, create a pull request (PR) to the OpenSlides corresponding repository
 
+## Feature branches
+
+All branches in the repositories should be named in [kebab-case](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case). They are prefixed by their category, e.g. `feature` or `stable`. The category and the branch name are separated with a `/`.
+
+Feature branches are used for larger features which do not fit comfortably in one PR, and/or are separated into multiple work packages, and/or are very long-running. They must be named identically in each repository which needs it.
+
 ## Backlog and Todo
 In the *Backlog* column all new issues are inserted that do not require a fix/implementation in the near future. If an issue is urgent (`blocker`/`high`), it can be added directly to *To Do* with the correct labels set.
 
