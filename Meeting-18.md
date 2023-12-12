@@ -39,3 +39,4 @@
 * OpenSlides paketieren (deb-Pakete)
   * Docker-images sollten dann nur noch die Pakete installieren
 * pgbouncer und dessen Notwendigkeit (ggf. nicht sinnvoll / nur kurz)
+* QR-Code für Zugangsdaten: 1x Login -> Was ist möglich? Was muss beachtet werden?
