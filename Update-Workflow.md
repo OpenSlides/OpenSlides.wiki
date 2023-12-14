@@ -41,8 +41,19 @@ selection of changes and creates a commit in the main repositories main branch
 with updated submodule pointers. These staging updates will then undergo testing
 and once they are deemed fine a stable update is created using `make stable-update`.
 This will create merge commits in all repositories merging the tested changes
-into the `stable` branch. Every stable update will cause an increase in the 
-patch number (i.e. The 3rd in the version string)
+into the `stable` branch.
+
+Every staging update will increment the patch number (i.e. The 3rd in the version string)
+Every staging update will increment the patch number (i.e. The 3rd in the
+version string) with respect to the latest stable version.
+
+If the minor version (i.e. The 2nd in the version string) is to be increased
+this must be done manually when creating the staging update that will become
+the new minor update. Specifically when running `make staging-update` before
+confirming to commit changes, in a second shell edit the `VERSION` file to the
+new minor version and `git add` it. A new `stable/4.N.x` branch must also be
+created manually at the tip of `stable/4.(N-1).x` such that `make
+stable-update` can find and push to it.
 
 
 ## Building images
