@@ -39,4 +39,5 @@
 * OpenSlides paketieren (deb-Pakete)
   * Docker-images sollten dann nur noch die Pakete installieren
 * pgbouncer und dessen Notwendigkeit (ggf. nicht sinnvoll / nur kurz)
-* QR-Code für Zugangsdaten: 1x Login -> Was ist möglich? Was muss beachtet werden?
+* One-Time-Login -> Was ist möglich? Was muss beachtet werden? (z.B. QR-Code für Zugangsdaten)
+* TN-CSV-Import (Spalten in DE/EN? feste Reihenfolge? neue Gruppen mit anlegen!)
