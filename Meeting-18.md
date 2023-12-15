@@ -41,3 +41,5 @@
 * pgbouncer und dessen Notwendigkeit (ggf. nicht sinnvoll / nur kurz)
 * One-Time-Login -> Was ist möglich? Was muss beachtet werden? (z.B. QR-Code für Zugangsdaten)
 * TN-CSV-Import (Spalten in DE/EN? feste Reihenfolge? neue Gruppen mit anlegen!)
+* Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
+* collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
