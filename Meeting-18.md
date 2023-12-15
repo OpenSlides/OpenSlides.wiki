@@ -43,3 +43,4 @@
 * TN-CSV-Import (Spalten in DE/EN? feste Reihenfolge? neue Gruppen mit anlegen!)
 * Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
 * collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
+* neue Wahlmethode Präferenzwahl
