@@ -20,6 +20,8 @@
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
+1. Florian
+1. Frank (Do-Fr)
 
 *) Unterkunft benötigt
 
