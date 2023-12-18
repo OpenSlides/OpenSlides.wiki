@@ -46,3 +46,4 @@
 * Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
 * collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
 * Konzeption für neue Wahlmethode "Präferenzwahl"
+* Vereinheitlichung der verschiedenen Dev-Setups (lokal vs. auf Server etc.)
