@@ -9,7 +9,6 @@
 1. Emanuel
 1. Oskar (Do-So)*
 1. Norman (Do-So)* 
-1. André (Do-So)*
 1. Marcus (Mi-Sa)*
 1. Raimund (Do-Sa)*
 1. Ralf (Do-Sa)*
