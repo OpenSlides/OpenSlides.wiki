@@ -20,7 +20,7 @@ the permission check since it sets the global frame for these checks.
 
 `meeting_user_id` is only allowed to be given if `speaker/meeting_user_id` is currently `None` and `speaker/speech_state` is `interposed_question`.
 
-`structure_level_id` is only allowed if the speaker is still waiting, i.e., `begin_time`, `pause_time` and `end_time` are all `None`.
+`structure_level_id` is only allowed if the speaker is still waiting, i.e., `begin_time` is `None`.
 
 
 | From         | To           | Conditions  |
