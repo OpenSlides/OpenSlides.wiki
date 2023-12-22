@@ -21,6 +21,7 @@
 1. Ludwig (Fr)
 1. Florian
 1. Frank (Do-Fr)
+1. Daniel (Do-Sa)*
 
 *) Unterkunft benötigt
 
@@ -47,4 +48,6 @@
 * Konzeption für neue Wahlmethode "Präferenzwahl"
 * Vereinheitlichung der verschiedenen Dev-Setups (lokal vs. auf Server etc.)
 * Parallel projection of motions in different versions
+* Kleiner Talk von Daniel zu SSO etc.
+* Login per Magic-Link
 
