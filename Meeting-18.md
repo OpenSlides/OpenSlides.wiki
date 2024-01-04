@@ -11,7 +11,7 @@
 1. Norman (Do-So)* 
 1. Marcus (Mi-Sa)*
 1. Raimund (Do-Sa)*
-1. Ralf (Do-Sa)*
+1. Ralf (Fr-Sa)*
 1. Joshua
 1. Luisa
 1. Magnus
