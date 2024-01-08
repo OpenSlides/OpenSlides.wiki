@@ -21,7 +21,7 @@ The types noted below are the internal types after conversion in the backend. Se
           is_physical_person: boolean,  // info: done or remove (missing field permission)
           structure_level: string,  // info: done or remove (missing field permission)
           number: string,  // info: done or remove (missing field permission)
-          vote_weight: decimal(6),  // info: done or remove (missing field permission)
+          vote_weight: decimal(6),  // info: done, error or remove (missing field permission)
           comment: string,  // info: done or remove (missing field permission)
           is_present: boolean,  // info: done or remove (missing field permission)
           groups: string[],  // info per item: done, warning, generated
@@ -38,6 +38,7 @@ The types noted below are the internal types after conversion in the backend. Se
 - All fields that could be removed by missing permission could have the state "remove" (will be
   removed on import) or "done" (will be imported). See `info` note in payload above for affected
   fields.
+- `vote_weight` doesn't allow 0 values
 
 ## Action
 
