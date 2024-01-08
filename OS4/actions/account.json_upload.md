@@ -20,7 +20,7 @@ The types noted below are the internal types after conversion in the backend. Se
         is_active: boolean,
         is_physical_person: boolean,
         default_number: string,
-        default_vote_weight: decimal(6),
+        default_vote_weight: decimal(6),  // info: done or error
         saml_id: string,  // unique saml_id, info: new, done or error
     }[];
 }
@@ -32,6 +32,7 @@ Besides the usual headers as seen in payload (name and type), there are these di
 - `username`: object with info "generated" or "done", depending on whether the username was generated or not.
 - `saml_id`: object with info "new" if set for the first time or "done" if changed. "error" will be reported on duplicate "saml_ids.
 - `default_password`: object with info "generated" or "done", depending on whether the default_password was generated or not. The info "warning" signalizes, that `default_password`, `password` and `can_change_own_password` will be removed by setting `saml_id`, because local login will not be possible anymore.
+- `default_vote_weight` doesn't allow 0 values
 
 The row state can be one of "new", "done" or "error". In case of an error, no import should be possible.
 
