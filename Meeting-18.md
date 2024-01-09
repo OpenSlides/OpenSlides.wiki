@@ -1,7 +1,7 @@
-**18. OpenSlides-Entwicklungstreffen | Osnabrück, 11.-13.01.2024**
+**18. OpenSlides-Entwicklungstreffen | Osnabrück, 01.-03.02.2024**
 
 ## Organisatorisches
-* **Termin:** 11.-13.01.2024 (Do: Anreise/erste Koordination/Agenda/Issues etc., Fr: 9h bis open end, Sa: 9h bis open end, ca. 19h gemeinsames Abendessen im Restaurant, So: Abreise)
+* **Termin:** 01.-03.02.2024 (Do: Anreise/erste Koordination/Agenda/Issues etc., Fr: 9h bis open end, Sa: 9h bis open end, ca. 19h gemeinsames Abendessen im Restaurant, So: Abreise)
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
 
 ## Teilnehmende
