@@ -6,7 +6,7 @@
 ```
 
 ## Action
-It is only allowed if the given speaker has `being_time != None && end_time == None && pause_time == None`.
+It is only allowed if the given speaker has `begin_time != None && end_time == None && pause_time == None`.
 
 Pauses the current speaker by setting `pause_time` to the current timestamp.
 
