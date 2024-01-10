@@ -11,6 +11,7 @@ geprüft:
 1. Florian (Do-Sa)
 1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
 1. Raimund (Do-Sa)*
+1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
 
 ungeprüft:
 1. Oskar (Do-So)*
@@ -20,7 +21,6 @@ ungeprüft:
 1. Ralf (Fr-Sa)*
 1. Luisa
 1. Magnus
-1. Bastian
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
