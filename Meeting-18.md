@@ -10,6 +10,7 @@ geprüft:
 1. Emanuel (Do-Sa)
 1. Florian (Do-Sa)
 1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
+1. Raimund (Do-Sa)*
 
 ungeprüft:
 1. Oskar (Do-So)*
