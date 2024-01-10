@@ -6,7 +6,11 @@
 
 ## Teilnehmende
 
-1. Emanuel
+geprüft:
+1. Emanuel (Do-Sa)
+1. Florian (Do-Sa)
+
+ungeprüft:
 1. Oskar (Do-So)*
 1. Norman (Do-So)* 
 1. Marcus (Mi-Sa)*
@@ -19,7 +23,7 @@
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
-1. Florian
+
 1. Frank (Do-Fr)
 1. Daniel (Do-Sa)*
 
