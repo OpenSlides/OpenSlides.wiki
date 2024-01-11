@@ -5,7 +5,9 @@ Countdowns have three fields, which indicates the state of the countdown:
 - *started* (or *running*): `running` is true and `countdown_time!=default_time`
 - *stopped* (or *paused*): `running` is false and `countdown_time!=default_time`
 
-The `default_time` holds the time in seconds a fresh started countdown should have. `countdown_time` is different:
+The `default_time` holds the time in seconds a fresh started countdown should have. If `default_time == 0`, the countdown should be counting **up** instead of **down** and should be displayed in black.
+
+`countdown_time` is different:
 - In the reset state, it is equal to `default_time`, so it mostly holds a small number (like 60). This is used to differentiate this state to the stopped one.
 - In the stopped state `countdown_time` holds the remaining seconds
 - In the running state `countdown_time` holds a **unix-timestamp** of the date where the countdown will reach **0**.
