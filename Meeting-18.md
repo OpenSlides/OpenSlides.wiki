@@ -12,6 +12,7 @@ geprüft:
 1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
 1. Raimund (Do-Sa)*
 1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
+1. André (Do-So)*
 
 ungeprüft:
 1. Oskar (Do-So)*
