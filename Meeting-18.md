@@ -13,6 +13,7 @@ geprüft:
 1. Raimund (Do-Sa)*
 1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
 1. André (Do-So)*
+1. Magnus (Do-Sa; Sa abwesend ab ca. 17 Uhr)
 
 ungeprüft:
 1. Oskar (Do-So)*
@@ -21,7 +22,6 @@ ungeprüft:
 1. Raimund (Do-Sa)*
 1. Ralf (Fr-Sa)*
 1. Luisa
-1. Magnus
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
