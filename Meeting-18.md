@@ -52,7 +52,6 @@ ungeprüft:
 * Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
 * collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
 * Konzeption für neue Wahlmethode "Präferenzwahl"
-* Vereinheitlichung der verschiedenen Dev-Setups (lokal vs. auf Server etc.)
 * Parallel projection of motions in different versions
 * Kleiner Talk von Daniel zu SSO etc.
 * Login per Magic-Link
