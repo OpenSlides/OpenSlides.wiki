@@ -4,21 +4,21 @@ Because the data fields are all converted from CSV import file, **they are all o
 The types noted below are the internal types after conversion in the backend. See [here](https://github.com/OpenSlides/OpenSlides/wiki/preface_special_imports#internal-types) for the representation of the types.
 ```js
 {
-// required
-  data: {
-  // required:
-    name: string;
-  // optional:
-    description: string,
-    forward_to_committees: string[],
-    organization_tags: string[],
-    managers: string[],
-    meeting_name: string,
-    meeting_start_time: date,
-    meeting_end_time: date,
-    meeting_admins: string[],
-    meeting_template: string,
-  }[]
+  // required
+    data: {
+      // required:
+        name: string;
+      // optional:
+        description: string,
+        forward_to_committees: string[],
+        organization_tags: string[],
+        managers: string[],
+        meeting_name: string,
+        meeting_start_time: date,
+        meeting_end_time: date,
+        meeting_admins: string[],
+        meeting_template: string,
+    }[]
 }
 ```
 
@@ -47,12 +47,14 @@ The row state can be one of `new`, `done` or `error`. If it's `error`, no import
 
 The statistics part of the result:
 ```
- Row errors: x
- Committees created: x
- Committees updated: x
- Meetings created without template: x
- Meetings copied from template: x
- Organization tags created: x
+total: int
+created: int
+updated: int
+error: int
+warning: int
+meetings_created: int
+meetings_cloned: int
+organization_tags_created: int
 ```
 See [common description](preface_special_imports#general-format-of-the-result-send-to-the-client-for-preview).
 
