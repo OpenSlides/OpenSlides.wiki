@@ -21,7 +21,7 @@ ungeprüft:
 1. Oskar (Do-So)*
 1. Raimund (Do-Sa)*
 1. Ralf (Fr-Sa)*
-1. Luisa
+1. Luisa (Do-Sa)
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
