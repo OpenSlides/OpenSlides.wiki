@@ -26,7 +26,7 @@ geprüft:
 1. Gernot (Sa)
 
 ungeprüft:
-1. Adrian
+1. `niemand`
 
 *) Unterkunft benötigt
 
