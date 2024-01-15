@@ -22,12 +22,10 @@ geprüft:
 
 ungeprüft:
 1. Oskar (Do-So)*
-1. Raimund (Do-Sa)*
 1. Ralf (Fr-Sa)*
 1. Adrian
 
 1. Frank (Do-Fr)
-1. Daniel (Do-Sa)*
 
 *) Unterkunft benötigt
 
