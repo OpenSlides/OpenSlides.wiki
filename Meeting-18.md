@@ -21,9 +21,9 @@ geprüft:
 1. Ludwig (Fr, abwesend ab ca 16 Uhr)
 1. Ralf (Do-Sa)*
 1. Frank (Do-Fr)
+1. Oskar (Do-So, anreise möglicherweise Mittwoch)*
 
 ungeprüft:
-1. Oskar (Do-So)*
 1. Adrian
 
 *) Unterkunft benötigt
@@ -47,9 +47,12 @@ ungeprüft:
 * One-Time-Login -> Was ist möglich? Was muss beachtet werden? (z.B. QR-Code für Zugangsdaten)
 * TN-CSV-Import (Spalten in DE/EN? feste Reihenfolge? neue Gruppen mit anlegen!)
 * Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
+* Datenupload ohne Backend
 * collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
 * Konzeption für neue Wahlmethode "Präferenzwahl"
 * Parallel projection of motions in different versions
 * Kleiner Talk von Daniel zu SSO etc.
 * Login per Magic-Link
+* Zukunft Auth-Service
+* API (Vorstellung GraphQL)
 
