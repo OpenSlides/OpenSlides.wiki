@@ -6,7 +6,9 @@
 ```
 
 ## Action
-It is only allowed, if the given speaker is waiting. Stops a current speaker if it exists via `speaker.end_speech`.
+It is only allowed, if the given speaker is waiting.
+
+If the given speaker has `speech_state == "interposed_question"`, pause the current speaker via `speaker.pause`. Otherwise, stop the current speaker (if it exists) via `speaker.end_speech`.
 
 Starts the speech of the given speaker: Sets `begin_time` to the current system time.
 
