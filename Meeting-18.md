@@ -16,12 +16,12 @@ geprüft:
 1. Magnus (Do-Sa; Sa abwesend ab ca. 17 Uhr)
 1. Marcus (Mi-So)*
 1. Norman (Freitag Vormittag - So)* 
+1. Luisa (Do-Sa)
 
 ungeprüft:
 1. Oskar (Do-So)*
 1. Raimund (Do-Sa)*
 1. Ralf (Fr-Sa)*
-1. Luisa (Do-Sa)
 1. Adrian
 1. Loki 
 1. Ludwig (Fr)
