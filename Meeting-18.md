@@ -19,10 +19,10 @@ geprüft:
 1. Luisa (Do-Sa)
 1. Loki (Do-Sa)
 1. Ludwig (Fr, abwesend ab ca 16 Uhr)
+1. Ralf (Do-Sa)*
 
 ungeprüft:
 1. Oskar (Do-So)*
-1. Ralf (Fr-Sa)*
 1. Adrian
 
 1. Frank (Do-Fr)
