@@ -17,13 +17,13 @@ geprüft:
 1. Marcus (Mi-So)*
 1. Norman (Freitag Vormittag - So)* 
 1. Luisa (Do-Sa)
+1. Loki (Do-Sa)
 
 ungeprüft:
 1. Oskar (Do-So)*
 1. Raimund (Do-Sa)*
 1. Ralf (Fr-Sa)*
 1. Adrian
-1. Loki 
 1. Ludwig (Fr)
 
 1. Frank (Do-Fr)
