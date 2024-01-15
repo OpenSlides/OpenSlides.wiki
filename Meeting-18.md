@@ -20,12 +20,11 @@ geprüft:
 1. Loki (Do-Sa)
 1. Ludwig (Fr, abwesend ab ca 16 Uhr)
 1. Ralf (Do-Sa)*
+1. Frank (Do-Fr)
 
 ungeprüft:
 1. Oskar (Do-So)*
 1. Adrian
-
-1. Frank (Do-Fr)
 
 *) Unterkunft benötigt
 
