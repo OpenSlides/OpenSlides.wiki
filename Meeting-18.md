@@ -22,6 +22,7 @@ geprüft:
 1. Ralf (Do-Sa)*
 1. Frank (Do-Fr)
 1. Oskar (Do-So, anreise möglicherweise Mittwoch)*
+1. Gernot (Sa)
 
 ungeprüft:
 1. Adrian
