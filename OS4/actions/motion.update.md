@@ -1,4 +1,5 @@
-## Payload
+## Payload 
+Includes workflow_timestamp from Issue2112
 ```
 {
 // Required
@@ -22,6 +23,7 @@
     attachment_ids: Id[];
     workflow_id: Id;
     start_line_number: int;
+    workflow_timestamp: timestamp;
 }
 ```
 
@@ -44,3 +46,4 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `supporter_meeting_user_ids`
     * `recommendation_extension`
     * `start_line_number`
+    * `workflow_timestamp`
