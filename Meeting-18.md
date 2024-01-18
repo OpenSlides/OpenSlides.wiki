@@ -57,4 +57,5 @@ ungeprüft:
 * Login per Magic-Link
 * Zukunft Auth-Service
 * API (Vorstellung GraphQL)
+* Teilnehmenden-Import: Löschen von Daten und weitere Anforderungen
 
