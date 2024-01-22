@@ -58,4 +58,5 @@ ungeprüft:
 * Zukunft Auth-Service
 * API (Vorstellung GraphQL)
 * Teilnehmenden-Import: Löschen von Daten und weitere Anforderungen
+* Klärung erwünschtes Navigationsverhalten in Anträgen/Änderungsanträgen
 
