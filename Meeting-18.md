@@ -24,6 +24,7 @@ geprüft:
 1. Oskar (Do-So, anreise möglicherweise Mittwoch)*
 1. Adrian (Fr-So, Do abwesend bis ca. Nachmittag/Abend)
 1. Gernot (Sa)
+1. Birte (Do-Sa)
 
 ungeprüft:
 1. `niemand`
