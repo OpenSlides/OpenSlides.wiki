@@ -32,7 +32,7 @@ the permission check since it sets the global frame for these checks.
 | pro/contra   | None         | `meeting/list_of_speakers_enable_pro_contra_speech` is true |
 | X            | intervention | `meeting/list_of_speakers_intervention_time > 0` |
 | X            | interposed_question | forbidden |
-| intervention/interposed_question | X | forbidden |
+| interposed_question | X | forbidden |
 
 ## Permissions
 The request user needs either:
