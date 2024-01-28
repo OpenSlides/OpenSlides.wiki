@@ -25,6 +25,7 @@ geprüft:
 1. Adrian (Fr-So, Do abwesend bis ca. Nachmittag/Abend)
 1. Gernot (Sa)
 1. Birte (Do-Sa, ohne Abendessen am Sa)
+1. Daniel (Do Nachmittag - Sa Mittag)*
 
 ungeprüft:
 1. `niemand`
