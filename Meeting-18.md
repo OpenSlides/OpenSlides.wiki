@@ -8,27 +8,26 @@
 
 geprüft:
 1. Emanuel (Do-Sa)
-1. Florian (Do-Sa)
-1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
-1. Raimund (Do-Sa)*
-1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
-1. André (Do-So)*
-1. Magnus (Do-Sa; Sa abwesend ab ca. 17 Uhr)
-1. Marcus (Mi-So)*
 1. Norman (Freitag Vormittag - So)* 
+1. Oskar (Mi-So)*
+1. Marcus (Mi-So)*
+1. André (Do-So)*
+1. Daniel (Do Nachmittag - Sa Mittag)*
+1. Raimund (Do-Sa)*
+1. Ralf (Do-Sa)*
+1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
+1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
+1. Magnus (Do-Sa; Sa abwesend ab ca. 17 Uhr)
+1. Adrian (Fr-So, Do abwesend bis ca. Nachmittag/Abend)
 1. Luisa (Do-Sa)
 1. Loki (Do-Sa)
 1. Ludwig (Fr, abwesend ab ca 16 Uhr)
-1. Ralf (Do-Sa)*
+1. Florian (Do-Sa)
 1. Frank (Do-Fr)
-1. Oskar (Do-So, anreise möglicherweise Mittwoch)*
-1. Adrian (Fr-So, Do abwesend bis ca. Nachmittag/Abend)
-1. Gernot (Sa)
 1. Birte (Do-Sa, ohne Abendessen am Sa)
-1. Daniel (Do Nachmittag - Sa Mittag)*
+1. Gernot (Sa)
 
-ungeprüft:
-1. `niemand`
+
 
 *) Unterkunft benötigt
 
