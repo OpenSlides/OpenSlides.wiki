@@ -21,7 +21,7 @@ geprüft:
 1. Adrian (Fr-So, Do abwesend bis ca. Nachmittag/Abend)
 1. Luisa (Do-Sa)
 1. Loki (Do-Sa)
-1. Ludwig (Fr, abwesend ab ca 16 Uhr)
+1. Ludwig (Do-Fr, abwesend ab ca 16 Uhr)
 1. Florian (Do-Sa)
 1. Frank (Do-Fr)
 1. Birte (Do-Sa, ohne Abendessen am Sa)
