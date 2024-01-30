@@ -47,17 +47,18 @@ geprüft:
 * OpenSlides paketieren (deb-Pakete)
   * Docker-images sollten dann nur noch die Pakete installieren
 * pgbouncer und dessen Notwendigkeit (ggf. nicht sinnvoll / nur kurz)
-* One-Time-Login -> Was ist möglich? Was muss beachtet werden? (z.B. QR-Code für Zugangsdaten)
-* TN-CSV-Import (Spalten in DE/EN? feste Reihenfolge? neue Gruppen mit anlegen!)
+* Login per Magic-Link/One-Time-Login -> Was ist möglich? Was muss beachtet werden? (z.B. QR-Code für Zugangsdaten)
+* TN-CSV-Import:
+  * Spalten in DE/EN? feste Reihenfolge?
+  * neue Gruppen mit anlegen!
+  * Löschen von Daten und weitere Anforderungen
 * Dateiablage: Dateien in eigener DB vs externe Dateiablage anbinden 
 * Datenupload ohne Backend
 * collaboratives Arbeiten an einem (Antrags-/Anhang-)Text + Annotationen in Anhängen setzen
 * Konzeption für neue Wahlmethode "Präferenzwahl"
 * Parallel projection of motions in different versions
 * Kleiner Talk von Daniel zu SSO etc.
-* Login per Magic-Link
 * Zukunft Auth-Service
 * API (Vorstellung GraphQL)
-* Teilnehmenden-Import: Löschen von Daten und weitere Anforderungen
 * Klärung erwünschtes Navigationsverhalten in Anträgen/Änderungsanträgen
 
