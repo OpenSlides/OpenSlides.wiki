@@ -19,7 +19,7 @@ The types noted below are the internal types after conversion in the backend. Se
           default_password: string,  // info: generated, done, warning or remove (missing field permission)
           is_active: boolean,  // info: done or remove (missing field permission)
           is_physical_person: boolean,  // info: done or remove (missing field permission)
-          structure_level: string,  // info: done or remove (missing field permission)
+          structure_level: string,  // info: done, new or remove (missing field permission)
           number: string,  // info: done or remove (missing field permission)
           vote_weight: decimal(6),  // info: done, error or remove (missing field permission)
           comment: string,  // info: done or remove (missing field permission)
@@ -39,6 +39,7 @@ The types noted below are the internal types after conversion in the backend. Se
   removed on import) or "done" (will be imported). See `info` note in payload above for affected
   fields.
 - `vote_weight` doesn't allow 0 values
+- `structure_level` will return `new` if it is not found, in such cases the structure level will be created in the import
 
 ## Action
 
@@ -51,6 +52,9 @@ are given, the user will be added to the default group of the meeting.
 
 The field `is_present` is a boolean in the payload. When importing this data, the actual user field
 `is_present_in_meeting_ids` will be modified based on its value.
+
+Structure levels will be created during the later import phase if they aren't found.
+For this purpose the statistics row includes an extra point 'structure levels created'
 
 ### User matching
 Same as in [[account.json_upload#user-matching]]
