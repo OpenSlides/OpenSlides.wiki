@@ -16,6 +16,7 @@ geprüft:
 1. Daniel (Do Nachmittag - Sa Mittag)*
 1. Raimund (Do-Sa)*
 1. Ralf (Do-Sa)*
+1. Birte (Do-Sa, ohne Abendessen am Sa)*
 1. Joshua (Do-Sa; Fr abwesend ca. 13:30-17:00 Uhr, Sa abwesend ab ca. 17 Uhr)
 1. Bastian (Do-Sa; Fr abwesend 15:30-17:00)
 1. Magnus (Do-Sa; Sa abwesend ab ca. 17 Uhr)
@@ -25,7 +26,6 @@ geprüft:
 1. Ludwig (Do-Fr, abwesend ab ca 16 Uhr)
 1. Florian (Do-Sa)
 1. Frank (Do-Fr)
-1. Birte (Do-Sa, ohne Abendessen am Sa)
 1. Gernot (Sa)
 
 
