@@ -27,6 +27,7 @@ geprüft:
 1. Florian (Do-Sa)
 1. Frank (Do-Fr)
 1. Gernot (Sa)
+1. Eric (Fr, 16-19h)
 
 
 
