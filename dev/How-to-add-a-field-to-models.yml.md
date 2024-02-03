@@ -1,7 +1,7 @@
-
 ## Introduction
 
-The central point of administering the logical data models of the openslides database is the file models.yml in the openslides-backend-repository, directory global/meta. 
+The central point of administering the logical data models of the openslides database is the file
+models.yml in the `openslides-backend` repository, directory `global/meta/`. 
 
 ## Steps to do
 1. Add the field to the models.yml in repository `openslides-backend`, directory `globals/meta`, see [here](https://github.com/OpenSlides/openslides-backend/tree/main/global/meta).
@@ -14,7 +14,5 @@ The central point of administering the logical data models of the openslides dat
     * Call `make generate-models` to generate the models.py
     * Call `make check-all` checks, if models.yml, models.py, initial-data.json and example-data.json are valid and up-to-date
     * Call `make test` calls all the backend-tests.
-1. Send a pull request to the backend repo. Github uses the same tests as above and they all of them are required to pass.
+1. Send a pull request to the backend repo. Github uses the same tests as above and all of them are required to pass.
 1. The pull request will sent notifications to some registered users, because the autoupdate-service needs some actions, too, see [here](https://github.com/OpenSlides/openslides-autoupdate-service#update-modelsyml)  
-
-

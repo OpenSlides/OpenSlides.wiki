@@ -38,7 +38,7 @@ $ git rebase main
 Wenn alles fertig ist, enthält Dein Feature-Branch nur einen zusätzliche Commit mit allen Änderungen inklusive Codedokumentation, Tests und PEP8-Fixes sowie einer aussagekräftigen Commit-Nachricht. Gern kann in der ersten Zeile eine Kurzzusammenfassung und nach einer Leerzeile eine ausführliche Beschreibung des neuen Commits gegeben werden.
 
 ## Push zu GitHub ##
-Nun benötigst Du einen Github-Account, mit dem Du einen [Fork](https://help.github.com/articles/fork-a-repo) vom OpenSlides Repository erstellst. In diesem kannst Du nun Deinen Feature-Zweig einstellen.
+Nun benötigst Du einen Github-Account, mit dem Du einen [Fork](https://help.github.com/articles/fork-a-repo) vom OpenSlides-Repository erstellst. In diesem kannst Du nun Deinen Feature-Branch einstellen.
 
 ```bash
 $ git remote add MyGitHub git@github.com:<username>/OpenSlides.git
@@ -46,7 +46,7 @@ $ git push MyGitHub MyFeatureBranch
 ```
 
 ## Pull Request ##
-Schließlich kannst Du bei GitHub einen [Pull Request](https://help.github.com/articles/using-pull-requests) zum OpenSlides Master-Repository stellen.
+Schließlich kannst Du bei GitHub einen [Pull Request](https://help.github.com/articles/using-pull-requests) zum OpenSlides Haupt-Repository stellen.
 
 ## Fragen? ##
-Bei Fragen helfen die Core-Entwickler und die Mitglieder der Mailingliste (users-de@openslides.org) jederzeit gern weiter. Informationen zum Vorgehen bei Django, an das wir uns anlehnen wollen, findest Du auch [hier](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/working-with-git/).
+Bei Fragen helfen die Core-Entwickler jederzeit gern weiter. Informationen zum Vorgehen bei Django, an das wir uns anlehnen wollen, findest Du auch [hier](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/working-with-git/).

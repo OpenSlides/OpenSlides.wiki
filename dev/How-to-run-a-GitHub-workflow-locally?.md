@@ -7,4 +7,5 @@
           chmod +x /usr/local/bin/docker-compose
           sudo apt-get install -y moby-cli
 ```
-3. Run the workflow for your preferred event, you want to test (for example: `act` or `act push` for a "push"-event). See also: [act#example-commands](https://github.com/nektos/act#example-commands)
+3. Run the workflow for your preferred event, you want to test (for example: `act` or `act push` for
+   a "push"-event). See also: [act#example-commands](https://github.com/nektos/act#example-commands)

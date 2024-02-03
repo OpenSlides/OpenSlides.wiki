@@ -48,6 +48,5 @@
 1. Technical details
    1. [[Backend-Repository]]
    1. [[Models]]
-1. [[Wishes and changes to OS3]]
 1. [[Potential Optimizations]]
 1. [[Best practices for developers]]

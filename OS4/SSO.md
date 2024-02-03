@@ -1,6 +1,6 @@
 # Single Sign On via SAML
 
-OpenSlides offers single sign on via [saml authentication](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html).
+OpenSlides offers single sign on via [SAML authentication](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html).
 It ca be enabled and configured as a superadmin in the global settings.
 
 The auth-service has to be restarted for changes in config attributes to take
