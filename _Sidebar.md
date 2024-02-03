@@ -1,17 +1,6 @@
 **[[Home]]**
 
-* [Release Notes](Releases)
-* [[De:Wuensche]]
-* [[De:Datenschutzerklärung]]
 * [[Code Sprint Meetings]]
-
-## OpenSlides 3
-* [[Coding-Guidelines]]
-* [[De:Eigenen-Code-beitragen]]
-* [[De:Repository-Struktur]]
-* [[Make-Release]]
-* [[HTML-Coding-Guidelines]]
-* [[Typescript-Coding-Guidelines]]
 
 ## [[OpenSlides 4 Documentation]]
 1. [[DE:Konzept OpenSlides 4]]
