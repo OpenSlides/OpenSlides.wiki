@@ -15,7 +15,6 @@
     gender: string;
     pronoun: string;
     email: string;
-    default_number: string;
     default_vote_weight: decimal(6);
 
 // Group B
