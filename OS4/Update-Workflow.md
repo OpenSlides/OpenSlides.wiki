@@ -25,11 +25,11 @@ These are tagged following the scheme
 
 ## Creating updates
 
-Each of the OpenSlides repository has two branches `main` and `stable`. All 
-development PRs go against the `main` branches. The stable branch is unavailable
-for PRs and should only be pushed by maintainers using the helper script
-`dev/scripts/make-update.sh` which accumulates changes into updates.
-There are `make` targets encapsulating this script for easier access
+Each of the OpenSlides repository has two branches `main` and `stable`. All
+development PRs go against the `main` branches. The `stable` branch is
+unavailable for normal PRs and should only be pushed by maintainers using the
+helper script `dev/scripts/make-update.sh` which accumulates changes into
+updates. There are `make` targets encapsulating this script for easier access
 
 - `services-to-main` : `dev/scripts/make-update.sh fetch-all-changes`
 - `staging-update` : `dev/scripts/make-update.sh staging`
@@ -43,7 +43,6 @@ and once they are deemed fine a stable update is created using `make stable-upda
 This will create merge commits in all repositories merging the tested changes
 into the `stable` branch.
 
-Every staging update will increment the patch number (i.e. The 3rd in the version string)
 Every staging update will increment the patch number (i.e. The 3rd in the
 version string) with respect to the latest stable version.
 
@@ -54,6 +53,20 @@ confirming to commit changes, in a second shell edit the `VERSION` file to the
 new minor version and `git add` it. A new `stable/4.N.x` branch must also be
 created manually at the tip of `stable/4.(N-1).x` such that `make
 stable-update` can find and push to it.
+
+
+## Hotfixes
+
+Sometimes a stable version contains a problem which must be fixed quickly and
+cannot wait until the next staging cycle has completed.
+
+In such cases the developer must create a PR that goes against the `stable`
+branch of the affected service. After merging `make hotfix-update` will pick it
+up and create a new stable release that only contains this change (while the
+`main` branches may already contain other changes).
+
+In order to also reflect this change in the `main` branch, a PR merging `stable
+-> main` should be opened.
 
 
 ## Building images
