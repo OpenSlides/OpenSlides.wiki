@@ -1,8 +1,14 @@
-# Working with the meta repository
-
 Multiple services use the [meta repository](https://github.com/OpenSlides/openslides-meta) as a
 submodule. This page summarizes a few tips & tricks on working with the meta repo and submodules in
 general.
+
+## Freshly including the meta repository in another service
+
+`git submodule add --name openslides-meta -- git@github.com:OpenSlides/openslides-meta.git path/in/repo`
+
+Replace `path/in/repo` with the actual path where the meta folder should live. It does not have to
+be named `openslides-meta`, most common is simply `meta`. Importantly, for uniformity, the name
+should always be `openslides-meta`, regardless of the path.
 
 ## Config for automatic submodule checkout
 
