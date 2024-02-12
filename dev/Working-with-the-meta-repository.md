@@ -2,6 +2,17 @@ Multiple services use the [meta repository](https://github.com/OpenSlides/opensl
 submodule. This page summarizes a few tips & tricks on working with the meta repo and submodules in
 general.
 
+## Workflow for changes to the models.yml
+
+1. Create a PR in the meta repo with the changes.
+2. Adjust the service(s) which you are willing to.
+3. Wait for all other services to implement the changes.
+    - Note: Thanks to the meta repo, this has become as easy as checking out the PR in the
+      submodule.
+4. Merge the meta PR.
+5. Update the submodule in the PRs of the other services and merge them as well. This should be done
+   directly after step 4.
+
 ## Freshly including the meta repository in another service
 
 `git submodule add --name openslides-meta -- git@github.com:OpenSlides/openslides-meta.git path/in/repo`
