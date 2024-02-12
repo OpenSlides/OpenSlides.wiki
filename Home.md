@@ -6,4 +6,4 @@ Welcome to the OpenSlides wiki!
 * [[De:Eigenen Code beitragen]]
 * [[Code Sprint Meetings]]
 * [[Coding-Guidelines]]
-* [[Working-with-the-meta-repository]]
+* [[Working with the meta repository]]
