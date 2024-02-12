@@ -1,0 +1,43 @@
+# Working with the meta repository
+
+Multiple services use the [meta repository](https://github.com/OpenSlides/openslides-meta) as a
+submodule. This page summarizes a few tips & tricks on working with the meta repo and submodules in
+general.
+
+## Config for automatic submodule checkout
+
+Per default, git does not checkout the respective submodule version when switching to another
+branch. However, most of the time, this is necessary, since the actual code is tied to, e.g., the
+content of the `models.yml`. There are two ways to do that:
+- use `git checkout --recurse-submodule <branch>` on every checkout
+- set `git config --global submodule.recurse true` once
+
+The latter option means less work and not having to think about it, so it is the recommended way of
+doing this.
+
+## Rebasing of old backend branches
+
+If you have backend branches from before the introduction of the meta repo, it is a bit tricky to
+merge the new main into them to have them up-to-date. Here is a guideline on how to do this:
+
+```
+git checkout <branch-to-update>
+git fetch upstream
+git merge upstream/main
+rm -r global/meta
+rm -r global/meta*
+# remove all other conflicts, as far as possible
+git add .
+git submodule add --name openslides-meta --force -- https://github.com/OpenSlides/openslides-meta.git global/meta
+git submodule update --init
+cd global/meta
+git checkout main  # or whichever branch you need
+git pull
+cd ../..
+# remove remaining conflicts if they need the new models yaml
+git add .
+git merge --continue
+```
+
+There may be some caveats which may lead to this not working 100%, so additional commands in between
+may be necessary.
