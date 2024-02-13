@@ -21,6 +21,20 @@ Replace `path/in/repo` with the actual path where the meta folder should live. I
 be named `openslides-meta`, most common is simply `meta`. Importantly, for uniformity, the name
 should always be `openslides-meta`, regardless of the path.
 
+### Setting up remotes
+
+In a freshly cloned repo (not only the meta repo), the remotes are probably setup wrong. The most common idiom when working with forks is to name your personal remote `origin` and the OpenSlides remote `upstream`. The following script sets up these remotes:
+
+```
+user=<your github username>
+repo=$(basename `git config --get remote.origin.url`)
+
+git remote set-url origin git@github.com:$user/$repo
+git remote add upstream git@github.com:OpenSlides/$repo
+```
+
+Other remotes, e.g., from other developers can be added analogous to upstream.
+
 ## Config for automatic submodule checkout
 
 Per default, git does not checkout the respective submodule version when switching to another
