@@ -1,21 +1,5 @@
 The presenter service is the counterpart of the action service: Instead of writing, data can be read. Just a few presenters are available for read-actions that cannot be done by the autoupdate. One example is getting the time of the server with the `servertime` presenter.
 
-These are the available presenters:
-- [[check_database]]
-- [[check_database_all]]
-- [[check_mediafile_id]]
-- [[export_meeting]]
-- [[get_active_users_amount]]
-- [[get_forwarding_meetings]]
-- [[get_meetings]]
-- [[get_users]]
-- [[get_user_related_models]]
-- [[get_user_scope]]
-- [[search_deleted_models]]
-- [[search_for_id_by_external_id]]
-- [[search_users]]
-- [[servertime]]
-
 ## Interface
 ```ts
 Exception PresenterException(message: string);

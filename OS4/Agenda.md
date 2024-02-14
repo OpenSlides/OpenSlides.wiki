@@ -33,4 +33,4 @@ Regarding `agenda_create`: This field indicates, if the agenda item should be cr
 
 All other fields are used for the created agenda item directly.
 
-The actions [[agenda_item.create]] and [[agenda_item.delete]] can be used to remove/add agenda_items to content objects. The user experience this as "removing X from the agenda"/"adding X to the agenda". Note that removing an agenda item for an topic, it will be deleted, too.
+The actions `agenda_item.create` and `agenda_item.delete` can be used to remove/add agenda_items to content objects. The user experience this as "removing X from the agenda"/"adding X to the agenda". Note that removing an agenda item for an topic, it will be deleted, too.

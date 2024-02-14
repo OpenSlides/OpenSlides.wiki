@@ -21,13 +21,13 @@ When creating an amendment, either `text` or `amendment_paragraphs` has to be gi
 The text mode describes the way an amendment amends the text of the lead motion. If the field `text` is set, it is an alternate text, e.g. with some changes. If `amendment_paragraphs` is set, the given paragraphs are amended. All other paragraphs are still original. The complete diff and line-number algorithms are done in the client. The backend does not have to care about text diffing and text relations between motions.
 
 ## Sorting and organizing motions
-Motions are organized within many structures. First, motions are sorted in a tree, named _calllist_. The tree is given via the field `motion/sort_weight` and relation `motion/sort_parent_id` (See [[Models#models-ordered-in-trees]]; here, no level field exists). This sorting is only changed by the user ([[motion.sort]]).
+Motions are organized within many structures. First, motions are sorted in a tree, named _calllist_. The tree is given via the field `motion/sort_weight` and relation `motion/sort_parent_id` (See [[Models#models-ordered-in-trees]]; here, no level field exists). This sorting is only changed by the user (`motion.sort`).
 
 Motions can be assigned to one _motion block_ (_block_ for short). The relation is `motion/block_id`. Motions are not sorted within a block.
 
-A motion can be assigned to one _motion category_ (_category_ for short). The relation is `motion/category_id`. The motions within a category are sorted in a list via the field `motion/category_weight` ([[motion_category.sort_motions_in_category]])
+A motion can be assigned to one _motion category_ (_category_ for short). The relation is `motion/category_id`. The motions within a category are sorted in a list via the field `motion/category_weight` (`motion_category.sort_motions_in_category`)
 
-Categories itself have a `name` and an optional `prefix` and are sorted in a tree-like fashion ([[motion_category.sort]], [[Models#models-ordered-in-trees]]). The fields determining the tree are `category/weight` and the relation `category/parent_id`.
+Categories itself have a `name` and an optional `prefix` and are sorted in a tree-like fashion (`motion_category.sort`, [[Models#models-ordered-in-trees]]). The fields determining the tree are `category/weight` and the relation `category/parent_id`.
 
 ## State and workflows
 Workflows are used to manage different states of motions, so each workflow has many states. A motion is in exactly one workflow given by the motion's state (`motion/state_id` -> `state/workflow_id`). The workflow is set during creation or an update.
@@ -51,7 +51,7 @@ States hold some information on how to handle motions:
 ## Motion recommendation
 A motion can have a _recommendation_, which is a recommendation for the next state in workflow to go. The system is activated, if `meeting/motions_recommendations_by` (for motions and amendments) and `meeting/motions_statute_recommendations_by` (for statute amendments) are not empty. This is only checked by the client.
 
-A recommendation is also a state of the same workflow as the motions state, which is used to point to the favorable next state. Only states with the field `recommendation_label` set to a non-empty value can be used as recommendations. A recommendation can be set ([[motion.set_recommendation]]) to a recommendable state or reset to no state at all ([[motion.reset_recommendation]]). If a motion has a recommendation, it can be followed ([[motion.follow_recommendation]]), so the motions state is set to the recommendation. If the new state (the recommendation) has `show_state_extension_field` and `show_recommendation_extension_field` and an actual extension in `motion/recommendation_extension`, this value is copied into `motion/state_extension`.
+A recommendation is also a state of the same workflow as the motions state, which is used to point to the favorable next state. Only states with the field `recommendation_label` set to a non-empty value can be used as recommendations. A recommendation can be set (`motion.set_recommendation`) to a recommendable state or reset to no state at all (`motion.reset_recommendation`). If a motion has a recommendation, it can be followed (`motion.follow_recommendation`), so the motions state is set to the recommendation. If the new state (the recommendation) has `show_state_extension_field` and `show_recommendation_extension_field` and an actual extension in `motion/recommendation_extension`, this value is copied into `motion/state_extension`.
 
 The fields `motion/state_extension` and `motion/recommendation_extension` ("extension fields") are free-text fields where a user can give an extension to the recommendation. It is possible to link other models via fqids in the text. In the client, each `[<fqid>]` is replaced by the title for the linked model. To query the models via the autoupdate service, there must exist relations for them. The server extracts every fqid from the extension fields and sets them in `{state|recommendation}_extension_reference_ids`. This field can be queried by the client to receive all models needed to interpolate the extension fields.
 

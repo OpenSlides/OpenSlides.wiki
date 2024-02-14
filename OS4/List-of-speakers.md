@@ -12,7 +12,7 @@ On creation, the value of `meeting/list_of_speakers_initially_closed` is used fo
 ## Point of order
 A speaker has a flag `point_of_order` if it is a _point of order speaker_ (POOS). When creating a
 speaker, this flag can be given. It is only valid for self-additions, meaning the user given in
-`user_id` (see [[speaker.create]]) must be the request user. If this is not the case, an error will be returned.
+`user_id` (see `speaker.create`) must be the request user. If this is not the case, an error will be returned.
 
 If `meeting/list_of_speakers_enable_point_of_order_speakers` is `false`, a user cannot be a POOS.
 

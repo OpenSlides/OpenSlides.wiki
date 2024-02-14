@@ -174,7 +174,7 @@ Autoupdate-Service herausgefunden werden.
 ]
 ```
 Hinweis: Bei bestehenden Nutzern kann die An- oder Abwesenheit nur über die
-Aktion [[user.set_present]] gesetzt werden.
+Aktion `user.set_present` gesetzt werden.
 
 
 ### Ändern des Namens eines Nutzers

@@ -14,7 +14,7 @@ The `default_time` holds the time in seconds a fresh started countdown should ha
 
 To get the current countdown time in seconds for a running countdown, you have to subtract the current time from `countdown_time`.
 
-Countdowns are not directly controlled by the server (there are no dedicated actions). The client controls the countdown with [[projector_countdown.update]] since the client can update `running` and `countdown_time`.
+Countdowns are not directly controlled by the server (there are no dedicated actions). The client controls the countdown with `projector_countdown.update` since the client can update `running` and `countdown_time`.
 
 A meeting has two special countdowns: The *list of speaker countdown* (`meeting/list_of_speakers_countdown_id`) and the *poll countdown* (`meeting/poll_countdown_id`). Both countdowns are almost like "normal" countdowns, but they cannot be deleted and are auto-created when a meeting gets created. They are used for the LOS/voting respectively. The coupling is controlled with `meeting/list_of_speakers_couple_countdown` and `meeting/poll_couple_countdown`.
 
