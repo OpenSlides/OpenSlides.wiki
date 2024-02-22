@@ -52,6 +52,10 @@ If you save this script somewhere under, e.g., `merge-meta.sh`, you can call it 
 
 If the script terminates with a message a la `Failed to merge submodule xy`, there are merge conflicts inside the meta repo which need manual resolving. Go into the meta repo folder, resolve the conflicts and finish the merge with `git add . && git merge --continue`. Otherwise, the merge was successful and you can directly continue the merge in the service repo.
 
+## Git aware prompt
+
+When working with git repositories and especially when working with submodules, a git aware prompt comes in very handy. One candidate is https://github.com/jimeh/git-aware-prompt, where you can find installation instructions in the README. If you follow these instructions, the current branch name will be displayed in the console after the current working directory. If you have any local changes, an asterics is displayed afterwards. This is important when working with submodules as, e.g., after a `git stash` in a service repo, you might notice that the asterics is still there if the meta submodule is still checked out to some other commit. You first have to do a `git submodule update` (assuming you already pushed your local meta repo commits) to reset it to the desired commit and remove the asterics. Only then can you check out another branch.
+
 ## Freshly including the meta repository in another service
 
 `git submodule add --name openslides-meta -- git@github.com:OpenSlides/openslides-meta.git path/in/repo`
