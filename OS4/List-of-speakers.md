@@ -23,7 +23,7 @@ The POO-feature lets a user be twice in the list of waiting speakers: Once as a 
 ### 2 sort algorithms for point-of-order-speakers
  
 The standard algorithm inserts the new point-of-order speaker in front of the first waiting speaker not beeing a POO speaker.
-The 2nd algorithm is used, if `meeting.point_of_order_category_enabled` is set `true` and the weight calculation depends on the category of the poo.
+The second algorithm is used if `meeting.list_of_speakers_enable_point_of_order_categories` is set `true` and the weight calculation depends on the category of the PoOS.
 
 ### Weight calculation standard
 
