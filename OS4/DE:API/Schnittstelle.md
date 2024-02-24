@@ -39,7 +39,7 @@ abzurufen. Auch ein Abruf über die external-ID ist nicht möglich.
 
 Das Format wird auf der Seite des [[Autoupdate-Service]] abstrakt beschrieben.
 Die möglichen Felder werden in der
-[models.yml](https://github.com/OpenSlides/openslides-backend/blob/main/global/meta/models.yml)
+[models.yml](https://github.com/OpenSlides/openslides-meta/blob/main/models.yml)
 definiert.
 
 Über das URL-Attribute `single=true` wird das Request nach der Rückgabe beendet,

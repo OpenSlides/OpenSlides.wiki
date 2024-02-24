@@ -73,7 +73,7 @@ Wird dieses Request in die Datei `current-speaker` gespeichert, dann lassen sich
 
 
 ```bash
-curl -k https://localhost:8000/system/autoupdate?single=true --body-file current-speaker
+copenslides-performance request /system/autoupdate?single=true --body-file current-speaker
 ```
 
 Die zurückgegebenen Daten sehen Beispielsweise wie folgt aus:
@@ -110,6 +110,13 @@ Die zurückgegebenen Daten sehen Beispielsweise wie folgt aus:
     "user/3/last_name": "Müller"
 }
 ```
+
+Damit das Request funktioniert, muss man sich [authentifizieren](Auth). Über das
+Tool
+[openslides-performance](https://github.com/OpenSlides/openslides-performance/)
+funktioniert dies automatisch.
+
+Lässt man das attribute `?single=true` weg, wird das Request nicht geschlossen. Ändern sich die angefragten Daten, dann werden die Änderungen gepusht
 
 
 ## Berechnen des aktuellen Redners
