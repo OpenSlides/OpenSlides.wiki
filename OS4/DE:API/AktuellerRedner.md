@@ -73,7 +73,7 @@ Wird dieses Request in die Datei `current-speaker` gespeichert, dann lassen sich
 
 
 ```bash
-copenslides-performance request /system/autoupdate?single=true --body-file current-speaker
+openslides-performance request /system/autoupdate?single=true --body-file current-speaker
 ```
 
 Die zurückgegebenen Daten sehen Beispielsweise wie folgt aus:
