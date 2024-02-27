@@ -13,7 +13,8 @@ __Note: It is assumed in all given scripts (and generally encouraged) that you f
       submodule.
 4. Merge all service PRs, then afterwards merge the meta PR.
     - This order prevents the existence of a short time window where you do a `git merge main` in another PR and then recursivly merge the meta repo, leading to a situation where the meta changes are already included in the PR, but the respective service changes aren't yet, therefore failing in the CI and needing another `git merge main`.
-5. Done! Thanks to the "merge commit" strategy in the meta repo, it is not necessary to update any services as the commit hash still exists in the main branch.
+5. The meta repo will auomatically create PRs in all relevant repos with the newest commit. Merge them as well to have all repos synchronous and up-to-date.
+6. Done! Thanks to the "merge commit" strategy in the meta repo, it is not necessary to update any services as the commit hash still exists in the main branch.
 
 ## Workflow for updating branches which have merge conflicts in the meta repo
 
