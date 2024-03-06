@@ -116,3 +116,12 @@ git merge --continue
 
 There may be some caveats which may lead to this not working 100%, so additional commands in between
 may be necessary.
+
+## Miscellaneous
+
+### Finding the path of the meta submodule inside a service
+
+The following command returns the relative path of the `openslides-meta` submodule inside a service repository:
+```
+git config --file .gitmodules --get submodule.openslides-meta.path
+```
