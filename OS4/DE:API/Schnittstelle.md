@@ -122,7 +122,7 @@ Action können mehrere Datensätze übergeben werden. Alle Actions in einem Requ
 werden von OpenSlides als eine atomare Änderung betrachtet.
 
 Eine Übersicht über alle Actions und deren Payload findet sich
-[hier](https://github.com/OpenSlides/OpenSlides/wiki/Actions-Overview). Die Seite
+[hier](https://github.com/OpenSlides/openslides-backend/tree/main/docs/actions). Die Seite
 ist sortiert nach den Objekten, die bearbeitet werden können, und den
 zugehörigen Aktionen.
 
