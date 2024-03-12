@@ -7,3 +7,4 @@ Welcome to the OpenSlides wiki!
 * [[Code Sprint Meetings]]
 * [[Coding-Guidelines]]
 * [[Working with the meta repository]]
+* [[Single Sign On via SAML|SSO]]
