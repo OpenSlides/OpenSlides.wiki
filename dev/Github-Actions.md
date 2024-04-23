@@ -85,3 +85,11 @@ Unfortunately, this does not work if any of the merge commits contains changes t
 probably because of a bug in the Github permission management. See
 https://github.com/orgs/community/discussions/112438#discussioncomment-8785041 for the relevant
 discussion. For commits where no workflows are touched, the command should work as intended.
+
+## Automatic PRs for meta repository updates
+
+The file `create-prs-for-updates.yml` in the meta repository automatically creates pull requests in the AU, backend, client and search service for each new commit in the meat repository's main branch. It does so by executing the workflow `create-pr.yml` via a matrix strategy to reduce code duplication. This workflow takes the following inputs:
+- `repository`: The repository to create the PR in.
+- `commit`: The commit to which the submodule should be updated.
+- `assignee`: Who should be assigned in the service repository.
+- `setup-action`: If given, it is interpreted as a workflow name (which must exist in the meta repo) which is executed before pushing the changes in the service repo. It is currently used in the AU to run `go generate .../.` before pushing the changes so that all model updates are automatically applied to the code.
