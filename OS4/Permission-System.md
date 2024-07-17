@@ -18,11 +18,12 @@ The field `user/organization_management_level` can hold one of the following thr
 
 These are hierarchical: `superadmin` includes `can_manage_organization` which includes `can_manage_users`.
 
-A user with `superadmin` can do everything: He is allowed to see non-personal models (e.g. not personal notes or password hashes of other users), but can enter every committee and meeting and is transitively manager of each committee and admin of each meeting.
+A user with `superadmin` can do everything: He is allowed to see non-personal models (e.g. not personal notes or password hashes of other users), but can enter and is transitively manager/admin of every committee and each meeting that hasn't been locked from the inside by changing the setting `lock_from_inside` to `true`.
 
 A user with `can_manage_organization` is indirectly a committee manager for every committee. The user can create, edit and delete committees and administrating resources and the motion forwarding structure. The user is only indirectly a committee manager, because the user can not create, update or delete any meetings within a committee.
 
-A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including merging users together, setting users to active or not (`is_active`) and modify basic fields. The user can assign users to committees as members or managers as well as users to meetings as guests. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for assigning guests.
+A user with `can_manage_users` can see all committees and meetings (needed for assigning users to committees and managing `meeting/guest_user_ids`). Seeing these models does not include *accessing* committees and meetings (i.e. open a meeting in the browser). The user can create, update and delete normal users including merging users together, setting users to active or not (`is_active`) and modify basic fields.
+The user can assign users to committees as members or managers as well as users to meetings as guests, unless the meeting is locked from the inside. Rationale: The user manager is the instance to control the access of users to committees/meetings. Knowledge about the meetings is needed, e.g. for assigning guests.
 
 ### Committee managers
 
@@ -31,6 +32,7 @@ The management status for each user and committee is given by the field
 committee) can see and access the associated meetings and basic properties of the committee.
 
 Committee managers can do everything a basic member can do as well as see all meetings of the committee. A manager can create, delete, update meetings, set a meeting as the template, import meetings, export meetings and assign members to meetings.
+This is unless a meeting has been locked from the inside by changing the setting `lock_from_inside` to `true`. Once that is the case, a committee manager without meeting-internal rights may only delete the meeting.
 
 Managers do not have implicit admin permissions due to the fact they are managers. They can be
 admins, but the committee manager is not transitive into the meeting.
@@ -38,7 +40,7 @@ admins, but the committee manager is not transitive into the meeting.
 Committee managers will be added as members of the corresponding committee, when they are assigned as managers. Afterwards, the permission to manage a committee can be removed from a committee manager. If this permission is removed, a committee manager will still stay as member of their corresponding committee. To remove committee managers completely from a committee, they have to be removed as members of the corresponding committee.
 
 ### In a meeting
-A user must be associated to the meeting to access it. Users with the OML `superadmin` can always access the meeting and have all permissions.
+A user must be associated to the meeting to access it. Users with the OML `superadmin` can access the meeting and have all permissions, unless the meeting has been locked from the inside. If the latter is the case, superadmins may only access the meeting if they are an actual member and only have the permissions they have been explicitly awarded by the meeting managers.
 
 If the user is in the admin group (`meeting/admin_group_id`), he has all permissions.
 
