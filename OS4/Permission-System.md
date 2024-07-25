@@ -57,3 +57,5 @@ Some permissions are bound to access groups. E.g. a user can write comments for 
 Most actions are simple to described by the one permission needed. But there are more complex to check actions. The permissions are documented there.
 
 If anonymous users are allowed (`meeting/enable_anonymous`), a anonymous user gets the id `0`. He implicitly is in the default group (`meeting/default_group_id`). It must be ensured, that this id never gets into the database, so all actions that interact with the request user are forbidden for anonymous users.
+
+Any given meeting member can be forbidden from seeing or doing anything related to the meeting by setting the meeting_user field `locked_out` to true. OpenSlides will then pretend as if this person is not in the meeting at all for any sort of permission checks.
