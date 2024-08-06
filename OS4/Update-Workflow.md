@@ -29,7 +29,7 @@ The process of creating a new stable update involves three major steps:
    To accomplish this these steps should be followed:
    - call `make staging-update` and answer `y` when being
    asked to `Update services and create a new commit on main branch now?`
-   - Merge the resulting commit into `main` by creating a PR on github.
+   - **!!!** Merge the resulting commit into `main` by **manually** creating a PR on github.
    - call `make staging-update` again, this time answering `n`
 
    `staging` branches are created and - after confirmation - pushed directly
