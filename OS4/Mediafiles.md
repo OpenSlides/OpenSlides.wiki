@@ -2,7 +2,7 @@ There are two types of mediafiles: _meeting-wide_ mediafiles and _organization-w
 
 ## General
 
-Mediafiles can be used to structure and store files inside a meeting or the organization. Mediafiles are ordered in a tree-like structure, where leafes can be actual _files_. All inner nodes must be _directories_. Since files and directories share a lot in common regarding metadata, one single model (`mediafile`) is used to represent both. Whether a mediafile is a file or directory is determinated by the method of creation (`mediafile.create_director` and `mediafile.upload`) and stored in `mediafile/is_directory` for quick access.
+Mediafiles can be used to structure and store files inside a meeting or the organization. Mediafiles are ordered in a tree-like structure, where leaves can be actual _files_. All inner nodes must be _directories_. Since files and directories share a lot in common regarding metadata, one single model (`mediafile`) is used to represent both. Whether a mediafile is a file or directory is determinated by the method of creation (`mediafile.create_director` and `mediafile.upload`) and stored in `mediafile/is_directory` for quick access.
 
 The difference between files and directories is that directories do not have data set for `token`, `filesize`, `filename`, `pdf_information`, and `mimetype`. Files can be accessed via the media service. When PDFs are uploaded, metainfo is saved to `pdf_information`, that is used, when projecting the PDF.
 
