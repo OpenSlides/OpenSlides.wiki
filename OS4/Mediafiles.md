@@ -12,7 +12,7 @@ It must be asserted that the tree structure of each `owner` only contains valid 
 
 Meeting-wide mediafiles cannot have the `token` field set.
 
-There are access permissions for meeting-wide mediafiles. First note that there are exceptions disabling all access controls see below. Users must have `mediafile.can_see` to access any mediafile of the meeting. Each mediafile has `access_group_ids`. A user can access a mediafile if he is at least in one group (or the meeting's admin group). If no groups are set (`access_group_ids=[]`), the mediafile is accessible by everyone. Since mediafiles are tree-ordered, the access groups from a children also inherit the parent ones. The `inherited_access_group_ids` is the intersection of the access groups of the mediafile and all parent (grandparent, ...) ones. This results in the situation that `[]` can have two meanings:
+There are access permissions for meeting-wide mediafiles. First note that there are exceptions disabling all access controls see below. Users must have `mediafile.can_see` to access any mediafile of the meeting. Each mediafile has `access_group_ids`. A user can access a mediafile if he is at least in one group (or the meeting's admin group). If no groups are set (`access_group_ids=[]`), the mediafile is accessible by everyone. Since mediafiles are tree-ordered, children inherit their parents access groups. The `inherited_access_group_ids` is the intersection of the access groups of the mediafile and all parent ones (parent, grandparent, ...). This results in the situation that `[]` can have two meanings:
 
 1. Public to everyone
 2. Some parent has access groups that have no intersection to the mediafile ones. So nobody (except the meeting's admin) can see the mediafile
