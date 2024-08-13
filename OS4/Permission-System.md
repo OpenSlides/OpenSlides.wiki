@@ -50,7 +50,7 @@ Guests and anonymous users have the permissions of the default group (`meeting/d
 
 Most actions rely on a single permission. E.g. you need `projector.can_manage` to execute any projector action.
 
-Permissions strings are hierarchical, see [permission.yml](https://github.com/OpenSlides/openslides-backend/tree/main/gloabl/meta/permission.yml). If a user has a permission string, he indirectly also have all nested permission strings.
+Permissions strings are hierarchical, see [permission.yml](https://github.com/OpenSlides/openslides-meta/blob/main/permission.yml). If a user has a permission string, he indirectly also have all nested permission strings.
 
 Some permissions are bound to access groups. E.g. a user can write comments for comment sections, if the user is in at least one groups of `motion_comment_section/write_group_ids`. If the user is in the admin group, he is always included in these access groups, so an admin can always access the models.
 
