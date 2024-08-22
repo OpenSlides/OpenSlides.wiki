@@ -28,6 +28,7 @@ Whether the request user is allowed to execute the action depends on the scope o
   * the OML `can_manage_users`
   * the CML `can_manage` in the meeting's committee
   * `user.can_manage` in the meeting
+
 For the additional distinct field permissions see [user.update.md](https://github.com/OpenSlides/openslides-backend/blob/main/docs/actions/user.update.md).
 
 ## User delegations
