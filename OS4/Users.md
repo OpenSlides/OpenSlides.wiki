@@ -14,12 +14,15 @@ A user is associated to a meeting if he is in at least one group of the meeting.
 ## Permissions for altering a user
 Whether the request user is allowed to execute the action depends on the scope of the updated user:
 - _organization_:
-  * The request user needs the OML `can_manage_users` or
+  The request user needs at least one of:
+  * the OML `can_manage_users`
   * the CML `can_manage` in any of the updated users committees.
+  * `user.can_manage` in all updated users meetings 
 - _Committee_:
   The request user needs at least one of:
   * the OML `can_manage_users`
   * the CML `can_manage` in the committee
+  * `user.can_manage` in all updated users meetings 
 - _Meeting_:
   The request user needs at least one of:
   * the OML `can_manage_users`
