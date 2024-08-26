@@ -33,7 +33,7 @@ For the additional distinct field permissions see [user.update.md](https://githu
 
 ## User delegations
 
-A user can delegegate his vote right to another user (`meeting_user/vote_delegated_to_id`) and a user can
+A user can delegate his vote right to another user (`meeting_user/vote_delegated_to_id`) and a user can
 receive delegations (`meeting_user/vote_delegations_from_ids`). These relations are set up per meeting. It
 is not allowed to delegate to oneself and it is not allowed to receive delegations and delegate at
 the same time. So one relation has to be not set all the time.
