@@ -41,7 +41,7 @@ Organization-wide mediafiles follow the same basic structure, but cannot have me
 
 They can have a `token`. If a mediafile has a token, it is accessible by anyone, even users which are not logged in. This feature is necessary to provide dynamic control of the design, e.g. fonts and logos.
 
-Since organization-wide mediafiles don't have any other way to control permissions and visibility on the organization level, every logged-in user can see them and no permission checks have to be done.
+Organization-wide mediafiles can only be accessed by users with who are at least organization admin unless they are published or have a token set.
 
 ### Publishing
 
