@@ -16,7 +16,7 @@ Bitte eintragen:
 1. Emanuel (Mi-Sa)
 1. Oskar (Mi-So)
 1. Norman (?-So)
-1.
+1. Raimund (Do-Sa)*
 
 
 
