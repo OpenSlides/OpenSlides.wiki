@@ -18,6 +18,6 @@ Bitte eintragen:
 1. Norman (?-So)
 1. Raimund (Do-Sa)*
 
-
+*) Unterkunft benötigt
 
 ## Themen
