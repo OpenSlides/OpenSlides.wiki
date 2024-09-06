@@ -5,7 +5,7 @@
   * Mi, 08.01.25: Anreise, interne Vorbereitung
   * Do, 09.01.25: 10:00 offizieller Beginn, 19:00 gemeinsames Abendessen im Restaurant
   * Fr, 10.01.25: 09:00 Beginn, bis open end, abends Pizzabestellung
-  * Sa, 11.01.25: 09:00 Beginn, bis open end, 19:00 gemeinsames Abendessen im Restaurant
+  * Sa, 11.01.25: 09:00 Beginn, offizielles Ende mit gemeinsamen Abendessen im Restaurant um 19:00, bei Bedarf noch open end im Büro
   * So, 12.01.25: nur Abreise
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
 * **Hotel**: [Vienna House Easy Osnabrück, Neuer Graben 39, 49074 Osnabrück](https://www.viennahouse.com/de/easy-osnabrueck/das-hotel/uebersicht.html)](https://www.viennahouse.com/de/easy-osnabrueck/das-hotel/uebersicht.html)
