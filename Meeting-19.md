@@ -12,4 +12,10 @@
 
 ## Teilnehmende
 
+Bitte eintragen:
 1. Emanuel (Mi-Sa)
+1. 
+
+
+
+## Themen
