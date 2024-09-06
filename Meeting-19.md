@@ -17,7 +17,12 @@ Bitte eintragen:
 1. Oskar (Mi-So)
 1. Norman (?-So)
 1. Raimund (Do-Sa)*
+1. Ludwig (Do-Fr) (bin abends nicht dabei)
 
 *) Unterkunft benötigt
 
 ## Themen
+
+* Umstellung von Event-Store auf eine relationale Datenhaltung (RelDB)
+* Permissionsystem verbessern
+* Keyclock 
