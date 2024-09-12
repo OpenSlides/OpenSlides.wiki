@@ -1,60 +1,39 @@
 # Einleitung
 
-Der Vote-Service besteht aus zwei Komponenten. Dem vote-service und dem decrypter. 
+Das Konzept geheimer Wahlen mit OpenSlides basiert auf drei Komponenten. OpenSlides, dem Wahlhelfer und dem Wahlbeobachter. Das Konzept funktioniert, wenn diese drei Komponenten nicht unabhängig voneinander sind und nicht in böser Absicht zusammenarbeiten.
 
-Der Vote-Service nimmt die Steuerungsbefehle des OpenSlides-Backends entgegen, sowie die einzelnen Stimmen der Nutzer.
-
-Der decrypter hat Zugriff auf die privaten kryptografischen Schlüssel. Nur er ist in der Lage, die verschlüsselten Stimmen der Clients zu öffnen.
-
-Der Vote-Service und der decrypter müssen von zwei unterschiedlichen Teams betrieben werden. Es darf keinen Admin geben, der Zugriff auf beide Komponenten hat.
-
-Dem decrypter wird beim Start ein asynchrones Schlüsselpaar übergeben: der Hauptschlüssel. Nur
-der decrypter darf den geheimen Hauptschlüssel kennen. Alternativ kann der decrypter sich den
-Schlüssel auch selbst als zufällige 32-Bit-Folge generieren.
-
-Der decrypter hat keinen Zugriff auf den Datastore oder andere Services innerhalb von OpenSlides.
+Durch das Konzept wird ermöglichst, dass nur wahlberechtigte Personen eine Stimme abgeben können, das Wahlergebnis jedoch von keiner der drei Komponenten gefälscht werden kann und keine der Komponenten herausfinden kann, welcher Wahlberechtiger wie abgestimmt hat.
 
 
-# Ablauf einer Abstimmung
+# Das Konzept
 
-## Vorbereitung der Clients
+Vor einer Abstimmung generien der Wahlhelfer und der Wahlbeobachter jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Wahlberechtigten verteilt. Diese verschlüsseln ihre Stimme mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal abstimmt. Am Ende der Abstimmung werden alle verschlüsselten Stimmen an den Wahlhelfer gesandt. Dieser entschlüsselt die Stimmen und gibt sie in zufälliger Reihenfolge an den Wahlbeobachter weiter. Dieser erhält ebenfalls die verschlüsselten Stimmen von OpenSlides und kontrolliert, dass diese richtig vom Wahlhelfer entschlüsselt wurden. Sowohl der Wahlhelfer als auch der Wahlbeobachter signieren das Ergebnis, welches an die Wahlberechtigten zurückgegeben werden.
 
-Vor den Abstimmungen erhalten die Clients den öffentlichen Hauptschlüssel von OpenSlides über ein
-calculated field im Autoupdate-Service in base64-Kodierung. Sie können durch den Fingerprint des Schlüssels sicherstellen, dass der Schlüssel nicht
-verfälscht wurde. Den Fingerprint des Hauptschlüssels müssen sie über eine sichere, vom
-OpenSlides-Betreiber unabhängige Quelle erhalten. Der Fingerprint könnte beispielsweise über die
-direkte base64-Kodierung angezeigt und verifiziert werden oder alternativ als 16x16-Pixelbild.
+Die verteilten öffetlichen Schlüssel werden während der Wahl sowohl im Client als auch auf dem Projektor grafisch dargestellt. Die Wahlberechtigten, der Wahlhelfer und der Wahlbeobachter sind aufgerufen zu überprüfen, dass die Darstellung auf ihrem eigenen Bildschirm identisch mit der Darstellung auf dem Projektor ist.
 
-Die Übertragung des Schlüssels über den Server an den Client dient nur der Einfachheit: Das Ziel
-ist, dass Client und decrypter unabhängig voneinander Kenntnis vom Hauptschlüssel haben müssen.
+Der Ergebnis einer Abstimmung besteht aus drei Teilen:
+1. Den entschlüsselten Stimmen in zufälliger Reihenfolge,
+2. Eine Liste mit kryptografischen Hashes (Prüfsummen) von allen abgegebenen Stimmen und
+3. den Signaturen des Wahlhelfers und des Wahlbeobachters.
 
+Die Liste mit den Hashes stellt sicher, dass der Wahlhelfer und der Wahlbeobachter die selben Stimmen auszählen und keine Stimmen hinzufügen, entfernen oder verändern können. Außerdem kann jeder Wahlberechtige am Ende der Abstimmung kontrollieren, dass der Hash seines Stimmzettels im Ergebnis ist und somit gezählt wurde.
 
-## Starten einer Abstimmung
+Der verschlüsselte Wahlzettel besteht aus der Stimme des Nutzers ("ja, "Nein" oder der Name eines Kandidaten) und der poll_id, daher einer für jede Abstimmung eindeutigen Nummer.
 
-Beim Starten einer Abstimmung erhält der vote-service ein Kontrollsignal über das OpenSlides-Backend. Dieser leitet das Signal an den decrypter weiter.
+Dem Wahlhelfer und dem Wahlbeobachter wird mitgeteilt, die Stimmen welcher poll_id sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere poll_id, so wird dieser nicht entschlüsselt. Der Wahlhelfer und der Wahlbeobachter merken sich das Ergebnis zu einer poll_id. Werden sie mit der selben poll_id erneut aufgerufen geben sie das selbe ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
 
-Der decrypter generiert daraufhin ein neues geheimes Schlüsselpaar. Dieser wird Poll-Key genannt.
-Der Poll-Key wird mit dem Hauptschlüssel signiert und gespeichert. Anschließend wird der öffentliche
-Poll-Key über den vote-service an die stimmberechtigten Nutzer weitergegeben. Der öffentliche
-Poll-Key wird inklusive Signatur vom Backend auch im Datastore im Poll-Model persistiert.
+## Vor der Abstimmung
+
+Vor der Abstimmung wird ein Wahlhelfer und ein Wahlbeobachter bestimmt. Diese können vom Wahlleiter bestimmt, durch das Gremium gewählt oder auf einen anderen Weg festgelegt werden. Diese laden den entsprechenden WebAssembly-Code und generieren darüber ihr Schlüsselpaar. Der öffentliche Schlüssel wird an das Backend gesandt und über die in OpenSlides üblichen Wege in die Datenbank gespeichert und über den Autoupdate-Service an alle Wahlberechtigten verteilt. Während der Abstimmung wird der generierte öffentliche Schlüssel auf dem Bildschirm des Wahlhelfer und des Wahlbeobachter angezeigt.
+
+Während der Abstimmung halten der Wahlhelfer und der Wahlbeobachter eine Verbindung zum Vote-Service offen, damit Daten gepusht werden können.
 
 
 ## Abstimmung im Client
 
-Der Client überprüft mit dem öffentlichen Hauptschlüssel die Signatur des öffentlichen Poll-Key. Anschließend wird mit dem öffentlichen Poll-Key die Stimme verschlüsselt.
+Die Clients ziehen die öffentlichen Schlüssel des Wahlhelfers und des Wahlbeobachters und zeigen eine grafische Darstellung auf ihrem Bildschirm an. Gleichzeitig wird die gleiche Darstellung auf dem Projektor angezeigt. Der Client ist angehalten, die Darstellungen zu vergleichen. Anschließend verschlüsselt er seine Stimme zusammen mit der poll_id mit den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters. Dieser verschlüsselte Stimmzettel wird an den Vote-Service gesendet.
 
-Das Request-Body ist fast wie bisher.
-
-https://github.com/OpenSlides/OpenSlides/wiki/poll.vote
-
-Der Key `value` wird verschlüsselt. Die anderen Keys sind im Klartext.
-
-In das verschlüsselten `value`-object wird ein vom Client zufällig
-gewähltes Token geschrieben. Dieses muss der Client zur späteren Verifizierung auf irgendeine Art
-vorhalten - der einfachste Weg ist die simple Speicherung im Arbeitsspeicher, andere Möglichkeiten
-wären der Download als Datei oder die Verschlüsselung mittels eines extra Passworts.
-
-Der Request-Body ist beispielsweise:
+Der Request-Body an den Vote-Service ist beispielsweise:
 
     {
         id: Id; // poll_id
@@ -67,20 +46,15 @@ Der Request-Body ist beispielsweise:
             // pollmethod not in (Y, N)
             votes: {<option_id>: 'Y' | 'N' | 'A'} | 'Y' | 'N' | 'A';
             
-            token: string; // Zufällige Zeichenfolge, die nur der Client kennt.
+            poll_id: id
         }))
     }
 
 
-Der Client schickt den Request an den vote-service.
 
+## Validierung und Speichern durch den Vote-Service
 
-## Validierung und Speichern durch Collector
-
-Der vote-service zieht aus der auth-session die User-Id, schaut, dass der Nutzer
-anwesend ist, überprüft, dass der Request-User für den Vote-User
-abstimmen darf (Stimm-Delegierung) und der Vote-User in einer Gruppe
-ist, die abstimmen darf.
+Der vote-service prüft wie bisher, dass der Nutzer authentifiziert ist und abstimmen darf.
 
 Anschließend speichert er im Vote-Backend (Redis oder Postgres) sowohl die
 verschlüsselte Stimme als auch die Information, dass der Nutzer
@@ -93,44 +67,46 @@ sichergestellt, dass der Nutzer vorher noch nicht abgestimmt hat und die Abstimm
 Das OpenSlides-Backend sendet am Ende der Abstimmung ein Signal an den vote-service.
 
 Der vote-service lädt alle verschlüsselten Stimmen aus dem Backend
-(postgres/redis) und sendet diese an den decrypter.
+(postgres/redis) und pusht diese an den Wahlhelfer zusammen mit der poll_id.
 
 
-## Entschlüsseln der Ergebnisse
+## Entschlüsseln der Stimmen durch den Wahlhelfer
 
-Der decrypter entschlüsselt die Stimmen.
+Der Wahlhelfer kontrolliert, ob ihm zu der poll_id bereits Daten vorliegen. Wenn ja, werden diese zurückgegeben. Anderenfalls werden die Daten berechnet.
 
-Kann eine Stimme nicht entschlüsselt werden, so wird als Platzhalter eine Fake-Stimme eingefügt, die
-die Fehlermeldung enthält, dass die Stimme nicht entschlüsselt werden konnte.
+Hierfür hasht er alle verschlüsselten Stimmen. Anschließend werden die Stimmen entschlüsselt und in eine zufällige Reihenfolge gebracht.
 
-Über alle eingegangenen Stimmen wird ein Hash gebildet. Beim ersten Request zu einer poll_id wird
-dieser Hash gespeichert. Bei allen weiteren Requests wird der Hash mit dem bereits gespeicherten
-Hash verglichen. Stimmt er nicht überein, dann wurden andere Daten gesendet und das Request wird
-abgewiesen.
 
-Anschließend wird die Reihenfolge der
-Stimmen zufällig getauscht. Die Liste der entschlüsselten Stimmen
-wird an den vote-service zurückgegeben. Zum Beispiel:
+Enthält die entschlüsselte Stimme eine poll_id, die nicht mit der vom vote-service übergebenen poll_id übereinstimmt, wird diese nicht in die Liste der entschlüsselten Stimmen aufgenommen. Das selbe kann passieren, wenn die Stimme technisch nicht entschlüsselt werden kann.
 
-    [{
-        "votes": "Y",
-        "token": "abc",
-    },{
-        "votes": "N",
-        "token": "123",
-    }]
+Die Liste der Hashes und die Liste der entschlüsselten Stimmen wird aneinandergefügt und zusammen signiert.
 
-Die Liste der Werte wird mit dem Hauptschlüssel signiert und die
-Signatur mit zurückgegeben. Zusätzlich wird ein Mapping an invaliden Stimmen vom Index der Stimme in
-der Vote-Liste zu der entsprechenden Fehlermeldung mitgegeben.
+Zuletzt werden die Daten zusammen mit der Signatur unter der poll_id gespeichert und an den Vote-Service zurückgegeben.
+
+
+## Entschlüsseln der Stimmen durch den Wahlbeobachter
+
+Der Wahlhelfer gibt die Daten des Wahlhelfers an den Wahlbeobachter weiter. Außerdem wird die poll_id und die verschlüsselten Stimmen übergeben.
+
+Der Wahlbeobachter führt die selben Schritte wie der Wahlhelfer durch. Anstatt die entschlüsselten Stimmen in eine zufällige Reihenfolge zu bringen, wird überprüft, dass jede entschlüsselte Stimme in dem Datenpaket des Wahlhelfers vorhanden ist.
+
+Zuetzt wird eine weitere Signatur über die Daten des Wahlhelfers gebildet und alle Daten gemeinsam an den Vote-Service zurückgegeben. Dieser erhält daher die folgenden Daten:
+
+  {
+    hash_liste: Liste der hashes aller verschlüsselten Stimmzettel,
+    entschlüsselte_stimmen: Liste aller entschlüsselten Stimmen, die entschlüsselt werden konnten und die passende poll_id hatten,
+    signatur_wahlhelfer: Die Signatur des Wahlhelfers,
+    signatur_wahlbeobachter: Die Signatur des Wahlbeobachters
+  }
+
+Durch die zufällige Reihenfolge der entschlüsselten Stimmen kann kein Zusammenhang zwischen einem Hash und der entsprechenden entschlüsselten Stimme gebildet werden.
+
 
 ## Auswerten der Abstimmung
 
 Der Vote-Service leitet das Ergebnis an das Backend weiter.
 
-Das Backend wertet das Ergebnis aus. Es wird zusätzlich im Datastore
-der signierte Datenblob vom Vote-Decrypt-Service nebst der Signatur
-gespeichert. Dieser Blob wird mit der Poll veröffentlicht.
+Das Backend wertet das Ergebnis aus. Zusätzlich zu der Auswertung wird das doppelt signierte Datenpaket gespeichert. Bei veröffentlichung der Wahl werden die Daten im Original an alle Wahlberchtigten verteilt.
 
 
 ## Löschen der Abstimmung im Vote-Service
@@ -139,10 +115,10 @@ Das OpenSlides-Backend sendet nach dem erfolgreichen Speichern der Daten im Data
 
 Der vote-service löscht hieraufhin alle Informationen zur Abstimmung (die verschlüsselten Stimmen) aus dem Vote-Backend.
 
-Der decrypter löscht hieraufhin den Poll-Key und den oben angelegten Hash. Anschließend ist der Decrypter nicht mehr in der Lage, Stimmen für diese Abstimmung zu entschlüsseln.
+Der vote-service informiert den Wahlhelfer und den Wahlbeobachter über das erfolgreiche Speichern der Daten. Diese löschen daraufhin alle Daten inklusive ihrer geheimen Schlüssel.
 
-Es ist unschädlich, wenn der Poll-Key sich in einem Backup befindet und daher nicht endgültig gelöscht werden kann. Wichtig ist nur, dass der Decrypter nach einem Clear-Request keinen Zugriff mehr auf den poll-key hat. Der richtige Begriff ist daher nicht "löschen" sondern "sperren".
 
+###### Ab hier TODO ######
 
 ## Überprüfung durch die Clients
 
