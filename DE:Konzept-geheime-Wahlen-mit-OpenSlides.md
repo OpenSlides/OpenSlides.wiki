@@ -22,6 +22,7 @@ Der verschlüsselte Wahlzettel besteht aus der Stimme des Nutzers ("ja, "Nein" o
 
 Dem Wahlhelfer und dem Wahlbeobachter wird mitgeteilt, die Stimmen welcher poll_id sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere poll_id, so wird dieser nicht entschlüsselt. Der Wahlhelfer und der Wahlbeobachter merken sich das Ergebnis zu einer poll_id. Werden sie mit der selben poll_id erneut aufgerufen geben sie das selbe ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
 
+
 ## Vor der Abstimmung
 
 Vor der Abstimmung wird ein Wahlhelfer und ein Wahlbeobachter bestimmt. Diese können vom Wahlleiter bestimmt, durch das Gremium gewählt oder auf einen anderen Weg festgelegt werden. Diese laden den entsprechenden WebAssembly-Code und generieren darüber ihr Schlüsselpaar. Der öffentliche Schlüssel wird an das Backend gesandt und über die in OpenSlides üblichen Wege in die Datenbank gespeichert und über den Autoupdate-Service an alle Wahlberechtigten verteilt. Während der Abstimmung wird der generierte öffentliche Schlüssel auf dem Bildschirm des Wahlhelfer und des Wahlbeobachter angezeigt.
@@ -118,64 +119,48 @@ Der vote-service löscht hieraufhin alle Informationen zur Abstimmung (die versc
 Der vote-service informiert den Wahlhelfer und den Wahlbeobachter über das erfolgreiche Speichern der Daten. Diese löschen daraufhin alle Daten inklusive ihrer geheimen Schlüssel.
 
 
-###### Ab hier TODO ######
-
 ## Überprüfung durch die Clients
 
-Die Clients erhalten nun die signierte Liste der Abstimmungsergebnisse. Sie überprüfen mit dem
-öffentlichen Hauptschlüssel, ob die Daten verändert wurden. Da der Client sein Token kennt,
-überprüft er, ob er seine Stimme in der Liste finden kann und ob diese richtig ist. Außerdem überprüft er,
-ob die Anzahl der Stimmen in der Liste richtig ist. Hierfür muss der Client während der Abstimmung
-wissen, wie viele User stimmberechtigt waren.
+Die Wahlberechtigten erhalten über den Autoupdate-Service die signierten Daten. Sie überprüfen mit den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters, dass die signaturen stimmen. Anschließend wird die Liste der hashes durchgegangen und überprüft, dass der eigene verschlüsselte Stimmzettel vorhanden ist.
 
 Optional kann der Client die signierte Abstimmungsliste durch eine externe Software überprüfen. Hierdurch wird sichergestellt, das der OpenSlides-Client nicht manipuliert wurde.
 
 
-# Kommunikation zwischen Collector und Decrypter
+# Setup
 
-Die Kommunikation zwischen vote-service und dem decrypter passiert über gRPC.
+Der Code des Wahlhelfers, des Wahlbeobachters und der Code zum abgeben und überprüfen der Stimmen wird als WebAssembly-Modul zur Verfügung gestellt. Es braucht daher abgesehen von OpenSlides keine weitere Server-Infrastruktur. Die entsprechenden Module werden bei bedarf durch den OpenSlides-Client geladen.
 
-Hierbei kann optional sichergestellt werden, dass kein Man-in-the-middle-Angriff passiert und nur berechtigte Services miteinander kommunizieren. Dies ist jedoch außerhalb des vorliegenden Konzepts und wird über entsprechende Firewall-Regeln bzw. TLS-Zertifikate sichergestellt.
+Optional wird eine versionierte Wahlsoftware über sichere Kanäle ausgeliefert, welche jedoch intern den selben WebAssembly-Code ausführen.
 
-
-# Setup des decrypters
-
-Das Setup eines decrypters ist möglichst einfach. Es wird keine Datenbank benötigt. Die wenigen Daten, die gespeichert werden müssen, werden direkt auf der Festplatte abgelegt. Dies sind pro Poll der Poll-Key zusammen mit dem Entschlüsselungs-Hash.
-
-Alternativ zum Speichern der Daten auf der Festplatte wird es auch möglich sein die Daten in eine Postgres-Datenbank zu speichern.
-
-Der Vote-Decrypt-Service kann so betrieben werden, dass er nur Requests vom Vote-Service/OpenSlides-Server annimmt. Über entsprechende Firewall-Einstellungen können alle anderen IPs gesperrt werden. Auf diese Weise besteht ein hoher Schutz gegen DDoS- und andere Angriffe.
+Ein besonderes Setup für das Konzept ist daher nicht erforderlich.
 
 
 # Angriffszenarien
 
-Die Sicherheit basiert auf der Annahme, dass der Admin des
-Vote-Service und der Admin des decrypters nicht
-zusammenarbeiten.
+Die Sicherheit basiert auf der Annahme, dass der Admin von OpenSlides nicht mit dem Wahlhelfer oder den Wahlbeobachter zusammenarbeitet, insbesondere der Admin von OpenSlides keinen Zugriff auf die Computer des Wahlhelfers und des Wahlbeobachters hat.
 
-Der Admin des decrypters kennt die Reihenfole, in der die
-Stimmen abgegeben wurden. Er weiß aber nicht, welche Nutzer wann
-abgestimmt hat. Der Admin des Vote-Service kennt die Reihenfolge,
-in der die Nutzer abgestimmt haben, kann aber die unverschlüsselten
-Stimmen nicht den Nutzern zuordnen. Insbesondere kann er die
-entschlüsselte Stimme nicht neu verschlüsseln um sie mit den gespeicherten verschlüsselten Stimmen zu vergleichen. Wenn er die entschlüsselten Stimmen neu verschlüsselt entstehen anderer Datenblobs.
+Der OpenSlides-Admin kennt die zuordnung der verschlüsselten Stimmen zu den wahlberechtigten Personen. Der Wahlhelfer und der Wahlbeobachter kennen die entschlüsselte Stimme zu der jeweiligen verschlüsselten Stimme. Solange die Beteiligten nicht zusammenarbeiten, kann die entschlüsselte Stimme keinem Wahlberechtigten zugeordnet werden.
 
-Keiner der Admins kann eine Stimme entfernen, verändern oder
-hinzufügen. Dies würde bei der Auswertung durch die Clients auffallen.
+Würde der OpenSlides-Admin eine Stimme entfernen oder ersetzen, so würde der Wahlhelfer den Hash der Stimme nicht in den Briefumschlag aufnehmen. Hierdurch würde dem betroffenen Client auffallen, dass die eigene Stimme nicht entschlüsselt wurde.
 
-Der Vote-Service-Admin hat nicht die Möglichkeit jedem User
+Würde der OpenSlides-Admin Stimmen hinzufügen, so würde auffallen, dass es mehr Stimmen wie Stimmberechtigte gibt.
+
+Würde der Wahlhelfer Stimmen hinzufügen, verändern der entfernen, so würde dies dem Wahlbeobachter auffallen, dass das Ergebnis des Wahlhelfers nicht mit den verschlüsselten Stimmen übereinstimmt.
+
+Der OpenSlides-Admin hat nicht die Möglichkeit jedem User
 unterschiedliche Daten anzuzeigen (jeder Nutzer wird seine korrekte
 Stimme angezeigt, aber alle anderen Stimmen sind manipuliert), weil
-dann die Signatur fehlschlagen würde. Der decrypter
-gibt nur einen Datensatz zurück, weshalb dieser ebenfalls Nutzern
-nicht unterschiedliche Daten geben kann.
+dann die Signaturprüfung fehlschlagen würde.
 
-Der Vote-Service-Admin kann keinen angepassten JS-Code an die Clients
+Der OpenSlides-Admin kann keinen manipulierten  JS-Code, bzw. WebAssembly-Code an die Clients
 ausliefern, der die Signatur falsch prüft, da die Clients den
 Datenblob auch manuell prüfen können. Entweder im Terminal oder über
 einen externen Service.
 
-Mögliche Angriffe sind folgende:
+
+Im folgenden werden verschiedene Angriffsmöglichkteiten besprochen:
+
+##### TODO Ab hier
 
 
 ## Vote-Service-Admin betreibt eigenen Vote-Decrypt-Service
