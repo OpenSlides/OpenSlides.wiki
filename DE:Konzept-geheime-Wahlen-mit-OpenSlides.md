@@ -157,22 +157,19 @@ ausliefern, der die Signatur falsch prüft, da die Clients den
 Datenblob auch manuell prüfen können. Entweder im Terminal oder über
 einen externen Service.
 
-
 Im folgenden werden verschiedene Angriffsmöglichkteiten besprochen:
 
-##### TODO Ab hier
 
+## Der OpenSlides-Admin führt den Code des Wahlhelfers und/oder Wahlbeobachters selbst aus
 
-## Vote-Service-Admin betreibt eigenen Vote-Decrypt-Service
+Der OpenSlides-Admin kann selbst die Rolle des Wahlhelfers oder des Wahlbeobachters übernehmen. Er erzeugt öffentliche Schlüssel und verteilt diese an die Clients.
 
-Der Vote-Service-Admin betreibt illegal seinen eigenen decrypter und verteilt seinen eigenen öffentlichen Hauptschlüssel des falschen decrypters.
-
-Dieser Angriff fällt auf, wenn die Clients die Signatur des Hauptschlüssels über eine sichere Quelle überprüfen.
+Dieser Angriff fällt auf, wenn die Clients und der richtige Wahlhelfer und Wahlbeobachter die grafische Darstellung der öffentlichen Schlüssel überprüfen. Da der OpenSlides-Admin nicht den gleichen geheimen Schlüssel wie der Wahlhelfer und der Wahlbeobachter erzeugen kann, unterscheidet sich die grafische Darstellung auf den Bildschrimen von Wahlhelfer und Wahlbeobachter von der Darstellung auf dem Projektor.
 
 
 ## Manipulierte Client-Software
 
-Der Vote-Service-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimme (oder mit einem Schlüssel des Vote-Admins) aber zusätzlich noch an eine andere URL.
+Der OpenSlides-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimme (oder mit einem Schlüssel des OpenSlides-Admins) aber zusätzlich noch an eine andere URL.
 
 Mit dem Angriff wird die Wahl nicht manipuliert. Der Admin erfährt jedoch, wie welcher Nutzer abgestimmt hat.
 
@@ -183,25 +180,25 @@ Eine Lösung wäre, dass wir für das Voting eine abgeschlossene App/Browser-Plu
 
 ## Falsche Anzahl der Wahlberechtigten 
 
-Bei größeren Veranstaltungen könnte der Vote-Service-Admin gegenüber den Nutzern behaupten, dass mehr Leute stimmberechtigt sind. Zum Beispiel behauptet er, dass 100 Personen stimmberechtigt sind, obwohl es tatsächlich nur 80 sind. Die 20 Differenzstimmen kann nun der Admin selbst abgeben.
+Bei größeren Veranstaltungen könnte der OpenSlides-Admin gegenüber den Nutzern behaupten, dass mehr Leute stimmberechtigt sind. Zum Beispiel behauptet er, dass 100 Personen stimmberechtigt sind, obwohl es tatsächlich nur 80 sind. Die 20 Differenzstimmen kann nun der Admin selbst abgeben.
 
-Nach der oben beschriebenen Überprüfung durch die Clients fällt dies nicht auf. Der Angriff fällt nur auf, wenn ein Nutzer weiß, dass es (nach der Satzung) nur 80 Delegierte hätte geben dürfen, aber 100 Stimmen abgegeben wurden.
+Nach der oben beschriebenen Überprüfung durch die Clients fällt dies nicht auf. Der Angriff fällt nur auf, wenn ein Nutzer weiß, dass es (nach der Satzung) nur 80 Delegierte hätte geben dürfen, aber 100 Stimmen abgegeben wurden. Aus diesem Grund ist es wichtig das Wählerverzeichnis zu veröffentlichen oder zumindest einer vertrauenswürdigen Person zugriff hierauf zu geben.
 
 
 ## Abstimmen für Nichtwähler
 
-Der Vote-Service-Admin könnte beim Beenden einer Wahl für alle Nicht-Wähler eine Stimme abgeben. Der Angriff funktioniert nur für Nicht-Wähler, die auf Anwesend gesetzt sind.
+Der OpenSlides-Admin könnte beim Beenden einer Wahl für alle Nicht-Wähler eine Stimme abgeben. Der Angriff funktioniert nur für Nicht-Wähler, die auf Anwesend gesetzt sind.
 
 Dieser Angriff fällt nur auf, wenn Nutzer später beweisen könnten, dass sie nicht abgestimmt haben. Dies dürfte sehr schwierig sein.
 
 
 ## Abfangen und einzelnes Entschlüsseln der Stimmen
 
-Der Admin kann bei einer Person herausfinden, wie diese abgestimmt hat, wenn er dafür in Kauf nimmt, dass die Abstimmung ungültig wird. Er sendet dafür die eine Stimme an zur Entschlüsselung an den Decrypt-Service. Dieser entschlüsselt die Stimme. Da es nur eine Stimme gibt, kann die Reihenfolge nicht geändert werden und der Admin erfährt, wie diese eine Stimme unverschlüsselt aussieht.
+Der Admin kann bei einer Person herausfinden, wie diese abgestimmt hat, wenn er dafür in Kauf nimmt, dass die Abstimmung ungültig wird. Er sendet dafür die eine Stimme zur Entschlüsselung an den Wahlhelfer. Dieser entschlüsselt die Stimme. Da es nur eine Stimme gibt, kann die Reihenfolge nicht geändert werden und der Admin erfährt, wie diese eine Stimme unverschlüsselt aussieht.
 
-Allerdings kann der Admin anschließend die anderen Stimme nicht mehr entschlüsseln, da dies zu einem anderen Entschlüsselungs-Hash führen würde. Insbesondere kann er die anderen Stimmen nicht unter einer anderen poll_id an den decrypter senden, da dann die Stimmen mit einem anderen Poll_key verschlüsselt sind.
+Allerdings kann der Admin anschließend die anderen Stimme nicht mehr entschlüsseln, da der Wahlhelfer für die gleiche poll_id immer die gleichen Daten zurückliefert. Der OpenSlides-Admin kann auch keine andere poll_id verwenden, da der Wahlhelfer eine Stimme nur entschlüsselt, wenn die poll_id in der verschlüsselten Stimme mit der angefragten poll_id identisch ist.
 
-Der Angriff kann nicht dadurch abgewehrt werden, dass der Vote-Decrypt-Service die Stimmen nur dann entschlüsselt, wenn mindestens X Stimmen übergeben werden. Denn der OpenSlides-Admin kann ohne Probleme X Fake-Stimmen erstellen und mit dem öffentlichen poll_key verschlüsseln. Wenn er die Fake-Stimmen und die eine User-Stimme übersendet und entschlüsseln lässt, dann kann er in der Rückgabeliste ohne Probleme seine eigenen Stimmen aussortieren und erhält nur die User-Stimme.
+Der Angriff kann nicht dadurch abgewehrt werden, dass der Vote-Decrypt-Service die Stimmen nur dann entschlüsselt, wenn mindestens N Stimmen übergeben werden. Denn der OpenSlides-Admin kann ohne Probleme N Fake-Stimmen erstellen. Wenn er die Fake-Stimmen und die eine User-Stimme übersendet und entschlüsseln lässt, dann kann er in der Rückgabeliste ohne Probleme die Fake-Stimmen erkennen und aussortieren. So erhält er die User-Stimme.
 
 Eine Verteidigung gegen diesen Angriff existiert noch nicht.
 
@@ -212,6 +209,10 @@ Die Performance währned einer Abstimmung ist identisch wie der aktuelle
 Vote-Service.
 
 Erst am Ende einer Abstimmung müssen die Einzelstimmen entschlüsselt werden.
+
+
+###### TODO
+
 
 
 # Interface der Services
