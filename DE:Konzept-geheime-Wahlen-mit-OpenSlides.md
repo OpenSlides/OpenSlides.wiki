@@ -87,9 +87,11 @@ Zuletzt werden die Daten zusammen mit der Signatur unter der poll_id gespeichert
 
 ## Entschlüsseln der Stimmen durch den Wahlbeobachter
 
-Der Wahlhelfer gibt die Daten des Wahlhelfers an den Wahlbeobachter weiter. Außerdem wird die poll_id und die verschlüsselten Stimmen übergeben.
+Der Vote-Service gibt die Daten des Wahlhelfers an den Wahlbeobachter weiter. Außerdem wird die poll_id und die verschlüsselten Stimmen übergeben.
 
 Der Wahlbeobachter führt die selben Schritte wie der Wahlhelfer durch. Anstatt die entschlüsselten Stimmen in eine zufällige Reihenfolge zu bringen, wird überprüft, dass jede entschlüsselte Stimme in dem Datenpaket des Wahlhelfers vorhanden ist.
+
+Wie auch der Wahlhelfer, speichert der Wahlbeobachter das Ergebnis für eine poll_id und gibt bei einem erneuten Aufruf der selben poll_id das selbe ergebnis zurück.
 
 Zuetzt wird eine weitere Signatur über die Daten des Wahlhelfers gebildet und alle Daten gemeinsam an den Vote-Service zurückgegeben. Dieser erhält daher die folgenden Daten:
 
@@ -117,6 +119,8 @@ Das OpenSlides-Backend sendet nach dem erfolgreichen Speichern der Daten im Data
 Der vote-service löscht hieraufhin alle Informationen zur Abstimmung (die verschlüsselten Stimmen) aus dem Vote-Backend.
 
 Der vote-service informiert den Wahlhelfer und den Wahlbeobachter über das erfolgreiche Speichern der Daten. Diese löschen daraufhin alle Daten inklusive ihrer geheimen Schlüssel.
+
+Beim Löschen der Daten im Wahlhelfer und Wahlbeobachter muss sichergestellt werden, dass für die gleiche poll_id nicht unterschiedliche Stimmen entschlüsselt werden können. Aktuell wird dies dadurch sichergestellt, dass beim Beenden einer Wahl das Schlüsselpaar gelöscht wird und es somit unmöglich ist, die Stimmenzettel erneut zu entschlüsseln. Es ist möglich, dass in einer zukünftigen Version das Schlüsselpaar nicht nach jeder Wahl gelöscht wird, sondern für mehrere Wahlen verwendet werden kann. In diesmem Fall müssen sich der Wahlhelfer und der Wahlbeobachter für den gesamten Lebenszeitraum des Schlüssels merken, zu welchen poll_ids sie bereits Daten entschlüsselt haben.
 
 
 ## Überprüfung durch die Clients
@@ -203,6 +207,11 @@ Der Angriff kann nicht dadurch abgewehrt werden, dass der Vote-Decrypt-Service d
 Eine Verteidigung gegen diesen Angriff existiert noch nicht.
 
 
+## Senden unterschiedlicher Daten an den Wahlhelfer und den Wahlbeobachter
+
+Der OpenSlides-Admin könnte manipulierte Daten an den Wahlbeobachter schicken, nachdem er die richtigen Daten vom Wahlhelfer erhalten hat. Da es aufwendig wäre dem Wahlbeobachter mitzuteilen, wer der echte Wahlhelfer ist, kann der Wahlbeobachter die Signatur des Wahlhelfers nicht sicher überprüfen. Da jedoch der Wahlbeobachter für die selbe poll_id immer die selben Daten zurückgibt, können zu einer poll_id nur einmal manipulierte Daten an den Wahlbeobachter gesandt werden, was zu einer ungültigen Wahl führen würde.
+
+
 # Performance
 
 Die Performance währned einer Abstimmung ist identisch wie der aktuelle
@@ -211,29 +220,76 @@ Vote-Service.
 Erst am Ende einer Abstimmung müssen die Einzelstimmen entschlüsselt werden.
 
 
-###### TODO
+
+# Interface von Wahlhelfer, Wahlbeobachter und Wahlberchtigten.
+
+Wahlhelfer, Wahlbeobachter sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
 
+## Gemeinsame Funktionen von Wahlhelfer und Wahlbeobachter
 
-# Interface der Services
+### `init`
 
-Der decrypter hat drei URLs. Alle urls werden nur vom Vote-Service aufgerufen, es ist aber unkritisch, wenn
-jemand anderes diese aufruft. Alle urls sind idempotent.
+Initialisiert die Daten des Wahlhelfers. Insbesondere wird ein neuer geheimer Schlüssel erzeugt.
 
-## vote-start
-
-Erzeugt einen asymmetrischen Poll-Key und gibt den öffentlichen Key zurück.
+Ist die Komonente bereits initialisiert, wird ein Fehler zurückgegeben.
 
 
-## vote-results
+### `deinit`
 
-Nimmt eine Liste von verschlüsselten Stimmen entgegen und gibt diese
-entschlüsselt in zufälliger Reihenfolge zurück. Speichert den Hash und stellt sicher, dass dieser bei weiteren Requests nicht unterschiedlic hist.
+Setzt alle Daten zurück. Anschließend kann mit Init ein neuer Schlüssel erzeugt werden.
 
 
-## vote-clear
+### `public_key`
 
-Löscht alle Daten zu einer Poll
+Gibt den öffentlichen Schlüssel zurück.
+
+Gibt einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde.
+
+
+## Wahlhelfer
+
+### `count`
+
+Erhält die poll_id und die verschlüsselten Stimmen. 
+
+Gibt die entschlüsselte Wahl (Hash Liste und entschlüsselte Stimmen) sowie eine Signatur zurück.
+
+Gibt insbesondere dann einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde oder wenn `count` mit einer anderen `poll_id` aufgerufen wurde. In einer zukünftigen Version könnte der Wahlhelfer in der Lage sein, mehrere poll_ids zu verwalten.
+
+
+## Wahlbeobachter
+
+### `audit`
+
+Erhält die poll_id, die verschlüsselten Stimmen sowie die Daten des Wahlhelfers.
+
+Gibt die Daten des Wahlhelfers sowie eine weitere Signatur zurück.
+
+Gibt insbesondere dann einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde oder wenn `count` mit einer anderen `poll_id` aufgerufen wurde. In einer zukünftigen Version könnte der Wahlhelfer in der Lage sein, mehrere poll_ids zu verwalten.
+
+
+## Wahlberechtigter
+
+### `visualize_key`
+
+Erwartet einen öffentlichen Schlüssel des Wahlbeobachters oder des Wahlhelfers und gibt eine SVG Grafik zurück, welche den Schlüssel darstellt.
+
+
+### `vote`
+
+Erwartet die öffentlichen Schlüssel des Wahlbeobachters und des Wahlhelfers sowie die poll_id und die zu verschlüsselnde Stimme.
+
+Gibt die verschlüsselte Stimme zurück.
+
+
+### `get_votes`
+
+Erwartet die öffentlichen Schlüssel des Wahlbeobachters und des Wahlhelfers sowie die Rückgabedaten des Wahlbeobachters. Optional kann die (eigene) verschlüsselte Stimme übergeben werden.
+
+Gibt alle entschlüsselten Stimmen zurück sowie die Anzahl der Abgegeben Stimmen. Die Anzahl der entschlüsselten Stimmen kann unterschiedlich sein, wenn ungültig verschlüsselte Stimmen abgegeben wurden oder Stimmen mit einer falschen poll_id abgegeben wurden.
+
+Gibt insbesondere einen Fehler zurück, wenn eine der Signaturen nicht passt oder wenn der hash der optional übergebenen verschlüsselten Stimmen nicht in der Hash Liste ist.
 
 
 # Kryptograhie
@@ -241,35 +297,40 @@ Löscht alle Daten zu einer Poll
 Folgende kryptografischen Operationen sind erforderlich:
 
 
-## Hauptschlüssel
+## Schlüssel bon Wahlhelfer und Wahlbeobachter
 
-Der asynchrone Hauptschlüssel wird nur zum Signieren verwendet. Er muss vom Decrypter nur gelesen werden. Für ein einfaches Setup sollte jedoch ein Tool angeboten werden, um den Schlüssel zu erstellen. Der Hauptschlüssel sollte sicher genug sein, dass er für einen längeren Zeitraum nicht ausgewechselt werden muss. 
+Bei den asynchone Schlüsseln von Wahlhelfer und Wahlbeobachter handelt es sich bei der aktuellen Implemntierung um Schlüssel nach dem Ed25519 verfahren ([rfc8032](https://datatracker.ietf.org/doc/html/rfc8032)).
 
-Theoretisch kann - wenn gerade keine Abstimmung läuft - der Hauptschlüssel ausgetauscht werden. Da der Fingerprint des öffentlichen Schlüssels an die Clients verteilt werden muss, sollte dies nur überlegt passieren.
+Mit diesen wird die Signatur der entsprechenden Komponente erzeugt sowie die Signatur überprüft.
 
-
-## Poll-Keys
-
-Die Poll-Keys werden pro Abstimmung erstellt. Dies passiert beim Starten einer Abstimmung. Zu diesem Zeitpunkt gibt es (solange nicht parallel andere Veranstaltungen laufen) keine hohe CPU last. Das Erstellen sollte jedoch nur wenige 100 Millisekunden dauern, damit der Poll-Manager auf den Response nicht lange warten muss.
-
-Die Poll-Keys werden nur zum Verschlüsseln verwendet.
+Aus einem Ed25519 Schlüssel lässt sich ein x25519 Schlüssel berechnen, der zum Verschlüsseln der Stimmen bzw. zum entschlüsseln verwenden lässt.
 
 
 ## Verschlüsseln der Votes
 
 Die Votes haben eine unbestimmte Größe. In den meisten Fällen sollte es unter 100 Byte sein. Das System sollte jedoch mit 1kb großen Stimmen keine Performanceprobleme bekommen.
 
-Das Verschlüsselungsverfahren muss sicherstellen, dass die verschlüsselten Daten nicht verändert wurden, da die Daten über den (potenziell bösen) OpenSlides-Admin an den Decrypter gesandt werden und nicht weiter signiert sind. Ein HMAC ist daher erforderlich.
+Das Verschlüsselungsverfahren muss sicherstellen, dass die verschlüsselten Daten nicht verändert wurden, da die Daten über den (potenziell bösen) OpenSlides-Admin an den Wahlhelfer und Wahlbeobachter gesandt werden und nicht weiter signiert sind. Ein HMAC ist daher erforderlich.
 
 Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gleichen Daten unterschiedliche verschlüsselte Daten entstehen. Der OpenSlides-Admin kennt am Ende einer Abstimmung sowohl die verschlüsselten Einzellstimmen als auch die entschlüsselten Einzelstimmen. Es darf ihm nicht möglich sein durch erneutes verschlüsseln der Einzelstimmen den Klartext einer Stimme der verschlüsselten Stimme zuzuordnen. Es muss daher eine `probabilistic encryption` verwendet werden.
 
 Die Verschlüsselung passiert verteilt in jedem Client. Die Geschwindigkeit beim Verschlüsseln sollte daher keine Rolle spielen.
 
-Die Entschlüsselung passiert in einem Request. Grundsätzlich sind es gleichviele Einzelstimmen. Eine Parallelisierung sollte (auf die Anzahl der CPU-Kerne) möglich sein. Ein solcher Request ist zwar nicht zeitkritisch, sollte jedoch nicht mehr als ein paar Sekunden dauern. Während dem Request dürfte es keine weiteren Anfragen an den Decrypter geben.
+Die Entschlüsselung aller Stimmen passiert in einem Durchgang beim Wahlhelfer und beim Wahlbeobachter. Ein solcher Durchgang ist zwar nicht zeitkritisch, sollte jedoch nicht mehr als ein paar Sekunden dauern.
 
 Die Besonderheit ist, dass nicht ein großer Datenblob entschlüsselt wird, sondern viele kleine. Bei einer hybriden Verschlüsselung müssen daher sehr viele AES-Schlüssel mit dem asymmetrischen Verfahren entschlüsselt werden. Das asymmetrische Verfahren sollte daher schnell sein.
 
+Die Stimme muss sowohl für den Wahlhelfer als auch für den Wahlbeobachter verschlüsselt werden. Es ist möglichst auszuschließen, dass ein Wahlberechtigter unterschiedliche Daten für den Wahlhelfer und den Wahlbeobachter verschlüsselt. Dies würde erst bei der Aktion des Wahlbeobachters auffallen, der dies nicht von einen Angriff des Wahlhelfers unterscheiden könnte und daher die Signatur verweigern würde.
 
-## Signieren 
+Für die aktuelle Implementierung wird wie folgt vorgegangen:
 
-Durch den Hauptschlüssel werden die öffentlichen Poll-Keys sowie die Liste aller Stimmen signiert. Dies passiert immer in nicht kritischen Momenten. Die Signatur des poll-keys muss nur für den Zeitraum der Abstimmung halten. Die Signatur für die Gesamtliste sollte jedoch für einen längeren Zeitraum die Echtheit beweisen können.
+1. Zunächst wird ein zufälliger AES128 Schlüssel erzeugt (zufällige 128bit) und die Stimme damit verschlüsselt. Als Blockmode wird GCM verwendet, wobei ein statischer (nicht zufälliger) nonce verwendet wird, da der AES-Key nur ein einziges Mal verwendet wird.
+2. Anschließend wird nach dem dem X25519 verfahren sowohl für den öffentlichen Schlüssel des Wahlhelfers als auch für den öffentlichen Schlüssel des Wahlbeobachters mit einem jeweils zufällig erzeugten Schlüssel ein "shared secred" erzeugt.
+3. Den beiden so erzeugten "shared secreds" werden jeweils für den Wahlhelfer und den Wahlbeobachter mit HKDF und SHA256 ein geheimer AES-Schlüssel erzeugt.
+4. Mit diesen beiden Schlüsseln wird mit AES256 der in Schritt 1 erzeugte Schlüssel verschlüsselt.
+
+In Schritt 1 wird AES128 gewählt, da dieses einen 128bit Schlüssel verwendet. Für die kurzen Nachrichten (ca 100. byte bis 1.000 byte) ist dies mehr als ausreichend. Der Vorteil ist jedoch, dass jede Variante von AES immer eine blocklänge von 128 bit verwendet. Ein AES128 Schlüssel kann daher in Schritt 4 direkt verschlüsselt werden, ohne dass es einen Blockmode braucht.
+
+Durch dieses Verfahren werden die Daten für den Wahlbeobachter und für den Wahlhelfer gemeinsam verschlüsselt. Es ist dem Wahlberechtigten nicht möglich, unterschiedliche Daten zu verwenden. Durch das GCM verfahren in Schritt 1 wird die Authentizität der Daten sichergestellt.
+
+Die verschlüsselten Daten enthalten die beiden zufällig erzeugten öffentlichen Schlüssel aus Schritt 2, die zwei in Schritt 4 verschlüsselten Schlüssel sowie die in Schritt 1 verschlüsselten Daten nebst dem GCM-Tag.
