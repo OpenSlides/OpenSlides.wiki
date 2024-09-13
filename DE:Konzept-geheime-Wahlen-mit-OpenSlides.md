@@ -8,6 +8,8 @@ Durch das Konzept wird ermöglichst, dass nur wahlberechtigte Personen eine Stim
 
 Die folgende Seite stellt den Stand des Konzeptes vom 13. September 2024 dar.
 
+[Schaubild-CryptoVoting_20240913.pdf](https://github.com/user-attachments/files/16996779/Schaubild-CryptoVoting_20240913.pdf)
+
 
 # 2. Das Konzept
 
