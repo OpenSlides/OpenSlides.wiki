@@ -324,13 +324,13 @@ Die Stimme muss sowohl für den Wahlhelfer als auch für den Wahlbeobachter vers
 
 Für die aktuelle Implementierung wird wie folgt vorgegangen:
 
-1. Zunächst wird ein zufälliger AES128 Schlüssel erzeugt (zufällige 128bit) und die Stimme damit verschlüsselt. Als Blockmode wird GCM verwendet, wobei ein statischer (nicht zufälliger) nonce verwendet wird, da der AES-Key nur ein einziges Mal verwendet wird.
-2. Anschließend wird nach dem dem X25519 verfahren sowohl für den öffentlichen Schlüssel des Wahlhelfers als auch für den öffentlichen Schlüssel des Wahlbeobachters mit einem jeweils zufällig erzeugten Schlüssel ein "shared secred" erzeugt.
-3. Den beiden so erzeugten "shared secreds" werden jeweils für den Wahlhelfer und den Wahlbeobachter mit HKDF und SHA256 ein geheimer AES-Schlüssel erzeugt.
+1. Zunächst wird ein zufälliger AES128 Schlüssel erzeugt (zufällige 128bit) und die Stimme damit verschlüsselt. Als Blockmode wird GCM verwendet, wobei ein statischer (nicht zufälliger) nonce verwendet wird. Da der AES-Key nur ein einziges Mal verwendet wird, ist ein statischer Noce unkritisch.
+2. Anschließend wird ein zufälliger und temporärer x25519 Schlüssel erzeugt. Mit diesen wird aus den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters jeweils ein "shared secred" erzeugt.
+3. Aus den beiden "shared secreds" werden für den Wahlhelfer und den Wahlbeobachter mit HKDF und SHA256 jeweils ein geheimer AES-Schlüssel erzeugt.
 4. Mit diesen beiden Schlüsseln wird mit AES256 der in Schritt 1 erzeugte Schlüssel verschlüsselt.
 
 In Schritt 1 wird AES128 gewählt, da dieses einen 128bit Schlüssel verwendet. Für die kurzen Nachrichten (ca 100. byte bis 1.000 byte) ist dies mehr als ausreichend. Der Vorteil ist jedoch, dass jede Variante von AES immer eine blocklänge von 128 bit verwendet. Ein AES128 Schlüssel kann daher in Schritt 4 direkt verschlüsselt werden, ohne dass es einen Blockmode braucht.
 
 Durch dieses Verfahren werden die Daten für den Wahlbeobachter und für den Wahlhelfer gemeinsam verschlüsselt. Es ist dem Wahlberechtigten nicht möglich, unterschiedliche Daten zu verwenden. Durch das GCM verfahren in Schritt 1 wird die Authentizität der Daten sichergestellt.
 
-Die verschlüsselten Daten enthalten die beiden zufällig erzeugten öffentlichen Schlüssel aus Schritt 2, die zwei in Schritt 4 verschlüsselten Schlüssel sowie die in Schritt 1 verschlüsselten Daten nebst dem GCM-Tag.
+Die verschlüsselten Daten enthalten den zufällig erzeugten öffentlichen Schlüssel aus Schritt 2 (32 byte), die beiden in Schritt 4 verschlüsselten Schlüssel (zwei mal 32 byte) sowie die in Schritt 1 verschlüsselten Daten (länge des Klartext) nebst dem GCM-Tag (16 byte). Die Chiffre ist daher immer 112 Byte länger als der Klartext.
