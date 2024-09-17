@@ -1,4 +1,4 @@
-All models are defined in the [models.yml](https://github.com/OpenSlides/openslides-backend/tree/main/global/meta/models.yml). Models are grouped in collections. A specific model consists of fields, which can hold arbitrary values.
+All models are defined in the [models.yml](https://github.com/OpenSlides/openslides-meta/blob/main/models.yml). Models are grouped in collections. A specific model consists of fields, which can hold arbitrary values.
 
 ## null values
 
@@ -7,7 +7,7 @@ Saving `null`/`undefined` (Javascript), `None` (Python), ... into a field delete
 ## Model fields
 - `collection`: E.g. `motion`. Holds all objects from the same type. Valid names must fully match `^([a-z]+|[a-z][a-z_]*[a-z])$`
 - `id`: Each model of a collection has a unique id. Valid ids must fully match `[1-9][0-9]*`
-- `field`: A model has fields. Valid fields must fully match `^[a-z][a-z0-9_]*$`
+- `field`: A model has fields. Valid fields must fully match `^[a-z][a-z0-9_]*$`. Field names may have up to 25 characters except some existing longer names.
 - `fqid` (full-qualified id): Identifies a specific model: `<collection>/<id>`
 - `fqfield`: (full-qualified field): Identifies a specific field of a specific model: `<collection>/<id>/<field>`
 - `collectionfield`: Identifies a "generic" field of a collection: `<collection>/<field>`
