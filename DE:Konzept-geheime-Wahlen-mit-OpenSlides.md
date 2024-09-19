@@ -13,7 +13,7 @@ Die folgende Seite stellt den Stand des Konzeptes vom 13. September 2024 dar.
 
 # 2. Das Konzept
 
-Vor einer Wahl generien der Wahlhelfer und der Wahlbeobachter jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Wahlberechtigten verteilt. Diese verschlüsseln ihre Stimme mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmen an den Wahlhelfer gesandt. Dieser entschlüsselt die Stimmen und gibt sie in zufälliger Reihenfolge an den Wahlbeobachter weiter. Dieser erhält ebenfalls die verschlüsselten Stimmen von OpenSlides und kontrolliert, dass diese richtig vom Wahlhelfer entschlüsselt wurden. Sowohl der Wahlhelfer als auch der Wahlbeobachter signieren das Ergebnis, welches an die Wahlberechtigten zurückgegeben werden.
+Vor einer Wahl generien der Wahlhelfer und der Wahlbeobachter jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Wahlberechtigten verteilt. Diese verschlüsseln ihre Stimme mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmen an den Wahlhelfer gesandt. Hierbei darf die Reihenfolge der versendeten verschlüsselten Stimmen nicht identisch mit dem Eingang der Stimmen bei OpenSlides sein. Der Wahlhelfer entschlüsselt die Stimmen und gibt sie in zufälliger Reihenfolge an den Wahlbeobachter weiter. Dieser erhält ebenfalls die verschlüsselten Stimmen von OpenSlides und kontrolliert, dass diese richtig vom Wahlhelfer entschlüsselt wurden. Sowohl der Wahlhelfer als auch der Wahlbeobachter signieren das Ergebnis, welches an die Wahlberechtigten zurückgegeben werden.
 
 Die verteilten öffetlichen Schlüssel werden während der Wahl sowohl im Client als auch auf dem Projektor grafisch dargestellt. Die Wahlberechtigten, der Wahlhelfer und der Wahlbeobachter sind aufgerufen zu überprüfen, dass die Darstellung auf ihrem eigenen Bildschirm identisch mit der Darstellung auf dem Projektor ist.
 
@@ -214,6 +214,17 @@ Eine Verteidigung gegen diesen Angriff existiert noch nicht.
 ## A6 Senden unterschiedlicher Daten an den Wahlhelfer und den Wahlbeobachter
 
 Der OpenSlides-Admin könnte manipulierte Daten an den Wahlbeobachter schicken, nachdem er die richtigen Daten vom Wahlhelfer erhalten hat. Da es aufwendig wäre dem Wahlbeobachter mitzuteilen, wer der echte Wahlhelfer ist, kann der Wahlbeobachter die Signatur des Wahlhelfers nicht sicher überprüfen. Da jedoch der Wahlbeobachter für die selbe `poll_id` immer die selben Daten zurückgibt, können zu einer `poll_id` nur einmal manipulierte Daten an den Wahlbeobachter gesandt werden, was zu einer ungültigen Wahl führen würde.
+
+
+## A7 Timing-Analyse im Netzwerk
+
+Ein Angreifer, der bei einer lokalen Veranstaltung das Netzwerk kontrolliert und überwachen kann, könnte versuchen mit Timing-Analysen herauszufinden, welcher Nutzer wie abgestimmt hat. Hierfür beobachtet er, wann welcher Nutzer während einer Abstimmung seine Stimme abgibt.
+
+Da jedoch die verschlüsselten Stimmen durch OpenSlides gespeichert und erst am Ende der Abstimmung gemeinsam an den Wahlhelfer gesandt werden, hat der Netzwerk-Admin keine Möglichkeit die verschlüsselte Stimmen einer entschlüsselten Stimme zuzuordnen.
+
+Wenn jedoch der Netzwerk-Admin gleichzeitig der Wahlhelfer oder der Wahlbeobachter ist, dann könnte er durch eine Timing-Analyse herausfinden, in welcher Reihenfolge die Nutzer abgestimmt haben. Würde OpenSlides die gespeicherten Stimmen in genau dieser Reihenfolge an den Wahlhelfer oder den Wahlbeobachter schicken, so könnten diese zuordnen, welche entschlüsselte Stimme zu welchem Nutzer gehört.
+
+Aus diesem Grund ist es wichtig, dass OpenSlides die Stimmen nicht in der Reihenfolge an den Wahlhelfer und den Wahlbeobachter sendet, in welcher er sie erhalten hat. Es muss nicht unbedingt eine zufällige Reihenfolge sein. Möglich ist auch eine alpfabetisch sortiert nach der verschlüsselten Stimme. Die Reihenfolge darf nur nicht abhängig vom Eingang der Nachricht bei OpenSlides und die User-ID sein.
 
 
 # 5. Performance
