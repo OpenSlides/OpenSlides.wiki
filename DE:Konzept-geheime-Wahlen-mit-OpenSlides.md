@@ -1,6 +1,6 @@
 # 1. Einleitung
 
-Das Konzept geheimer Wahlen mit OpenSlides basiert auf drei Komponenten. OpenSlides, dem Wahlhelfer und dem Wahlbeobachter. Das Konzept funktioniert, wenn diese drei Komponenten nicht unabhängig voneinander sind und nicht in böser Absicht zusammenarbeiten.
+Das Konzept geheimer Wahlen mit OpenSlides basiert auf drei Komponenten. OpenSlides, dem Wahlhelfer und dem Wahlbeobachter. Das Konzept funktioniert, wenn diese drei Komponenten unabhängig voneinander sind und nicht in böser Absicht zusammenarbeiten.
 
 Das Konzept wird am Beispiel von Personenwahlen erklärt. Es lässt sich jedoch auch auf andere Abstimmungen (zum Beispiel "Ja", "Nein", "Enthaltung") übertragen.
 
@@ -26,7 +26,7 @@ Die Liste mit den Hashes stellt sicher, dass der Wahlhelfer und der Wahlbeobacht
 
 Der verschlüsselte Wahlzettel besteht aus der Stimme des Nutzers (zum Beispiel der Name eines Kandidaten) und der `poll_id`, daher einer für jede Wahl eindeutigen Nummer.
 
-Dem Wahlhelfer und dem Wahlbeobachter wird mitgeteilt, die Stimmen welcher `poll_id` sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere `poll_id`, so wird dieser nicht entschlüsselt. Der Wahlhelfer und der Wahlbeobachter merken sich das Ergebnis zu einer `poll_id`. Werden sie mit der selben `poll_id` erneut aufgerufen geben sie das selbe Ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
+Dem Wahlhelfer und dem Wahlbeobachter wird mitgeteilt, die Stimmen welcher `poll_id` sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere `poll_id`, so wird dieser nicht veröffentlicht. Der Wahlhelfer und der Wahlbeobachter merken sich das Ergebnis zu einer `poll_id`. Werden sie mit der selben `poll_id` erneut aufgerufen geben sie das selbe Ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
 
 
 ## 2.1 Vor der Wahl
