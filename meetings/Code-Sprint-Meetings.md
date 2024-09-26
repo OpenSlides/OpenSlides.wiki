@@ -16,4 +16,4 @@
 * [[Meeting 16]] | Osnabrück, 7.-8.1.2022
 * [[Meeting 17]] | Osnabrück, 12.-14.1.2023
 * [[Meeting 18]] | Osnabrück, 01.-03.2.2024
-* [[Meeting 19]] | Osnabrück, 09.-11.1.2024
+* [[Meeting 19]] | Osnabrück, 09.-11.1.2025
