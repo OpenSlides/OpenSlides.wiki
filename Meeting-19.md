@@ -14,8 +14,8 @@
 
 Bitte eintragen:
 1. Emanuel (Mi-Sa)
-1. Oskar (Mi-So)
-1. Norman (?-So)
+1. Oskar (Mi-So)*
+1. Norman (?-So)*
 1. Raimund (Do-Sa)*
 1. Ludwig (Do-Fr) (bin abends nicht dabei)
 1. Bastian (Do-Sa) - Donnerstag Abend nicht dabei
