@@ -21,7 +21,7 @@ Bitte eintragen:
 1. Bastian (Do-Sa) - Donnerstag Abend nicht dabei
 1. Loki (Do-Sa)
 1. Magnus (Do-Sa) - Donnerstag Abend nicht dabei
-1. André (Do-Fr (Abend), oder eventuell Samstag noch)
+1. André (Do-Fr (Abend), oder eventuell Samstag noch)*
 
 *) Unterkunft benötigt
 
