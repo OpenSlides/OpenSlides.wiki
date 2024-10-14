@@ -28,11 +28,11 @@ A POC was created that covers most of the integration but some parts are missing
 - cleanup of the POC
 - example integration with customer IdP (e.g. LDAP, SAML, Okta, etc.)
   - show mapping of user attributes
-- resetu passwort to default using openslides UI
-- superadmin account provisioning (consider security issues)
-- User data synchronization
-- Database migration
+- reset passwort to default using openslides UI
+- User data synchronization (details and progress here: #6814)
 - keycloak email template customization
 - backend service startup fails if keycloak is not configured yet (first boot-up before keycloak-init was executed)
+  - problem here is that OIDC discovery is done when backend starts
+  - OIDC discovery should be done when the first token is validated
 - Migration of custom token validation/processing to standard solutions (flash authlib integration and coreos/go-oidc for go services)
-- Keycloak theming
+- Keycloak theming: The current approach re-uses the frontend web application for rendering the login form. The solution should be discussed and cleaned up
