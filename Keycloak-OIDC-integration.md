@@ -29,7 +29,7 @@ A POC was created that covers most of the integration but some parts are missing
 - example integration with customer IdP (e.g. LDAP, SAML, Okta, etc.)
   - show mapping of user attributes
 - reset passwort to default using openslides UI
-- User data synchronization (details and progress here: #6814)
+- User data synchronization (details and progress here:  [Issue #6814](https://github.com/OpenSlides/OpenSlides/issues/6814))
 - keycloak email template customization
 - backend service startup fails if keycloak is not configured yet (first boot-up before keycloak-init was executed)
   - problem here is that OIDC discovery is done when backend starts
