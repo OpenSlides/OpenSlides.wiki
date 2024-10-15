@@ -25,14 +25,14 @@ To ensure a clean logout, keycloak sends a back-channel logout request to opensl
 
 A POC was created that covers most of the integration but some parts are missing
 
-- cleanup of the POC
+- cleanup of the POC (done in PR process)
 - example integration with customer IdP (e.g. LDAP, SAML, Okta, etc.)
   - show mapping of user attributes
-- reset passwort to default using openslides UI
+- Seamless user management [Issue #6822](https://github.com/OpenSlides/OpenSlides/issues/6822))
 - User data synchronization (details and progress here:  [Issue #6814](https://github.com/OpenSlides/OpenSlides/issues/6814))
 - keycloak email template customization
 - backend service startup fails if keycloak is not configured yet (first boot-up before keycloak-init was executed)
   - problem here is that OIDC discovery is done when backend starts
   - OIDC discovery should be done when the first token is validated
-- Migration of custom token validation/processing to standard solutions (flash authlib integration and coreos/go-oidc for go services)
+- Migration of custom token validation/processing to standard solutions (for python: authlib integration, and coreos/go-oidc for go services)
 - Keycloak theming: The current approach re-uses the frontend web application for rendering the login form. The solution should be discussed and cleaned up
