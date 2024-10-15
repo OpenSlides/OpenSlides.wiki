@@ -30,7 +30,7 @@ A POC was created that covers most of the integration but some parts are missing
   - show mapping of user attributes
 - Seamless user management [Issue #6822](https://github.com/OpenSlides/OpenSlides/issues/6822))
 - User data synchronization (details and progress here:  [Issue #6814](https://github.com/OpenSlides/OpenSlides/issues/6814))
-- keycloak email template customization
+- keycloak email template customization [Issue #6824](https://github.com/OpenSlides/OpenSlides/issues/6824))
 - backend service startup fails if keycloak is not configured yet (first boot-up before keycloak-init was executed)
   - problem here is that OIDC discovery is done when backend starts
   - OIDC discovery should be done when the first token is validated
