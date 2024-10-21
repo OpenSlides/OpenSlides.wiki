@@ -12,4 +12,5 @@ Misc:
 * [[Code Sprint Meetings]]
 * [[Working with the meta repository]]
 * [[Github Actions]]
+* [[Keycloak-OIDC-integration]]
 
