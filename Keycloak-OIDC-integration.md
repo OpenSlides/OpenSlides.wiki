@@ -30,6 +30,7 @@ A POC was created that covers most of the integration but some parts are missing
   - show mapping of user attributes
   - use-case: username generation (from firstname/lastname) for SAML users
   - [SAML mapping issue](https://github.com/OpenSlides/openslides-backend/issues/2674)
+    - Support for advanced user provisioning like described [here](https://github.com/OpenSlides/openslides-backend/issues/2674) 
 - Seamless user management [Issue #6822](https://github.com/OpenSlides/OpenSlides/issues/6822))
 - User data synchronization (details and progress here:  [Issue #6814](https://github.com/OpenSlides/OpenSlides/issues/6814))
 - keycloak email template customization [Issue #6824](https://github.com/OpenSlides/OpenSlides/issues/6824))
