@@ -30,4 +30,8 @@ Bitte eintragen:
 
 * Umstellung von Event-Store auf eine relationale Datenhaltung (RelDB)
 * Permissionsystem verbessern
-* Keyclock 
+* Keycloak
+* Gremienmanagement
+* Diff-"Service"
+* Antragsarchiv
+* Vorstellung neues Konzept für Crypto-Voting
