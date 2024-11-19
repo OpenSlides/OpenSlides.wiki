@@ -35,3 +35,4 @@ Bitte eintragen:
 * Diff-"Service"
 * Antragsarchiv
 * Vorstellung neues Konzept für Crypto-Voting
+* Wählerverzeichnis/Einzelstimmenanchweis bei Stimmrechtsübertragung ("Vertreten durch..."/Pool-Lösung)
