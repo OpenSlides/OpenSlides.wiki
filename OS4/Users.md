@@ -17,17 +17,17 @@ Whether the request user is allowed to execute the action depends on the scope o
   The request user needs at least one of:
   * the OML `can_manage_users`
   * the CML `can_manage` in any of the updated users committees.
-  * `user.can_manage` in all updated users meetings 
+  * `user.can_update` in all updated users meetings 
 - _Committee_:
   The request user needs at least one of:
   * the OML `can_manage_users`
   * the CML `can_manage` in the committee
-  * `user.can_manage` in all updated users meetings 
+  * `user.can_update` in all updated users meetings 
 - _Meeting_:
   The request user needs at least one of:
   * the OML `can_manage_users`
   * the CML `can_manage` in the meeting's committee
-  * `user.can_manage` in the meeting
+  * `user.can_update` in the meeting
 
 For the additional distinct field permissions see [user.update.md](https://github.com/OpenSlides/openslides-backend/blob/main/docs/actions/user.update.md).
 
