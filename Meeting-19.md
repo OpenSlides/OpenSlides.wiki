@@ -24,6 +24,7 @@ Bitte eintragen:
 1. André (Do-Fr (Abend), oder eventuell Samstag noch)*
 1. Viktoriia (Do-Fr, eventuell auch Samstag)
 1. Marcus (Mi-So)*
+1. Birte (Mi-Sa)*
 
 *) Unterkunft benötigt
 
