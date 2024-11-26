@@ -26,6 +26,7 @@ Bitte eintragen:
 1. Marcus (Mi-So)*
 1. Birte (Mi-Sa)*
 1. Luisa (Do-Sa)
+1. Hannes (Do-Sa)
 
 *) Unterkunft benötigt
 
