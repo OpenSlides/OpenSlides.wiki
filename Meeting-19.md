@@ -25,6 +25,7 @@ Bitte eintragen:
 1. Viktoriia (Do-Fr, eventuell auch Samstag)
 1. Marcus (Mi-So)*
 1. Birte (Mi-Sa)*
+1. Luisa (Do-Sa)
 
 *) Unterkunft benötigt
 
