@@ -17,11 +17,11 @@ docker-compose restart auth
 Enter a String that appears as label on the login button. Defaults to ```SAML
 Login```
 
-## Attibute mapping
+## Attribute mapping
 
-The current implementation maps and updates user attributes given as JSON configuartion.
+The current implementation maps and updates user attributes given as JSON configuration.
 The key of each line is the OpenSlides attribute and the value maps to the IdP user attribute.
-Everytime the user performs a login via SSO the attributes are updated in OpenSlides.
+Every time the user performs a login via SSO the attributes are updated in OpenSlides.
 
 ## Metadata of Identity Provider (IdP)
 
@@ -34,7 +34,7 @@ Currently the metadata file of the SP (OpenSlides itself is the SP) has to be cr
 An example is available in [our auth-service](https://github.com/OpenSlides/openslides-auth-service/blob/main/auth/src/example_metadata_sp.xml).
 All "FILL" strings have to be replaced by a valid config.
 For information about how to fill the configuration correctly refer to [the
-official documentation](https://www.oasis-open.org/committees/download.php/51890/SAML%20MD%20simplified%20overview.pdf).
+official documentation](http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html).
 
 ## Private Key
 
