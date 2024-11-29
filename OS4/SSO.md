@@ -21,7 +21,7 @@ Login```
 
 The current implementation maps and updates user attributes given as JSON configuration.
 The key of each line is the OpenSlides attribute and the value maps to the IdP user attribute.
-Every time the user performs a login via SSO the attributes are updated in OpenSlides.
+Every time the user performs a login via SSO the attributes are updated in OpenSlides. For the current options and their specifics see [here](https://github.com/OpenSlides/openslides-backend/blob/main/docs/actions/organization.update.md) and [here](https://github.com/OpenSlides/openslides-backend/blob/main/docs/actions/user.save_saml_account.md).
 
 ## Metadata of Identity Provider (IdP)
 
