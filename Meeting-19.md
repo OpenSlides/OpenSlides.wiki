@@ -21,7 +21,7 @@ Bitte eintragen:
 1. Bastian (Do-Sa) - Donnerstag Abend nicht dabei
 1. Loki (Do-Sa)
 1. Magnus (Do-Sa) - Donnerstag Abend nicht dabei
-1. André (Do-Fr (Abend), oder eventuell Samstag noch)*
+1. André (Do-Sa (Samstag früh los))*
 1. Viktoriia (Do-Fr, eventuell auch Samstag)
 1. Marcus (Mi-So)*
 1. Birte (Mi-Sa)*
