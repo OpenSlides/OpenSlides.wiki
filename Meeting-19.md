@@ -28,6 +28,7 @@ Bitte eintragen:
 1. Luisa (Do-Sa)
 1. Hannes (Do-Sa)
 1. Martin (Do-Sa)
+1. Alexej (Do-Sa)
 
 *) Unterkunft benötigt
 
