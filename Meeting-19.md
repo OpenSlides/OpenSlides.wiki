@@ -30,6 +30,7 @@ Bitte eintragen:
 1. Martin (Do-Sa)
 1. Alexej (Do-Sa)
 1. Annalena (Do-Sa)
+1. Marvin (nur Do Abendessen)
 
 *) Unterkunft benötigt
 
