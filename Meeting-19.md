@@ -31,6 +31,7 @@ Bitte eintragen:
 1. Alexej (Do-Sa)
 1. Annalena (Do-Sa)
 1. Marvin (nur Do Abendessen)
+1. Joshua (Do oder Sa zum Abendessen)
 
 *) Unterkunft benötigt
 
