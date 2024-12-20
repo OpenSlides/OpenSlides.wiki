@@ -34,6 +34,7 @@ Bitte eintragen:
 1. Joshua (Do oder Sa zum Abendessen)
 1. Florian (Do-Sa)
 1. Frank (Do-Fr)
+1. Daniel (Fr-Mittag-So)*
 
 *) Unterkunft benötigt
 
