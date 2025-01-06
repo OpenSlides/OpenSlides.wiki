@@ -49,3 +49,4 @@ Bitte eintragen:
 * Vorstellung neues Konzept für Crypto-Voting
 * Wählerverzeichnis/Einzelstimmenanchweis bei Stimmrechtsübertragung ("Vertreten durch..."/Pool-Lösung)
 * clientseitige Tests (z.B. Selenium)
+* Testdaten in Instanzen
