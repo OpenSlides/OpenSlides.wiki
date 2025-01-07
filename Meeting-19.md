@@ -55,7 +55,6 @@ Bitte eintragen:
 * Redeliste zusammenführen
 * Antragsexport für Beschlussfassung (docx und ggf. andere MS-Office Formate)
 * Statistiken (Statistische Daten über TN, Antragsstellende usw.)
-* stabile API
 * Importe-Rework (am Beispiel TN-Import)
 * Multi-Antragsexport (Status Quo) und Einzelexport (WYSIWYG)
 * Tagesordnung (aufklappbar)
