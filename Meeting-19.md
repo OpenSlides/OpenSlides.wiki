@@ -56,7 +56,7 @@ Bitte eintragen:
 * Antragsexport für Beschlussfassung (docx und ggf. andere MS-Office Formate)
 * Statistiken (Statistische Daten über TN, Antragsstellende usw.)
 * Importe-Rework (am Beispiel TN-Import)
-* Multi-Antragsexport (Status Quo) und Einzelexport (WYSIWYG)
+* Multi-Antragsexport (Status Quo)
 * Tagesordnung (aufklappbar)
 * Persönliches Benachrichtigungssystem + Kommunikationscenter
 * Änderungsanträge und -empfehlungen optisch hervorheben
