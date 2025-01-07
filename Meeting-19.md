@@ -62,3 +62,4 @@ Bitte eintragen:
 * Änderungsanträge und -empfehlungen optisch hervorheben
 * zeitgesteuerte Gruppenrechte
 * Antragsprojektion (verschiedene Fassungen gleichzeitig projizieren)
+* stabile API
