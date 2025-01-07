@@ -41,12 +41,25 @@ Bitte eintragen:
 ## Themen
 
 * Umstellung von Event-Store auf eine relationale Datenhaltung (RelDB)
-* Permissionsystem verbessern
+* Permissionsystem verbessern (partiell umgesetzt. offen sind Orga- und Gremienadmin)
 * Keycloak
 * Gremienmanagement
 * Diff-"Service"
-* Antragsarchiv
+* Änderungsanträge Performance
+* organisationsweites Antragsarchiv
 * Vorstellung neues Konzept für Crypto-Voting
 * Wählerverzeichnis/Einzelstimmenanchweis bei Stimmrechtsübertragung ("Vertreten durch..."/Pool-Lösung)
 * clientseitige Tests (z.B. Selenium, Playwright)
 * Testdaten in Instanzen
+* Protokollfunktion (Gesamtprookoll einer Veranstaltung) + Gremienarchive
+* Redeliste zusammenführen
+* Antragsexport für Beschlussfassung (docx und ggf. andere MS-Office Formate)
+* Statistiken (Statistische Daten über TN, Antragsstellende usw.)
+* stabile API
+* Importe-Rework (am Beispiel TN-Import)
+* Multi-Antragsexport (Status Quo) und Einzelexport (WYSIWYG)
+* Tagesordnung (aufklappbar)
+* Persönliches Benachrichtigungssystem + Kommunikationscenter
+* Änderungsanträge und -empfehlungen optisch hervorheben
+* zeitgesteuerte Gruppenrechte
+* Antragsprojektion (verschiedene Fassungen gleichzeitig projizieren)
