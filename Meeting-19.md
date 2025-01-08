@@ -17,14 +17,15 @@ Bitte eintragen:
 1. Oskar (Mi-So)*
 1. Norman (Do Abend-So)*
 1. Raimund (Do-Sa)*
+1. Marcus (Mi-So)*
+1. Birte (Mi-Sa)*
+1. André (Do-Sa (Samstag früh los))*
+1. Daniel (Fr-Mittag-So)*
 1. Ludwig (Do-Fr) (bin abends nicht dabei)
 1. Bastian (Do-Sa) - Donnerstag Abend nicht dabei
 1. Loki (Do-Sa)
 1. Magnus (Do-Sa) - Donnerstag Abend nicht dabei
-1. André (Do-Sa (Samstag früh los))*
 1. Viktoriia (Do-Fr, eventuell auch Samstag)
-1. Marcus (Mi-So)*
-1. Birte (Mi-Sa)*
 1. Luisa (Do-Sa)
 1. Hannes (Do-Sa)
 1. Martin (Do-Sa)
@@ -34,7 +35,6 @@ Bitte eintragen:
 1. Joshua (Sa zum Abendessen)
 1. Florian (Do-Sa)
 1. Frank (Do-Fr)
-1. Daniel (Fr-Mittag-So)*
 
 *) Unterkunft benötigt
 
