@@ -313,7 +313,7 @@ Folgende kryptografischen Operationen sind erforderlich:
 
 ## 7.1 Schlüssel von Wahlhelfer und Wahlbeobachter
 
-Bei den asynchone Schlüsseln von Wahlhelfer und Wahlbeobachter handelt es sich bei der aktuellen Implemntierung um Schlüssel nach dem Ed25519 verfahren ([rfc8032](https://datatracker.ietf.org/doc/html/rfc8032)).
+Bei den asymmetrischen Schlüsseln von Wahlhelfer und Wahlbeobachter handelt es sich bei der aktuellen Implemntierung um Schlüssel nach dem Ed25519 verfahren ([rfc8032](https://datatracker.ietf.org/doc/html/rfc8032)).
 
 Mit diesen wird die Signatur der entsprechenden Komponente erzeugt sowie die Signatur überprüft.
 
