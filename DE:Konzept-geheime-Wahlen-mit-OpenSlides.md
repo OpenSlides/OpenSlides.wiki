@@ -4,7 +4,7 @@ Das Konzept geheime, kryptografische Wahlen mit OpenSlides basiert auf drei Komp
 
 Das Konzept wird am Beispiel von Personenwahlen erklärt. Es lässt sich jedoch auch auf andere Abstimmungen (zum Beispiel "Ja", "Nein", "Enthaltung") übertragen.
 
-Durch das Konzept wird ermöglichst, dass nur wahlberechtigte Personen eine Stimme abgeben können, das Wahlergebnis jedoch von keiner der drei Komponenten gefälscht werden kann und keine der Komponenten herausfinden kann, welcher Wahlberechtiger wie gewählt hat.
+Durch das Konzept wird ermöglichst, dass nur stimmberechtigte Personen eine Stimme abgeben können, das Wahlergebnis jedoch von keiner der drei Komponenten gefälscht werden kann und keine der Komponenten herausfinden kann, welcher Stimmberechtigter wie gewählt hat.
 
 Die folgende Seite stellt den Stand des Konzeptes vom 11. Januar 2025 dar.
 
@@ -13,7 +13,7 @@ Die folgende Seite stellt den Stand des Konzeptes vom 11. Januar 2025 dar.
 
 # 2. Das Konzept
 
-Vor einer Wahl generieren die beiden Wahlhelfer jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Stimmberechtigten verteilt. Diese verschlüsseln ihre Stimmzettel mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmzettel an den Wahlhelfer gesandt. Hierbei darf die Reihenfolge der versendeten verschlüsselten Stimmzettel nicht identisch mit dem Eingang der Stimmzettel bei OpenSlides sein. Wahlhelfer 1 (der Wahlsekretär) entschlüsselt die Stimmzettel und gibt sie in zufälliger Reihenfolge an den Wahlhelfer 2 (Wahlauditor) weiter. Dieser erhält ebenfalls die verschlüsselten Stimmzettel von OpenSlides und kontrolliert, dass diese richtig vom Wahlsekretär entschlüsselt wurden. Sowohl der Wahlsekretär als auch der Wahlauditor signieren die Wahlunterlagen, welches an die Wahlberechtigten zurückgegeben werden.
+Vor einer Wahl generieren die beiden Wahlhelfer jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Stimmberechtigten verteilt. Diese verschlüsseln ihre Stimmzettel mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmzettel an den Wahlhelfer gesandt. Hierbei darf die Reihenfolge der versendeten verschlüsselten Stimmzettel nicht identisch mit dem Eingang der Stimmzettel bei OpenSlides sein. Wahlhelfer 1 (der Wahlsekretär) entschlüsselt die Stimmzettel und gibt sie in zufälliger Reihenfolge an den Wahlhelfer 2 (Wahlauditor) weiter. Dieser erhält ebenfalls die verschlüsselten Stimmzettel von OpenSlides und kontrolliert, dass diese richtig vom Wahlsekretär entschlüsselt wurden. Sowohl der Wahlsekretär als auch der Wahlauditor signieren die Wahlunterlagen, welches an die Stimmberechtigten zurückgegeben werden.
 
 Die verteilten öffentlichen Schlüssel werden während der Wahl sowohl im Client (im Autopilot) als auch auf dem Projektor grafisch dargestellt. Die Stimmberechtigten und die Wahlhelfer sind aufgerufen zu überprüfen, dass die Darstellung auf ihrem eigenen Bildschirm identisch mit der Darstellung auf dem Projektor ist.
 
@@ -235,19 +235,18 @@ Erst am Ende einer Wahl müssen die Einzelstimmen entschlüsselt werden.
 
 
 
-# 6. Interface von Wahlhelfer, Wahlbeobachter und Wahlberchtigten.
-(TODO: ab hier Begriffe anpassen - Wahlhelfer=Wahlsekretär, Wahlbeobachter=Wahlauditor, Stimme=Stimmzettel)
+# 6. Interface von Wahlsekretär, Wahlauditor und Stimmberchtigten.
 
-Wahlhelfer, Wahlbeobachter sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
+Wahlsekretär, Wahlauditor sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
 
-## 6.1 Gemeinsame Funktionen von Wahlhelfer und Wahlbeobachter
+## 6.1 Gemeinsame Funktionen von Wahlsekretär und Wahlauditor
 
 ### `init`
 
-Initialisiert die Daten des Wahlhelfers. Insbesondere wird ein neuer geheimer Schlüssel erzeugt.
+Initialisiert die Daten der beiden Wahlhelfer. Insbesondere wird ein neuer geheimer Schlüssel erzeugt.
 
-Ist die Komonente bereits initialisiert, wird ein Fehler zurückgegeben.
+Ist die Komponente bereits initialisiert, wird ein Fehler zurückgegeben.
 
 
 ### `deinit`
@@ -262,49 +261,49 @@ Gibt den öffentlichen Schlüssel zurück.
 Gibt einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde.
 
 
-## 6.2 Wahlhelfer
+## 6.2 Wahlsekretär
 
 ### `count`
 
-Erhält die `poll_id` und die verschlüsselten Stimmen. 
+Erhält die `poll_id` und die verschlüsselten Stimmzettel. 
 
-Gibt die entschlüsselte Wahl (Hash Liste und entschlüsselte Stimmen) sowie eine Signatur zurück.
+Gibt die signierten Wahlunterlagen (Hash-Liste und entschlüsselte Stimmzettel).
 
 Gibt insbesondere dann einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde oder wenn `count` mit einer anderen `poll_id` aufgerufen wurde. In einer zukünftigen Version könnte der Wahlhelfer in der Lage sein, mehrere poll_ids zu verwalten.
 
 
-## 6.3 Wahlbeobachter
+## 6.3 Wahlauditor
 
 ### `audit`
 
-Erhält die `poll_id`, die verschlüsselten Stimmen sowie die Daten des Wahlhelfers.
+Erhält die `poll_id`, die verschlüsselten Stimmzettel sowie die signierten Wahlunterlagen des Wahlsekretärs.
 
-Gibt die Daten des Wahlhelfers sowie eine weitere Signatur zurück.
+Gibt die Wahlunterlagen, signiert von Wahlhelfer und Wahlauditor zurück.
 
 Gibt insbesondere dann einen Fehler zurück, wenn `init` noch nicht aufgerufen wurde oder wenn `count` mit einer anderen `poll_id` aufgerufen wurde. In einer zukünftigen Version könnte der Wahlhelfer in der Lage sein, mehrere `poll_id`s zu verwalten.
 
 
-## 6.4 Wahlberechtigter
+## 6.4 Stimmberechtigter
 
 ### `visualize_key`
 
-Erwartet einen öffentlichen Schlüssel des Wahlbeobachters oder des Wahlhelfers und gibt eine SVG Grafik zurück, welche den Schlüssel darstellt.
+Erwartet einen öffentlichen Schlüssel des Wahlsekretärs oder des Wahlauditors und gibt eine SVG-Grafik zurück, welche den Schlüssel darstellt.
 
 
 ### `vote`
 
-Erwartet die öffentlichen Schlüssel des Wahlbeobachters und des Wahlhelfers sowie die poll_id und die zu verschlüsselnde Stimme.
+Erwartet die öffentlichen Schlüssel des Wahlsekretärs und des Wahlauditors sowie die poll_id und die zu verschlüsselnden Stimmzettel.
 
-Gibt die verschlüsselte Stimme zurück.
+Gibt die verschlüsselten Stimmzettel zurück.
 
 
 ### `get_votes`
 
-Erwartet die öffentlichen Schlüssel des Wahlbeobachters und des Wahlhelfers sowie die Rückgabedaten des Wahlbeobachters. Optional kann die (eigene) verschlüsselte Stimme übergeben werden.
+Erwartet die öffentlichen Schlüssel des Wahlsekretärs und des Wahlauditors sowie die Rückgabedaten des Wahlauditors. Optional kann der (eigene) verschlüsselte Stimmzettel übergeben werden.
 
-Gibt alle entschlüsselten Stimmen zurück sowie die Anzahl der Abgegeben Stimmen. Die Anzahl der entschlüsselten Stimmen kann unterschiedlich sein, wenn ungültig verschlüsselte Stimmen abgegeben wurden oder Stimmen mit einer falschen poll_id abgegeben wurden.
+Gibt alle entschlüsselten Stimmzettel zurück sowie die Anzahl der abgegeben Stimmzettel. Die Anzahl der entschlüsselten Stimmzettel kann unterschiedlich sein, wenn ungültig verschlüsselte Stimmzettel abgegeben wurden oder Stimmzettel mit einer falschen poll_id abgegeben wurden.
 
-Gibt insbesondere einen Fehler zurück, wenn eine der Signaturen nicht passt oder wenn der hash der optional übergebenen verschlüsselten Stimmen nicht in der Hash Liste ist.
+Gibt insbesondere einen Fehler zurück, wenn eine der Signaturen nicht passt oder wenn der Hash der optional übergebenen verschlüsselten Stimmzettel nicht in der Hash-Liste ist.
 
 
 # 7. Kryptograhie
@@ -312,40 +311,40 @@ Gibt insbesondere einen Fehler zurück, wenn eine der Signaturen nicht passt ode
 Folgende kryptografischen Operationen sind erforderlich:
 
 
-## 7.1 Schlüssel von Wahlhelfer und Wahlbeobachter
+## 7.1 Schlüssel von Wahlsekretär und Wahlauditor
 
-Bei den asymmetrischen Schlüsseln von Wahlhelfer und Wahlbeobachter handelt es sich bei der aktuellen Implemntierung um Schlüssel nach dem Ed25519 verfahren ([rfc8032](https://datatracker.ietf.org/doc/html/rfc8032)).
+Bei den asymmetrischen Schlüsseln von Wahlsekretär und Wahlauditor handelt es sich bei der aktuellen Implementierung um Schlüssel nach dem Ed25519-Verfahren ([rfc8032](https://datatracker.ietf.org/doc/html/rfc8032)).
 
 Mit diesen wird die Signatur der entsprechenden Komponente erzeugt sowie die Signatur überprüft.
 
-Aus einem Ed25519 Schlüssel lässt sich ein x25519 Schlüssel berechnen, der zum Verschlüsseln der Stimmen bzw. zum entschlüsseln verwenden lässt.
+Aus einem Ed25519-Schlüssel lässt sich ein x25519-Schlüssel berechnen, der zum Verschlüsseln der Stimmen bzw. zum Entschlüsseln verwenden lässt.
 
 
 ## 7.2 Verschlüsseln der Votes
 
 Die Votes haben eine unbestimmte Größe. In den meisten Fällen sollte es unter 100 Byte sein. Das System sollte jedoch mit 1kb großen Stimmen keine Performanceprobleme bekommen.
 
-Das Verschlüsselungsverfahren muss sicherstellen, dass die verschlüsselten Daten nicht verändert wurden, da die Daten über den (potenziell bösen) OpenSlides-Admin an den Wahlhelfer und Wahlbeobachter gesandt werden und nicht weiter signiert sind. Ein HMAC ist daher erforderlich.
+Das Verschlüsselungsverfahren muss sicherstellen, dass die verschlüsselten Daten nicht verändert wurden, da die Daten über den (potenziell bösen) OpenSlides-Admin an den Wahlsekretär und Wahlauditor gesandt werden und nicht weiter signiert sind. Ein HMAC ist daher erforderlich.
 
-Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gleichen Daten unterschiedliche verschlüsselte Daten entstehen. Der OpenSlides-Admin kennt am Ende einer Wahl sowohl die verschlüsselten Einzellstimmen als auch die entschlüsselten Einzelstimmen. Es darf ihm nicht möglich sein durch erneutes verschlüsseln der Einzelstimmen den Klartext einer Stimme der verschlüsselten Stimme zuzuordnen. Es muss daher eine `probabilistic encryption` verwendet werden.
+Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gleichen Daten unterschiedliche verschlüsselte Daten entstehen. Der OpenSlides-Admin kennt am Ende einer Wahl sowohl die verschlüsselten Stimmzettel als auch die entschlüsselten Stimmzettel. Es darf ihm nicht möglich sein durch erneutes verschlüsseln der Stimmzettel den Klartext eines Stimmzettels den verschlüsselten Stimmzettel zuzuordnen. Es muss daher eine `probabilistic encryption` verwendet werden.
 
 Die Verschlüsselung passiert verteilt in jedem Client. Die Geschwindigkeit beim Verschlüsseln sollte daher keine Rolle spielen.
 
-Die Entschlüsselung aller Stimmen passiert in einem Durchgang beim Wahlhelfer und beim Wahlbeobachter. Ein solcher Durchgang ist zwar nicht zeitkritisch, sollte jedoch nicht mehr als ein paar Sekunden dauern.
+Die Entschlüsselung aller Stimmzettel passiert in einem Durchgang beim Wahlsekretär und beim Wahlauditor. Ein solcher Durchgang ist zwar nicht zeitkritisch, sollte jedoch nicht mehr als ein paar Sekunden dauern.
 
 Die Besonderheit ist, dass nicht ein großer Datenblob entschlüsselt wird, sondern viele kleine. Bei einer hybriden Verschlüsselung müssen daher sehr viele AES-Schlüssel mit dem asymmetrischen Verfahren entschlüsselt werden. Das asymmetrische Verfahren sollte daher schnell sein.
 
-Die Stimme muss sowohl für den Wahlhelfer als auch für den Wahlbeobachter verschlüsselt werden. Es ist möglichst auszuschließen, dass ein Wahlberechtigter unterschiedliche Daten für den Wahlhelfer und den Wahlbeobachter verschlüsselt. Dies würde erst bei der Aktion des Wahlbeobachters auffallen, der dies nicht von einen Angriff des Wahlhelfers unterscheiden könnte und daher die Signatur verweigern würde.
+Die Stimmzettel müssen sowohl für den Wahlsekretär als auch für den Wahlauditor verschlüsselt werden. Es ist möglichst auszuschließen, dass ein Stimmberechtigter unterschiedliche Daten für den Wahlsekretär und den Wahlauditor verschlüsselt. Dies würde erst bei der Aktion des Wahlauditor auffallen, der dies nicht von einen Angriff des Wahlsekretär unterscheiden könnte und daher die Signatur verweigern würde.
 
 Für die aktuelle Implementierung wird wie folgt vorgegangen:
 
 1. Zunächst wird ein zufälliger AES128 Schlüssel erzeugt (zufällige 128bit) und die Stimme damit verschlüsselt. Als Blockmode wird GCM verwendet, wobei ein statischer (nicht zufälliger) nonce verwendet wird. Da der AES-Key nur ein einziges Mal verwendet wird, ist ein statischer Noce unkritisch.
-2. Anschließend wird ein zufälliger und temporärer x25519 Schlüssel erzeugt. Mit diesen wird aus den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters jeweils ein "shared secred" erzeugt.
-3. Aus den beiden "shared secreds" werden für den Wahlhelfer und den Wahlbeobachter mit HKDF und SHA256 jeweils ein geheimer AES-Schlüssel erzeugt.
+2. Anschließend wird ein zufälliger und temporärer x25519 Schlüssel erzeugt. Mit diesen wird aus den öffentlichen Schlüsseln des Wahlsekretär und des Wahlauditors jeweils ein "shared secred" erzeugt.
+3. Aus den beiden "shared secreds" werden für den Wahlsekretär und den Wahlauditor mit HKDF und SHA256 jeweils ein geheimer AES-Schlüssel erzeugt.
 4. Mit diesen beiden Schlüsseln wird mit AES256 der in Schritt 1 erzeugte Schlüssel verschlüsselt.
 
 In Schritt 1 wird AES128 gewählt, da dieses einen 128bit Schlüssel verwendet. Für die kurzen Nachrichten (ca 100. byte bis 1.000 byte) ist dies mehr als ausreichend. Der Vorteil ist jedoch, dass jede Variante von AES immer eine blocklänge von 128 bit verwendet. Ein AES128 Schlüssel kann daher in Schritt 4 direkt verschlüsselt werden, ohne dass es einen Blockmode braucht.
 
-Durch dieses Verfahren werden die Daten für den Wahlbeobachter und für den Wahlhelfer gemeinsam verschlüsselt. Es ist dem Wahlberechtigten nicht möglich, unterschiedliche Daten zu verwenden. Durch das GCM verfahren in Schritt 1 wird die Authentizität der Daten sichergestellt.
+Durch dieses Verfahren werden die Daten für den Wahlsekretär und für den Wahlauditor gemeinsam verschlüsselt. Es ist dem Stimmberechtigten nicht möglich, unterschiedliche Daten zu verwenden. Durch das GCM-Verfahren in Schritt 1 wird die Authentizität der Daten sichergestellt.
 
 Die verschlüsselten Daten enthalten den zufällig erzeugten öffentlichen Schlüssel aus Schritt 2 (32 byte), die beiden in Schritt 4 verschlüsselten Schlüssel (zwei mal 32 byte) sowie die in Schritt 1 verschlüsselten Daten (länge des Klartext) nebst dem GCM-Tag (16 byte). Die Chiffre ist daher immer 112 Byte länger als der Klartext.
