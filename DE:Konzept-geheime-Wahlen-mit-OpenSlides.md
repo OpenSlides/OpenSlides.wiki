@@ -1,32 +1,32 @@
 # 1. Einleitung
 
-Das Konzept geheimer Wahlen mit OpenSlides basiert auf drei Komponenten. OpenSlides, dem Wahlhelfer und dem Wahlbeobachter. Das Konzept funktioniert, wenn diese drei Komponenten unabhängig voneinander sind und nicht in böser Absicht zusammenarbeiten.
+Das Konzept geheime, kryptografische Wahlen mit OpenSlides basiert auf drei Komponenten: OpenSlides sowie den beiden Wahlhelfern (Wahlsekretär und Wahlauditor). Das Konzept funktioniert, wenn diese drei Komponenten unabhängig voneinander sind und nicht in böser Absicht zusammenarbeiten.
 
 Das Konzept wird am Beispiel von Personenwahlen erklärt. Es lässt sich jedoch auch auf andere Abstimmungen (zum Beispiel "Ja", "Nein", "Enthaltung") übertragen.
 
 Durch das Konzept wird ermöglichst, dass nur wahlberechtigte Personen eine Stimme abgeben können, das Wahlergebnis jedoch von keiner der drei Komponenten gefälscht werden kann und keine der Komponenten herausfinden kann, welcher Wahlberechtiger wie gewählt hat.
 
-Die folgende Seite stellt den Stand des Konzeptes vom 13. September 2024 dar.
+Die folgende Seite stellt den Stand des Konzeptes vom 11. Januar 2025 dar.
 
-[Schaubild-CryptoVoting_20240913.pdf](https://github.com/user-attachments/files/16996779/Schaubild-CryptoVoting_20240913.pdf)
+[Schaubild-CryptoVoting_20250111.pdf](https://github.com/user-attachments/files/18387339/Schaubild-CryptoVoting_20250111.pdf)
 
 
 # 2. Das Konzept
 
-Vor einer Wahl generien der Wahlhelfer und der Wahlbeobachter jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Wahlberechtigten verteilt. Diese verschlüsseln ihre Stimme mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmen an den Wahlhelfer gesandt. Hierbei darf die Reihenfolge der versendeten verschlüsselten Stimmen nicht identisch mit dem Eingang der Stimmen bei OpenSlides sein. Der Wahlhelfer entschlüsselt die Stimmen und gibt sie in zufälliger Reihenfolge an den Wahlbeobachter weiter. Dieser erhält ebenfalls die verschlüsselten Stimmen von OpenSlides und kontrolliert, dass diese richtig vom Wahlhelfer entschlüsselt wurden. Sowohl der Wahlhelfer als auch der Wahlbeobachter signieren das Ergebnis, welches an die Wahlberechtigten zurückgegeben werden.
+Vor einer Wahl generieren die beiden Wahlhelfer jeweils ein kryptogafisches Schlüsselpaar. Die öffentlichen Schlüssel werden an die Stimmberechtigten verteilt. Diese verschlüsseln ihre Stimmzettel mit beiden Schlüsseln und senden diese an OpenSlides. OpenSlides überprüft die Wahlberechtigung und das jede Person nur einmal wählt. Am Ende der Wahl werden alle verschlüsselten Stimmzettel an den Wahlhelfer gesandt. Hierbei darf die Reihenfolge der versendeten verschlüsselten Stimmzettel nicht identisch mit dem Eingang der Stimmzettel bei OpenSlides sein. Wahlhelfer 1 (der Wahlsekretär) entschlüsselt die Stimmzettel und gibt sie in zufälliger Reihenfolge an den Wahlhelfer 2 (Wahlauditor) weiter. Dieser erhält ebenfalls die verschlüsselten Stimmzettel von OpenSlides und kontrolliert, dass diese richtig vom Wahlsekretär entschlüsselt wurden. Sowohl der Wahlsekretär als auch der Wahlauditor signieren die Wahlunterlagen, welches an die Wahlberechtigten zurückgegeben werden.
 
-Die verteilten öffetlichen Schlüssel werden während der Wahl sowohl im Client als auch auf dem Projektor grafisch dargestellt. Die Wahlberechtigten, der Wahlhelfer und der Wahlbeobachter sind aufgerufen zu überprüfen, dass die Darstellung auf ihrem eigenen Bildschirm identisch mit der Darstellung auf dem Projektor ist.
+Die verteilten öffentlichen Schlüssel werden während der Wahl sowohl im Client (im Autopilot) als auch auf dem Projektor grafisch dargestellt. Die Stimmberechtigten und die Wahlhelfer sind aufgerufen zu überprüfen, dass die Darstellung auf ihrem eigenen Bildschirm identisch mit der Darstellung auf dem Projektor ist.
 
 Der Ergebnis einer Wahl besteht aus drei Teilen:
-1. Den entschlüsselten Stimmen in zufälliger Reihenfolge,
-2. eine Liste mit kryptografischen Hashes (Prüfsummen) von allen abgegebenen Stimmen und
-3. den Signaturen des Wahlhelfers und des Wahlbeobachters.
+1. Den entschlüsselten Stimmzetteln in zufälliger Reihenfolge,
+2. eine Liste mit kryptografischen Hash-Werten (Prüfsummen) von allen abgegebenen Stimmzetteln und
+3. den beiden Signaturen von Wahlsekretär und Wahlauditor.
 
-Die Liste mit den Hashes stellt sicher, dass der Wahlhelfer und der Wahlbeobachter die selben Stimmen auszählen und keine Stimmen hinzufügen, entfernen oder verändern können. Außerdem kann jeder Wahlberechtige am Ende der Wahl kontrollieren, dass der Hash seines Stimmzettels im Ergebnis ist und somit gezählt wurde.
+Die Liste mit den Hash-Werten stellt sicher, dass der Wahlsekretär und der Wahlauditor die selben Stimmzettel auszählen und keine Stimmzettel hinzufügen, entfernen oder verändern können. Außerdem kann jeder Stimmberechtige am Ende der Wahl kontrollieren, dass der Hash-Wert seines Stimmzettels in den signierten Wahlunterlagen enthalten ist und somit sein Stimmzettel berücksichtigt wurde.
 
-Der verschlüsselte Wahlzettel besteht aus der Stimme des Nutzers (zum Beispiel der Name eines Kandidaten) und der `poll_id`, daher einer für jede Wahl eindeutigen Nummer.
+Der verschlüsselte Stimmzettel besteht aus der Stimme des Nutzers (zum Beispiel der Name eines Kandidaten) und der `poll_id` (TODO: ergänzen), daher einer für jede Wahl eindeutigen Nummer.
 
-Dem Wahlhelfer und dem Wahlbeobachter wird mitgeteilt, die Stimmen welcher `poll_id` sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere `poll_id`, so wird dieser nicht veröffentlicht. Der Wahlhelfer und der Wahlbeobachter merken sich das Ergebnis zu einer `poll_id`. Werden sie mit der selben `poll_id` erneut aufgerufen geben sie das selbe Ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
+Den beiden Wahlhelfern wird mitgeteilt, die Stimmzettel welcher `poll_id` sie entschlüsseln. Enthält ein entschlüsselter Stimmzettel eine andere `poll_id`, so wird dieser nicht veröffentlicht. Die beiden Wahlhelfer merken sich das Ergebnis zu einer `poll_id`. Werden sie mit der selben `poll_id` erneut aufgerufen geben sie das selbe Ergebnis zurück, selbst wenn andere Daten übergeben wurden. Hierdurch wird sichergestellt, dass OpenSlides jeden Stimmzettel nur einmal entschlüsseln lassen kann.
 
 
 ## 2.1 Vor der Wahl
