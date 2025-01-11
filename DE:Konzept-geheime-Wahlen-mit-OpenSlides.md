@@ -31,14 +31,14 @@ Den beiden Wahlhelfern wird mitgeteilt, die Stimmzettel welcher `poll_id` sie en
 
 ## 2.1 Vor der Wahl
 
-Vor der Wahl wird ein Wahlhelfer und ein Wahlbeobachter bestimmt. Diese können vom Wahlleiter bestimmt, durch das Gremium gewählt oder auf einen anderen Weg festgelegt werden. Diese laden den entsprechenden WebAssembly-Code und generieren darüber ihr Schlüsselpaar. Die beiden öffentlichen Schlüssel werden an das Backend gesandt und über die in OpenSlides üblichen Wege in die Datenbank gespeichert und über den Autoupdate-Service an alle Wahlberechtigten verteilt.
+Vor der Wahl wird ein Wahlsekretär und ein Wahlauditor bestimmt. Diese können vom Wahlleiter bestimmt, durch das Gremium gewählt (z.B. Wahl- bzw. Zählkommission) oder auf einen anderen Weg festgelegt werden. Diese laden den entsprechenden WebAssembly-Code und generieren darüber ihr Schlüsselpaar. Die beiden öffentlichen Schlüssel werden an das Backend gesandt und über die in OpenSlides üblichen Wege in die Datenbank gespeichert und über den Autoupdate-Service an alle Stimmberechtigten verteilt.
 
-Während der Wahl halten der Wahlhelfer und der Wahlbeobachter eine Verbindung zum Vote-Service offen, damit Daten gepusht werden können.
+Während der Wahl halten der Wahlsekretär und der Wahlauditor eine Verbindung zum Vote-Service offen, damit Daten gepusht werden können.
 
 
 ## 2.2 Wahl im Client
 
-Die Clients ziehen die öffentlichen Schlüssel des Wahlhelfers und des Wahlbeobachters und zeigen eine grafische Darstellung auf ihrem Bildschirm an. Gleichzeitig wird die gleiche Darstellung auf dem Projektor angezeigt. Der Client ist angehalten, die Darstellungen zu vergleichen. Anschließend verschlüsselt er seine Stimme zusammen mit der `poll_id` mit den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters. Dieser verschlüsselte Stimmzettel wird an den Vote-Service gesendet.
+Die Clients ziehen die öffentlichen Schlüssel des Wahlsekretärs und des Wahlauditors und zeigen eine grafische Darstellung auf ihrem Bildschirm an. Gleichzeitig wird die gleiche Darstellung auf dem Projektor angezeigt. Der Client ist angehalten, die Darstellungen zu vergleichen. Anschließend verschlüsselt er seinen Stimmzettel zusammen mit der `poll_id` mit den öffentlichen Schlüsseln der beiden Wahlhelfer. Dieser verschlüsselte Stimmzettel wird an den Vote-Service gesendet.
 
 Der Request-Body an den Vote-Service ist beispielsweise:
 
@@ -63,8 +63,8 @@ Der Request-Body an den Vote-Service ist beispielsweise:
 
 Der vote-service prüft wie bisher, dass der Nutzer authentifiziert ist und wählen darf.
 
-Anschließend speichert er sowohl die
-verschlüsselte Stimme als auch die Information, dass der Nutzer
+Anschließend speichert er sowohl den
+verschlüsselten Stimmzettel als auch die Information, dass der Nutzer
 abgestimmt hat. In der selben Datenbank-Transaktion wird
 sichergestellt, dass der Nutzer vorher noch nicht gewählt hat und die Wahl noch läuft.
 
@@ -73,94 +73,94 @@ sichergestellt, dass der Nutzer vorher noch nicht gewählt hat und die Wahl noch
 
 Das OpenSlides-Backend sendet am Ende der Wahl ein Signal an den vote-service.
 
-Der vote-service lädt alle verschlüsselten Stimmen und pusht diese an den Wahlhelfer zusammen mit der `poll_id`.
+Der vote-service lädt alle verschlüsselten Stimmzettel und pusht diese an den Wahlsekretär zusammen mit der `poll_id`.
 
 
-### 2.4.1 Entschlüsseln der Stimmen durch den Wahlhelfer
+### 2.4.1 Entschlüsseln der Stimmzettel durch den Wahlsekretär
 
-Der Wahlhelfer kontrolliert, ob ihm zu der `poll_id` bereits Daten vorliegen. Wenn ja, werden diese zurückgegeben. Anderenfalls werden die Daten berechnet.
+Der Wahlsekretär kontrolliert, ob ihm zu der `poll_id` bereits Daten vorliegen. Wenn ja, werden diese zurückgegeben. Andernfalls werden die Daten berechnet.
 
-Hierfür hasht er alle verschlüsselten Stimmen. Anschließend werden die Stimmen entschlüsselt und in eine zufällige Reihenfolge gebracht.
+Hierfür hasht er alle verschlüsselten Stimmzettel. Anschließend werden die Stimmzettel entschlüsselt und in eine zufällige Reihenfolge gebracht.
 
-Enthält die entschlüsselte Stimme eine `poll_id`, die nicht mit der vom vote-service übergebenen `poll_id` übereinstimmt, wird diese nicht in die Liste der entschlüsselten Stimmen aufgenommen. Das selbe kann passieren, wenn die Stimme technisch nicht entschlüsselt werden kann.
+Enthält der entschlüsselte Stimmzettel eine `poll_id`, die nicht mit der vom vote-service übergebenen `poll_id` übereinstimmt, wird diese nicht in die Liste der entschlüsselten Stimmzettel aufgenommen. Das gleiche kann passieren, wenn der Stimmzettel technisch nicht entschlüsselt werden kann.
 
-Die Liste der Hashes und die Liste der entschlüsselten Stimmen wird zusammengefügt und gemeinsam signiert.
+Die Liste der Hash-Werte und die Liste der entschlüsselten Stimmzettel wird zusammengefügt und gemeinsam signiert.
 
 Zuletzt werden die Daten zusammen mit der Signatur unter der `poll_id` gespeichert und an den vote-service zurückgegeben.
 
 
-### 2.4.2 Entschlüsseln der Stimmen durch den Wahlbeobachter
+### 2.4.2 Entschlüsseln der Stimmzettel durch den Wahlauditor
 
-Der vote-service gibt die Daten des Wahlhelfers an den Wahlbeobachter weiter. Außerdem wird die `poll_id` und die verschlüsselten Stimmen übergeben.
+Der vote-service gibt die Daten des Wahlsekretärs an den Wahlauditor weiter. Außerdem wird die `poll_id` und die verschlüsselten Stimmzettel übergeben.
 
-Der Wahlbeobachter führt die selben Schritte wie der Wahlhelfer durch. Anstatt die entschlüsselten Stimmen in eine zufällige Reihenfolge zu bringen, wird überprüft, dass jede entschlüsselte Stimme in dem Datenpaket des Wahlhelfers vorhanden ist.
+Der Wahlauditor führt die gleichen Schritte durch wie der Wahlsekretär. Anstatt die entschlüsselten Stimmzettel in eine zufällige Reihenfolge zu bringen, wird überprüft, dass jeder entschlüsselte Stimmzettel in dem Datenpaket des Wahlsekretärs vorhanden ist.
 
-Wie auch der Wahlhelfer, speichert der Wahlbeobachter das Ergebnis für eine `poll_id` und gibt bei einem erneuten Aufruf der selben `poll_id` das selbe ergebnis zurück.
+Wie auch der Wahlsekretär, speichert der Wahlauditor das Ergebnis für eine `poll_id` und gibt bei einem erneuten Aufruf der selben `poll_id` das selbe Ergebnis zurück.
 
 Zuetzt wird eine weitere Signatur über die Daten gebildet und alles an den vote-service zurückgegeben. Dieser erhält daher die folgenden Daten:
 
   {
-    hash_liste: Liste der hashes aller verschlüsselten Stimmzettel,
-    entschlüsselte_stimmen: Liste aller entschlüsselten Stimmen, die entschlüsselt werden konnten und die passende poll_id hatten,
-    signatur_wahlhelfer: Die Signatur des Wahlhelfers,
-    signatur_wahlbeobachter: Die Signatur des Wahlbeobachters
+    hash_liste: Liste der Hashes aller verschlüsselten Stimmzettel,
+    entschlüsselte_stimmen: Liste aller entschlüsselten Stimmzettel, die entschlüsselt werden konnten und die passende poll_id hatten,
+    signatur_wahlsekretär: Die Signatur des Wahlsekretärs,
+    signatur_wahlauditor: Die Signatur des Wahlauditor
   }
 
-Durch die zufällige Reihenfolge der entschlüsselten Stimmen kann kein Zusammenhang zwischen einem Hash und der entsprechenden entschlüsselten Stimme gebildet werden.
+Durch die zufällige Reihenfolge der entschlüsselten Stimmuettel kann kein Zusammenhang zwischen einem Hash und dem entsprechenden entschlüsselten Stimmzettel gebildet werden.
 
 
 ## 2.5 Auswerten der Wahl
 
 Der Vote-Service leitet das Ergebnis an das Backend weiter.
 
-Das Backend wertet das Ergebnis aus. Zusätzlich zu der Auswertung wird das zweifach signierte Datenpaket gespeichert. Bei veröffentlichung der Wahl werden die Daten mit den Singaturen an alle Wahlberchtigten verteilt.
+Das Backend wertet das Ergebnis aus. Zusätzlich zu der Auswertung wird das zweifach-signierte Wahlunterlagen-Datenpaket gespeichert. Bei Veröffentlichung der Wahl werden die Daten mit den Singaturen an alle Stimmberchtigten verteilt.
 
 
 ## 2.6 Löschen der Wahl im Vote-Service
 
-Das OpenSlides-Backend sendet nach dem erfolgreichen Speichern der Daten im Datastore einen Clear-Request an den vote-service.
+Das OpenSlides-Backend sendet nach dem erfolgreichen Speichern der signierten Wahlunterlagen im Datastore einen Clear-Request an den Vote-Service.
 
-Der vote-service löscht hieraufhin alle Informationen zur Wahl (die verschlüsselten Stimmen).
+Der Vote-Service löscht hieraufhin alle Informationen zur Wahl (die verschlüsselten Stimmzettel).
 
-Der vote-service informiert den Wahlhelfer und den Wahlbeobachter über das erfolgreiche Speichern der Daten. Diese löschen daraufhin alle Daten inklusive ihrer geheimen Schlüssel.
+Der Vote-Service informiert den Wahlsekretär und den Wahlauditor über das erfolgreiche Speichern der signierten Wahlunterlagen. Die beiden Wahlhelfer löschen daraufhin alle Daten inklusive ihrer geheimen Schlüssel.
 
-Beim Löschen der Daten im Wahlhelfer und Wahlbeobachter muss sichergestellt werden, dass für die gleiche `poll_id` nicht unterschiedliche Stimmen entschlüsselt werden können. Aktuell wird dies dadurch sichergestellt, dass beim Beenden einer Wahl das Schlüsselpaar gelöscht wird und es somit unmöglich ist, die Stimmenzettel erneut zu entschlüsseln. Es ist möglich, dass in einer zukünftigen Version das Schlüsselpaar nicht nach jeder Wahl gelöscht wird, sondern für mehrere Wahlen verwendet werden kann. In diesmem Fall müssen sich der Wahlhelfer und der Wahlbeobachter für den gesamten Lebenszeitraum des Schlüssels merken, zu welchen `poll_ids` sie bereits Daten entschlüsselt haben.
+Beim Löschen der Daten bei den Wahlhelfern muss sichergestellt werden, dass für die gleiche `poll_id` nicht unterschiedliche Stimmzettel entschlüsselt werden können. Aktuell wird dies dadurch sichergestellt, dass beim Beenden einer Wahl das Schlüsselpaar gelöscht wird und es somit unmöglich ist, die Stimmenzettel erneut zu entschlüsseln. Es ist möglich, dass in einer zukünftigen Version das Schlüsselpaar nicht nach jeder Wahl gelöscht wird, sondern für mehrere Wahlen verwendet werden kann. In diesmem Fall müssen sich der Wahlsekretär und der Wahlauditor für den gesamten Lebenszeitraum des Schlüssels merken, zu welchen `poll_ids` sie bereits Daten entschlüsselt haben.
 
 
 ## 2.7 Überprüfung durch die Clients
 
-Die Wahlberechtigten erhalten über den Autoupdate-Service die signierten Daten. Sie überprüfen mit den öffentlichen Schlüsseln des Wahlhelfers und des Wahlbeobachters, dass die signaturen stimmen. Anschließend wird die Liste der hashes durchgegangen und überprüft, dass der eigene verschlüsselte Stimmzettel vorhanden ist.
+Die Stimmberechtigten erhalten über den Autoupdate-Service die signierten Wahlunterlagen. Sie überprüfen mit den öffentlichen Schlüsseln der beiden Wahlhelfer, dass die Signaturen korrekt sind. Anschließend wird die Liste der Hash-Werte durchgegangen und überprüft, dass der Hash des eigenen verschlüsselten Stimmzettels vorhanden ist.
 
-Optional kann der Client die signierten Daten durch eine externe Software überprüfen. Hierdurch wird sichergestellt, das der OpenSlides-Client nicht manipuliert wurde.
+Optional kann der Client die signierten Wahlunterlagen durch eine externe Software überprüfen. Hierdurch wird sichergestellt, das der OpenSlides-Client nicht manipuliert wurde.
 
 
 # 3. Setup
 
-Der Code des Wahlhelfers, des Wahlbeobachters und der Code zum abgeben und überprüfen der Stimmen wird als WebAssembly-Modul zur Verfügung gestellt. Es braucht daher abgesehen von OpenSlides keine weitere Server-Infrastruktur. Die entsprechenden Module werden bei bedarf durch den OpenSlides-Client geladen.
+Der Code des Wahlsekretärs, des Wahlauditors und der Code zum Abgeben und Überprüfen der Stimmzettel wird als WebAssembly-Modul zur Verfügung gestellt. Es braucht daher abgesehen von OpenSlides keine weitere Server-Infrastruktur. Die entsprechenden Module werden bei Bedarf durch den OpenSlides-Client geladen.
 
-Optional wird eine versionierte Wahlsoftware über sichere Kanäle ausgeliefert, welche jedoch intern den selben WebAssembly-Code ausführen. Anders als beim Web-Client wird der WebAssembly-Code hier nicht nachgeladen, sondern ist Teil der Software. Hierdurch wird sichergestellt, dass die Ausgeführte Software nicht durch den OpenSlides-Admin manipuliert werden kann.
+Optional wird eine versionierte Wahlsoftware über sichere Kanäle ausgeliefert, welche jedoch intern den selben WebAssembly-Code ausführen. Anders als beim Web-Client wird der WebAssembly-Code hier nicht nachgeladen, sondern ist Teil der Software. Hierdurch wird sichergestellt, dass die ausgeführte Software nicht durch den OpenSlides-Admin manipuliert werden kann.
 
 Ein besonderes Setup für das Konzept ist nicht erforderlich.
 
 
 # 4. Angriffszenarien
 
-Die Sicherheit basiert auf der Annahme, dass der Admin von OpenSlides nicht mit dem Wahlhelfer oder den Wahlbeobachter zusammenarbeitet, insbesondere der Admin von OpenSlides keinen Zugriff auf die Computer des Wahlhelfers und des Wahlbeobachters hat.
+Die Sicherheit basiert auf der Annahme, dass der Admin von OpenSlides nicht mit einem der beiden Wahlsekrehelfer zusammenarbeitet, insbesondere der Admin von OpenSlides keinen Zugriff auf die Computer der Wahlhelfer hat.
 
-Der OpenSlides-Admin kennt die zuordnung der verschlüsselten Stimmen zu den wahlberechtigten Personen. Der Wahlhelfer und der Wahlbeobachter kennen die entschlüsselte Stimme zu der jeweiligen verschlüsselten Stimme. Solange die Beteiligten nicht zusammenarbeiten, kann die entschlüsselte Stimme keinem Wahlberechtigten zugeordnet werden.
+Der OpenSlides-Admin kennt die Zuordnung der verschlüsselten Stimmzettel zu den stimmberechtigten Personen. Die beiden Wahlhelfer kennen die entschlüsselte Stimmzettel zu der jeweiligen verschlüsselten Stimmzettel. Solange die Beteiligten nicht zusammenarbeiten, kann der entschlüsselte Stimmzettel keinem Stimmberechtigten zugeordnet werden.
 
-Würde der OpenSlides-Admin eine Stimme entfernen oder ersetzen, so würde der Wahlhelfer den Hash der Stimme nicht in den Briefumschlag aufnehmen. Hierdurch würde dem betroffenen Client auffallen, dass die eigene Stimme nicht entschlüsselt wurde.
+Würde der OpenSlides-Admin einen Stimmzettel entfernen oder ersetzen, so würde der Wahlsekretär den Hash des Stimmzettel nicht aufnehmen. Hierdurch würde dem betroffenen Client auffallen, dass der eigene Stimmzettel nicht entschlüsselt wurde.
 
-Würde der OpenSlides-Admin Stimmen hinzufügen, so würde auffallen, dass es mehr Stimmen wie Stimmberechtigte gibt.
+Würde der OpenSlides-Admin Stimmzettel hinzufügen, so würde auffallen, dass es mehr Stimmzettel wie Stimmberechtigte gibt.
 
-Würde der Wahlhelfer Stimmen hinzufügen, verändern der entfernen, so würde dies dem Wahlbeobachter auffallen, dass das Ergebnis des Wahlhelfers nicht mit den verschlüsselten Stimmen übereinstimmt.
+Würde der Wahlsekretär Stimmzettel hinzufügen, verändern der entfernen, so würde dies dem Wahlauditor auffallen, dass das Ergebnis des Wahlsekretärs nicht mit den verschlüsselten Stimmzetteln übereinstimmt.
 
 Der OpenSlides-Admin hat nicht die Möglichkeit jedem User
-unterschiedliche Daten anzuzeigen (jeder Nutzer wird seine korrekte
-Stimme angezeigt, aber alle anderen Stimmen sind manipuliert), weil
+unterschiedliche Daten anzuzeigen (jedem Nutzer wird sein korrekter
+Stimmzettel angezeigt, aber alle anderen Stimmzettel sind manipuliert), weil
 dann die Signaturprüfung fehlschlagen würde.
 
-Der OpenSlides-Admin kann keinen manipulierten  JS-Code, bzw. WebAssembly-Code an die Clients
+Der OpenSlides-Admin kann keinen manipulierten JS-Code, bzw. WebAssembly-Code an die Clients
 ausliefern, der die Signatur falsch prüft, da die Clients den
 Datenblob auch manuell prüfen könnten. Entweder im Terminal oder über
 einen externen Software.
@@ -168,25 +168,25 @@ einen externen Software.
 Im folgenden werden verschiedene Angriffsmöglichkteiten besprochen:
 
 
-## A1 Der OpenSlides-Admin führt den Code des Wahlhelfers und/oder Wahlbeobachters selbst aus
+## A1 Der OpenSlides-Admin führt den Code des Wahlsekretärs und/oder Wahlauditors selbst aus
 
-Der OpenSlides-Admin kann selbst die Rolle des Wahlhelfers oder des Wahlbeobachters übernehmen. Er erzeugt öffentliche Schlüssel und verteilt diese an die Clients.
+Der OpenSlides-Admin kann selbst die Rolle des Wahlsekretärs oder des Wahlauditors übernehmen. Er erzeugt öffentliche Schlüssel und verteilt diese an die Clients.
 
-Dieser Angriff fällt auf, wenn die Clients und der richtige Wahlhelfer und Wahlbeobachter die grafische Darstellung der öffentlichen Schlüssel überprüfen. Da der OpenSlides-Admin nicht den gleichen geheimen Schlüssel wie der Wahlhelfer und der Wahlbeobachter erzeugen kann, unterscheidet sich die grafische Darstellung auf den Bildschrimen von Wahlhelfer und Wahlbeobachter von der Darstellung auf dem Projektor.
+Dieser Angriff fällt auf, wenn die Clients und der richtige Wahlsekretär und Wahlauditor die grafische Darstellung der öffentlichen Schlüssel überprüfen. Da der OpenSlides-Admin nicht den gleichen geheimen Schlüssel wie der Wahlsekretär und der Wahlauditor erzeugen kann, unterscheidet sich die grafische Darstellung auf den Bildschrimen von Wahlsekretär und Wahlauditor von der Darstellung auf dem Projektor.
 
 
 ## A2 Manipulierte Client-Software
 
-Der OpenSlides-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimme (oder mit einem Schlüssel des OpenSlides-Admins) aber zusätzlich noch an eine andere URL.
+Der OpenSlides-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimmzettel (oder mit einem Schlüssel des OpenSlides-Admins) aber zusätzlich noch an eine andere URL.
 
 Mit dem Angriff wird die Wahl nicht manipuliert. Der Admin erfährt jedoch, wie welcher Nutzer abgestimmt hat.
 
-Da OpenSlides sehr viele Requests absendet, wäre es selbst für einen aufmerksmane Nutzer sehr schwer, möglich die Daten zu entdecken.
+Da OpenSlides sehr viele Requests absendet, wäre es selbst für einen aufmerksmane Nutzer sehr schwer möglich die Daten zu entdecken.
 
 Eine Lösung wäre, dass wir für das Voting eine abgeschlossene App/Browser-Plugin/etc. anbieten, welches code-reviewed wurde und vom Admin zur Laufzeit nicht angepasst werden kann.
 
 
-## A3 Falsche Anzahl der Wahlberechtigten 
+## A3 Falsche Anzahl der Stimmberechtigten 
 
 Bei größeren Veranstaltungen könnte der OpenSlides-Admin gegenüber den Nutzern behaupten, dass mehr Leute stimmberechtigt sind. Zum Beispiel behauptet er, dass 100 Personen stimmberechtigt sind, obwohl es tatsächlich nur 80 sind. Die 20 Differenzstimmen kann nun der Admin selbst abgeben.
 
@@ -200,31 +200,31 @@ Der OpenSlides-Admin könnte beim Beenden einer Wahl für alle Nicht-Wähler ein
 Dieser Angriff fällt nur auf, wenn Nutzer später beweisen könnten, dass sie nicht abgestimmt haben. Dies dürfte sehr schwierig sein.
 
 
-## A5 Abfangen und einzelnes Entschlüsseln der Stimmen
+## A5 Abfangen und einzelnes Entschlüsseln der Stimmzettel
 
-Der Admin kann bei einer Person herausfinden, wie diese abgestimmt hat, wenn er dafür in Kauf nimmt, dass die Wahl ungültig wird. Er sendet dafür die eine Stimme zur Entschlüsselung an den Wahlhelfer. Dieser entschlüsselt die Stimme. Da es nur eine Stimme gibt, kann die Reihenfolge nicht geändert werden und der Admin erfährt, wie diese eine Stimme unverschlüsselt aussieht.
+Der Admin kann bei einer Person herausfinden, wie diese abgestimmt hat, wenn er dafür in Kauf nimmt, dass die Wahl ungültig wird. Er sendet dafür die einen Stimmzettel zur Entschlüsselung an den Wahlsekretär. Dieser entschlüsselt den Stimmzettel. Da es nur einen Stimmzettel gibt, kann die Reihenfolge nicht geändert werden und der Admin erfährt, wie dieser eine Stimmzettel unverschlüsselt aussieht.
 
-Allerdings kann der Admin anschließend die anderen Stimme nicht mehr entschlüsseln, da der Wahlhelfer für die gleiche `poll_id` immer die gleichen Daten zurückliefert. Der OpenSlides-Admin kann auch keine andere `poll_id` verwenden, da der Wahlhelfer eine Stimme nur entschlüsselt, wenn die `poll_id` in der verschlüsselten Stimme mit der angefragten `poll_id` identisch ist.
+Allerdings kann der Admin anschließend die anderen Stimmzettel nicht mehr entschlüsseln, da der Wahlsekretär für die gleiche `poll_id` immer die gleichen Daten zurückliefert. Der OpenSlides-Admin kann auch keine andere `poll_id` verwenden, da der Wahlsekretär einen Stimmzettel nur entschlüsselt, wenn die `poll_id` im verschlüsselten Stimmzettel mit der angefragten `poll_id` identisch ist.
 
-Der Angriff kann nicht dadurch abgewehrt werden, dass der Wahlhelfer die Stimmen nur dann entschlüsselt, wenn mindestens N Stimmen übergeben werden. Denn der OpenSlides-Admin kann ohne Probleme N Fake-Stimmen erstellen. Wenn er die Fake-Stimmen und die eine User-Stimme übersendet und entschlüsseln lässt, dann kann er in der Rückgabeliste ohne Probleme die Fake-Stimmen erkennen und aussortieren. So erhält er die User-Stimme.
+Der Angriff kann nicht dadurch abgewehrt werden, dass der Wahlsekretär die Stimmen nur dann entschlüsselt, wenn mindestens N Stimmzettel übergeben werden. Denn der OpenSlides-Admin kann ohne Probleme N Fake-Stimmzettel erstellen. Wenn er die Fake-Stimmzettel und den einen User-Stimmzettel übersendet und entschlüsseln lässt, dann kann er in der Rückgabeliste ohne Probleme die Fake-Stimmzettel erkennen und aussortieren. So erhält er den User-Stimmzettel.
 
 Eine Verteidigung gegen diesen Angriff existiert noch nicht.
 
 
-## A6 Senden unterschiedlicher Daten an den Wahlhelfer und den Wahlbeobachter
+## A6 Senden unterschiedlicher Daten an den Wahlsekretär und den Wahlauditor
 
-Der OpenSlides-Admin könnte manipulierte Daten an den Wahlbeobachter schicken, nachdem er die richtigen Daten vom Wahlhelfer erhalten hat. Da es aufwendig wäre dem Wahlbeobachter mitzuteilen, wer der echte Wahlhelfer ist, kann der Wahlbeobachter die Signatur des Wahlhelfers nicht sicher überprüfen. Da jedoch der Wahlbeobachter für die selbe `poll_id` immer die selben Daten zurückgibt, können zu einer `poll_id` nur einmal manipulierte Daten an den Wahlbeobachter gesandt werden, was zu einer ungültigen Wahl führen würde.
+Der OpenSlides-Admin könnte manipulierte Daten an den Wahlauditor schicken, nachdem er die richtigen Daten vom Wahlsekretär erhalten hat. Da es aufwendig wäre dem Wahlauditor mitzuteilen, wer der echte Wahlsekretär ist, kann der Wahlauditor die Signatur des Wahlsekretärs nicht sicher überprüfen. Da jedoch der Wahlauditor für die selbe `poll_id` immer die selben Daten zurückgibt, können zu einer `poll_id` nur einmal manipulierte Daten an den Wahlauditor gesandt werden, was zu einer ungültigen Wahl führen würde.
 
 
 ## A7 Timing-Analyse im Netzwerk
 
-Ein Angreifer, der bei einer lokalen Veranstaltung das Netzwerk kontrolliert und überwachen kann, könnte versuchen mit Timing-Analysen herauszufinden, welcher Nutzer wie abgestimmt hat. Hierfür beobachtet er, wann welcher Nutzer während einer Abstimmung seine Stimme abgibt.
+Ein Angreifer, der bei einer lokalen Veranstaltung das Netzwerk kontrolliert und überwachen kann, könnte versuchen mit Timing-Analysen herauszufinden, welcher Nutzer wie abgestimmt hat. Hierfür beobachtet er, wann welcher Nutzer während einer Abstimmung seinen Stimmzettel abgibt.
 
-Da jedoch die verschlüsselten Stimmen durch OpenSlides gespeichert und erst am Ende der Abstimmung gemeinsam an den Wahlhelfer gesandt werden, hat der Netzwerk-Admin keine Möglichkeit die verschlüsselte Stimmen einer entschlüsselten Stimme zuzuordnen.
+Da jedoch die verschlüsselten Stimmzettel durch OpenSlides gespeichert und erst am Ende der Abstimmung gemeinsam an den Wahlhelfer gesandt werden, hat der Netzwerk-Admin keine Möglichkeit die verschlüsselte Stimmzettel einem entschlüsselten Stimmzettel zuzuordnen.
 
-Wenn jedoch der Netzwerk-Admin gleichzeitig der Wahlhelfer oder der Wahlbeobachter ist, dann könnte er durch eine Timing-Analyse herausfinden, in welcher Reihenfolge die Nutzer abgestimmt haben. Würde OpenSlides die gespeicherten Stimmen in genau dieser Reihenfolge an den Wahlhelfer oder den Wahlbeobachter schicken, so könnten diese zuordnen, welche entschlüsselte Stimme zu welchem Nutzer gehört.
+Wenn jedoch der Netzwerk-Admin gleichzeitig der Wahlsekretär oder der Wahlauditor ist, dann könnte er durch eine Timing-Analyse herausfinden, in welcher Reihenfolge die Nutzer abgestimmt haben. Würde OpenSlides die gespeicherten Stimmzettel in genau dieser Reihenfolge an den Wahlsekretär oder den Wahlauditor schicken, so könnten diese zuordnen, welche entschlüsselten Stimmzettel zu welchem Nutzer gehört.
 
-Aus diesem Grund ist es wichtig, dass OpenSlides die Stimmen nicht in der Reihenfolge an den Wahlhelfer und den Wahlbeobachter sendet, in welcher er sie erhalten hat. Es muss nicht unbedingt eine zufällige Reihenfolge sein. Möglich ist auch eine alpfabetisch sortiert nach der verschlüsselten Stimme. Die Reihenfolge darf nur nicht abhängig vom Eingang der Nachricht bei OpenSlides und die User-ID sein.
+Aus diesem Grund ist es wichtig, dass OpenSlides die Stimmzettel nicht in der Reihenfolge an die beiden Wahlhelfer sendet, in welcher er sie erhalten hat. Es muss nicht unbedingt eine zufällige Reihenfolge sein. Möglich ist auch eine Sortierung nach User-ID. Die Reihenfolge darf nur nicht abhängig vom Eingang der Nachricht bei OpenSlides sein.
 
 
 # 5. Performance
@@ -236,6 +236,7 @@ Erst am Ende einer Wahl müssen die Einzelstimmen entschlüsselt werden.
 
 
 # 6. Interface von Wahlhelfer, Wahlbeobachter und Wahlberchtigten.
+(TODO: Begriffsanpassung)
 
 Wahlhelfer, Wahlbeobachter sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
