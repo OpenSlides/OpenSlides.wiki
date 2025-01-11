@@ -236,7 +236,7 @@ Erst am Ende einer Wahl müssen die Einzelstimmen entschlüsselt werden.
 
 
 # 6. Interface von Wahlhelfer, Wahlbeobachter und Wahlberchtigten.
-(TODO: Begriffsanpassung)
+(TODO: ab hier Begriffe anpassen - Wahlhelfer=Wahlsekretär, Wahlbeobachter=Wahlauditor, Stimme=Stimmzettel)
 
 Wahlhelfer, Wahlbeobachter sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
