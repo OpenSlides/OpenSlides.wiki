@@ -8,13 +8,11 @@ There is a `sequence_number` which just increases for each motion on creation an
 The `modified_final_version` field can just be written by the client and has no special meaning to the server code. It contains the finished HTML of all merged change recommendations and amendments (more below).
 
 ## Types of motions
-The relations `lead_motion_id` and `statute_paragraph_id` define the type of a motion:
+The relations `lead_motion_id` define the type of a motion:
 - Nothing set: A normal motion. Also named _lead motion_ since they may have amendments.
 - `lead_motion_id` is set. This motion is an _amendment_ to the lead motion. The text/amendment_paragraphs describe changes to the lead motion.
-- `statute_paragraph_id` is set. This motion is a _statute amendment_. The text describes changes to the statute paragraph.
-- Both set: This is not possible at the moment.
 
-It is allowed to create amendments of amendments and statute amendments if `meeting/motions_amendments_of_amendments` is true.
+It is allowed to create amendments of amendments if `meeting/motions_amendments_of_amendments` is true.
 
 When creating an amendment, either `text` or `amendment_paragraphs` has to be given. This is determinated by `meeting/motions_amendments_text_mode`, but only for the client. The backend must accept both formats, regardless of `meeting/motions_amendments_text_mode`.
 
@@ -49,7 +47,7 @@ States hold some information on how to handle motions:
 
 
 ## Motion recommendation
-A motion can have a _recommendation_, which is a recommendation for the next state in workflow to go. The system is activated, if `meeting/motions_recommendations_by` (for motions and amendments) and `meeting/motions_statute_recommendations_by` (for statute amendments) are not empty. This is only checked by the client.
+A motion can have a _recommendation_, which is a recommendation for the next state in workflow to go. The system is activated, if `meeting/motions_recommendations_by` (for motions and amendments) are not empty. This is only checked by the client.
 
 A recommendation is also a state of the same workflow as the motions state, which is used to point to the favorable next state. Only states with the field `recommendation_label` set to a non-empty value can be used as recommendations. A recommendation can be set (`motion.set_recommendation`) to a recommendable state or reset to no state at all (`motion.reset_recommendation`). If a motion has a recommendation, it can be followed (`motion.follow_recommendation`), so the motions state is set to the recommendation. If the new state (the recommendation) has `show_state_extension_field` and `show_recommendation_extension_field` and an actual extension in `motion/recommendation_extension`, this value is copied into `motion/state_extension`.
 
