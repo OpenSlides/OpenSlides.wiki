@@ -1,7 +1,7 @@
 ## Creating updates
 
 Each of the OpenSlides repository has two branches `main` and `stable`.
-Aditionally `staging` branches are created temporarilly while changes are being
+Additionally `staging` branches are created temporarilly while changes are being
 tested for a new stable update. All development PRs go against the `main`
 branches. The `stable` and `staging` branches are unavailable for normal PRs
 and should only be pushed by maintainers using the helper script
@@ -69,20 +69,31 @@ asked `to confirm the staging version to be used`.
 
 ## Hotfixes
 
-> At the moment the hotfix workflow is not supported. However a concept is
-> thought of and should be implemented in the near future. \
-> The following instructions are deprecated.
-
 Sometimes a stable version contains a problem which must be fixed quickly and
 cannot wait until the next staging cycle has completed.
 
-In such cases the developer must create a PR that goes against the `stable`
-branch of the affected service. After merging `make hotfix-update` will pick it
-up and create a new stable release that only contains this change (while the
-`main` branches may already contain other changes).
+In such cases the next stable update should be very small and only contain that
+fix. To achieve this, instead of using `make stable-update` to forward `main`s
+and create `staging` branches, we can create them manually at the tip of the
+`stable` branches - in part emulating what normally happens during initial
+staging update.
 
-In order to also reflect this change in the `main` branch, a PR merging `stable
--> main` should be opened.
+    # Replace <X> and <Y> in the following lines
+
+    git submodule foreach --recursive git checkout -B staging/4.<X>.<Y> origin/stable/4.<X>.x
+    git submodule foreach --recursive git push origin staging/4.<X>.<Y>
+
+    git checkout -B staging/4.<X>.<Y> origin/stable/4.<X>.x
+    git checkout push origin staging/4.<X>.<Y>
+
+    echo '4.<X>.<Y>' > VERSION
+    git add VERSION
+
+From here on out the process can continue as usual, meaning:
+
+  - critical fix(es) can be cherry-picked to staging
+  - `make staging-update` can be ran afterwards
+  - `make stable-update` can be ran to merge into stable and create the release
 
 
 ## Building images
