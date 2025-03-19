@@ -101,8 +101,9 @@ From here on out the process can continue as usual, meaning:
 Images can be built from the checked out repository using `dev/docker/build.sh`.
 They will be automatically tagged depending on the current branch.
 
-- `stable` -> `4.x.x`
-- `main` -> `4.x.x-staging-YYYYMMDD-<commit_sha>`
+- `main` -> `4.x.y-dev`
+- `staging` -> `4.x.y-staging-YYYYMMDD-<commit_sha>`
+- `stable` -> `4.x.y`
 
 The tag is also injected into `openslides-client/client/src/assets/version.txt`
 in order for the client to be able to reflect the version (on the /info page).
