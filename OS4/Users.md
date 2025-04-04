@@ -1,7 +1,7 @@
-The user model generally does not belong to a meeting (in contrast to OS3). A user has a scope which is mostly used to determinate who can update a user. **Archived meetings are ignored for scope calculation.**
+The user model generally does not belong to a meeting (in contrast to OS3). A user has a scope which is mostly used to determinate who can update a user. **Archived meetings are ignored for the meeting scope calculation.**
 
 ## User scopes
-- _Meeting_: The user is assigned to exactly one meeting and one committee.
+- _Meeting_: The user is assigned to exactly one not archived meeting in one committee.
 - _Committee_: The user is assigned to exactly one committee and more than one assigned meeting belonging to this committee.
 - _Organization_: None of the above: The user is in multiple committees or the user is neither in a meeting nor in a committee.
 
