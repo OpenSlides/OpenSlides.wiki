@@ -215,13 +215,14 @@ Die Performance währned einer Wahl ist identisch wie der aktuelle vote-service.
 
 Erst am Ende einer Wahl müssen die Einzelstimmen entschlüsselt werden.
 
+<!--
 
 
 # 6. Interface von Wahlsekretär, Wahlauditor und Stimmberchtigten.
 
 Wahlsekretär, Wahlauditor sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
-<!--
+
 
 Dieser Teil entspricht noch dem alten Konzept und muss angepasst werden.
 
