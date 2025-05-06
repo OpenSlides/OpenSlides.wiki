@@ -26,9 +26,9 @@ Ein Mixnet dient der Anonymisierung von Nachrichten. Wenn mehrere Nachrichten an
 
 Das Konzept verwendet ein "encryption Mixnet". Bei diesem wird jede Nachricht mehrfach verschlüsselt. Einmal pro Knoten. Jede Nachricht wird wie eine Zwiebel von mehreren Schalen umgeben, wobei jeder Knoten des Mixnets eine Schalte entfernen kann.
 
-Die Knoten des Mixnets kommunizieren öffentlich über das Bulletin Board. Die verschlüsselten Nachrichten werden vom ersten Knoten aus dem Bulletin Board gelesen, die äußerste verschlüsselung "entfernt", die Nachrichten in eine neue Reihenfolge gebracht und zurück in das Bulletin Board geschrieben. Von dort werden Sie vom zweiten Knoten des Mixnets gelesen, welches genauso verfehrt, bis alle Verschlüsselungsschichten entfernt wurden.
+Die Knoten des Mixnets kommunizieren öffentlich über das Bulletin Board. Die verschlüsselten Nachrichten werden vom ersten Knoten aus dem Bulletin Board gelesen, die äußerste Verschlüsselung "entfernt", die Nachrichten in eine neue Reihenfolge gebracht und zurück in das Bulletin Board geschrieben. Von dort werden Sie vom zweiten Knoten des Mixnets gelesen, welches genauso verfährt, bis alle Verschlüsselungsschichten entfernt wurden.
 
-Jeder Knoten des Mixnets ist ein Teilnehmer von OpenSlides. Die Sorftware des Mixnet-Knotens ist in WebAssembly implementiert, so dass diese vom Webbrowser ausgeführt werden kann. Hierdurch ist es nicht nötig, zum Betreiben dex Mixnets eine eigene Software zu starten.
+Jeder Knoten des Mixnets ist ein Teilnehmer von OpenSlides. Die Software des Mixnet-Knotens ist in WebAssembly implementiert, so dass diese vom Webbrowser ausgeführt werden kann. Hierdurch ist es nicht nötig, zum Betreiben dex Mixnets eine eigene Software zu starten.
 
 
 ## 2.3 Treuhänder
@@ -39,7 +39,7 @@ Der Treuhänder fungiert auch als Einstiegsknoten in das Mixnet. Sozusagen als "
 
 Bei Abschluss der Abstimmung muss der Treuhänder seinen geheimen Schlüssel nicht direkt veröffentlichen, sondern kann diesen zunächst an den Wahlleiter geben. Dieser kann das Ergebnis vorab auswerten, bevor der geheime Schlüssel zusammen mit dem Wahlergebnis veröffentlicht wird.
 
-Der Treuhänder ist ein Teilnehmer von OpenSlides. Die Sorftware des Treuhänders ist in WebAssembly implementiert, so dass diese vom Webbrowser ausgeführt werden kann. Hierdurch ist es nicht nötig, zum Betreiben dex Treuhänders eine eigene Software zu starten.
+Der Treuhänder ist ein Teilnehmer von OpenSlides. Die Software des Treuhänders ist in WebAssembly implementiert, so dass diese vom Webbrowser ausgeführt werden kann. Hierdurch ist es nicht nötig, zum Betreiben des Treuhänders eine eigene Software zu starten.
 
 
 ## 2.3 Ablauf eines Wahlgangs
@@ -61,30 +61,30 @@ Aus dem Stimmzettel wird der **verschlüsselte Stimmzettel** erstellt, indem der
 
 Aus dem verschlüsselten Stimmzettel wird ein **Hash** erzeugt.
 
-Dieser Hash wird mit dem öffentlichen Schlüssel des Treuhänders verschlüsselt und ergibt so den **verschlüsselen Hash**
+Dieser Hash wird mit dem öffentlichen Schlüssel des Treuhänders verschlüsselt und ergibt so den **verschlüsselten Hash**
 
 Beide Datensätze, die verschlüsselte Stimme und der verschlüsselte Hash, werden an den Server übergeben. Dieser kontrolliert, dass der Teilnehmer stimmberechtigt ist und in dem Wahlgang nicht zuvor abgestimmt hat. Anschließend werden beide Datensätze mit dem Namen des Wahlberechtigten auf dem Bulletin Board veröffentlicht.
 
 Der Wahlberechtigte überprüft, dass seine beiden Datensätze tatsächlich auf dem Bulletin Board veröffentlicht wurden und durch den Server nicht verändert wurden.
 
-Der Wahlberechtigte speichert keine Daten. Insbesondere nicht seinen Stimmzettel und auch nicht den Hash der verschlüsselten Stimme. Technisch bedingt kann ein Wahlberechtigte die verschlüsselten Daten nicht selbst entschlüsseln. Auch mit Zugriff auf den PC des Wahlberechtigten ist es daher nicht mehr möglich aus den verschlüsselten Daten zu ermitteln, wie ein Wahlberechtigter abgestimmt hat.
+Der Wahlberechtigte speichert keine Daten. Insbesondere nicht seinen Stimmzettel und auch nicht den Hash der verschlüsselten Stimme. Technisch bedingt kann ein Wahlberechtigter die verschlüsselten Daten nicht selbst entschlüsseln. Auch mit Zugriff auf den PC des Wahlberechtigten ist es daher nicht mehr möglich, aus den verschlüsselten Daten zu ermitteln, wie ein Wahlberechtigter abgestimmt hat.
 
-Durch die veröffentlichung des Namens des Wahlberechtigten mit den Daten auf dem Bulletin Board, kann jeder sehen, wer abgestimmt hat. Da die Datensätze verschlüsselt sind kann jedoch nicht gesehen werden, wie abgestimmt wurde.
+Durch die Veröffentlichung des Namens des Wahlberechtigten mit den Daten auf dem Bulletin Board, kann jeder sehen, wer abgestimmt hat. Da die Datensätze verschlüsselt sind, kann jedoch nicht gesehen werden, wie abgestimmt wurde.
 
 
 ### 2.3.3 Ende des Wahlgangs und Entschlüsselung der Stimmen
 
 Ein Wahlgang endet, indem der Wahlleiter dies in das Bulletin Board schreibt.
 
-Daraufhin ließt der Treuhänder alle verschlüsselten Daten aus dem Bulletin Board. Daher die verschlüsselten Hashes und die verschlüsselten Stimmen. Diese werden mit dem privaten Schlüssel entschlüsselt. Außerdem erzeugt der Treuhänder eine Reihe von Fake-Daten, die ebenfalls für das Mixnet verschlüsselt werden, daher einmal pro Knoten des Mixnets.
+Daraufhin liest der Treuhänder alle verschlüsselten Daten aus dem Bulletin Board. Daher die verschlüsselten Hashes und die verschlüsselten Stimmen. Diese werden mit dem privaten Schlüssel entschlüsselt. Außerdem erzeugt der Treuhänder eine Reihe von Fake-Daten, die ebenfalls für das Mixnet verschlüsselt werden, daher einmal pro Knoten des Mixnets.
 
-Die Fake-Daten sind zufallsdaten. Diese werden nicht nur für das Mixnet vorbereitet, sondern auch mit dem öffentlichen Schlüssel des Treuhänders verschlüsselt im Bulletin Board veröffentlicht. Am Ende der Wahl können diese Fake-Daten von jedem entschlüsselt werden.
+Die Fake-Daten sind Zufallsdaten. Diese werden nicht nur für das Mixnet vorbereitet, sondern auch mit dem öffentlichen Schlüssel des Treuhänders verschlüsselt im Bulletin Board veröffentlicht. Am Ende der Wahl können diese Fake-Daten von jedem entschlüsselt werden.
 
 Diese drei Arten von Daten - die verschlüsselten Stimmen, die verschlüsselten Hashes und die Fake-Daten - werden in eine neue Reihenfolge gebracht und in das Bulletin board geschrieben. Bei allen der drei Datenarten handelt es sich um für das Mixnet verschlüsselte Daten. Von außen sehen die Daten daher identisch aus. Die einzelnen Knoten der Mixnets können daher nicht unterscheiden, um was für Daten es sich handelt.
 
-Da die äußerse Verschlüsselungsschicht der Daten entfernt wurde, sehen die ursprünglichen Daten anders aus als die vom Treuhänder geschriebenen Daten. In diesem Zeitpunkt kann niemand außer dem Treuhänder erkennen, welche der von ihm veröffentlichen Daten von welchem Nutzer stammen. Erst am Ende, wenn der Treuhänder seinen privaten Schlüssel veröffentlicht hat, kann dies von jedem nachvollzogen werden.
+Da die äußerste Verschlüsselungsschicht der Daten entfernt wurde, sehen die ursprünglichen Daten anders aus als die vom Treuhänder geschriebenen Daten. In diesem Zeitpunkt kann niemand außer dem Treuhänder erkennen, welche der von ihm veröffentlichen Daten von welchem Nutzer stammen. Erst am Ende, wenn der Treuhänder seinen privaten Schlüssel veröffentlicht hat, kann dies von jedem nachvollzogen werden.
 
-Der erste Knoten des Mixnets ließt alle Daten aus dem Mixnet, entschlüsselt die Daten mit seinem privaten Schlüssel, bringt die Daten in eine neue Reihenfolge und schreibt neuen Daten in das Bulletin Board. Da die Knoten des Mixnets anders als der Treuhänder ihre privaten Schlüssel nie veröffentlichen, ist eine Zuordnung der alten und neuen Daten nicht nachvollziehbar.
+Der erste Knoten des Mixnets liest alle Daten aus dem Mixnet, entschlüsselt die Daten mit seinem privaten Schlüssel, bringt die Daten in eine neue Reihenfolge und schreibt neuen Daten in das Bulletin Board. Da die Knoten des Mixnets anders als der Treuhänder ihre privaten Schlüssel nie veröffentlichen, ist eine Zuordnung der alten und neuen Daten nicht nachvollziehbar.
 
 Wenn der letzte Knoten des Mixnets seine Arbeit vollrichtet hat, dann befinden sich Daten im Bulletin Board, die mit dem privaten Schlüssel des Treuhänders entschlüsselt werden können. Eine Zuordnung der Daten zu einem Wahlberechtigten besteht nicht. Die Daten könnten nur dann einem Wahlberechtigten zugeordnet werden, wenn alle Knoten des Mixnets ihren privaten Schlüssel illegalerweise weitergeben würden.
 
@@ -95,35 +95,35 @@ Der Treuhänder übergibt nun seinen privaten Schlüssel an den Wahlleiter. Dies
 
 Die Auswertung bzw. Auszählung des Wahlgangs erfolgt nicht an einer zentralen Stelle, sondern individuell auf allen PCs der Teilnehmer. Hierfür werden die vom letzen Knoten des Mixnets auf dem Bulletin Board veröffentlichten Daten, sowie der auf dem Bulletin Board veröffentlichte private Schlüssel des Treuhänders benötigt.
 
-Es gibt die drei Arten von Daten, wie diese vom Treuänder in das Mixnet übergeben wurden. Daher die verschlüsselten Stimmen, die verschlüsselten Hashes sowie die Fake-Daten. Alle Daten können mit dem privaten Schlüssels des Treuhänders entschlüsselt werden.
+Es gibt die drei Arten von Daten, wie diese vom Treuhänder in das Mixnet übergeben wurden. Daher die verschlüsselten Stimmen, die verschlüsselten Hashes sowie die Fake-Daten. Alle Daten können mit dem privaten Schlüssels des Treuhänders entschlüsselt werden.
 
 Die Fake-Daten werden entfernt.
 
 Die verschlüsselten Stimmzettel werden gehasht und kontrolliert, dass es für jede verschlüsselte Stimme einen verschlüsselten Hash gibt. Hierdurch wird sichergestellt, dass kein Knoten des Mixnets illegalerweise Stimmen verändert hat.
 
-Alle entschlüsselten Stimmzettel, zu denen es einen passenden verschlsselten Hash gab, werden anhand der im Bulletin Board veröffentlichten Wahlmethode aufsummiert und hierdurch das Wahlergebnis erzeugt.
+Alle entschlüsselten Stimmzettel, zu denen es einen passenden verschlüsselten Hash gab, werden anhand der im Bulletin Board veröffentlichten Wahlmethode aufsummiert und hierdurch das Wahlergebnis erzeugt.
 
 Da alle Nutzer auf den selben Daten arbeiten, erhalten alle Nutzer das selbe Wahlergebnis.
 
-Es kann vorkommen, dass die Anzahl der verschlüsselten Hashes nicht mit der Anzahl der verschlüsselten Stimmzettel übereinstimmt oder nicht alle verschlüsselte Hashes mit den verschlüsselten Stimmzetteln übereinstimmen. Dies kann passieren, wenn ein Wahlberechtiger bößwillig falsche Daten übersandt hat. Da die Daten vom Wahlberechtigten verschlüsselt übergeben werden, kann dies vorab nicht überprüft werden. In diesem Fall ist nicht der ganze Wahlgang ungültig, sondern nur der eine Stimmzettel.
+Es kann vorkommen, dass die Anzahl der verschlüsselten Hashes nicht mit der Anzahl der verschlüsselten Stimmzettel übereinstimmt oder nicht alle verschlüsselte Hashes mit den verschlüsselten Stimmzetteln übereinstimmen. Dies kann passieren, wenn ein Wahlberechtiger böswillig falsche Daten übersandt hat. Da die Daten vom Wahlberechtigten verschlüsselt übergeben werden, kann dies vorab nicht überprüft werden. In diesem Fall ist nicht der ganze Wahlgang ungültig, sondern nur der eine Stimmzettel.
 
 
 # 3. Setup
 
 Die Software des Treuhänders, der Knoten des Mixnets und zum Auswerten eines Wahlgangs werden als WebAssembly-Modul zur Verfügung gestellt. Es braucht daher abgesehen von OpenSlides keine weitere Server-Infrastruktur. Die entsprechenden Module werden bei Bedarf durch den OpenSlides-Client geladen.
 
-Optional wird eine versionierte Wahlsoftware über sichere Kanäle ausgeliefert, welche jedoch intern den selben WebAssembly-Code ausführen. Anders als beim Web-Client wird der WebAssembly-Code hier nicht nachgeladen, sondern ist Teil der Software. Hierdurch wird sichergestellt, dass die ausgeführte Software nicht durch den OpenSlides-Admin manipuliert werden kann.
+Optional wird eine versionierte Wahlsoftware über sichere Kanäle ausgeliefert, welche jedoch intern den selben WebAssembly-Code ausführt. Anders als beim Web-Client wird der WebAssembly-Code hier nicht nachgeladen, sondern ist Teil der Software. Hierdurch wird sichergestellt, dass die ausgeführte Software nicht durch den OpenSlides-Admin manipuliert werden kann.
 
 Ein besonderes Setup für das Konzept ist nicht erforderlich.
 
 
 # 4. Angriffszenarien
 
-Die Sicherheit basiert auf der Annahme, dass der Treuhänder seinen privaten Schlüssel bis zum Abschluss des Wahlgangs geheim hält und dass nich alle Knoten des Mixnets zusammenarbeiten.
+Die Sicherheit basiert auf der Annahme, dass der Treuhänder seinen privaten Schlüssel bis zum Abschluss des Wahlgangs geheim hält und dass nicht alle Knoten des Mixnets zusammenarbeiten.
 
 Der OpenSlides-Admin kennt nur die auf dem Bulletin Board veröffentliche Daten und hat daher keine besondere Kenntnis.
 
-Der Treuhänder kann die Abstimmung nicht manipulieren. Mit der veröffentlichung seines privaten Schlüssels wird jeder seiner Arbeitsschritte vollständig transparent. Eine Manipulation durch den Treuhänder würde daher auffallen.
+Der Treuhänder kann die Abstimmung nicht manipulieren. Mit der Veröffentlichung seines privaten Schlüssels wird jeder seiner Arbeitsschritte vollständig transparent. Eine Manipulation durch den Treuhänder würde daher auffallen.
 
 Die Knoten des Mixnets können die Daten nicht manipulieren. Um eine Stimme zu manipulieren müsste sowohl die verschlüsselte Stimme als auch der dazu passende verschlüsselte Hash manipuliert werden. Die Knoten sehen jedoch nur verschlüsselte Daten und können diese nicht zuordnen. Sie können nicht sehen welche Daten zu welcher Kategorie gehören (Fake-Daten, verschlüsselte Stimmen oder verschlüsselte Hashes). Würde ein Knoten alle Stimmzettel durch neue Stimmzettel austauschen, dann würden zwar die gefälschten Stimmzettel zu den gefälschten Hashes passen, jedoch könnte der Knoten nicht die passenden Fake-Daten erzeugen.
 
@@ -132,14 +132,14 @@ Im folgenden werden verschiedene Angriffsmöglichkteiten besprochen:
 
 ## A1 Der OpenSlides-Admin führt den Code Treuhänders und des Mixnets selbst aus
 
-Der OpenSlides-Admin kann selbst die Rolle des Treuhändes und des Mixnets ausführen. Er erzeugt öffentliche Schlüssel der verschiedenen Wahlhelfer und veröffentlicht diese zu Beginn des Wahlgans über das Bulletin Board.
+Der OpenSlides-Admin kann selbst die Rolle des Treuhänders und des Mixnets ausführen. Er erzeugt öffentliche Schlüssel der verschiedenen Wahlhelfer und veröffentlicht diese zu Beginn des Wahlgangs über das Bulletin Board.
 
-Um diesen Angriff zu verhindern ist es absolut wichtig, dass die öffentlichen Schlüssel über ein herkömliches System signiert/zertifiziert werden. Ohne einen vertrauensvollen Schlüsselaustausch ist das Konzept angreifbar.
+Um diesen Angriff zu verhindern, ist es absolut wichtig, dass die öffentlichen Schlüssel über ein herkömmliches System signiert/zertifiziert werden. Ohne einen vertrauensvollen Schlüsselaustausch ist das Konzept angreifbar.
 
 
 ## A2 Manipulierte Client-Software
 
-Der OpenSlides-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimmzettel aber zusätzlich noch an eine andere URL. Eine solche manipulierte Software könnte die Stimmzettel vor der verschlüsselung auch manipulieren.
+Der OpenSlides-Admin könnte einen gefälschten Client ausliefern. Dieser verhält sich zwar korrekt, sendet die unverschlüsselte Stimmzettel aber zusätzlich noch an eine andere URL. Eine solche manipulierte Software könnte die Stimmzettel vor der Verschlüsselung auch manipulieren.
 
 Mit diesem Angriff könnte der Admin die Wahl manipulieren oder erfahren, welcher Nutzer wie abgestimmt hat.
 
@@ -157,19 +157,19 @@ Da die Liste der Stimmberechtigten im Bulletin Board veröffentlicht wurde, wür
 
 Der OpenSlides-Admin könnte beim Beenden einer Wahl für alle Nicht-Wähler eine Stimme abgeben.
 
-Da die Namen bei Stimmabgabe im Bulletin Board veröffentlicht werden und auch Zeitpunkt der Stimmabgabe im Bulletin Board steht, würde der Angriff auffallen, da wenige Millisekunden vor Beendigung der Wahl eine vielzahl von Stimmdaten veröffentlicht würden. Jeder könnte die entsprechenden Personen ansprechen.
+Da die Namen bei Stimmabgabe im Bulletin Board veröffentlicht werden und auch Zeitpunkt der Stimmabgabe im Bulletin Board steht, würde der Angriff auffallen, da wenige Millisekunden vor Beendigung der Wahl eine Vielzahl von Stimmdaten veröffentlicht würden. Jeder könnte die entsprechenden Personen ansprechen.
 
 
 ## A5 Veröffentlichung falscher Stimmen durch den Admin
 
 Wenn ein Nutzer seine Daten an den Server sendet, könnte dieser einen eigenen Stimmzettel erzeugen und anstatt dem Stimmzettel des Wahlberechtigten im Bulletin Board veröffentlichen. Dies würde dem Wahlberechtigten auffallen, welcher sich sofort beschweren könnte.
 
-Diese Beschwerde könnnte druch den Wahlberechtigten direkt im Bulletin Board veröffentlicht werden. Im Nachgang der Wahl könnte kontrolliert werden, ob es auffallend viele solcher Beschwerden gibt und der Wahlgang daher für ungültig erklärt wird.
+Diese Beschwerde könnte durch den Wahlberechtigten direkt im Bulletin Board veröffentlicht werden. Im Nachgang der Wahl könnte kontrolliert werden, ob es auffallend viele solcher Beschwerden gibt und der Wahlgang daher für ungültig erklärt wird.
 
 
 ## A6 Der Treuhänder unterdrückt den privaten Schlüssel
 
-Eine Wahl kann ausgewertet werden, sobald die Arbeit des Mixnets abgeschlossen ist und der private Schlüssel des Treuhänders bekannt ist. Technisch bedingt kennt der Treuhänder seinen privaten Schlüssel und könnte die Wahl vor allen anderen auswerten.
+Eine Wahl kann ausgewertet werden, sobald die Arbeit des Mixnets abgeschlossen und der private Schlüssel des Treuhänders bekannt ist. Technisch bedingt kennt der Treuhänder seinen privaten Schlüssel und könnte die Wahl vor allen anderen auswerten.
 
 Der Treuhänder kann das Ergebnis zwar nicht verändern, könnte sich jedoch weigern den privaten Schlüssel zu veröffentlichen.
 
@@ -182,7 +182,7 @@ Dieser Angriff wird von uns nicht als kritisch eingestuft weshalb das vorliegend
 
 Die Sicherheit des Mixnet basiert auf der Annahme, dass die Knoten des Mixnets nicht wissen, welche Daten von welchem Nutzer stammen. Würde der Treuhänder seinen privaten Schlüssel vorzeitig veröffentlichen, insbesondere diesen an den ersten Knoten des Mixnets weitergeben, dann wüsste dieser, welche Daten von welchem Nutzer stammen und welcher verschlüsselte Hash zu welcher verschlüsselten Stimme gehört.
 
-Da die Stimmzettel für das Mixnet mehrfach verschlüsselt wurde, könnte bei diesem Angrif nicht herausgefunden werden, welcher Nutzer wie abgestimmt hat. Der erste Knoten des Mixnets könnte jedoch einzelne verschlüsselte Stimmen mit dem verschlüsselten Hash austauschen und dadurch das Wahlergebnis manipulieren.
+Da die Stimmzettel für das Mixnet mehrfach verschlüsselt wurde, könnte bei diesem Angriff nicht herausgefunden werden, welcher Nutzer wie abgestimmt hat. Der erste Knoten des Mixnets könnte jedoch einzelne verschlüsselte Stimmen mit dem verschlüsselten Hash austauschen und dadurch das Wahlergebnis manipulieren.
 
 Außerdem könnte jeder Knoten des Mixnets die Fake-Daten vorab entschlüsseln und dadurch alle Stimmzettel auf einmal austauschen.
 
@@ -191,36 +191,36 @@ Der Angriff setzt jedoch voraus, dass zwei Personen sich nicht korrekt verhalten
 
 ## A8 Analyse der verschlüsselten Daten
 
-Jeder Knoten des Mixnets könnte versuchen die verschlüsselten Daten zu analysieren. Beispielsweise könnte die Länge der verschlüsselte Daten ein Hinweis auf deren Inhalt geben. Hat ein Kandidat einen sehr kurzen Namen (Max Bär) und ein anderer Kandidat einen sehr langen Namen ([Karl-Theodor Maria Nikolaus Johann Jacob Philipp Franz Joseph Sylvester Buhl-Freiherr von und zu Guttenberg](https://de.wikipedia.org/wiki/Karl-Theodor_zu_Guttenberg)), dann könnten die verschlüsselten Stimmzette unterschiedlich lang sein. Da es eine endliche Menge an möglichen Stimmzetteln gibt, könnten bei einer analyse der verschlüsselten Daten deren Inhalt herausgefunden werden.
+Jeder Knoten des Mixnets könnte versuchen die verschlüsselten Daten zu analysieren. Beispielsweise könnte die Länge der verschlüsselte Daten ein Hinweis auf deren Inhalt geben. Hat ein Kandidat einen sehr kurzen Namen (Max Bär) und ein anderer Kandidat einen sehr langen Namen ([Karl-Theodor Maria Nikolaus Johann Jacob Philipp Franz Joseph Sylvester Buhl-Freiherr von und zu Guttenberg](https://de.wikipedia.org/wiki/Karl-Theodor_zu_Guttenberg)), dann könnten die verschlüsselten Stimmzettel unterschiedlich lang sein. Da es eine endliche Menge an möglichen Stimmzetteln gibt, könnten bei einer Analyse der verschlüsselten Daten deren Inhalt herausgefunden werden.
 
 Um diesen Angriff zu verhindern muss jeder Stimmzettel gleich lang sein. Dies kann erreicht werden, in dem jeder Stimmzettel aufgefüllt wird (Max Bär XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX).
 
 Auch die Fake-Datensätze und die verschlüsselten Hashes müssen die gleiche Länge wie die verschlüsselten Stimmzettel haben. Auch diese werden daher mit einem Padding aufgefüllt.
 
-Damit die Clients wissen, wie viel Padding sie hinzufügen müssen, wird bei Beginn der Wahl die maximale Länge des Stimmzettels durch den Wahlleiter ermittelt und mit dem Start der Wahl veröffetlicht.
+Damit die Clients wissen, wie viel Padding sie hinzufügen müssen, wird bei Beginn der Wahl die maximale Länge des Stimmzettels durch den Wahlleiter ermittelt und mit dem Start der Wahl veröffentlicht.
 
 
 ## A9 Anzeige unterschiedlicher Bulletin Boards
 
-Der Admin könnte den Teilnehmern unterschiedliche Bulletin Boards anzeigen. Insbesondere beim veröffentlichen einer Stimme könnte dem Nutzer seine richtigen Daten im Bulletin Board angezeigt werden, während dem Treuhänder manipulierte Daten angezeigt würden. Der Wahlberechtigte würde sich in diesem Fall nicht beschweren (vergleiche Angriff A5) jedoch würde der Treuhänder manipulierte Daten an das Mixnet weitergeben.
+Der Admin könnte den Teilnehmern unterschiedliche Bulletin Boards anzeigen. Insbesondere beim Veröffentlichen einer Stimme könnte dem Nutzer seine richtigen Daten im Bulletin Board angezeigt werden, während dem Treuhänder manipulierte Daten angezeigt würden. Der Wahlberechtigte würde sich in diesem Fall nicht beschweren (Vergleich Angriff A5), jedoch würde der Treuhänder manipulierte Daten an das Mixnet weitergeben.
 
-Dieser angriff kann erschwert werden, indem jeder Eintrag im Bulletin Board den Hash der vorherigen Nachricht enthält. Dadurch würde es für den Angriff nicht reichen eine Nachricht unterschiedlich anzuzeigen, sondern es müssten alle Nachrichten unterschiedlich angezeigt werden.
+Dieser Angriff kann erschwert werden, indem jeder Eintrag im Bulletin Board den Hash der vorherigen Nachricht enthält. Dadurch würde es für den Angriff nicht reichen eine Nachricht unterschiedlich anzuzeigen, sondern es müssten alle Nachrichten unterschiedlich angezeigt werden.
 
-Der Angriff würde spätestens auffallen, wennn nach Abschluss des Wahlgangs das komplette Bulletin Board archiviert wird und dieser nicht mit den Bulletin Board wärend des Wahlgangs übereinstimmen würde.
+Der Angriff würde spätestens auffallen, wenn nach Abschluss des Wahlgangs das komplette Bulletin Board archiviert wird und dieses nicht mit den Bulletin Board während des Wahlgangs übereinstimmen würde.
 
-Der Angriff könnte auch dadurch verhindert werden, in dem das Bulletin Board durch eine unabhängige Person betrieben wird. Theoreitsch wäre sogar die Verwendung einer Blockchain als Bulletin Board möglich. Hierdurch würde das Setup deutlich komplexer werden, weshalb dies von uns derzeit nicht vorgeschlagen wird. In Zuknft ist es denkbar, dass für einzelne Veranstaltungen ein externes Bulletin Board konfiguriert werden kann.
+Der Angriff könnte auch dadurch verhindert werden, in dem das Bulletin Board durch eine unabhängige Person betrieben wird. Theoretisch wäre sogar die Verwendung einer Blockchain als Bulletin Board möglich. Hierdurch würde das Setup deutlich komplexer werden, weshalb dies von uns derzeit nicht vorgeschlagen wird. In Zukunft ist es denkbar, dass für einzelne Veranstaltungen ein externes Bulletin Board konfiguriert werden kann.
 
 
 # 5. Performance
 
-Die Performance währned einer Wahl ist identisch wie der aktuelle vote-service.
+Die Performance während einer Wahl ist identisch zu der aktuellen Performance des vote-service.
 
 Erst am Ende einer Wahl müssen die Einzelstimmen entschlüsselt werden.
 
 <!--
 
 
-# 6. Interface von Wahlsekretär, Wahlauditor und Stimmberchtigten.
+# 6. Interface von Wahlsekretär, Wahlauditor und Stimmberechtigten.
 
 Wahlsekretär, Wahlauditor sind WebAssembly-Module. Diese exportieren die folgenden Funktionen:
 
@@ -315,7 +315,7 @@ Die Votes haben eine unbestimmte Größe. In den meisten Fällen sollte es unter
 
 Das Verschlüsselungsverfahren muss sicherstellen, dass die verschlüsselten Daten nicht verändert wurden, da die Daten über den (potenziell bösen) OpenSlides-Admin an den Wahlsekretär und Wahlauditor gesandt werden und nicht weiter signiert sind. Ein HMAC ist daher erforderlich.
 
-Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gleichen Daten unterschiedliche verschlüsselte Daten entstehen. Der OpenSlides-Admin kennt am Ende einer Wahl sowohl die verschlüsselten Stimmzettel als auch die entschlüsselten Stimmzettel. Es darf ihm nicht möglich sein durch erneutes verschlüsseln der Stimmzettel den Klartext eines Stimmzettels den verschlüsselten Stimmzettel zuzuordnen. Es muss daher eine `probabilistic encryption` verwendet werden.
+Außerdem muss das Verfahren sicherstellen, dass bei der Verschlüsselung der gleichen Daten unterschiedliche verschlüsselte Daten entstehen. Der OpenSlides-Admin kennt am Ende einer Wahl sowohl die verschlüsselten Stimmzettel als auch die entschlüsselten Stimmzettel. Es darf ihm nicht möglich sein durch erneutes Verschlüsseln der Stimmzettel den Klartext eines Stimmzettels den verschlüsselten Stimmzettel zuzuordnen. Es muss daher eine `probabilistic encryption` verwendet werden.
 
 Die Verschlüsselung passiert verteilt in jedem Client. Die Geschwindigkeit beim Verschlüsseln sollte daher keine Rolle spielen.
 
