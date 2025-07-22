@@ -1,5 +1,5 @@
 There are two types of mediafiles: _meeting-wide_ mediafiles and _organization-wide_ mediafiles, determined by the `owner_id`. They work basically in the same way, but each have some special functionality. If not further specified, the following applies to all mediafiles.
-Meeting mediafiles are only be shown in the meeting, organization mediafiles are usually only shown in the meeting, may however also be viewed in the meetings under certain conditions (see 'Organization-wide mediafiles/Publishing')
+Meeting mediafiles are only be shown in the meeting, organization mediafiles are usually only shown in the organization, may however also be viewed in the meetings under certain conditions (see 'Organization-wide mediafiles/Publishing')
 
 ## General
 
