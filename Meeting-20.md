@@ -1,0 +1,19 @@
+**20. OpenSlides-Entwicklungstreffen | Osnabrück, 15.-17.01.2026**
+
+## Organisatorisches
+* **Zeitplan:**
+  * Mi, 14.01.26: Anreise, interne Vorbereitung
+  * Do, 15.01.26: 10:00 offizieller Beginn
+  * Fr, 16.01.26: 09:00 Beginn - bis open end - abends Pizzabestellung
+  * Sa, 17.01.26: 09:00 Beginn - offizielles Ende mit gemeinsamen Abendessen
+  * So, 18.01.26: nur Abreise
+* **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
+* **Hotel**: 
+
+## Teilnehmende
+
+Bitte eintragen:
+1. Raimund (Do-Sa)*
+
+
+## Themen
