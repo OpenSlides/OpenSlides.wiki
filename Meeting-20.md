@@ -12,7 +12,7 @@
 
 ## Teilnehmende
 
-Bitte eintragen:
+Bitte eintragen (* Unterkunft benötigt):
 1. Raimund (Do-Sa)*
 1. Emanuel (Mi-Sa)
 
