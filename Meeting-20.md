@@ -21,4 +21,5 @@ Bitte eintragen:
 
 * Crypto-Voting
 * Keycloak
+* Migrationen im neuen Datenbank-Schema
 * Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
