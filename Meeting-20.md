@@ -16,6 +16,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Raimund (Do-Sa)*
 1. Emanuel (Mi-Sa)
 1. Bastian (Do-Sa)
+1. Viktoriia (Do-Sa)
 
 
 ## Themen
