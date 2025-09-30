@@ -18,3 +18,7 @@ Bitte eintragen:
 
 
 ## Themen
+
+* Crypto-Voting
+* Keycloak
+* Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
