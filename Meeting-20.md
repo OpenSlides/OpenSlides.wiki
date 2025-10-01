@@ -21,6 +21,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Loki (Do-Sa)
 1. Birte (Mi-So)*
 1. André (Do-Sa)*
+1. Martin (Do-Sa)
 
 
 ## Themen
