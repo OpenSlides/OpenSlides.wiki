@@ -18,6 +18,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Bastian (Do-Sa)
 1. Viktoriia (Do-Sa)
 1. Florian (Mi-Sa)
+1. Loki (Do-Sa)
 
 
 ## Themen
