@@ -20,6 +20,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Florian (Mi-Sa)
 1. Loki (Do-Sa)
 1. Birte (Mi-So)*
+1. André (Do-Sa)*
 
 
 ## Themen
