@@ -25,6 +25,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Frank (Do-Fr), ohne Abendessen am Fr
 1. Ludwig (Do-Fr, 10:00-15:45), ohne Abendessen am Fr
 1. Magnus (Do-Sa)
+1. Jan (Do-Sa)
 
 
 ## Themen
