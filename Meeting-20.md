@@ -33,4 +33,5 @@ Bitte eintragen (* Unterkunft benötigt):
 * Crypto-Voting
 * Keycloak
 * Migrationen im neuen Datenbank-Schema
+* Verbesserungen am Datenbankschema nach dem Umbau
 * Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
