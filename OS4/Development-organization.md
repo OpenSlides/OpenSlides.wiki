@@ -14,6 +14,14 @@ All branches in the repositories should be named in [kebab-case](https://develop
 
 Feature branches are used for larger features which do not fit comfortably in one PR, and/or are separated into multiple work packages, and/or are very long-running. They must be named identically in each repository which needs it.
 
+## Model changes
+
+When changing the `models.yml` file in `openslides-meta` these changes need to be applied to `lib/openslides-go`. 
+For the development setup checkout the desired meta and run `go generate ./...`. 
+
+If you want to build images for production with these changes push the changes to `openslides-go` to an upstream branch named `dev/...`. 
+Then run `GOPROXY=direct go get github.com/OpenSlides/openslides-go@dev/...` in the needed go repos (e.g. openslides-autoupdate). 
+
 ## Backlog and Todo
 In the *Backlog* column all new issues are inserted that do not require a fix/implementation in the near future. If an issue is urgent (`blocker`/`high`), it can be added directly to *To Do* with the correct labels set.
 
