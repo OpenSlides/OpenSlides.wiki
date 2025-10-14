@@ -29,7 +29,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Norman (Do-So; Unterkunft für 3 Nächte benötigt; ich komme Donnerstag erst am Abend)
 1. Oskar (Mi-So; Unterkunft für 4 Nächste benötigt)
 1. Hannes (Do-Sa)
-
+1. Alexej (Do-Sa)
 
 ## Themen
 
