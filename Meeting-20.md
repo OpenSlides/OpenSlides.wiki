@@ -31,6 +31,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Hannes (Do-Sa)
 1. Alexej (Do-Sa)
 1. Luisa (Do-Sa)
+1. Marcus (Mi-So)*
 
 ## Themen
 
