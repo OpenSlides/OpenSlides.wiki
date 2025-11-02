@@ -39,5 +39,8 @@ Bitte eintragen (* Unterkunft benötigt):
 * Keycloak
 * Migrationen im neuen Datenbank-Schema
 * Verbesserungen am Datenbankschema nach dem Umbau
+ ** Fehler explizit zwischen required und optional definierten
+ ** Motions in mehreren Meetings
 * Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
 * Performance Amendment Liste
+* Http3 und webtransport
