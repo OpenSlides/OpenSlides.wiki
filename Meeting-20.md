@@ -40,7 +40,7 @@ Bitte eintragen (* Unterkunft benötigt):
 * Keycloak
 * Migrationen im neuen Datenbank-Schema
 * Verbesserungen am Datenbankschema nach dem Umbau
-  * Fehler explizit zwischen required und optional definierten
+  * Felder explizit als required und optional definierten
   * Motions/Topics etc. in mehreren Meetings
   * [user/is_present_in_meeting_ids](https://github.com/OpenSlides/openslides-meta/blob/23564bc07d762ca10175890907c4b60f85ba83cf/models.yml#L340C3-L340C28) -> meeting_user/present
 * Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
