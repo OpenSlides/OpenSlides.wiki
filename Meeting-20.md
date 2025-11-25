@@ -33,6 +33,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Luisa (Do-Sa)
 1. Marcus (Mi-So)*
 1. Adrian (Do-Sa)
+1. Javier (Do-Sa)
 
 ## Themen
 
