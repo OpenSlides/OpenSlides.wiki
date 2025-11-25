@@ -41,7 +41,8 @@ Bitte eintragen (* Unterkunft benötigt):
 * Migrationen im neuen Datenbank-Schema
 * Verbesserungen am Datenbankschema nach dem Umbau
  * Fehler explizit zwischen required und optional definierten
- * Motions in mehreren Meetings
+ * Motions/Topics etc. in mehreren Meetings
+ * [user/is_present_in_meeting_ids](https://github.com/OpenSlides/openslides-meta/blob/23564bc07d762ca10175890907c4b60f85ba83cf/models.yml#L340C3-L340C28) -> meeting_user/present
 * Aufteilen der models.yaml (https://github.com/OpenSlides/openslides-meta/issues/236)
 * Performance Amendment Liste
-* Http3 und webtransport
+* Http1-Support
