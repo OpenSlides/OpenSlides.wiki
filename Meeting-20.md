@@ -3,9 +3,9 @@
 ## Organisatorisches
 * **Zeitplan:**
   * Mi, 14.01.26: Anreise, interne Vorbereitung
-  * Do, 15.01.26: 10:00 offizieller Beginn
+  * Do, 15.01.26: 10:00 offizieller Beginn, Abends Restaurant Laterne
   * Fr, 16.01.26: 09:00 Beginn - bis open end - abends Pizzabestellung
-  * Sa, 17.01.26: 09:00 Beginn - offizielles Ende mit gemeinsamen Abendessen
+  * Sa, 17.01.26: 09:00 Beginn - offizielles Ende mit gemeinsamen Abendessen um 19 Uhr im Restaurant Joducus
   * So, 18.01.26: nur Abreise
 * **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
 * **Hotel**: 
