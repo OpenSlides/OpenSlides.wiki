@@ -49,4 +49,5 @@ Bitte eintragen (* Unterkunft benötigt):
 * Http1-Support -> traefik-Plugin
 * openslides-cli schreibt auf Postgres
 * Datetime und Zeitzonen (siehe [diesen Kommentar](https://github.com/OpenSlides/openslides-backend/issues/3188#issuecomment-3582206863))
+* History für alles
 
