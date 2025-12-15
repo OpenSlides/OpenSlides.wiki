@@ -26,14 +26,16 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Ludwig (Do-Fr, 10:00-15:45), ohne Abendessen am Fr
 1. Magnus (Do-Sa)
 1. Jan (Do-Sa)
-1. Norman (Do-So; Unterkunft für 3 Nächte benötigt; ich komme Donnerstag erst am Abend)
-1. Oskar (Mi-So; Unterkunft für 4 Nächste benötigt)
+1. Norman (Do-So; Unterkunft für 3 Nächte benötigt; ich komme Donnerstag erst am Abend)*
+1. Oskar (Mi-So; Unterkunft für 4 Nächste benötigt)*
 1. Hannes (Do-Sa)
 1. Alexej (Do-Sa)
 1. Luisa (Do-Sa)
 1. Marcus (Mi-So)*
 1. Adrian (Do-Sa)
 1. Javier (Do-Sa)*
+1. Daniel (Fr-So)*
+1. Manfred (Fr-So)*
 
 ## Themen
 
