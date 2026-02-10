@@ -8,6 +8,8 @@ Durch das Konzept wird ermöglicht, dass nur stimmberechtigte Personen eine Stim
 
 Die folgende Seite stellt den Stand des Konzeptes vom 12. Juni 2025 dar.
 
+[Schaubild-CryptoVoting-v3_20250709.pdf](https://github.com/user-attachments/files/25212555/Schaubild-CryptoVoting-v3_20250709.pdf)
+
 
 # 2. Das Konzept
 
