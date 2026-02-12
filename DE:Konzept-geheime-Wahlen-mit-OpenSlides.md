@@ -39,7 +39,7 @@ Jeder Knoten des Mixnets ist ein Teilnehmer von OpenSlides. Die Software des Mix
 
 Das Treuhänder-Team besteht aus mehreren Wahlhelfern. Mindestens zwei. Jeder Treuhänder erzeugt zu Beginn der Wahl einen kryptografisches Schlüsselpaar. Zu Beginn veröffentlicht jeder aus dem Team den öffentlichen Schlüssel. Aus diesem wird ein gemeinsamer öffentlicher Schlüssel berechnet. Am Ende der Wahl veröffentlicht jeder Treuhänder seinen privaten öffentlichen Schlüssel, aus welchen ein gemeinsamer öffentlicher Schlüssel berechnet wird. Auf diese Weise können Nachrichten nur entschlüsselt werden, wenn alle privaten Schlüssel vorliegen.
 
-Die Treuhänder veröffentlichen die privaten Schlüsselteile nicht direkt im Bulletin Board, sondern senden diese an den Wahlleiter. Dieser kann das Ergebnis vorab auswerten, bevor der geheime Schlüssel zusammen mit dem Wahlergebnis veröffentlicht wird. Mit veröffentlichung der privaten Schlüssel, kann jede Person mit zugriff auf das Bulletin Board die Wahl selbst auswerten.
+Die Treuhänder veröffentlichen die privaten Schlüsselteile nicht direkt im Bulletin Board, sondern senden diese an den Wahlleiter. Dieser kann das Ergebnis vorab auswerten, bevor der geheime Schlüssel zusammen mit dem Wahlergebnis veröffentlicht wird. Mit Veröffentlichung der privaten Schlüssel, kann jede Person mit Zugriff auf das Bulletin Board die Wahl selbst auswerten.
 
 Das Treuhänder-Team besteht aus Teilnehmern von OpenSlides. Die Software der Treuhänder ist in WebAssembly implementiert, so dass diese vom Webbrowser ausgeführt werden kann. Hierdurch ist es nicht nötig, zum Betreiben des Treuhänders eine eigene Software zu starten.
 
