@@ -21,7 +21,7 @@ Die Nachrichten auf dem Bulletin Board sind im JSON-Format, so dass sie sowohl v
 
 Das Bulletin Board wird nach Abschluss der Wahl archiviert, um so dauerhaft die Korrektheit der Abstimmung zu beweisen.
 
-Auf dem Bulletin Board werden alle Informationen gespeichert, die zur Auswertung der Wahl erforderlich sind. Dies umfasst die Information, wer stimmberechtigt ist. Sind nur anwesende Nutzer stimmberechtigt, muss auch diese Information gespeichert, bzw. während der laufzeit der Wahl aktualisiert werden. Auf diese Weise kann später durch einen Sachverständigen der komplette Vorgang der Wahl analysiert werden.
+Auf dem Bulletin Board werden alle Informationen gespeichert, die zur Auswertung der Wahl erforderlich sind. Dies umfasst die Information, wer stimmberechtigt ist. Sind nur anwesende Nutzer stimmberechtigt, muss auch diese Information gespeichert, bzw. während der Laufzeit der Wahl aktualisiert werden. Auf diese Weise kann später durch einen Sachverständigen der komplette Vorgang der Wahl analysiert werden.
 
 
 ## 2.2 Mixnet
@@ -37,7 +37,7 @@ Jeder Knoten des Mixnets ist ein Teilnehmer von OpenSlides. Die Software des Mix
 
 ## 2.3 Treuhänder-Team
 
-Das Treuhänder-Team besteht aus mehreren Wahlhelfern. Mindestens zwei. Jeder Treuhänder erzeugt zu Beginn der Wahl einen kryptografisches Schlüsselpaar. Zu beginn veröffentlicht jeder aus dem Team den öffentlichen Schlüssel. Aus diesem wird ein gemeinsamer öffentlicher Schlüssel berechnet. Am Ende der Wahl veröffentlicht jeder Treuhänder seinen privaten öffentlichen Schlüssel, aus welchen ein gemeinsamer öffentlicher Schlüssel berechnet wird. Auf diese Weise können Nachrichten nur entschlüsselt werden, wenn alle privaten Schlüssel vorliegen.
+Das Treuhänder-Team besteht aus mehreren Wahlhelfern. Mindestens zwei. Jeder Treuhänder erzeugt zu Beginn der Wahl einen kryptografisches Schlüsselpaar. Zu Beginn veröffentlicht jeder aus dem Team den öffentlichen Schlüssel. Aus diesem wird ein gemeinsamer öffentlicher Schlüssel berechnet. Am Ende der Wahl veröffentlicht jeder Treuhänder seinen privaten öffentlichen Schlüssel, aus welchen ein gemeinsamer öffentlicher Schlüssel berechnet wird. Auf diese Weise können Nachrichten nur entschlüsselt werden, wenn alle privaten Schlüssel vorliegen.
 
 Die Treuhänder veröffentlichen die privaten Schlüsselteile nicht direkt im Bulletin Board, sondern senden diese an den Wahlleiter. Dieser kann das Ergebnis vorab auswerten, bevor der geheime Schlüssel zusammen mit dem Wahlergebnis veröffentlicht wird. Mit veröffentlichung der privaten Schlüssel, kann jede Person mit zugriff auf das Bulletin Board die Wahl selbst auswerten.
 
