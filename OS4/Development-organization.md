@@ -37,19 +37,21 @@ When creating issues or pull requests in OS4 repositories, all important metadat
 
 #### Issues
 
-- __Assignees__: It should be empy until someone takes the issue to work on it and then assigns himself. Afterwards, additional people should be assigned if input from them is required and de-assigned again when their work is done. One can de-assign him- or herself from an issue if needed, this should be communicated with the team.
-- __Labels__: Use `bug` or `feature` if it is one of these kinds. If non of `{bug, feature}` is assigned, the meaning is a general *enhancement*, but we do not set extra labels for this. Set additional labels as needed. If in doubt, consult with the rest of the team, e.g. for priorization of issues (see below for more details).
+- __Assignees__: It should be empy until someone takes the issue to work on it and then assigns themselves. Afterwards, additional people should be assigned if input from them is required and de-assigned again when their work is done. One can de-assign themselve from an issue if needed, this should be communicated with the team.
+- __Labels__: Use `bug` or `feature` if it is one of these kinds. If non of `{bug, feature}` is assigned, the meaning is a general *enhancement*. `Clean-up` is also possible if the code is only cleaned up, such Issues should primarily not change function, hence not need a funcunal review. Set additional labels as needed. If in doubt, consult with the rest of the team, e.g. for priorization of issues (see below for more details).
 - __Projects__: This is set automatically by the GitHub action.
 - __Milestone__: Normally, user the most current milestone. If the issue should not be fixed in the near future, consider manually changing it to a later one after creation.
 
 #### Pull Requests
 
-- __Reviewers__: assign someone (or multiple people) who should review your PR (if in doubt, consult the list of ownerships in the OS wiki: https://openslides-intern.intevation.de/Entwicklung/Services). If it is not ready yet, leave empty until someone should review it.
-- __Assignees__: Assign the persons whose actions are required for this PR to proceed. If you still need to do work, assign yourself; if someone should review it or otherwise fiven their input, assign them. Multiple assignment is allowed and encouraged, if needed.
+- __Reviewers__: assign someone (or multiple people) who should review your PR. If it is not ready yet, leave empty until someone should review it.
+- __Assignees__: Assign the person whose actions are required for this PR to proceed. If you still need to do work, assign yourself; if someone should review it or otherwise give their input, assign them. Multiple assignments are allowed and encouraged, if needed.
 - __Labels__: Copy the labels from the issue. If this is waiting for another issue to be fixed first or another PR to be merged first, add the `waiting` label. _Backend only_: If this PR introduces a new migration, add the `migration` label.
 - __Projects__: This is set automatically by the GitHub action.
 - __Milestone__: Copy the milestone from the issue.
-- __Linked Issues__: Link the issue(s) that this pull requests resolves. Also possible by using keywords: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword. Generally, a pull request should have a corresponding issue.
+- __Linked Issues__: 
+  - Link the issue(s) that this pull requests resolves. Also possible by using keywords: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword. Generally, a pull request should have a corresponding issue.
+  - If the PR is only partly resolving an Issue, clarify which parts are solved in the comment box from the PR AND (more important) also say so in the Issue itself. So that people understand quicker which parts still nedd fixing
 
 ## Pull request titles and commit messages
 
