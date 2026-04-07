@@ -1,10 +1,3 @@
-Hier ist der bereinigte und vollständig korrigierte Text, inklusive der Beibehaltung aller Absätze und Hervorhebungen für die Zwischenüberschriften. Du kannst ihn direkt so in GitHub übernehmen:
-
-***
-
-DE:Konzept geheime Wahlen mit OpenSlides
-Bernhard E. Reiter edited this page on Feb 12 · 26 revisions
-
 **1. Einleitung**
 Das Konzept für geheime, kryptografische Wahlen mit OpenSlides basiert auf einem Mixnet, einem öffentlichen Bulletin Board und einem Team von Treuhändern, die nach dem Wahlgang ihre eigenen privaten Schlüssel veröffentlichen.
 Das Konzept wird am Beispiel von Personenwahlen erklärt. Es lässt sich jedoch auch auf andere Abstimmungen (zum Beispiel "Ja", "Nein", "Enthaltung") übertragen.
