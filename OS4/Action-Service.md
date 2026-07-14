@@ -1,4 +1,5 @@
 TODO:
+- Explain handle separately in more detail.
 - Note about inclusion into openslides-backend together with the presenter service
 - Scope of the service: modifying data.
 - How does sorting work
@@ -118,7 +119,7 @@ The action `user.send_invitation_email` is mostly called as a bulk action. Pleas
 ## Routes
 
 There are 3 different kind of routes for using actions:
-- `handle_request`: The publicly accesible route from outside the proxy into our containerized OpenSlides installation. This handles the full payload in one transaction.
+- `handle_request`: The publicly accessible route from outside the proxy into our containerized OpenSlides installation. This handles the full payload in one transaction.
 - `handle_separately`: Same as above, but handles each payload element in its own transaction.
 - `/internal/handle_request`: Needs a password supplied in the `AUTHORIZATION` header, which is supplied via secrets to the backend and all using services. Can execute more actions than the public route, e.g. `organization.initial_import`.
 
@@ -129,3 +130,8 @@ There are 3 different Action Types:
 - `BACKEND_INTERNAL`: This type of action is only usable inside the backend service source. They are a kind of helper actions, we use them without permissions.
 - `STACK_INTERNAL`: This type can only be used with the internal route (see above).
 - `PUBLIC`: These actions can be called from everywhere, but you need to authenticate, present a session token and the users permissions will be checked.
+
+## Action Worker
+
+Actions exceeding the 10-second threshold will continue executing in the background while returning an HTTP 202 status code. Additionally a named action_worker model will be written to the database that will contain the result of the action when the action finished. This can be subscribed via the auto-update-service.
+The name is constructed from the executed action names, joined by commas. If this exceeds 256 characters, it will be truncated. To optimize the naming, the system first attempts to count consecutive occurrences of the same action name and compress them using the format f"{action_name}_{count}".
