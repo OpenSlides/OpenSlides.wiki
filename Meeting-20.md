@@ -36,7 +36,6 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Javier (Do-Sa)*
 1. Daniel (Fr-So)*
 1. Manfred (Fr-So)*
-1. Ludwig (Do-Fr, ab 10-16) ohne Abendessen Do/Fr
 
 ## Themen
 
