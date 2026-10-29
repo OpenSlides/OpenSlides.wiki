@@ -18,3 +18,4 @@
 * [[Meeting 18]] | Osnabrück, 01.-03.2.2024
 * [[Meeting 19]] | Osnabrück, 09.-11.1.2025
 * [[Meeting 20]] | Osnabrück, 15.-17.1.2026
+* [[Meeting 21]] | Osnabrück, 28.-30.1.2027
