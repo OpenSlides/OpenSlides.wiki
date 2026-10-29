@@ -1,0 +1,21 @@
+**21. OpenSlides-Entwicklungstreffen | Osnabrück, 28.-30.01.2027**
+
+## Organisatorisches
+* **Zeitplan:**
+  * Mi, 27.01.27: Anreise, interne Vorbereitung
+  * Do, 28.01.27: 10:00 offizieller Beginn, Abends gemeinsames Essen
+  * Fr, 29.01.27: 09:00 Beginn - bis open end - abends Pizzabestellung
+  * Sa, 30.01.27: 09:00 Beginn - offizielles Ende mit gemeinsamen Abendessen um 19 Uhr
+  * So, 31.01.27: nur Abreise
+* **Ort:** Intevation GmbH, Neuer Graben 17, 49074 Osnabrück. (Link zur Anreise: http://intevation.de/travel.de.html)
+* **Hotel**: 
+
+## Teilnehmende
+
+Bitte eintragen (* Unterkunft benötigt):
+1. Raimund (Do-Sa)*
+
+## Themen
+
+* Crypto-Voting
+* Performance bei großen Datenmengen (Pagination)
