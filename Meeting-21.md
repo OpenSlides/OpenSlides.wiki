@@ -14,6 +14,7 @@
 
 Bitte eintragen (* Unterkunft benötigt):
 1. Raimund (Do-Sa)*
+1. Bastian (Do-Sa)
 
 ## Themen
 
