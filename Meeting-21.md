@@ -13,6 +13,7 @@
 ## Teilnehmende
 
 Bitte eintragen (* Unterkunft benötigt):
+1. Oskar (Anreise Mittwoch oder Donnerstag, muss noch geklärt werden. Abreise am Sonntag. Übernachtung wird benötigt)
 1. Raimund (Do-Sa)*
 1. Bastian (Do-Sa)
 
@@ -20,3 +21,7 @@ Bitte eintragen (* Unterkunft benötigt):
 
 * Crypto-Voting
 * Performance bei großen Datenmengen (Pagination)
+* Anpassung Model
+  * Present status in meeting_user schieben
+  * Diskutieren, wann ein Nutzer in ein Meeting gehört (meeting_user vs. in einer Gruppe)
+* Mono-Repo oder Umgang mit syncronisation der Repos
