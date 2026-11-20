@@ -18,6 +18,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Bastian (Do-Sa)
 1. Javier (Do-Sa)
 1. Hannes (Do-Sa)
+1. Norman (Anreise Donnerstag Abend, Abreise am Sonntag) *
 
 ## Themen
 
