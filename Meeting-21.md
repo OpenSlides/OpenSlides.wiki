@@ -27,5 +27,6 @@ Bitte eintragen (* Unterkunft benötigt):
 * Anpassung Model
   * Present status in meeting_user schieben
   * Diskutieren, wann ein Nutzer in ein Meeting gehört (meeting_user vs. in einer Gruppe)
+  * Required attribute in allen collections durchgehen: https://github.com/OpenSlides/openslides-go/pull/318
 * Mono-Repo oder Umgang mit syncronisation der Repos
 * Sentry
