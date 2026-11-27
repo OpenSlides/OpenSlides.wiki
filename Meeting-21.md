@@ -21,8 +21,8 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Norman (Anreise Donnerstag Abend, Abreise am Sonntag) *
 1. Emanuel (Do-Sa)
 1. Frank (Do-Sa)
-1. Marcus (Do-Sa)
-1. Birte (Do-Sa)
+1. Marcus (Mi-So) *
+1. Birte (Mi-So) *
 1. Florian (Do-Sa)
 1. Martin (?)
 1. Loki (Do-Sa, Do und Sa ohne Abendessen)
