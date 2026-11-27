@@ -25,6 +25,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Birte (Do-Sa)
 1. Florian (Do-Sa)
 1. Martin (?)
+1. Loki (Do-Sa, Do und Sa ohne Abendessen)
 
 ## Themen
 
