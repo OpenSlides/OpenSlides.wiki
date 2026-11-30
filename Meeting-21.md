@@ -24,7 +24,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Marcus (Mi-So) *
 1. Birte (Mi-So) *
 1. Florian (Do-Sa)
-1. Martin (?)
+1. Martin (Do-Sa)
 1. Loki (Do-Sa, Do und Sa ohne Abendessen)
 1. Viktoriia (Do-Sa)
 1. Luisa (Do-Sa)
