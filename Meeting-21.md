@@ -28,6 +28,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Loki (Do-Sa, Do und Sa ohne Abendessen)
 1. Viktoriia (Do-Sa)
 1. Luisa (Do-Sa)
+1. Magnus (Do-Sa)
 
 ## Themen
 
