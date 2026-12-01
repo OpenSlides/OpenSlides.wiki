@@ -29,6 +29,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Viktoriia (Do-Sa)
 1. Luisa (Do-Sa)
 1. Magnus (Do-Sa)
+1. Ludwig (Do,Fr von 10:00-15:30)(ohne Abendessen)
 
 ## Themen
 
