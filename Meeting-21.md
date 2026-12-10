@@ -44,3 +44,7 @@ Bitte eintragen (* Unterkunft benötigt):
 * UI-Themen
 * externe Dateiablage?
 * Neuer Media Service
+* Health und Stats Routen
+* Ablauf Migrationen
+* Notify Service
+* API
