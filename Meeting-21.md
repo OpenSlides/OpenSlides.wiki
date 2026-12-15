@@ -31,6 +31,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Magnus (Do-Sa)
 1. Ludwig (Do,Fr von 10:00-15:30)(ohne Abendessen)
 1. Jona (Do-Sa)
+1. Anneke (Do-Sa)
 
 ## Themen
 
