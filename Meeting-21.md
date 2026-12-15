@@ -13,7 +13,7 @@
 ## Teilnehmende
 
 Bitte eintragen (* Unterkunft benötigt):
-1. Oskar (Anreise Mittwoch oder Donnerstag, muss noch geklärt werden. Abreise am Sonntag.)*
+1. Oskar (Anreise Montag. Abreise am Sonntag.)*
 1. Raimund (Do-Sa)*
 1. Bastian (Do-Sa)
 1. Javier (Do-Sa)
@@ -21,7 +21,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Norman (Anreise Donnerstag Abend, Abreise am Sonntag) *
 1. Emanuel (Do-Sa)
 1. Frank (Do-Sa)
-1. Marcus (Mi-So) *
+1. Marcus (Mo-So) *
 1. Birte (Mi-So) *
 1. Florian (Do-Sa)
 1. Martin (Do-Sa)
