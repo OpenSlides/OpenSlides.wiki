@@ -120,7 +120,7 @@ The action `user.send_invitation_email` is mostly called as a bulk action. Pleas
 
 There are 3 different kind of routes for using actions:
 - `handle_request`: The publicly accessible route from outside the proxy into our containerized OpenSlides installation. This handles the full payload in one transaction.
-- `handle_separately`: Same as above, but handles each ActionData element in its own transaction (on the same database connection unless an action fails in the database). Non-empty results and errors arent't subsumized in one subarray.
+- `handle_separately`: Same as above, but handles each ActionData element in its own transaction (on the same database connection unless an action fails in the database). Errors aren't subsumized in one subarray but added before the PayloadElements result.
 results are combined per PayloadElement.
 - `/internal/handle_request`: Needs a password supplied in the `AUTHORIZATION` header, which is supplied via secrets to the backend and all using services. Can execute more actions than the public route, e.g. `organization.initial_import`.
 
