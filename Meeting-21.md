@@ -33,6 +33,7 @@ Bitte eintragen (* Unterkunft benötigt):
 1. Jona (Do-Sa)
 1. Anneke (Do-Sa)
 1. Alexej (Do-Sa)
+1. Eric (vsl Fr)
 
 ## Themen
 
